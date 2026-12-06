@@ -137,3 +137,226 @@ Of the three, Kimi CLI (old Python CLI) and Qwen Code each ship a built-in `skil
 ### Gaps
 - Stars, installs, and exact first release of Kimi/Qwen/Vibe creators not determined (Qwen history walk and `git -S` too slow; two background `git log -S` jobs were abandoned).
 - Whether Qwen's creator was first added before the Nov 2026 move and from which Anthropic commit (only text comparison done).
+
+---
+
+## 3. Other products: does a first-party skill creator exist?
+
+### Takeaway
+Real first-party skill creators with obtainable text: Zed (`create-skill`, plus a form UI and URL import), Factory Droid (`skill-creation` in the `factory-ai/factory-plugins` marketplace), Kiro (`power-builder` -> `create-plugin`, which makes a "power" that contains skills). Amp has a built-in `building-skills` skill whose text is NOT obtainable (closed source, ampcode.com blocked). Cline, Roo Code and Kilo have only UI/template scaffolds, not a skill. OpenCode, Goose, Crush, OpenHands: shallow clone and grep found no creator. Windsurf/Devin, Warp, Trae, Qoder, Augment, Junie: docs only (web-search summaries), no first-party creator found.
+
+### Product table (all rows: skills support / first-party creator / lineage / notable difference / source)
+
+Clones used for grep (all `--depth 1`; dates are HEAD dates, not first-added dates): sst/opencode `5bfde9dd` 2026-12-06; block/goose `fa09753` 2026-12-04; kirodotdev/powers `fb6c783` 2026-12-04; factory-ai/factory-plugins `e63e519` 2026-11-05; RooCodeInc/Roo-Code `b867ec9` 2026-05-15; Kilo-Org/kilocode `3865681` 2026-12-06; cline/cline `fa6a345` 2026-12-01; charmbracelet/crush `5303294` 2026-12-04; OpenHands/OpenHands `fff263e` 2026-12-06; zed-industries/zed `344bcda` 2026-12-06. Local copies under `/tmp/claude-0/s/926844472233/scratchpad/other_coding_agents/<owner>_<repo>/`.
+
+| Product | Skills support | First-party skill creator (name, path) | Lineage | Notable difference | Source |
+|---|---|---|---|---|---|
+| Pi (badlogic/pi-mono) | Yes, since 2025-12-12 (commit `09bca9672`) | None. Docs page only | n/a | Docs: `/skill:name`, `disable-model-invocation`, `allowed-tools` ignored, names need not equal dir | section 1 |
+| Moonshot Kimi CLI (py) | Yes (unified discovery 2026-01-19 `e5d5528`) | `skill-creator`, `src/kimi_cli/skills/skill-creator/SKILL.md` (2026-01-06) | Adapted from Anthropic Nov 2025 + OpenAI naming | Dropped init/package scripts; added discovery paths | 2.1 |
+| Moonshot Kimi Code (TS) | Yes | None (builtins: update-config, mcp-config, custom-theme, write-goal, import-from-cc-codex, sub-skill) | n/a | `/sub-skill` reorganises skills into bundles; `/import-from-cc-codex` migrates skills with preview+confirm | 2.2 |
+| Qwen Code | Yes | `skill-creator` (`packages/harness/core/src/skills/builtin/skill-creator/SKILL.md`); `/learn`; Auto Skill | Adapted from Anthropic + OpenAI | `/learn` from URL/path/text/video; background extractor from conversation | 2.4 |
+| Mistral Vibe | Yes | `skill-creator` (`vibe/plugins/builtins/vibe/skills/skill-creator/SKILL.md`) | Independent | Harness manual; single-turn batch questions; delete flow | 2.3 |
+| Zed | Yes | `create-skill` (`crates/agent_skills/builtin/create-skill/SKILL.md`), plus Skill Creator form, `CreateSkillFromUrl`, `zed://skill?data=` share links | Independent (own wording; shares agentskills.io rules) | UI form + builtin skill + share link; 50KB catalog cap | 3.1 |
+| Factory Droid | Yes (custom commands merged into skills) | `skill-creation`, `plugins/droid-evolved/skills/skill-creation/SKILL.md` in factory-ai/factory-plugins (repo-root `skills/skill-creation` is a symlink) | Independent | Meta-skill for "self-improvement": extracts skills from past sessions, versioning | 3.2 |
+| Kiro | Yes (Agent Skills in IDE 0.9; skills docs at kiro.dev/docs/skills; "powers" since re:Invent 2025) | `power-builder` (kirodotdev/powers `power-builder/`: skills `create-plugin`, `migrate-plugin`, `agent-plugins-reference`) | Independent; builds "plugins" under an Agent Plugins v1.0.0 spec (`agent-plugins.org` schema) | Creates a plugin bundling skills + `mcp.json`, not a single skill | 3.3 |
+| Sourcegraph Amp | Yes (Amp news "Agent Skills", date not captured) | Built-in `building-skills` skill: "can create or install skills for you"; text NOT obtained | Unknown | `reload_skills` tool; for repo skills, "prepares the change... commits, then asks before pushing" | web-search summaries (below) |
+| OpenCode | Yes (`skill` tool; `.opencode/skills`, `.claude/skills`, `.agents/skills`) | None found (grep of sst/opencode: no `skill-creator`/`create-skill`). Third-party `opencode-skill-creator` npm exists, not first-party | n/a | Per-agent `skill` permission patterns in `opencode.json` | grep + web-search |
+| Block Goose | Yes (built-in Summon extension, v1.25.0+ per docs) | None; only builtin skill is `web-search` | n/a | Docs have a "Creating a Skill" section; `~/.agents/skills` recommended | `documentation/docs/guides/context-engineering/using-skills.md` |
+| Roo Code | Yes (SkillsManager, mode-specific skill dirs) | None; settings UI creates a skill from name+description (`SkillsManager.createSkill`) | n/a | Extension "shut down on May 15th" per README (2026) | grep; README line 66 |
+| Kilo Code | Yes | None found; docs page `kilo-docs/pages/customize/skills.md` (572 lines) | Fork of OpenCode (new platform) / Roo (old) | Mode-specific skills in legacy; description is the only routing signal ("no keyword matching or semantic search") | grep; docs |
+| Cline | Yes | None as a skill; "New skill..." UI button writes a template SKILL.md (`createSkillFile.ts`) | n/a | `name` must exactly match dir; "Keep SKILL.md under 5k tokens"; description advice with good/bad pairs | `docs/customization/skills.mdx` |
+| Windsurf / Devin (Cognition) | Yes (Cascade skills; docs now under docs.devin.ai) | None found | n/a | UI route to create workspace/global skill | web-search only |
+| Warp | Yes (`.agents/skills` recommended) | None first-party; community `warpdotdev/common-skills` has `update-skill` | n/a | `WARP_SKILL_DIRS`; placeholder args | web-search only |
+| Charm Crush | Yes (skills toggles UI; builtin skill for configuring itself) | None (grep) | n/a | Built-in "crush-config"-type skill is not a creator | grep; README line 97 |
+| Trae / Qoder | Third-party listings only (`.trae/skills`, `.qoder/skills`); Qoder cloud agents take zipped skills via API | None found | n/a | Unverified against vendor docs | web-search only |
+| Augment | Yes (`.augment/skills`, also `.claude/skills`, `.agents/skills`) | None found | n/a | Docs at docs.augmentcode.com/using-augment/skills | web-search only |
+| JetBrains Junie | Yes (`.junie/skills/<name>/`, `~/.junie/skills/`) | None found | n/a | Junie CLI detects other agents' skill folders and suggests import | web-search only |
+| OpenHands | Skills (formerly microagents) in UI | None; `create-skill-ready-event.ts` is a UI event for "skill ready", not a creator | n/a | | grep |
+
+### Cited Findings
+
+**3.1 Zed `create-skill` (card)**
+1. Identity: `create-skill`; zed-industries/zed (clone HEAD `344bcda` 2026-12-06; shallow, so first-added date not known), `crates/agent_skills/builtin/create-skill/SKILL.md`; Zed repo licences are mixed GPL/AGPL/Apache by crate (not checked for this crate); docs: `docs/src/ai/skills.md`.
+2. Lineage: independent. None of Anthropic's marker phrases; its rules (name regex, 1-1024, `disable-model-invocation`) come from agentskills.io.
+3. Frontmatter (verbatim): `name: create-skill`; `description: Helps you create new agent skills for Zed. Use this to create a skill, ask about SKILLs.md, or package reusable agent instructions.`
+4. Size: 96 lines, 680 words, one file.
+5. Outline: Creating a Zed Agent Skill; What is a Skill?; Where Skills Live; SKILL.md Format (Required Frontmatter Fields; Optional Frontmatter Fields); Naming Rules; Writing Good Skill Instructions; Supporting Files; Step-by-Step: Creating a Skill.
+6. Process: 5 steps: decide scope (global vs project-local); choose descriptive hyphenated name; create directory (the `create_directory` tool "has a special allow case for global skills under `~/.agents/skills`"); write SKILL.md; optionally add supporting files. No interview protocol, no approval step beyond tool permissions. Docs: "invoke it with `/create-skill` and the agent walks you through the process." Conversation extraction: not addressed. Find-before-create: not addressed.
+7. Signature language (verbatim): "Prefer project-local when the skill is specific to a repository. Prefer global when the skill is a personal workflow the user wants everywhere."; "`description` (required): Must be 1–1024 characters. This is what the agent sees when deciding whether to use the skill — make it specific and actionable."; "**Be direct**: Write instructions as if talking to the agent. 'Do X', 'Check Y', 'Ask the user about Z'."; "'Helps with code' is too vague. 'Generate React components following the project's design system patterns' is specific."; "**Keep instructions focused**: Limit instructions to those relevant to the skill itself. Avoid duplicating instructions from AGENTS.md and other skills in the current conversation if they are not relevant to the skill being created"; "After creating the skill, it will be automatically discovered by Zed's agent on the next conversation".
+8. Produces: `~/.agents/skills/<name>/SKILL.md` or `<project>/.agents/skills/<name>/SKILL.md`; name must equal dir name; regex `^[a-z0-9]+(-[a-z0-9]+)*$`; only optional field `disable-model-invocation`; supporting dirs shown as `templates/`, `examples/`.
+9. Tooling: none in the skill; but Zed's Rust crate enforces limits: `MAX_SKILL_FILE_SIZE = 100 * 1024` bytes, `MAX_SKILL_DESCRIPTIONS_SIZE = 50 * 1024` for the whole catalog (`crates/agent_skills/agent_skills.rs` lines 39-42). A form-based "Skill Creator" page (`crates/settings_ui/src/pages/skill_creator.rs`) with fields name/description/body/`disable-model-invocation` shows the exact write location.
+10. Testing: none. 11. Voice: short imperative, tables, Good/Bad name examples, no capitals. 13. Weaknesses: no conciseness principle, no size limit for body in the skill (docs say 500 lines), no iteration/testing, no description-trigger guidance beyond one example.
+- Docs departures (docs/src/ai/skills.md): "Keep the body of `SKILL.md` under 500 lines"; "Put the most important instructions near the top of the body"; "**Flat layout only.** Skills must be direct children of the skills root" (no nested dirs; the opposite of Pi's recursive discovery); "**50KB catalog budget.** ... Keep descriptions concise."; descriptions longer than 1024 "still load, but with a warning"; live reload, but "Changes to a skill's `name` or `description` invalidate the model's prompt cache for the current session"; `zed://skill?data=...` share links embedding the full SKILL.md (base64url) with "Nothing is written to disk until they explicitly save, so a shared link can never silently install instructions into someone's agent"; `CreateSkillFromUrl` imports one GitHub `.md`; one-time migration of Rules to skills with `disable-model-invocation: true` for non-default rules (`crates/prompt_store/src/rules_to_skills_migration.rs`).
+- Sources: zed `crates/agent_skills/builtin/create-skill/SKILL.md`, `docs/src/ai/skills.md`, `crates/agent_skills/agent_skills.rs`.
+
+**3.2 Factory Droid `skill-creation` (card)**
+1. Identity: `skill-creation`; Factory-AI/factory-plugins `plugins/droid-evolved/skills/skill-creation/SKILL.md` (clone HEAD `e63e519` 2026-11-05; shallow). 150 lines, 904 words. skills.sh lists it as `factory-ai/factory-plugins/skill-creation` (search result only). Licence not checked.
+2. Lineage: independent. Voice is conversational; cites academic work (Voyager, CASCADE, SEAgent, Reflexion) under "Research notes". No Anthropic marker phrases.
+3. Frontmatter (verbatim): `name: skill-creation`, `version: 1.0.0`, `description: |` "Create, improve, and manage Droid skills. Use when the user wants to: - Create new skills from scratch or from session learnings - Improve existing skills based on user preferences - Analyze sessions to identify patterns worth codifying - Understand best practices for agentic skill design  This is a meta-skill for self-improvement and continuous learning." Note the product-specific `version` field.
+5. Outline: Skill creation; Why bother with skills?; The basic format; When to create a skill; Extracting skills from sessions; Skill design tips; Where skills live; Improving existing skills; Research notes; The loop.
+6. Process (no numbered procedure; "The loop"): 1 Work on something; 2 Notice when you learn something non-obvious; 3 Extract it as a skill; 4 Use the skill next time; 5 Improve the skill based on how it goes; 6 Repeat. No user questions or approval points are specified.
+7. **From the current conversation / past work (F13 Y):** "Every time you solve a problem, that knowledge usually dies with the session. Skills fix that." "Use the `session-navigation` skill to dig through past sessions and find patterns worth extracting. Look for things that came up multiple times, solutions that took real effort to figure out, or workflows you keep repeating." "Once you've found something, generalize it. Replace specific paths with patterns, note the prerequisites, call out assumptions." Self-check questions: "Did I have to dig around to figure this out? Would I be annoyed if I had to solve this again from scratch? Is there something here that isn't obvious from the docs?" and "If it was straightforward or you just followed a tutorial, skip it." Also preferences: "If you notice you're consistently doing something the user has to correct or adjust, that's worth including."
+8. Other signature language (verbatim): "Not everything deserves to be a skill. Skills are for complex or long workflows that someone might need to repeat or share."; "A skill for 'debugging in a codebase' is useful ... A skill for 'debugging the login flow' is probably too narrow."; "**Start small.** A skill that does one thing well beats a skill that tries to cover everything."; "**Include verification.**" (with `## Verify it worked` example); "**Document the failures too.**" (`## What not to do`, F33-like); "**Keep it fresh.** Skills rot."; "When you update a skill, bump the version. If it's a breaking change ... bump the major version." (F35); "When writing the skill, use the `human-writing` skill. Skill docs that read like marketing copy are harder to follow."; description: "The `description` matters a lot. It's how the agent decides whether to load your skill for a given task. Be specific about the problems it solves."
+9. Improving existing skills (F26/F27): signs ("Users ask follow-up questions after it runs"; "It fails on edge cases that keep coming up") plus shell recipes `rg -l "skill-name" ~/.factory/sessions/*.jsonl` and `rg "error|failed|retry" ~/.factory/sessions/*.jsonl -C 3` to mine session logs.
+10. Locations: `.factory/skills/` ("Everyone on the project (commit it to git)") and `~/.factory/skills/`. 11. Tooling: none; no validator, no size limits; no progressive-disclosure or bundled-resource taxonomy. 13. Weaknesses: omits scripts/references guidance, trigger-word guidance, size limits; relies on companion skills (`session-navigation`, `human-writing`) that are not bundled with it.
+- Factory docs (via web-search summary only, page not opened): project skills `<repo>/.factory/skills/<name>/SKILL.md`, personal `~/.factory/skills/`; "Custom slash commands now count as skills" (`.factory/commands/review.md` and `.factory/skills/review/SKILL.md` both create `/review`); best practice "define a clear success criterion and prefer several small, composable skills over one large one". — [docs.factory.ai/cli/configuration/skills](https://docs.factory.ai/cli/configuration/skills) (search summary).
+- Sources: factory-plugins skill file; the two `rg` recipes are verbatim from it.
+
+**3.3 Kiro Power Builder (card; creates plugins that contain skills)**
+1. Identity: `kirodotdev/powers` repo, `power-builder/` (plugin.json: name `power-builder`, version 1.0.0, author "Kiro Team", MIT, `$schema` `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, description "Create new Kiro Powers using the Agent Plugins specification, or migrate existing POWER.md-based powers to the agent-plugins standard."). Skills inside: `create-plugin` (335 lines, 1,341 words), `migrate-plugin` (417/1,644), `agent-plugins-reference` (266/1,314). Clone HEAD `fb6c783` 2026-12-04.
+2. Lineage: independent; the old format was `POWER.md` (+ optional `mcp.json`, `steering/`, `hooks/`) per Kiro docs summary ([kiro.dev/docs/powers/create](https://kiro.dev/docs/powers/create/), search summary); the repo now moves powers to the "Agent Plugins" spec, where a plugin contains one or more SKILL.md skills.
+3. `create-plugin` frontmatter (verbatim): `name: "create-plugin"`, `description: "Create a new Kiro Power using the Agent Plugins v1.0.0 specification. Use when building a new power from scratch with plugin.json, skills, and optional MCP server configuration."`, `license: "MIT"`, `metadata: {author: "Kiro Team", version: "1.0.0"}`.
+5. Outline of `create-plugin`: Overview; Workflow Overview; Step-by-Step Guide (1 Understand the Use Case; 2 Create Plugin Directory; 3 Generate plugin.json; 4 Create Skills (4.1 Determine Skill Boundaries, 4.2 Create Skill Directory, 4.3 Write SKILL.md, 4.4 Add Supporting Files); 5 Create mcp.json; 6 Final Structure Validation; 7 Test and Install); Sharing; Agent Guidelines (Do / Don't).
+6. Process: "Interactive workflow": 1 Understand the use case: "Have a natural conversation to understand: What problem does this plugin solve? ... What distinct tasks/workflows does it enable? (each becomes a skill) ... Who is the audience?"; ... 7 Test and install (Powers UI "Add Custom Power" -> local directory; "Try Power"; "test in a fresh agent chat session"; "Make natural language requests that should trigger the power's skills"; Iterate with "Check for Updates"/"Update Power"). Agent guideline: "Ask questions one at a time, don't overwhelm"; "Generate complete files, never leave `{TODO}` placeholders"; "Validate all files against the spec before finishing"; "Don't create overly broad keywords that cause false activations".
+7. Skill-splitting rule (unique): "Split when: Workflows are independent ... Content exceeds 800 lines (break into focused skills) ... Different prerequisites or contexts. Keep together when: Steps form a single workflow; Content is under 800 lines". Description template: `"{What it does}. Use when {trigger conditions}."` Generated skill body skeleton: Overview (2-3 sentences), Prerequisites Checklist, Step-by-Step Guide, Common Workflows, Troubleshooting (`### Error: "{common error message}"`), Best Practices.
+8. Weakness for this study: creates plugins, so skill-writing advice is thin and uses a 800-line limit (looser than Anthropic's 500). Find-before-create and conversation extraction: not addressed.
+- Kiro skills (separate from powers): "Kiro 0.9 introduced Agent Skills in the IDE" with workspace/global scope and import from a local folder or public GitHub URL ([kiro.dev/changelog/ide/0-9](https://kiro.dev/changelog/ide/0-9/), search summary); CLI auto-discovers `.kiro/skills/<name>/SKILL.md`. One Kiro doc page vs a third-party page conflict on whether activation is by slash command or auto-matching (search summary). I did not find a Kiro-made skill that creates plain SKILL.md skills.
+
+**3.4 Amp (no text obtained)**
+- Amp manual (search summary, page not opened because `ampcode.com` does not resolve in this session; WebFetch error ENOTFOUND — ampcode.com would have to be allowed in the session's network settings): "Amp has a built-in `building-skills` skill that can create or install skills for you"; project skills in `.agents/skills/`, user skills `~/.config/agents/skills/` or `~/.agents/skills/`; "Local skills mask repository skills with the same name... both mask official Amp skills"; `reload_skills` tool rescans; for skill repositories "Amp finds the right repository and prepares the change in a checkout. It reviews and commits the change, then asks before pushing. A push publishes the skill." — [ampcode.com/manual/agent-skills.md](https://ampcode.com/manual/agent-skills.md) (WebSearch summary only, so not a verbatim quote). pi-skills README lists Amp as a compatible harness (`~/.config/amp/tools/pi-skills`).
+- Card not possible: text unobtainable. Whether it searches for existing skills or extracts from the thread: no source describes "create skill from thread" (search found none).
+
+**3.5 OpenCode, Goose, Roo, Kilo, Cline, Crush, OpenHands (grep results, local clones)**
+- OpenCode (sst/opencode `5bfde9dd`): `grep -rIl "skill-creator|create-skill|building-skills"` and `find` for creator-named files: no hit. Docs (web-search summary): skills in `.opencode/skills/<name>/SKILL.md`, global `~/.config/opencode/skills/`, plus `.claude/skills/` and `.agents/skills/`; `description` 1-1024 characters; loaded by native `skill` tool; per-agent permission patterns in `opencode.json`; V1 vs V2 docs differ (V2 shows skill-id instead of lowercase name). — [opencode.ai/docs/skills](https://opencode.ai/docs/skills) (search summary). A third-party npm `opencode-skill-creator` exists (jsdelivr result), not first-party.
+- Goose (block/goose `fa09753`): grep for creator names: no hit; docs `documentation/docs/guides/context-engineering/using-skills.md` lists one built-in skill (`web-search`); "Create a skill when you have a repeatable workflow that involves multiple steps, specialized knowledge, or supporting files."; SKILL.md "requires YAML frontmatter with `name` and `description`"; discovery `~/.agents/skills/` (recommended), `.agents/skills/`, plugins' skills namespaced `my-plugin:review`; backward-compat `.goose/skills/`, `.claude/skills/`. Web summary: "Skills" need the built-in Summon extension (v1.25.0+) and docs advise "clear, direct language and numbered steps and including verification steps" (not verified in the local file).
+- Roo Code (`b867ec9` 2026-05-15): README line 66: "The Roo Code Extension was shut down on May 15th." Skills exist (`src/services/skills/SkillsManager.ts` has `createSkill(name, source, description, modeSlugs)` validating description length, from a settings UI) but no creator skill.
+- Kilo (`3865681`): docs page 572 lines: routing quote "There's no keyword matching or semantic search—the agent evaluates your request against all available skill descriptions and determines if one 'clearly and unambiguously applies'"; "Description wording matters: Write descriptions that match how users phrase requests"; `description` max 1024; mode-specific skill dirs in the legacy extension, "The new platform does not use mode-specific skill directories"; extra skill paths and remote URLs in config. No creator.
+- Cline (`fa6a345`): `createSkillFile.ts` writes a fixed template (`name`, `description: Brief description of what this skill does`, `# name`, `## Usage`, `## Steps` with 3 placeholders) from a "New skill..." UI button; docs `docs/customization/skills.mdx` (271 lines): table of loading levels (metadata ~100 tokens per skill, always at startup), "`name` must exactly match the directory name", "description ... (max 1024 characters)", good/bad description pairs ("Helps with AWS stuff." weak vs "Deploy applications to AWS using CDK. Use when deploying, updating infrastructure, or managing AWS resources."), "Start with what the skill does (action verbs), include trigger phrases users might say, and mention specific file types, tools, or domains. Test your descriptions by trying different phrasings of requests", "Keep SKILL.md under 5k tokens", "Include real examples", slash command to force a skill, global skill wins over project skill with the same name (opposite of most others), global dir `~/.agents/skills`.
+- Charm Crush (`5303294`): grep for creator names: no hit; `internal/skills/tracker.go`, UI toggles; README: "Crush also ships with a builtin skill for configuring itself".
+- OpenHands (`fff263e`): only `create-skill-ready-event.ts` (UI event that a user message carries skills), no creator.
+
+**3.6 Closed products via WebSearch summaries (standard mode; pages not opened; labelled accordingly)**
+- Windsurf Cascade/Devin: skills as folders with `SKILL.md`; workspace `.windsurf/skills/<name>/`, global `~/.codeium/windsurf/skills/<name>/`; "By default, the model sees only the skill's name and description; the full SKILL.md and supporting files load only when Cascade decides to invoke the skill, or when it is @mentioned"; Devin CLI `.devin/skills/`, `~/.config/devin/skills/`, reads `.agents/skills/`; docs now at docs.devin.ai/desktop/cascade/skills. Skills can be made from a Skills panel "+ Workspace / + Global" button (Chinese docs snippet). No creator skill found.
+- Warp: `.agents/skills/` recommended, also `.claude/skills/`, `.github/skills/`; placeholder args; `WARP_SKILL_DIRS`; "Warp suggests using Rules for persistent constraints and skills for task-specific instructions". Warp's `warpdotdev/common-skills` repo has an `update-skill` skill with "Simple skills (<=200 lines): Keep everything in SKILL.md" (search summary, third-party index mirror; first-party repo but not opened).
+- Augment: `.augment/skills/`, `.claude/skills/`, `.agents/skills/`, workspace or home; "Committing the workspace skills folder to version control is recommended." Trae `.trae/skills/` and Qoder `.qoder/skills/` appear only in the vercel-labs skills CLI compat table (third-party); Qoder cloud agents take zipped skills through an API; one ClawHub third-party page claims Trae can generate SKILL.md from a natural-language request (unverified). JetBrains Junie: `.junie/skills/`, `~/.junie/skills/`; "A folder without SKILL.md is not recognized as a skill."
+
+### Inferences
+- First-party skill creators outside the big five are rare (Zed, Factory, Kiro-as-plugins, Amp, plus the three on-disk ones). Of those, only Factory's addresses extracting from past sessions in prose, and only Qwen's Auto Skill automates it.
+- Where a vendor wrote its own, the content is a harness manual (Vibe, Zed): location, frontmatter, limits, permissions; where it adapted Anthropic's (Kimi, Qwen) the content is a philosophy of concision and progressive disclosure.
+
+### Gaps
+- Amp `building-skills` text, Kiro's non-power skills docs, Windsurf/Devin, Warp, Trae, Qoder, Augment, Junie details: only search summaries; vendor sites blocked or unresolvable.
+- First-added dates for Zed `create-skill`, Factory `skill-creation`, OpenCode skills support: shallow clones.
+- Kilo/OpenCode relationship (Kilo as OpenCode fork) is from my background knowledge plus the fact that Kilo's repo contains `packages/opencode`; not otherwise verified.
+
+---
+
+## 4. What these products' docs tell authors that departs from the common guidance
+
+### Takeaway
+Most docs repeat the agentskills.io core (name regex, description 1-1024, "what and when"). Departures are mostly harness-specific frontmatter, location rules and size budgets.
+
+### Cited Findings
+| Topic | Departure or addition | Source |
+|---|---|---|
+| Description advice | Pi: state what AND when, avoid "Helps with PDFs". Cline: action verbs + trigger phrases + file types, test with different phrasings. Kilo: "Write descriptions that match how users phrase requests". Zed: "Use when handling PDFs..." example. Vibe: "Say *when* to load the skill". Kimi Code: separate `whenToUse` field next to `description`. Qwen: optional `when_to_use` | docs cited in 1-3 |
+| Size limits | Zed: body under 500 lines, 100 KiB file cap, 50 KB total catalog budget (silently drops skills with a UI warning). Cline: "under 5k tokens". Kiro create-plugin: split at 800 lines. Qwen/Kimi creators: 500 lines, 5k words. Pi: none stated. Warp community: 200 lines | Zed docs/code; Cline docs; Kiro; Qwen |
+| Directory locations | Everyone converges on `.agents/skills/` + `~/.agents/skills/` (Pi, Kimi Code, Qwen, Vibe, Zed, Goose, Warp, Cline, Amp, Augment, Devin) plus own dir (`.pi`, `.kimi-code`, `.qwen`, `.vibe`, `.factory`, `.cline`, `.windsurf`, `.junie`, `.opencode`, `.kiro`, `.augment`). Zed: only those two roots, flat layout only, no nested dirs; Pi: recursive discovery; Kimi Code: nesting via `has-sub-skill` bundles (3 levels) | docs |
+| Collisions | Pi/Vibe: first wins. Cline: global beats project. Kimi Code: Project > User > Extra > Built-in; Vibe built-ins are `vibe:<name>` | docs/creators |
+| Invocation control | Pi/Zed/Qwen/Kimi: `disable-model-invocation: true`. Vibe: inverse, `user-invocable: false` (Qwen supports both). Kimi Code `type: flow` = manual only. Qwen `paths:` globs hide a skill from the model until a matching file is touched. Cline/Kimi/Pi: `/skill:name` or `/name` to force | docs |
+| Product-specific frontmatter | Qwen: `priority`, `paths`, `hooks`, `source`, `model`, `tools`, `argument-hint`, `arguments`; Kimi Code: `type`, `whenToUse`, `arguments`; Factory: `version`; Vibe: `user-invocable`, `metadata.display-name`; Pi: ignores `allowed-tools` | docs |
+| Body placeholders/args | Kimi Code `$ARGUMENTS`, `$0`, `$<name>`, `${KIMI_SKILL_DIR}`; Qwen `$QWEN_SKILL_ROOT`; Pi legacy `{baseDir}` (Pi now says use relative paths); Warp placeholders | docs |
+| Security/trust | Pi: review project skills before granting project trust; Zed: skill invocation prompts allow/deny, shared links never write silently; Qwen: Auto Skill agent permission-scoped (reads only inside project root to avoid embedding `~/.aws/credentials` in committed SKILL.md); `/learn` treats source as untrusted `<user_data>` | docs/code |
+| Hooks in skills | Qwen: "Everything in a `SKILL.md` body is an instruction to the model ... When a rule must hold no matter what the model decides ... declare a hook" | Qwen docs |
+| Lifecycle | Qwen curator archives unused auto-skills after 30/90 days; Factory: "Skills rot" + version bump | Qwen docs; Factory skill |
+
+### Inferences
+- A product-agnostic create-skill should treat product frontmatter as an add-on layer: baseline `name`/`description`/`disable-model-invocation`, and warn that Vibe uses `user-invocable`.
+
+### Gaps
+- Windsurf, Warp, Augment, Junie, Trae, Qoder docs not read directly.
+
+---
+
+## 5. Find-before-create and create-from-conversation
+
+### Takeaway
+No creator in this slice searches for existing skills to adopt. Closest: Qwen `/learn` and Auto Skill list existing skill directory names to avoid collisions or update an existing auto-skill; Vibe warns on name collisions; Kimi Code's `/import-from-cc-codex` and `/sub-skill` inventory existing skills. From-conversation: Qwen Auto Skill (automated), Factory `skill-creation` (prose, via a session-navigation skill), Anthropic's own is out of scope.
+
+### Cited Findings
+- Qwen Auto Skill system prompt (verbatim): "You are reviewing this conversation to extract reusable skills ... If a relevant skill already exists and has 'source: auto-skill' in its frontmatter, update it with what you learned. Otherwise, create a new skill if the approach is reusable." and "If nothing is worth saving, just say 'Nothing to save.' and stop." — `packages/core/src/memory/skillReviewAgentPlanner.ts`
+- Qwen `/learn` task prompt: "Existing skill directories (do NOT reuse these names): ..." — `packages/core/src/memory/learn-skill-agent.ts`
+- Factory: see 3.2 (verbatim extraction guidance).
+- Kimi Code `/sub-skill`: "Discover and reorganize the local skill inventory into hierarchical sub-skill bundles" (inventory first, then user-approved plan, backups) — kimi-code docs slash-commands.md line 143.
+- Pi's agent-stuff `commands/discuss.md`: "Do not ask questions that can be answered by looking at the project." (pattern for the interview step).
+- Zed's skills.sh pointer: docs list `find-skills` (vercel-labs) as the way to "discover and install skills from the open ecosystem" (docs/src/ai/skills.md), but the Zed creator itself does not search.
+
+### Inferences
+- The "research comparable skills, recommend adopting" step in the owner's design has no precedent in these first-party creators; the nearest are name-collision enumeration (Qwen) and inventory-then-approve (Kimi Code sub-skill).
+
+### Gaps
+- Amp `building-skills` may install existing skills ("create or install") — text not obtainable.
+
+---
+
+## Coverage matrix (skills profiled in depth in this notes file)
+Codes: Y / P / N. Columns: KimiCLI, Vibe, Qwen, Zed, Factory, Kiro create-plugin.
+
+| Code | KimiCLI | Vibe | Qwen | Zed | Factory | Kiro |
+|---|---|---|---|---|---|---|
+| F01 anatomy | Y | Y | Y | Y | P | Y |
+| F02 hard frontmatter rules | P (<64 chars name) | Y | Y | Y | N | P (name 1-64) |
+| F03 what + when in description | Y | Y | Y | Y | P | Y |
+| F04 trigger words / under-triggering | P | N | Y | P | P | P (avoid broad keywords) |
+| F05 negative triggers | N | N | N | N | N | N (warns on false activations) |
+| F06 progressive disclosure | Y | P | Y | P | N | P |
+| F07 conciseness principle | Y | N | Y | P | P | N |
+| F08 explicit size limit | Y (500 lines) | N | Y (500 lines) | N in skill (docs 500) | N | Y (800 lines) |
+| F09 degrees of freedom | Y | N | Y | N | N | N |
+| F10 resource taxonomy | Y | P | Y | P | N | P |
+| F11 what not to include | Y | N | Y | P | N | N |
+| F12 interview / concrete examples | Y | Y | Y | N | P | Y |
+| F13 from conversation / past work | N | N | N (creator); Y via Auto Skill | N | Y | N |
+| F14 plan reusable contents first | Y | N | Y | N | N | P |
+| F15 scaffold script or template | N (removed) | P | Y (inline template) | N | N | Y |
+| F16 writing-style rules | Y (imperative) | N | Y (imperative) | Y | P | P |
+| F17 named body patterns | P | N | N | N | N | Y |
+| F18 good/bad examples | N | N | N | Y (names) | Y (verify/what not to do) | N |
+| F19 anti-patterns list | N | P | N | N | Y | Y (Don't list) |
+| F20 validation checklist | P | N | Y | N | N | Y |
+| F21 packaging/install location | Y | Y | Y | Y | Y | Y |
+| F22 functional testing | N | N | P | N | P | Y |
+| F23 baseline comparison | N | N | N | N | N | N |
+| F24 description evaluation | N | N | N | N | N | P (test phrasing) |
+| F25 subagents for testing | N | N | N | N | N | N |
+| F26 iteration from usage | Y | N | Y | N | Y | Y |
+| F27 improving existing | Y | Y | P | P | Y | P (migrate) |
+| F28 invocation control | N | Y | P | Y | N | N |
+| F29 tool permissions | N | Y | P (`allowed-tools: Edit, Write` on the creator) | P (tool allow cases) | N | N |
+| F30 cross-agent portability | N | P | N | P | N | P |
+| F31 security guidance | N | N | N | N | N | Y (no secrets in mcp.json) |
+| F32 script quality | N | N | Y (agentic ergonomics) | N | N | N |
+| F33 gotchas section recommended | N | P ("gotchas") | P | N | Y | Y (Troubleshooting) |
+| F34 human approval checkpoints | N | P (scope question) | P (location) | N | N | P |
+| F35 versioning/maintenance | N | N | N | N | Y | N |
+| F36 multi-model guidance | N | N | N | N | N | N |
+| F37 find before create | N | P (collision warning) | N (creator); P via `/learn` listing | N | N | N |
+
+Quotes for Y/P under F13/F37: Factory F13 (quoted in 3.2); Vibe F37: "Do not reuse a built-in skill name (e.g. `vibe`) or a name already taken by another skill — the collision is silently skipped and the skill will not load."; Qwen `/learn` F37: "Existing skill directories (do NOT reuse these names): ...".
+
+## Convergence notes
+- Inherited text: Kimi CLI and Qwen creators share Anthropic's Nov 2025 headings ("Concise is Key", "Set Appropriate Degrees of Freedom", "Progressive Disclosure Design Principle", "Understanding the Skill with Concrete Examples", "Planning the Reusable Skill Contents", "What to Not Include in a Skill") and the OpenAI "Skill Naming" block ("normalize user-provided titles to hyphen-case (e.g., "Plan Mode" -> `plan-mode`)").
+- Both derived creators removed `init_skill.py`/`package_skill.py` and the `references/workflows.md`/`output-patterns.md` files, so they are single-file creators.
+- Independent agreement across Vibe, Zed, Pi, Cline, Kiro: description must state when to load; name regex `^[a-z0-9]+(-[a-z0-9]+)*$` with 64 max; description 1024 max; relative paths to supporting files; `.agents/skills` as the shared location; `disable-model-invocation` as the manual-only switch (Vibe the exception).
+- Independent: "Be direct / imperative" (Zed, Qwen, Kimi); "Ask questions one at a time/avoid interrogation" (Qwen, Kiro, Vibe's single-turn batch, agent-stuff `discuss`); verification and failure sections (Factory, Kiro, Qwen `/learn` Pitfalls).
+
+## Implications for create-skill
+1. (Evidence) Pi needs almost nothing special: `name` + `description` + optionally `disable-model-invocation: true`; `allowed-tools` is ignored; `/skill:name` forces; `/reload` after edit. Put these in a small "harness notes" reference, not the SKILL.md body. Source: pi `docs/skills.md`.
+2. (Evidence) The ability vs workflow question maps directly onto `disable-model-invocation`, honoured by Pi, Zed, Qwen, Kimi Code; Vibe uses `user-invocable: false`. A portable creator should emit only `disable-model-invocation` and mention the Vibe exception.
+3. (Evidence) For workflow-style skills, pi docs' own contrast is useful: prompt template (single prompt, args) < skill (prompt + files) < extension (code). The first Pi doc (Dec 2025) had a "not a good fit" table; reuse it as the "should this even be a skill?" gate. Factory has a similar gate ("Not everything deserves to be a skill").
+4. (Evidence) Qwen's `/learn` and Auto Skill templates (`When to Use`, `Procedure`, `Pitfalls`; trial-and-error trigger; `<user_data>` untrusted-source wrapper; collision list) are the only concrete prior art for "create from conversation"; Factory adds the generalise-paths and "skip if you just followed a tutorial" tests.
+5. (Evidence) No first-party creator searches for existing skills; the find-before-create step in the owner's design is novel relative to this slice. Qwen's pre-listing of existing skill directories and Kimi Code's `/sub-skill` inventory are the closest hooks.
+6. (Evidence) Vibe's "ask for every missing detail in one turn" and Qwen's "no more than one or two clarifying questions at a time, propose a concrete list and let the user refine" represent the two opposing interview styles; Kiro: "one at a time". The owner's "grill until clear" step should pick one and say why. (Judgement: batch with recommended defaults, as agent-stuff `discuss` does: "include your recommended/default answer".)
+7. (Evidence) Pi authors' skills are short (median ~60-90 lines, 1-sentence descriptions, `name`+`description` only, H2 skeleton Setup/Usage/When to Use). (Judgement) A first draft aimed at a Pi owner should default to that size and only split into reference files past ~150 lines, noting that Pi gives no limit and the portable ceiling is 500 lines.
+8. (Evidence) Zed's hard facts matter for portability: flat layout only, 100 KiB file cap, 50 KB total description budget. A create-skill that outputs `skills/<domain>/<name>/SKILL.md` and installs by `npx skills add` should warn that Zed won't find nested domain folders unless the installer flattens them.
+9. (Evidence) Derived creators dropped scripts and kept philosophy; Vibe/Zed kept harness details and dropped philosophy. (Judgement) create-skill should keep both layers: a short philosophy section (concise, degrees of freedom, progressive disclosure, what not to include) and a per-harness appendix.
+10. (Evidence) Factory's "Keep it fresh", version bump and session-log mining recipes are the only maintenance guidance in the slice; useful input for the planned `evaluate-skill` sibling.
+
+## Not found / unverified
+- Pi: any skill-creating skill/prompt (none exists in pi-mono, pi-skills, agent-stuff, per find/grep/git log); Pi website docs not read.
+- Amp `building-skills` SKILL.md text and its date; ampcode.com unresolvable from this session.
+- Kiro: a Kiro-authored creator for plain skills; kiro.dev docs only via search summaries; dates of Powers/Skills launches only from search summaries (Powers shown at re:Invent 2025 per a DEV post title, not verified).
+- Goose: whether any Block-maintained creator exists outside the main repo (none in repo clone).
+- Windsurf/Devin, Warp, Trae, Qoder, Augment, Junie: no creator found; docs only via search summaries.
+- First-added dates and star counts for all creators; Qwen creator's pre-2026-11-25 path.
+- Kilo-as-OpenCode-fork claim and the Zed licence of the `agent_skills` crate.
