@@ -182,3 +182,129 @@ Letta Code's built-in `creating-skills` is a close adaptation of Anthropic's Oct
 ### Gaps
 - Letta blog "skill learning" and any benchmark numbers: only via WebSearch below. `references/workflows.md` and `output-patterns.md` and the three TypeScript scripts not read. Hermes/Letta/OpenClaw cross-references (acquiring-skills lists all three hubs) show ecosystem interop but no install counts.
 
+
+## LangChain Deep Agents, Hugging Face skills, Manus, Letta measurements
+
+### Takeaway
+Deep Agents ships an Anthropic-derived `skill-creator` plus a `remember` skill that turns the current conversation into memory or a skill. Hugging Face has no skill-writing skill (README contributor recipe only). Manus (web-search summaries only) turns a successful session into a SKILL.md on request. Letta's skill-learning measurements come from search summaries only.
+
+### Cited Findings
+**Deep Agents `skill-creator`** (langchain-ai/deepagents `libs/code/deepagents_code/built_in_skills/skill-creator/`, HEAD 417b343 2026-12-06; also an `examples/skills/skill-creator` copy referenced by search hits, not diffed because the path in this clone lacks it for the built-in diff; MIT; 383 lines, 2731 words)
+- Frontmatter verbatim (abridged only by omission marker where noted): `name: skill-creator`; `description: "Guide for creating effective skills that extend agent capabilities with specialized knowledge, workflows, or tool integrations. Use this skill when the user asks to: (1) create a new skill, (2) make a skill, (3) build a skill, (4) set up a skill, (5) initialize a skill, (6) scaffold a skill, (7) update or modify an existing skill, (8) validate a skill, (9) learn about skill structure, (10) understand how skills work, or (11) get guidance on skill design patterns. Trigger on phrases like \"create a skill\", \"new skill\", \"make a skill\", \"skill for X\", \"how do I create a skill\", or \"help me build a skill\"."`; `license: MIT`; `compatibility: designed for deepagents-code`.
+- Lineage: Anthropic Oct-2025 derivative (markers present: "Concise is Key", "public good", "Set Appropriate Degrees of Freedom", "Progressive Disclosure Design Principle", "Understanding the Skill with Concrete Examples", "Planning the Reusable Skill Contents", `init_skill.py`; `package_skill.py` absent: 0 hits). Additions: "Skill Location for Deep Agents Code" 5-tier precedence table (built-in < `$DEEPAGENTS_HOME/<agent>/skills/` < `~/.agents/skills/` < `.deepagents/skills/` < `.agents/skills/`; same-name higher precedence wins); Step 3 "Option A: `init_skill.py` (recommended for rich skills)" vs "Option B: `dcode skills create` (quick start)"; Step 5 validate (replaces packaging).
+- Outline (verbatim headings): `# Skill Creator`; `### Skill Location for Deep Agents Code`; `## Core Principles` (Concise is Key; Set Appropriate Degrees of Freedom; Anatomy of a Skill; SKILL.md (required); Bundled Resources (optional): Scripts, References, Assets; What to Not Include in a Skill; Progressive Disclosure Design Principle; Progressive Disclosure Patterns); `## Skill Creation Process` Steps 1-6 (Understanding...; Planning...; Initializing; Edit; Validate the Skill; Iterate).
+- Step 1 differs from Letta's: "This understanding can come from either direct user examples or generated examples that are validated with user feedback." plus the sample interview questions (image-editor) and "avoid asking too many questions in a single message".
+- Validator (`scripts/quick_validate.py`): name Unicode lowercase alphanumerics + hyphens max 64; description no angle brackets, max 1024; `compatibility` max 500; allowed keys `name, description, license, compatibility, allowed-tools, metadata`.
+- Description style: numbered 11-item trigger list plus quoted trigger phrases (the "pushy trigger" style), the longest of this slice.
+
+**Deep Agents `remember` built-in** (`built_in_skills/remember/SKILL.md`, 118 lines, 658 words; HEAD 417b343 2026-12-06; MIT) — the "create a skill from the current conversation" mechanism (F13). Frontmatter: `name: remember`; `description: "Review the current conversation and capture valuable knowledge — best practices, coding conventions, architecture decisions, workflows, and user feedback — into persistent memory (AGENTS.md) or reusable skills. Use when the user says: (1) remember this, (2) save what we learned, (3) update memory, (4) capture learnings."` Body opens: "Review our conversation and capture valuable knowledge. Focus especially on **best practices** we discussed or discovered—these are the most important things to preserve." Steps: 1 Identify Best Practices and Key Learnings (patterns that worked, anti-patterns, quality standards, decision rationale, conventions, workflows, user feedback); 2 Decide Where to Store Each Learning (memory AGENTS.md for "a preference or guideline (not a multi-step process)" vs skill for "A multi-step process worth reusing; a methodology for a specific type of task; a workflow with best practices baked in; a procedure that should be followed consistently"); 3 Create Skills for Significant Best Practices (location `$DEEPAGENTS_HOME/agent/skills/<name>/SKILL.md`; template sections `## Overview`, `## Best Practices`, `## Process`, `## Common Pitfalls`; principles: best practices first, "Concise is key", clear triggers, imperative form, include anti-patterns); 4 update memory for simpler items; 5 Summarize Changes (list skills created and memory entries added). User-invoked (trigger phrases), not autonomous; no de-duplication step, no validation, no confirmation before writing.
+- Also `deepagents-plugin-discovery` (19 lines): "Discover plugins from configured dcode marketplaces when a capability is missing or the user asks about available, disabled, not-yet-installed, or outdated plugins" (a finder for plugins, not skills; body not read in detail).
+
+**Hugging Face skills** (huggingface/skills HEAD b76dfd9 2026-12-02): no skill-creator or skill-writing skill in `skills/` (19 skills, all HF-domain: hf-cli, hf-cloud-*, huggingface-*, trl-training, transformers-js...). Contributor guide is README "Contribute or customize a skill": copy an existing skill folder and rename; update frontmatter (`name: my-skill-name`, `description: Describe what the skill does and when to use it`, body "Guidance + examples + guardrails"); add scripts/templates; run `./scripts/publish.sh` "to regenerate and validate all generated metadata"; client marketplaces intentionally expose only `hf-cli`; other skills installed via `hf skills add <skill-name>`, `hf skills list`, `hf skills update`; README notes "Hugging Face's discovery flow lets clients search skills, MCP servers, and Spaces". `hf-cli` skill is the bootstrap (described as such in README). — README.md lines 3, 126-150.
+
+**Manus** — WebSearch summary only (manus.im blocked; WebFetch failed ENOTFOUND). Per the search summary of Manus's docs and launch blog (https://www.manus.im/blog/manus-skills, https://manus.im/docs/en/features/skills): Manus announced Skills on 2026-01-27; after a task the user can tell Manus to "package this workflow into a Skill"; Manus "analyzes the successful interaction flow, generates a SKILL.md file, and bundles any relevant scripts"; in the docs the option sits under "+ Add" on the Skills page and "creates a new Skill from a successful interaction"; skills are callable from chat with `/`; a ColdIQ guide (https://coldiq.com/university/manus/manus-skills) says skills are files the user can edit or ask Manus to update. The exact label "Save as skill" was not found (the summary calls it user shorthand). The page "Manus is now part of Meta" appears in the results, so the product's status has changed since January (not investigated). Not autonomous: user-triggered.
+
+**Letta skill learning (search summaries only; not opened)** — https://www.letta.com/blog/skill-learning/ per the WebSearch summary: two stages: a reflection step assesses a trajectory, then a creation step turns that reflection into a skill "using Anthropic's skill-creator"; experiments used Terminal Bench 2.0 trajectories and verifier logs, with a variant adding textual error feedback to the reflection for failed tasks; the summary could not confirm headline numbers (a "10.4%" fragment appeared without context; do not cite). Letta's trajectory post (https://www.letta.com/blog/trajectory/, Jul 23 2026) describes `@letta-ai/trajectory` for normalizing sessions from any harness. Third-party benchmarks surfaced: SkillLearnBench (arXiv 2604.20087; 20 verified tasks, 15 sub-domains) and SkillEvolBench (arXiv 2605.24117; 180 tasks, six environments) — titles/descriptions from search summary only. `skills.sh/letta-ai/skills/skill-learning-patterns` exists per search results but is not in the local clone of letta-ai/skills.
+
+### Inferences
+- The only shipped "from this conversation" instructions I found are: Hermes `/learn` (empty request = "the workflow we just went through"), OpenClaw `/learn` (docs), Letta `creating-skills` Step 1 + reflection, Deep Agents `remember`, Manus one-click. Common extraction targets: multi-step procedure, what worked after trial and error, user corrections, pitfalls; common exclusions: one-offs, incident narration, unresolved failures, environment-specific errors, codebase facts. (judgement from the cited prompts)
+- Deep Agents' `remember` shows the memory-vs-skill routing question that Hermes, OpenClaw and Letta all also handle: preferences/rules go to memory, multi-step procedures to skills. create-skill should state this routing at the top of its conversation-mode path. (judgement)
+
+### Gaps
+- Manus built-in details beyond the search summary; Letta blog numbers; Deep Agents `examples/skills/skill-creator` not diffed with the built-in (path listing inconsistent: search hits list it, ls of `libs/code/examples/skills` shows a `skill-creator` entry but my diff path was wrong); Deep Agents root-level (non-`libs/code`) skill guidance not searched.
+
+## Cross-cutting: creating from a finished session, autonomy, safeguards
+
+### Takeaway
+Six platforms support "create a skill from what just happened"; all tell the agent to extract a repeatable procedure plus corrections and pitfalls, and to prefer patching an existing skill. Autonomous systems add a cheap trigger, a read-before-write rule, anti-clutter taxonomies, a consolidation/archive pass, versioned undo and scanning; human-in-the-loop creators rely on the owner's approval instead.
+
+### Cited Findings (comparison; sources in the sections above)
+| System | Create-from-session wording / mechanism | Autonomous? | Trigger | Dedupe against existing | Verification before save | Scan | Human gate |
+|---|---|---|---|---|---|---|---|
+| Hermes | `/learn` empty = "the workflow we just went through ... distill them into a reusable skill"; background fork reviews every N=10 tool iterations | Yes (fork) | iteration counter + LLM judgement; system nudge "record it with skill_manage" | prefer patch loaded skill > patch umbrella > support file > new class-level skill; "check the available skills" in /learn; curator consolidates | schema + size + description-width validation; read-before-write enforced | skills_guard (always for background) | foreground "offer to save as a skill" |
+| OpenClaw | `/learn` no request "saves the reusable workflow from the current conversation" | Yes (plugin) | after 10 model iterations; in-turn after hard multi-step work | list then view before patch; merge via `absorbed_into`; one change max | versioned writes, validation; diet pass has independent LLM rule-by-rule comparison | install-time (ClawHub/VirusTotal/policy) for third-party only | `propose` mode drafts; `/learn drafts` asks before saving; undo |
+| Letta | reflection subagent / dream over transcripts; `creating-skills` Step 1 "draw them from ... the conversation or transcripts" | Yes (subagent) | periodic reflection, `/sleeptime` | "prefer updating or extending an existing skill", "at most one skill change per run", "when unsure ... make none" | scripts must be run; git commit with Sources provenance | none found | `/skill-creator` interviews and validates design before writing |
+| Deep Agents | `remember`: "Review our conversation and capture valuable knowledge" | No (user says "remember this") | user phrase | none | none | none | none |
+| Manus | "package this workflow into a Skill" (summary) | No | user request after a task | unknown | unknown | unknown | one click |
+| Vercel | none for creation; `find-skills` finds, `init` scaffolds | n/a | n/a | "Browse existing skills for inspiration" | none | skills.sh audit at install | `-y` skips prompts |
+- Autonomous creators additionally encode: a creation threshold ("repeatable procedure ... next run on a different request of that class would go wrong", OpenClaw; "non-trivial technique, fix, workaround" Hermes); a `NO_REPLY`/"Nothing to save" exit; class-level naming; no provenance inside the skill body (Hermes/OpenClaw/Letta all forbid incident narration; Letta keeps provenance in git commit messages); and lifecycle automation (archive 30 days unused in OpenClaw; curator/stale states in Hermes; "skill diet" over 12 KB in OpenClaw; Hermes curator flags SKILL.md over about 24k chars).
+- Safeguard menu seen across slice: verification before saving (frontmatter validators in Hermes tool, OpenClaw quick_validate, Deep Agents quick_validate, Letta validate-skill); de-duplication (patch-before-create in Hermes/OpenClaw/Letta/Hermes `/learn`); security scan (Hermes skills_guard; Vercel/skills.sh audit; ClawHub VirusTotal/ClawScan); user confirmation (OpenClaw propose mode, Letta AskUserQuestion, Letta acquiring-skills "Ask before searching"/untrusted source approval, OpenClaw "A discovery request does not authorize installation").
+
+### Inferences
+- Autonomous systems never ask the user a question at save time, so they compensate with machine-checkable guards (read-before-write, size/description validators, scanner, undo history). A manual create-skill should keep the human approval loop but can borrow the machine guards cheaply (validator, de-dup, dated "Done when" gates). (judgement)
+
+### Gaps
+- No platform in this slice measured skill quality with and without the created skill in a way I could open; only Letta's blog (summary) claims experiments.
+
+## Coverage matrix
+(Y/P/N; rows are skill-creating SKILL.md files examined: V = Vercel find-skills is a finder not a creator so excluded; OC = OpenClaw skill-creator; LC = Letta creating-skills; LD = Letta skill-development; DA = Deep Agents skill-creator; RM = Deep Agents remember)
+
+| Code | OC | LC | LD | DA | RM |
+|---|---|---|---|---|---|
+| F01 anatomy | P | Y | Y | Y | Y |
+| F02 frontmatter limits | P (validator 64/1024) | Y | P | Y | N |
+| F03 what + when | P | Y | Y | Y | Y |
+| F04 trigger words | P | Y | Y | Y | Y |
+| F05 negative triggers | N | N | N | N | N |
+| F06 progressive disclosure | P | Y | Y | Y | N |
+| F07 conciseness | P | Y | P | Y | Y |
+| F08 size limit | N | Y (500 lines) | P (<5k words) | P | N |
+| F09 degrees of freedom | N | Y | N | Y | N |
+| F10 resource taxonomy | Y | Y | Y | Y | Y |
+| F11 what not to include | N | Y | N | Y | N |
+| F12 interview/examples | P | Y | N | Y | N |
+| F13 from conversation | N | Y | P | P | Y |
+| F14 plan contents | Y | Y | N | Y | N |
+| F15 scaffold | N | Y | Y | Y | N |
+| F16 style rules | P | Y | Y | Y | Y |
+| F17 body patterns | N | Y | N | Y | P |
+| F18 good/bad examples | N | Y | Y | Y | N |
+| F19 anti-patterns | N | P | P | P | P |
+| F20 validation | Y | Y | Y | Y | N |
+| F21 packaging/install | P | Y | Y | P | P |
+| F22 functional test | P (run helper tests) | P (test scripts) | N | P | N |
+| F23 baseline | N | N | N | N | N |
+| F24 trigger eval | N | N | N | N | N |
+| F25 subagents | N | N | N | N | N |
+| F26 iterate from usage | N | Y | N | Y | N |
+| F27 improve existing | Y | Y | Y | Y | N |
+| F28 invocation control | Y | N | N | N | N |
+| F29 allowed-tools | P | P | N | P | N |
+| F30 portability | N | P | N | P | N |
+| F31 security | N | N | N | N | N |
+| F32 script quality | N | P | N | N | N |
+| F33 gotchas section | N | N | N | N | Y (Common Pitfalls) |
+| F34 approval checkpoints | N | P | N | P | N |
+| F35 maintenance/versioning | N | P (git provenance) | P | N | N |
+| F36 multi-model | N | N | N | N | N |
+| F37 find before create | N | N | P ("search existing skills first") | N | N |
+
+Notes: ratings for LC/DA lines inherit Anthropic's text (counts via marker phrases, not re-audited line by line). The `/skill-creator` command prompt (Letta) adds F12 Y, F34 Y. Finders: Vercel find-skills, Letta acquiring-skills, OpenClaw clawhub and Hermes hub tooling provide F37-style discovery but are not creators. F13 evidence quotes: Letta "Draw them from the material at hand first: the conversation or transcripts that motivated the skill, the commands and tool calls that worked, and the requests that would trigger it."; Deep Agents `remember` "Review our conversation and capture valuable knowledge"; letta-ai/skills "Recognize - Notice patterns during work (time investment, repetition, corrections)". F37 quote (Letta skill-development contribution): "Did I search existing skills first?"; also OpenClaw docs "Use ClawHub — browse community skills at clawhub.ai before building from scratch."; Vercel `init`: "Browse existing skills for inspiration at https://skills.sh/".
+
+## Convergence notes
+- Inherited text: Letta `creating-skills` and Deep Agents `skill-creator` both carry Anthropic's Oct-2025 headings and phrases ("Concise is Key", "context window is a public good", "Degrees of Freedom", "Progressive Disclosure Design Principle", Steps "Understanding... with Concrete Examples" / "Planning the Reusable Skill Contents"); letta-ai/skills `skill-development` and OpenClaw reuse Anthropic's `init_skill.py`/`package_skill.py`/`quick_validate.py` and Apache-2.0 license (OpenClaw); Hermes `creating-skills` doc cites 64/1024 as "Anthropic-recommended progressive-disclosure limits" (`tools/skills_tool_plugin.py`). OpenClaw's SKILL.md itself is an independent rewrite.
+- Independent agreement (self-writing systems): Hermes, OpenClaw and Letta reflection all say: update/patch before creating; class-level scope; one rule plus a clause of why; no incident narration, dates or ticket ids; do not record unresolved failures or negative claims about tools; procedures to skills, facts/preferences to memory; max one change or "nothing to save" as legitimate outcome. OpenClaw's and Hermes' do-not-capture text overlaps so closely that shared origin is likely, but I did not find a source stating it.
+- Frontmatter minimalism: Vercel (`name`, `description`), Hermes (adds version/author/platforms/metadata.hermes), OpenClaw (adds `metadata.openclaw` JSON gating, `disable-model-invocation`, `user-invocable`), Letta (name/description only advised).
+- Description length conventions diverge sharply: Hermes 60 chars, OpenClaw about 160 bytes, Vercel "one sentence", Deep Agents long numbered trigger list up to 1024.
+
+## Implications for create-skill
+1. (find-before-create) Copy find-skills' shape for the baseline step: leaderboard/CLI search (`npx skills find <query>`), vet by installs, source reputation and stars, present name/installs/source/install command/link, then offer; cite thresholds only as heuristics. Source: vercel-labs/skills `skills/find-skills/SKILL.md`. Keep it recommend-only: find-skills' own Step 6 suggests `-g -y`, which skips confirmation. (judgement on the latter)
+2. Add a safety gate for adoption: skills.sh audit exposed by `npx skills add` (flagged = medium+ risk, Socket alerts) and Letta's rule "ALWAYS read and inspect any scripts before executing them" and "untrusted source: ask the user". Treat fetched skills as data.
+3. Interview pattern: Letta `/skill-creator` is the best-documented precedent (3-6 bundled questions, restate in own words, propose a concrete design with example triggering queries, "Validate this design with the user before you start writing files"). Deep Agents adds "avoid asking too many questions in a single message".
+4. Conversation mode: instruct extraction of the working procedure, user corrections, non-obvious fixes found by trial and error, and decision points; exclude one-offs, incidents, environment-specific failures, unresolved dead ends, and codebase facts; route preferences to memory/AGENTS.md. Sources: Hermes `_SKILL_REVIEW_PROMPT`, OpenClaw `SKILL_LEARNING_METHOD_PROMPT`, Deep Agents `remember` Step 2.
+5. De-duplicate in the create flow itself: list existing skills first, patch/extend if one covers the class (Hermes preference order, OpenClaw "creates a new skill only when none does", Letta "prefer updating or extending"). This pairs with the owner's "adopt if one fits".
+6. Invocation step: OpenClaw skill-creator step 2 ("Model-discoverable ... Manual-only: set `disable-model-invocation: true`") is a ready precedent for the ability/workflow question.
+7. Per-step "Done when:" criteria (OpenClaw) are a compact way to make workflow steps checkable; consider for reference-file steps. (judgement)
+8. Validators worth reproducing: name <=64 hyphen-case, description <=1024 with no angle brackets (OpenClaw/Deep Agents); optional Hermes-style description-width check if the owner wants short routing text. Hermes' 60-char limit is a Hermes-specific index width, not a general rule.
+9. Write the generated skill with: procedure first, rules as imperative + one clause of why, pitfalls attached to the step, no dates/incidents, fix in place not appended, depth in `references/` pointed to from the step that needs it (OpenClaw standards; Hermes `_LESSON_LAYER_BLOCK`).
+10. Autonomous-grade guards are optional for a human-approved flow but cheap: read the target before patching; one skill per run; undo via git; final summary of what changed and where (Hermes `/learn` "tell the user the skill name, its category, a one-line summary").
+
+## Not found / unverified
+- Vercel find-skills install count/stars/licence text; skills.sh pages (blocked).
+- Hermes: `hermes-agent-dev` skill and `new-skill-pr-salvage.md` not in clone; skills_guard pattern list not enumerated; the older "5+ tool calls" trigger sentence is known only from a code comment.
+- OpenClaw: `/learn` prompt source file not opened; no git history for rewrite date; no diff against OpenAI's creator beyond marker checks.
+- Letta: blog numbers (search summary only; "10.4%" fragment unverifiable); `references/workflows.md`, `output-patterns.md`, TypeScript scripts unread; license of the built-in skill.
+- Deep Agents: `examples/skills/skill-creator` diff not completed; other repo areas (outside `libs/code`) unsearched.
+- Manus: everything from WebSearch summaries; "Save as skill" label not found; manus.im blocked; later status under Meta not examined.
+- Hugging Face: no skill-writing skill exists in this clone; absence checked by directory listing and grep only.
+- Third-party benchmark papers (SkillLearnBench, SkillEvolBench) known only from a search summary.

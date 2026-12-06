@@ -360,3 +360,95 @@ Frontmatter: `name: skill-name-with-hyphens`, `description: Guides agents throug
 - Departs: mandatory/near-mandatory section anatomy including **Common Rationalizations / Red Flags / Verification** (taken from the superpowers style; Anthropic prescribes none of these), "process over knowledge" (skills as workflows), explicit model-neutrality rule with research cite, contributor find-before-create process, rejection ledger, Tier-2 deterministic description-collision check (no vendor equivalent), emphatic MUST in agent entry file.
 
 ---
+
+# POPULARITY (WebFetch of github.com pages on 2026-12-06; figures are rounded values from a page-summarising tool, treat as approximate)
+- obra/superpowers: about 333.8k stars, 29.9k forks. mattpocock/skills: about 341.1k stars, 29.0k forks. Stars for EveryInc, getsentry, glittercowboy, addyosmani repos: not fetched (budget).
+
+---
+
+# COVERAGE MATRIX
+Y / P / N. Columns: PW = Pocock `write-a-skill` (historical, Feb-Jun 2026) / PF = Pocock `writing-for-agents` (current) / SP = superpowers `writing-skills` / TC = TACHES `create-agent-skills` / EV = Every `create-agent-skills` last version (Mar 2026, deleted) / ES = Every `ce-skill-work` / SW = Sentry `skill-writer` / SS = Sentry `skill-scanner` (security only; mostly N/A) / AD = addyosmani docs (not a skill; docs/skill-anatomy.md + CONTRIBUTING).
+
+| Code | PW | PF | SP | TC | EV | ES | SW | SS | AD |
+|---|---|---|---|---|---|---|---|---|---|
+| F01 anatomy | Y | P | Y | Y | Y | P | Y | N | Y |
+| F02 hard frontmatter rules | P (1024) | N | P (1024, name chars) | P | Y | P (64, hyphen-case) | Y | N | Y |
+| F03 what + when in description | Y | N (pointer wording, branches) | **N, contradicts: when only** | Y | Y | P (mechanism + triggers) | Y | N | Y (but "don't summarise workflow") |
+| F04 trigger words / under-triggering | Y | Y | Y | P | Y | Y ("Agents under-trigger") | Y | N | P |
+| F05 negative triggers | N | P (one trigger per branch) | P (when NOT in template) | N | N | Y ("Not for", "Skip when") | Y (should-not set) | N | Y |
+| F06 progressive disclosure | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| F07 conciseness/context budget | Y | Y (two loads) | Y (word counts) | P | P | Y | Y | N | Y |
+| F08 explicit size limit | P (100 lines, 500 conflict) | N | Y (<500 words; 20 KB test) | Y (500 lines) | Y (500) | Y (8,000 bytes) | Y (500; 20k chars advisory) | N | Y (500) |
+| F09 degrees of freedom | N | P (completion criteria) | N | N | N | Y | Y (fragility table) | N | P |
+| F10 resource taxonomy | Y | P | Y | Y (workflows/references/templates/scripts) | Y | Y | Y | Y | Y |
+| F11 what not to include | P | Y (no-ops, cache) | Y (anti-patterns, don't create for) | N | P | Y | Y (Keep vs Cut) | N | Y |
+| F12 interview / examples gathering | Y (4 questions) | N | N | Y (AskUserQuestion 2-4) | P | N | P (one question if unclear) | N | N |
+| F13 from current conversation | N | N | N | N (heal-skill reads conversation to fix a skill) | N | N | N (iterate from examples) | N | N |
+| F14 plan contents before writing | P | N | P | P | N | Y (outcome spine) | Y (synthesis, shapes) | N | N |
+| F15 scaffold script/template | P (template) | N | P (template) | P (templates/) | P | N | N (templates only) | N | P |
+| F16 writing-style rules | N | Y | Y | Y | P | Y | Y | N | Y |
+| F17 named body patterns | N | P | Y (technique/pattern/reference) | Y (router vs simple) | N | P | Y (shapes, classes) | N | Y |
+| F18 good vs bad examples | Y | N | Y | P | Y | Y | Y | N | Y |
+| F19 anti-patterns list | N | Y (failure modes) | Y | Y | Y | Y | P | N | Y |
+| F20 validation script/checklist | P (checklist) | N | P (checklist) | Y (step 8) | Y (checklist) | Y (guards) | Y (quick_validate.py) | N | Y (validate-skills.js) |
+| F21 packaging/install | N | N | P | P | N | P | Y (registration) | N | Y |
+| F22 functional testing | N | P | Y | P | P | Y | Y | N | Y |
+| F23 baseline comparison | N | N | Y | N | N | Y (A/B pre vs current) | P (AXIS baselines) | N | P |
+| F24 trigger/description eval | N | N | P | N | N | Y (activation fixtures) | Y | N | Y (Tier 2) |
+| F25 subagents for testing | N | N | Y | P (auditor) | N | P | P | N | N |
+| F26 iteration from real usage | N | N | Y | Y (heal-skill) | P | Y | Y (working/holdout) | N | P |
+| F27 improving existing | N | Y | Y | Y | Y | Y | Y | N | P |
+| F28 invocation control | P (user-only) | Y | N | N | Y | P | P | N | N |
+| F29 allowed-tools | N | N | N | P | Y | N | P | Y | P |
+| F30 cross-agent portability | P | Y | P (agent-neutral since 2026-05) | N | N | Y | Y | N | Y |
+| F31 security guidance | N | N | N | N | N | P | N | Y | N |
+| F32 script quality rules | N | N | P | P | P | P | P (uv run) | N | Y |
+| F33 gotchas section | N | Y ("gotcha no config confesses") | Y (Common Mistakes) | N | N | P | Y | N | N |
+| F34 human approval checkpoints | Y (review with user) | N | N | Y | N | N | N | N | N |
+| F35 maintenance/versioning | N | Y (sediment) | P | P | N | Y | Y (SPEC.md) | N | P |
+| F36 multi-model guidance | N | N | N | N | N | Y (Sol-first) | N | N | Y (model-neutral) |
+| F37 find before create | N | N | N | N | N | Y ("grep `skills/*/SKILL.md` descriptions for the same trigger") | P ("inspect workspace prior art"; study 1-2 existing skills) | N | Y in CONTRIBUTING ("Search the catalog ... If it overlaps, propose extending the existing skill") |
+F13/F37 quotes are in the cards above (PW has no F13/F37; ES and AD quoted in 3.3 and 5.2; SW in 4.2).
+
+# CONVERGENCE NOTES
+**Inherited text (not independent agreement)**
+- Pocock `write-a-skill` description-format text (third person, "Use when", 1024 chars, PDF good/bad pair, "one level deep", "no time-sensitive info") follows Anthropic's best-practices page. superpowers vendors that page verbatim as `references/anthropic-best-practices.md` (2025-10-17). addyosmani's evals adopt Anthropic's `evals.json` schema and Superpowers' headless runner; its "Common Rationalizations / Red Flags" and the 1% rule come from superpowers style (inference from near-identical sections).
+- Every's first `create-agent-skills` (2025-11-24) is a byte-identical copy of TACHES; Every's later versions are re-derived from Anthropic docs. Sentry's first `skill-creator` states "Adapted from skill-creator implementations by Anthropic and OpenAI".
+- Every `ce-skill-work` shares vocabulary with Pocock's `writing-for-agents` ("context pointer", leading word, sediment); likely borrowed, uncited (inference).
+**Independent agreement across specimens**
+- Progressive disclosure with SKILL.md as entry/router and one-level-deep references (all).
+- 500-line SKILL.md cap (TACHES, Every old, Sentry, addyosmani, Pocock's original text mention); stricter independent targets: Pocock 100 lines, superpowers <500 words, Every 8,000 bytes.
+- Third-person descriptions with trigger conditions (all); how much "what" to include differs.
+- "Cut what the model already knows / every line must change behaviour": Pocock no-ops, Every "A line earns its place", Sentry Keep vs Cut and precision pass, addyosmani "If removing it wouldn't change agent behavior, remove it", superpowers token-efficiency.
+- Keep manual-only skills' descriptions human-facing (Pocock) / use `disable-model-invocation` for side-effect workflows (Every EV, Sentry registration step, Pocock): three of the specimens treat invocation policy as an authoring decision.
+- Test with real use before shipping (superpowers pressure tests, Every A/B, Sentry AXIS + holdout, addyosmani 3 tiers, TACHES "real usage, not assumptions").
+- Reasoning against prohibition: Pocock "Negation" (prompt the positive) and superpowers "Match the Form to the Failure" (prohibitions backfire on output-shape problems) arrive at the same conclusion independently, while superpowers keeps prohibitions for discipline failures.
+- Skills that make other skills depend on each other: Pocock requires an explicit "Call the Skill tool with" instruction; Sentry forbids runtime cross-skill dependency; addyosmani and superpowers use prose names ("REQUIRED SUB-SKILL: Use superpowers:..."). No consensus.
+**Contradictions of the vendor line**
+- Description content: superpowers (and, in a softened form, addyosmani) forbid workflow summaries in the description; Anthropic says state what it does and when. Pocock/Every move toward "pointer" descriptions (mechanism first or trigger branches only).
+- Forceful language: superpowers deliberately uses Iron Law / MUST / persuasion principles for discipline skills; Pocock and Every ("Never ship a blanket 'be concise' slogan"), Sentry avoid emphasis.
+- Size: all prescribe numbers vs vendor 500 lines; Every/Pocock go much smaller.
+- XML: TACHES prescribes pure XML; Every reversed it ("incorrectly recommended XML tags", 2026-01-01) and Anthropic-aligned specimens use markdown.
+- Testing: superpowers' RED baseline with subagent pressure scenarios; Every A/B across hosts; Sentry/addyosmani deterministic or AXIS evals. Anthropic's skill-creator has its own grader/viewer approach (not diffed here).
+
+# IMPLICATIONS FOR create-skill
+1. (Pocock, verified) For a user-invoked skill, make the description a one-line human summary with no trigger list; for an ability skill, make it a model-facing pointer with one trigger per distinct branch and the distinctive word first. This maps exactly onto the owner's ability/workflow question. Sources: `.agents/invocation.md`, `SKILL-MECHANICS.md`, Every `ce-skill-work`.
+2. (Pocock) When create-skill must hand off to grilling, write "Call the Skill tool with \"grilling\"" (single skill per call; only works if the target is model-invoked). Commit `d28dfdc`/`fcf0071` 2026-08-15; note the repo calls its own fix "intended to raise the hit rate", not proven. Since `grill-me` is user-invoked, create-skill can call `grilling` but cannot call `grill-me`.
+3. (Pocock grilling) Interview recipe: design tree, rounds over the frontier, numbered questions each with a recommended answer, word questions so "yes" accepts, facts looked up by a fresh-context subagent, done when the frontier is empty and the user confirms. Older variant: one question at a time. addyosmani `interview-me` is the alternative (one question + a GUESS, ~95% confidence stop, restate-and-confirm).
+4. (Every `ce-skill-work`, Sentry, addyosmani) Find-before-create is only encoded in repo docs and one repo-local skill: grep existing descriptions for the same trigger; "If it overlaps, propose extending the existing skill". No community creator skill tells an agent to recommend adopting an existing skill; create-skill's step would be novel, which is a gap vs this field (judgement).
+5. (superpowers) Two testing ideas worth borrowing as optional steps: a no-skill baseline plus pressure scenario for discipline skills, and "no-guidance control + 5 reps + read every hit" for wording. These cost subagent runs, so offer them to `evaluate-skill` rather than embedding in create-skill (judgement).
+6. (superpowers, addyosmani) Decide description wording consciously: the "never summarise workflow" rule rests on one anecdote (a two-review flowchart reduced to one review); adopt a softened rule (what + when, no step list) to stay compatible with Anthropic (judgement).
+7. (Sentry) Worth copying: a precision pass (replace / narrow / move / delete before add), "open when..." routing tables for reference files, validator that only checks structure and referenced-file existence, and a separate SPEC/maintenance note only if the owner wants it (SPEC.md is heavy; judgement).
+8. (Every, Pocock) Keep the creator itself small; repeated evidence that big creators get cut: Every deleted its 25-file `create-agent-skills` as "duplicates official skill-creator"; Pocock replaced a 118-line how-to with a conceptual reference; superpowers cut its own SKILL.md 681 -> 399 lines after hitting Claude Code's 20,000-character post-compaction truncation.
+9. (Every) Test prose changes against the on-disk skill in a fresh agent; plugin skills cache at session start.
+10. (Pocock repo layout) The owner's `skills/<domain>/<name>/SKILL.md` matches Pocock's bucket layout; useful add-ons: bucket README listing User-invoked vs Model-invoked, a frontmatter check script using the same YAML parser as the installer, quoting descriptions that contain ": " (an unquoted colon silently dropped six skills from `npx skills` discovery, PR #911), and a paired `agents/openai.yaml` (`policy.allow_implicit_invocation: false`) for Codex when `disable-model-invocation: true` is set.
+
+# NOT FOUND / UNVERIFIED
+- Pocock `write-a-skill` does not exist at HEAD (deleted 2026-06-17); the card describes the historical file. No GitHub star counts for Every, Sentry, TACHES, addyosmani.
+- Pocock changelog says the Skill-tool phrasing "is intended to raise the hit rate": no measurement of the effect was found. I did not open `.out-of-scope/question-limits.md`, `docs/productivity/grilling.md`, or the `lazy-load-writing-for-agents.md` rationale.
+- superpowers: Meincke et al. 2025 persuasion figures (N=28,000, 33% -> 72%) are quoted from `persuasion-principles.md`, not verified. No release-note text on how many trials supported the description-trap finding; it is one anecdote.
+- Every: not verified whether the Nov 2025 copy of TACHES credited its source; what "Sol" and "Fable" denote in `ce-skill-work` is not defined in the files I read; `references/evaluate.md`, `edit-skill.md`, `review-skill.md` read only by wc/skim, not in full. TACHES `iteration-and-testing.md` not read in depth.
+- TACHES author's later opinion on XML: not found; repo has no later change to the skill (last 2025-11-23).
+- Sentry: a few reference files (synthesis details, skill-evals AXIS shape, EVAL.md, SOURCES.md) were only partly read; `skill-writer` SKILL.md "Step 1.1" numbering is mine. Blog posts/announcements by authors were not searched (WebSearch not used; budget).
+- addyosmani: first-introduction dates of "Common Rationalizations" and whether it was inspired by superpowers are inferred, not documented in the repo; WikiSkill arXiv:2608.27454 not opened.
+- Anthropic skill-creator comparison statements are from my knowledge of the brief's marker phrases and the vendored best-practices copy, not a fresh diff against `/root/.claude/skills/.../skill-creator/`.

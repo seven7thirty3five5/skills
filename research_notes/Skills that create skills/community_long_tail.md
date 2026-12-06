@@ -55,7 +55,7 @@ I found about 45 distinct community skill-creating skills or tools in the local 
 | 22 | skill-git | KnowledgeXLab/skill-git (GitHub page only) | merge tool | - | - | 43 stars | Scan and merge overlapping skills (see section 3) |
 | 23-ish | other creators from skills.sh name hits, not opened: masseater skill-authoring, srinitude skill-factory, dbs-skill-maker, dotnet/skills create-skill, microsoftdocs microsoft-skill-creator, grafana skill-authoring, cline/skills skill-creator, google-deepmind/science-skills workflow-skill-creator, trailofbits skill-improver (others cover), etc. | - | - | - | - | <=2.8k installs | listed only |
 
-Counts: copies of Anthropic text in my 25 clones = 4 distinct hosts (Composio, davila7 x3 copies, and the ClawHub/SkillHub entries); extended = 2 (daymade, yao); independent designs = 5 local (Francy, SkillForge, skill-architect, metaskills, skill-factory) plus about 85 name-matched on skills.sh not read; doc/code converters = 2 (Skill_Seekers, antfu); scaffolding CLIs = 3 (spences10, skillport-style, openskills are installers rather than creators - I did not count them). "About 45 distinct" is my tally of named specimens above plus unopened skills.sh names; it is not a registry-wide count.
+Counts (my own tally, not a registry total): copies of Anthropic text = Composio (v1), davila7 (head, 3 copies plus a v1-derived guide) and the ClawHub/SkillHub `skill-creator` entries; extended = daymade and yao-meta-skill; independent local designs = Francy, SkillForge, skill-architect, metaskills, skill-factory, plus sickn33's rewritten skills; doc/code converters = Skill_Seekers and antfu; scaffolding CLI = spences10 (openskills and skillport in the clones are installers, not creators, and were not counted). Roughly 45 named specimens including unopened skills.sh names (about 85 name-matched rows in the earlier-pass scan, many of them duplicates across sources).
 
 ### Inferences
 - The long tail splits into a small group of verbatim mirrors (cheapest to ship, which drives download counts on ClawHub/SkillHub) and a handful of authored systems that nobody has installed through skills.sh. Judgement: the market has not validated heavy creators; installs follow the vendor/flagship names and bundles.
@@ -174,3 +174,162 @@ Source: local clone commit 2026-12-04 891e327; 6.1k stars/343 forks.
 ### Gaps
 - I did not open every reference file in daymade (28 files) or Francy (28 references); cards rely on SKILL.md plus selected references.
 
+
+## 3. Find before create
+
+### Takeaway
+Only two local specimens build "find existing first" into the creation flow: SkillForge v6 (a scripted local-index triage with use/improve/create/compose outcomes) and daymade's skill-creator (a long manual search-and-ownership procedure plus a prior-art channel table). Nobody I found both finds skills on GitHub and merges several into a new draft in one skill; the nearest pieces are skill-git (merge) and skill-scout / skill-preflight (search), and none has measured evidence that it works well.
+
+### Cited Findings
+- SkillForge Phase 0: runs `python3 scripts/discover_skills.py` (refresh index, auto-refresh if over 24h old) then `python3 scripts/triage_skill_request.py "<the user's request>" --json`; result table: strong match -> "Recommend it; do not create a duplicate"; moderate -> "Offer IMPROVE_EXISTING"; weak or none with create intent -> creation pipeline; multi-domain -> "Suggest composing existing skills"; ambiguous -> one clarifying question. Matching uses DOMAIN_VOCABULARY and STRONG/MODERATE/WEAK thresholds (`scripts/triage_skill_request.py`, `scripts/_constants.py`), i.e. keyword evidence; the skill says "Match bands are keyword-evidence heuristics, not calibrated probabilities". The index covers personal, Codex and Claude Code plugin-cache skills (README v6 table). Source: `tripleyak_SkillForge/repo/SKILL.md`, commit 2026-07-29 4fc8bb4. Sign it works: none beyond the repo's own tests (README says 100+ unit tests, regression test that SkillForge validates itself); its own audit of v5 rated "Ecosystem awareness 7" ("Only system that dedups before creating") but found "discovery and matching" components "measurably broken on this machine" (SKILLFORGE_AUDIT.md, 2026-07-29), which v6 claims to have fixed. No external user evidence.
+- daymade skill-creator: step 2 of "Resolve the task before acting" is "Find the existing owner before creating or reallocating a capability ... search current project and installed/source skills by capability vocabulary ... verify coverage before claiming none exist." The procedure in `references/authoring-and-reuse.md` (section "The extend-vs-create check — runs BEFORE any specialized branch" and "Prior Art Research (Do Not Skip)"): `find ~ -type f -name SKILL.md` over all roots (source repos, `~/.claude/plugins/marketplaces/`, `plugins/cache/`, `~/.codex/skills`, `~/.agents/skills`, profile dirs, every project's `.claude/skills`), verify per-root counts, then grep by capability vocabulary in all languages; then prior-art channels (live conversation, local documents, installed plugins and MCPs, skills.sh via `WebFetch https://skills.sh/?q=<keyword>`, Anthropic official plugins, MCP servers on GitHub, API docs, npm/PyPI). Decision rules: third-party overlap -> do not re-implement, add a thin increment that references the upstream skill; own overlap -> extend or add a workflow under the existing router, sibling only if distinct invocation, permission or install boundary; project-level overlap in an unrelated project -> harvest its rules and retire it only with the owner's consent. "If a public MCP server or skill is found, clone it and verify — don't trust the README": read source, check auth, tests, last commit. Source: `daymade_claude-code-skills/repo/daymade-skill/skill-creator/` commit 2026-12-06 2d69be7. Sign it works: repo is actively committed (2,318 commits on the page, daily), cites real incident dates ("Real case (2026-07)"); no measured effect.
+- Francy's platform: "Discovery before building: ... Is this data already in a database the user has access to? Has a colleague built a skill for this? ... The best skill is sometimes 'you don't need a skill — the data already exists.'" (SKILL.md line 176); `--audit` vets third-party skills; `marketplace_discovery.py` and `team_marketplace.py` for org registries. A prompt-only check, no search script for skills. Commit 2026-09-15 0c6900a.
+- Skill_Seekers merges sources (docs, code, PDFs, videos) into one skill with conflict detection (docs vs code APIs via `conflict_detector.py`), but it does not search or merge other skills. Commit 2026-12-06 528e553.
+- skill-git (KnowledgeXLab/skill-git, GitHub page 2026-12-06; Claude Code plugin, MIT; 43 stars, 6 commits; changelog v1.0 2026-03-30, v1.1 2026-04-09): `scan` finds "semantically overlapping" skills and rates pairs with 1 to 3 stars; `merge` combines two similar skills into one with interactive conflict resolution, nothing written until confirmed; `search` queries SkillHub and ClawHub by keyword and returns the top 5 by relevance and download count. The README gives no overlap algorithm, no benchmarks; examples are illustrative. [WebFetch page; method not verified in code.] https://github.com/KnowledgeXLab/skill-git
+- Web-search-summary only (not opened, treat as leads): ECC `skill-scout` "searches existing local, marketplace, GitHub, and web skill sources before creating a new skill" (tessl.io registry page for affaan-m/ECC skill-scout; my WebFetch of the ECC repo page could not confirm a `skills/skill-scout` directory); flonat/claude-research `skill-preflight` / `creation-guard` on skills.sh: create new if overlap under 20%, extend if 50% or more; dotnet/fsharp `creating-skills` pre-check lists existing skills; Dust changelog "Discover existing skills before you build: automatic similar skills detection" (docs.dust.tt). Sources: [skill scout](https://tessl.io/registry/skills/github/affaan-m/ECC/skill-scout), [skill preflight](https://skills.sh/flonat/claude-research/skill-preflight), [creating skills](https://www.skills.sh/dotnet/fsharp/creating-skills), [Dust](https://docs.dust.tt/changelog/discover-existing-skills-before-you-build-automatic-similar-skills-detection).
+- Community finder skills (one row each; installs from LinklyAI snapshot 2026-12-06): vercel-labs find-skills 4,690,941 skills.sh installs (flagship, context); ClawHub `find-skills-skill` 65,294 dl / 1,872 installs / 152 stars ("Search and discover OpenClaw skills from various sources"); `skill-finder-cn` 40,842 dl / 1,340 installs (bilingual, "what skill can X"); `find-skill` 23,524 dl; `openclaw-find-skills` 22,815 dl; `skill-finder` 15,561 dl; SkillHub community `deep-skill-finder` 211,053 dl (description: finds best-matching high-quality skill for a task, also invoked autonomously when the agent is stuck); `find-skills-enhanced` 213,098 dl ("scenario-driven plus keyword dual-mode skill discovery, six-layer combined search, one-click install"); rohitg00/skillkit `find-skills` (145 lines; "Discovers, searches, and installs skills from multiple AI agent skill marketplaces (400K+ skills) using the SkillKit CLI"; repo commit 2026-06-02 d2e5c34); LinklyAI `best-skills` (34 lines; read-only daily Top-100 CSV rankings; "Not for: installing skills"). 
+- Nothing found that combines GitHub search and merge of found skills into a new draft inside a single skill: web search summary says "No single result combined both behaviors" (one search only; WebSearch standard).
+
+### Inferences
+- Judgement: for the owner's design, SkillForge's five-way outcome (use, improve, create, compose, clarify) is the cleanest reusable decision table, and daymade's "search for SKILL.md files, not a directory named skills; search by vocabulary not name; verify per-root counts" is the most concrete search recipe. Both are keyword matching, so the agent's own judgement still decides "fits perfectly".
+- Nothing here shows measured benefit from find-first. The only quantified signal is demand: finder skills out-install creators roughly 10x.
+
+### Gaps
+- skill-scout, skill-preflight and Dust claims come only from search summaries. skill-git's mechanism and quality are unverified (no code reading).
+
+## 4. Ideas in independent or extended creators that Anthropic's lacks
+
+### Takeaway
+Seven ideas recur: baseline-first gating, find-before-create, input-as-evidence interviews with exit criteria, security checks (on the new skill and on third-party skills), cross-platform export, doc-to-skill generation with provenance, and ecosystem health/versioning. The ones with at least some adoption or self-test evidence are baseline gating, find-before-create and provenance tracking; quality-score rubrics, multi-lens analysis, advisors and 17-platform export look like bloat for a single-owner skill.
+
+### Cited Findings (idea | who | judgement)
+| Idea | Where seen | Evidence | Value or bloat (judgement unless noted) |
+|---|---|---|---|
+| Baseline must fail before writing ("If the baseline does not fail, stop - the skill is unnecessary") | SkillForge v6 (borrowed from superpowers) | repo audit moved away from self-scored panels to this; SkillsBench (see sibling notes `evidence_and_critiques.md`) reports self-generated skills -1.3 pp and curated +16 pp | Valuable; also a built-in "do we need a skill" test |
+| Find before create / triage with 5 outcomes | SkillForge, daymade | see section 3 | Valuable; the owner's plan |
+| "Not everything needs to be a skill" exit to a prompt or project instruction | skill-architect | text in `Important Boundaries` | Valuable and cheap |
+| Interview rules: one question at a time, propose a concrete reading, build at 60% understanding, "Hypothesis, not questionnaire" | Francy, skill-architect ("Ask questions one area at a time ... If the user provides a vague request, propose a specific interpretation") | Anthropic's Capture Intent exists but shorter | Valuable; two independent authors converge |
+| Exit criteria per phase (checklist before advancing) | skill-architect, SkillForge verification checklist | text | Valuable, cheap |
+| Template library by skill type / category table | skill-architect (3 categories from Anthropic's guide), Francy (templates guide), factory (prompt template) | text only | Mild; categories help choose a pattern, 3 is enough |
+| Description doctrine: trigger conditions only, never a workflow summary | SkillForge (borrowed from superpowers); Francy lists trigger phrases | SkillForge README: "workflow summaries make agents skip the body" (author claim, not verified here) | Valuable; conflicts with Anthropic's "what it does and when" wording, so decide explicitly |
+| Quality-scoring rubrics and unanimous review panels | SkillForge v5 (removed in v6); softaworks skill-judge (not examined, out of scope); yao-meta self-benchmark 91.5/100 | SkillForge's author audit: "Self-scored 'timelessness >= 7' approval" replaced; yao README itself says its scores are internal, not independent | Bloat as a gate; useful only as lint of falsifiable checks |
+| Security: scan generated skill for secrets, injection phrases, hidden unicode, undeclared endpoints; audit third-party skills before install | Francy (`security_scan.py`, `--audit`), daymade (`security_rules`, sanitization review), SkillForge `check_docs_safety.py` | scripts exist; no measured detection rate | Valuable for installers; keep to a short checklist |
+| Cross-platform export (17 platforms) / multi-target compile / Skill IR | Francy (`platforms.py`), Skill_Seekers (13+ adaptors), yao-meta (IR compiled to OpenAI, Claude, generic, VS Code), SkillForge `compile_skill.py` (claude/codex/agentskills) | exists in code | Real need for an owner using Claude Code, Codex and Pi, but the open Agent Skills format makes a compiler mostly unnecessary (judgement) |
+| Doc/code/PDF to skill conversion with conflict detection | Skill_Seekers | 15.4k stars | Valuable for library docs, not for workflow skills; output is large reference trees |
+| Provenance for generated skills (source SHA in GENERATION.md, sync and check commands) | antfu | file convention | Valuable and cheap |
+| Skip what the model already knows | antfu ("Ignore content that LLM agents already confident about"), Francy ("Restating what the model already knows ... spends context"), Anthropic's own "Concise is Key" | three sources agree (two independent of Anthropic text) | Valuable |
+| Mining past sessions with redaction; distilling preferences from approved artifacts | daymade (`mine_conversation.py`, workflows/conversation-mining, artifact-corpus-distillation), SkillForge `mine_skill_friction.py` (opt-in) | scripts exist; consent gates | Valuable idea for "from conversation history"; the heavy pipeline is bloat for one owner (judgement) |
+| Ship `evals/` with each generated skill; regression run on edits | SkillForge, Francy (`run_evals.py`, Caliper), yao-meta | scripts exist; no results published | Valuable if cheap (a trigger list plus 2 scenarios) |
+| Ecosystem doctor (trigger collisions, duplicates, stale refs, token budget); proactive advisor via hooks | SkillForge | its own audit: advisor in v5 was "a no-op"; v6 moved to hooks, opt-in | Doctor valuable; advisor bloat |
+| Versioning/rollback/supersede stubs | daymade (supersede kit and stubs keeping frontmatter), skill-git (versions and rollbacks), skill-creator-king (hash and rollback records) | exists | Mild; git already provides it |
+| Naming conventions beyond the spec (`-skill` suffix; gerund names) | Francy requires `-skill` suffix; metaskills requires gerund names; both unrelated to the spec | text | Preference only; skip |
+| Validators with token budgets and description-length limits | spences10 (<6500 token budget; description <200 chars optimal), SkillForge (1,500 words; 64/1024), Francy (500 lines) | numbers differ by author | Useful as lint, but the numbers are author preference (judgement) |
+
+### Inferences
+- Judgement: the independent designs agree on "understand before writing, one question at a time, concrete reading to react to"; these agreements are independent because the texts share no marker phrases with Anthropic's.
+- Judgement: security audits and cross-platform compilers answer problems of publishers, not of a single owner authoring for three agents on one format.
+
+### Gaps
+- No controlled comparison of any specimen's output against Anthropic's creator exists in what I read; only SkillsBench-level evidence (in a sibling note) bears on self-generated versus curated skills.
+
+## 5. Size and complexity versus quality
+
+### Takeaway
+Size ranges from 30 lines (wrappers) to 718 lines, and the authored systems add 5 to 424 bundled files; I found no evidence that the heavier ones work better, and the clearest self-report goes the other way (SkillForge cut SKILL.md from 5,049 to 1,158 words and gave "Context economy 3/10", "about 12k tokens per invocation" to v5).
+
+### Cited Findings
+| Specimen | SKILL.md lines / words | Bundled files | Own size rule | Notes |
+|---|---|---|---|---|
+| Anthropic v1 (2025-10-15) | 209 / 1,645 | scripts | - | baseline |
+| Anthropic head (2026-12-04) | 485 / 5,138 | eval agents, viewer | - | the same 485-line text is copied verbatim by davila7 |
+| metaskills skill-builder | 273 / 1,349 | 8 | 500 lines | |
+| skill-architect | 385 / 2,069 | 5 | no number | |
+| SkillForge v6 | 127 / 1,193 | 76 | 1,500 words | v5 was 5,049 words |
+| daymade skill-creator | 306 / 2,593 | 128 (about 72k words with references) | tiered | |
+| Francy agent-skills-platform | 718 / 6,831 | 424 (48 scripts) | "SKILL.md over 500 lines" under Never | breaks own rule |
+| Skill_Seekers | wrapper 69-91 lines; tool about 111k Python lines | thousands | - | |
+| factory samples | up to 1,109 lines (prompt-factory), 1,006 (slash-command-factory) | - | - | generated outputs |
+Sources: `wc -l -w` on local clones (commits listed in section 1/2). SkillForge README (v5 to v6 table) for 5,049 to 1,158 words and the audit scorecard for v5.
+- SkillsBench result as recorded in sibling notes: curated skills +16.4 pp, self-generated -1.3 pp, focused 2-3 modules beat comprehensive documentation (abstract-level) — see `/home/user/skills/research_notes/Skills that create skills/evidence_and_critiques.md` (secondary; I did not re-fetch).
+- yao-meta-skill README: "ready for beta and external testing"; its 91.5/100 is an internal weighted self-benchmark (GitHub page 2026-12-06).
+
+### Inferences
+- Judgement: no heavy specimen shows measured gains; the lightest well-structured ones (SkillForge v6, skill-architect) are the ones the authors themselves, after audit, moved toward. The number of files correlates with maintenance burden and self-reference, not with adoption (none of the heavy ones registers installs on skills.sh).
+
+### Gaps
+- No A/B of creators exists in my sources.
+
+## Coverage matrix (Y yes, P partial, N no; F13 and F37 quotes below)
+Columns: A Francy platform, B daymade, C SkillForge, D skill-architect, E metaskills, F skill-factory (skills-guide), G Skill_Seekers wrapper, H antfu AGENTS.md. Reading is from SKILL.md and the specific references I opened; cells for deeper references not opened are marked as SKILL.md level.
+
+| Code | A | B | C | D | E | F | G | H |
+|---|---|---|---|---|---|---|---|---|
+| F01 anatomy | Y | Y | P | Y | Y | Y | N | P |
+| F02 hard frontmatter rules | Y | Y | Y | Y | Y | Y | N | N |
+| F03 description what+when | Y | Y | P (triggers only) | Y | Y | P | N | N |
+| F04 trigger words | Y | Y | Y | Y | Y | P | N | N |
+| F05 negative triggers | N | P | Y (near-miss queries) | Y ("Do NOT use for...") | N | N | N | N |
+| F06 progressive disclosure | Y | Y | Y | Y | Y | N | N | P |
+| F07 conciseness | Y | Y | Y | Y | Y | N | N | Y |
+| F08 size limit | Y (500 lines) | P | Y (1,500 words) | P | Y (500 lines) | N | N | N |
+| F09 degrees of freedom | P | P | Y (reference file) | N | N | N | N | N |
+| F10 resource taxonomy | Y | Y | Y | Y | Y | Y | N | P |
+| F11 what not to include | Y | Y | Y | Y (no README) | N | N | N | Y |
+| F12 interview/examples | Y | Y | Y (one question) | Y | Y | Y | N | N |
+| F13 from conversation/past work | P | Y | N | Y | N | N | N | N |
+| F14 plan contents first | Y | Y | Y | Y | P | P | N | N |
+| F15 scaffold | Y | Y | Y | N | N | Y | Y | Y (init) |
+| F16 style rules | Y | Y | P | P | P | N | N | Y |
+| F17 body patterns | Y | P | N | Y | N | N | N | N |
+| F18 good/bad pairs | Y | Y | Y (anti-pattern table) | Y | P | N | N | N |
+| F19 anti-patterns | Y | Y | Y | Y | N | N | N | N |
+| F20 validation | Y | Y | Y | Y | Y (checklist) | Y | N | N |
+| F21 packaging/install | Y | Y | Y | Y | P | Y (ZIP) | Y | P |
+| F22 functional testing | Y | Y | Y | N | N | N | N | N |
+| F23 baseline comparison | Y | Y | Y | N | N | N | N | N |
+| F24 trigger eval | Y | Y | Y | P (mental) | P | N | N | N |
+| F25 subagents for testing | P | Y | Y | N | N | N | N | N |
+| F26 iteration from usage | Y (`--correct`) | Y | Y | N | N | N | N | Y (sync/check) |
+| F27 improving existing | Y | Y | Y | N (hands to skill-creator) | Y | N | Y (update/sync) | Y |
+| F28 invocation control | P | P | Y | N | N | N | N | N |
+| F29 allowed-tools | P | P | Y | N | N (says omit) | P | N | N |
+| F30 cross-agent portability | Y (17) | Y (host adaptations) | Y | N | N | N | Y | P |
+| F31 security guidance | Y | Y | Y | N | N | N | N | N |
+| F32 script quality rules | Y | Y | Y | N | P (Node) | N | N | N |
+| F33 gotchas section | Y | P | P | Y (Troubleshooting) | N | N | N | N |
+| F34 human approval checkpoints | Y | Y | N | Y | P | Y | N | N |
+| F35 versioning | Y | Y | P | P (version metadata) | N | N | N | Y (SHA) |
+| F36 multi-model | P | P | Y (no pinned IDs) | N | N | N | N | N |
+| F37 find before create | P | Y | Y | N | N | N | N | N |
+
+F13 quotes: B daymade "Current conversation or ordinary skill creation/editing | Read [Capture Intent] ... Extract verified knowledge into references and needed parameterized helpers into scripts"; D skill-architect "If the conversation already contains a workflow (user says 'turn this into a skill'), extract what you can from history FIRST, then fill gaps with questions"; A Francy treats pasted transcripts as input ("a dumped transcript with no goal" routes to Phase 0).
+F37 quotes: B "Find the existing owner before creating or reallocating a capability"; C "Strong match (existing skill) | Recommend it; do not create a duplicate"; A "Discovery before building: ... Has a colleague built a skill for this?".
+Caveat: matrix cells were filled from the SKILL.md outlines and selective greps, not from line-by-line reading of every reference; treat P/N cells for deep references (daymade, Francy) as lower confidence.
+
+## Convergence notes
+- Inherited text: Composio, davila7 and ClawHub/SkillHub `skill-creator` entries are byte-level or near-byte copies of Anthropic v1 or head; daymade keeps Anthropic step names and script names. SkillForge keeps `init_skill.py`/`package_skill.py` and the 64/1024 limits.
+- Independent agreement (no shared marker phrases): understand before writing (Francy, skill-architect, SkillForge); one question at a time with a concrete proposal (Francy, skill-architect); skip what the model already knows (antfu, Francy); keep SKILL.md around 500 lines or less (Francy, metaskills, SkillForge in words); validate with a script plus a human-readable checklist (all); third-person descriptions with trigger phrases (SkillForge, metaskills, skill-architect).
+- Disagreements: description content (SkillForge "trigger conditions only" vs Anthropic and skill-architect "what and when"); size unit (words vs lines); language for scripts (Node-only in metaskills vs Python in nearly all others); Do-NOT-use clauses (skill-architect yes, Anthropic's none).
+
+## Implications for create-skill
+1. Put a Phase 0 triage first with SkillForge's five outcomes (use, improve, create, compose, clarify) and daymade's search recipe: `find ~ -type f -name SKILL.md` across all skill roots, verify root counts, grep by capability vocabulary, then skills.sh and GitHub as secondary channels. Judgement: report overlap as "strong/moderate/weak", never as a percent.
+2. Keep the "adopt instead of create" decision with the owner, since both implementations rely on keyword matching.
+3. Add a baseline check ("would an agent without the skill already do this right?") as the cheap form of SkillForge's RED gate; stop if not needed. Evidence: SkillsBench pattern (self-written skills not helping) via sibling note, and SkillForge's rewrite.
+4. Interview rule set: one question at a time, propose a concrete interpretation, build early on partial understanding, exit-criteria checklist per phase; include skill-architect's "not everything needs to be a skill".
+5. From the conversation: extract first, ask only for gaps (skill-architect); do not read earlier sessions without explicit consent (daymade).
+6. For "compose" and "merge": no tested implementation exists; design it as agent-driven reading of the top few candidates with the owner confirming (skill-git writes nothing until confirmed). Treat as new design (judgement).
+7. Include a short security/sanitisation checklist (secrets, injection phrases in instruction body, undeclared network calls); skip scripts and scoring.
+8. Keep create-skill's own SKILL.md short (SkillForge 127 lines; skill-architect 385) and put steps in reference files; do not copy Francy or daymade's scale.
+9. Generated skills should carry a small `evals/` (trigger queries, 2 scenarios) only if evaluate-skill will consume it; otherwise defer to that sibling (judgement).
+10. For doc-based skills, adopt antfu's provenance idea (record source SHA/URL and date) and its "ignore what the model already knows" filter.
+
+## Not found / unverified
+- skills.sh, skillsmp.com and ClawHub pages were not read directly; skillsmp.com data absent. Install counts are from the LinklyAI snapshot (top 1,000 per registry only) and the earlier pass's scan.
+- No install or download figures for the eight deep-dive repos' skills; their names are absent from the snapshot's creator-name matches.
+- Why lark-skill-maker (964k) and browser-act-skill-forge (85k) rank so high: not investigated.
+- ECC skill-scout, flonat skill-preflight/creation-guard and Dust similar-skill detection: search-summary only.
+- skill-git's overlap and merge algorithms: README-level only; no tests or user reports found.
+- yaojingang/yao-meta-skill read via GitHub page and a vendored copy only; softaworks skill-judge, skillport skill-evaluator not examined (evaluation tools are out of scope).
+- Commit dates for the GitHub pages were not available; dates come from shallow local clones (daymade, SkillForge show a single commit, so no history of lineage was visible).
+- Not read: skillkit's methodology pack body, Jeffallan/wshobson/muratcankoylan repos (they contain domain skills, not creators, by my filename grep; I did not open them), and the skills.sh names in section 1 marked "not opened".
+- An exact "number of distinct skill-creating skills" cannot be derived: registry totals were not accessible; ~45 is my own tally of named specimens.
