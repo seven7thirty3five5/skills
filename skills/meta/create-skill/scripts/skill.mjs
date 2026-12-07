@@ -76,7 +76,8 @@ Find, list and check the skills in the skills repository.
   list [--installed]
       Print one line per skill in the repository: name, invocation (manual
       or model), folder and the start of its description. With --installed,
-      also list the skills installed for Claude Code, Codex and Pi.
+      also list the skills installed for Claude Code, Codex and Pi. Exits 1
+      if no repository is found.
 
   check <skill folder>...
   check --all
@@ -127,12 +128,14 @@ function shown(p) {
 	return posix(p);
 }
 
-// Every file below dir, as a posix path relative to dir. Skips dot files and
-// folders, which installers and harnesses ignore or copy blindly.
+// Every file below dir, as a posix path relative to dir. Dot files are
+// included, since installers copy them with the skill; .git, .DS_Store and
+// node_modules are not.
+const WALK_SKIP = new Set(['.git', '.DS_Store', 'node_modules']);
 function walk(dir, rel = '') {
 	const out = [];
 	for (const entry of readdir(path.join(dir, rel))) {
-		if (entry.startsWith('.') || entry === 'node_modules') continue;
+		if (WALK_SKIP.has(entry)) continue;
 		const relPath = rel ? `${rel}/${entry}` : entry;
 		const full = path.join(dir, relPath);
 		if (isDir(full)) out.push(...walk(dir, relPath));
@@ -437,6 +440,31 @@ function codexPolicy(file) {
 	return { exists: true };
 }
 
+// Lines of a YAML file that no parser accepts: a tab in the indentation, an
+// unquoted value holding ": ", a quoted value that does not close. Codex
+// ignores an agents/openai.yaml it cannot parse, policy included.
+function yamlLineErrors(text) {
+	const out = [];
+	text.split(/\r?\n/).forEach((line, i) => {
+		if (/^\s*(#.*)?$/.test(line)) return;
+		const lead = line.match(/^[ \t]*/)[0];
+		if (lead.includes('\t')) {
+			out.push({ line: i + 1, message: 'a tab in the indentation; YAML allows only spaces' });
+			return;
+		}
+		const m = line.slice(lead.length).match(/^(?:- +)?[^\s:#"'][^:]*?:[ \t]+(.+)$/);
+		if (!m) return;
+		const value = m[1].trim();
+		if (value[0] === '"' || value[0] === "'") {
+			const q = value[0] === '"' ? parseDoubleQuoted(value) : parseSingleQuoted(value);
+			if (q.error?.startsWith('unexpected text')) out.push({ line: i + 1, message: q.error });
+		} else if (!'[{|>&*!'.includes(value[0]) && /:(\s|$)/.test(value.replace(/\s#.*$/, ''))) {
+			out.push({ line: i + 1, message: 'a value without quotes holds ": " or ends with ":"; put it in double quotes' });
+		}
+	});
+	return out;
+}
+
 // =============================================================================
 // 4. The repository and the skills in it
 // =============================================================================
@@ -524,7 +552,8 @@ const PATH_PREFIX = /^(\.\/)?(references|scripts|assets|agents)\//;
 const PLACEHOLDER_CHARS = /[<>{}*$[\]|]/;
 
 // Paths a Markdown file points to: backticked or bare paths under the skill's
-// standard folders, and relative Markdown links. Returns { line, target }.
+// standard folders (mentions), and relative Markdown links. Returns
+// { line, target, link }.
 function pointers(lines) {
 	const out = [];
 	lines.forEach((line, i) => {
@@ -532,20 +561,35 @@ function pointers(lines) {
 		for (const m of line.matchAll(/`([^`]+)`/g)) {
 			for (let token of m[1].split(/\s+/)) {
 				token = token.replace(/[.,;:)]+$/, '');
-				if (PATH_PREFIX.test(token) && !PLACEHOLDER_CHARS.test(token)) out.push({ line: n, target: token });
+				if (PATH_PREFIX.test(token) && !PLACEHOLDER_CHARS.test(token)) out.push({ line: n, target: token, link: false });
 			}
 		}
 		const prose = line.replace(/`[^`]*`/g, ' ');
 		for (const m of prose.matchAll(/(?<![\w/.-])(references|scripts|assets|agents)\/[\w./-]*\w\.\w+/g)) {
-			if (!PLACEHOLDER_CHARS.test(m[0])) out.push({ line: n, target: m[0] });
+			if (!PLACEHOLDER_CHARS.test(m[0])) out.push({ line: n, target: m[0], link: false });
 		}
 		for (const m of prose.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
 			const target = decodeURI(m[1].split('#')[0]);
 			if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('/') || PLACEHOLDER_CHARS.test(target)) continue;
-			out.push({ line: n, target });
+			out.push({ line: n, target, link: true });
 		}
 	});
 	return out;
+}
+
+// Why a folder looks like an installed copy, or null: it is in a global skills
+// folder, or a project's skills-lock.json lists it. A project's own skill in
+// .agents/skills is not an installed copy.
+function installedBy(real) {
+	const parent = path.dirname(real);
+	if (INSTALLED_DIRS.some(d => realpath(expandHome(d)) === parent)) return 'this is an installed copy';
+	const m = posix(real).match(/^(.*)\/\.(agents|claude|pi)\/skills\/[^/]+$/);
+	if (!m) return null;
+	try {
+		const lock = JSON.parse(fs.readFileSync(path.join(m[1], 'skills-lock.json'), 'utf8'));
+		if (lock?.skills && Object.hasOwn(lock.skills, path.basename(real))) return 'skills-lock.json lists this skill as installed';
+	} catch { /* no lock file: the project's own skill */ }
+	return null;
 }
 
 function checkSkill(dir, context, report) {
@@ -568,9 +612,7 @@ function checkSkill(dir, context, report) {
 	const rel = repo ? posix(path.relative(repo, real)).split('/') : [];
 	const inRepo = repo && rel[0] === 'skills';
 	const group = inRepo && rel.length === 3 ? rel[1] : null;
-	if (/\/\.(agents|claude|codex|pi)\//.test(posix(real) + '/') || posix(real).startsWith('/etc/codex/skills')) {
-		warn('SKILL.md', null, 'this is an installed or project skill folder; `npx skills update` overwrites installed copies, so edit the source repository');
-	}
+	if (installedBy(real)) warn('SKILL.md', null, `${installedBy(real)}, and \`npx skills update\` overwrites it; edit the skill in its source repository`);
 	if (inRepo && rel.length !== 3) warn('SKILL.md', null, 'skills live at skills/<domain>/<name>/ (or skills/in-progress/<name>/)');
 
 	// Frontmatter.
@@ -584,7 +626,7 @@ function checkSkill(dir, context, report) {
 
 	for (const key of Object.keys(info)) {
 		if (HOUSE_KEYS.includes(key)) continue;
-		if (CLAUDE_ONLY_KEYS.includes(key)) warn('SKILL.md', lineOf(key), `"${key}" works only in Claude Code: Codex and Pi ignore it, and claude.ai uploads reject it`);
+		if (CLAUDE_ONLY_KEYS.includes(key)) warn('SKILL.md', lineOf(key), `"${key}" works only in Claude Code; Codex and Pi ignore it`);
 		else error('SKILL.md', lineOf(key), `"${key}" is not a frontmatter key in the specification or in Claude Code`);
 	}
 
@@ -606,8 +648,9 @@ function checkSkill(dir, context, report) {
 		if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) error('SKILL.md', lineOf('name'), 'name: use lowercase letters, digits and single hyphens, with no hyphen at either end');
 		if (name.length > NAME_MAX) error('SKILL.md', lineOf('name'), `name is ${name.length} characters; the limit is ${NAME_MAX}`);
 		if (name !== folder) error('SKILL.md', lineOf('name'), `name "${name}" differs from the folder name "${folder}"`);
-		if (name === 'synced' || name.startsWith('anthropic-skills')) error('SKILL.md', lineOf('name'), 'Claude Code reserves this name and does not load the skill');
-		else if (/anthropic|claude/.test(name)) warn('SKILL.md', lineOf('name'), 'claude.ai uploads and the Skills API reject names containing "anthropic" or "claude"');
+		if (name === 'synced' || name === 'anthropic-skills') error('SKILL.md', lineOf('name'), 'Claude Code reserves this name and does not load the skill');
+		else if (['ship', 'ship-local', 'steward'].includes(name)) error('SKILL.md', lineOf('name'), 'Claude Code does not load a skill with this name wherever its own /ship is available');
+		else if (/anthropic|claude/.test(name)) warn('SKILL.md', lineOf('name'), 'Anthropic\'s skill documentation does not allow "anthropic" or "claude" in a name, so the Claude API and claude.ai may refuse it');
 	}
 
 	if (!Object.hasOwn(info, 'description')) error('SKILL.md', 1, 'description is missing');
@@ -619,7 +662,7 @@ function checkSkill(dir, context, report) {
 		if (description.includes('\n')) error('SKILL.md', line, 'description must be one line');
 		if (/\b(TODO|TBD|FIXME)\b|\[\[fill/.test(description)) error('SKILL.md', line, 'description is a placeholder');
 		if (info.description.style !== 'double') warn('SKILL.md', line, 'put the description in double quotes: an unquoted ": " added later breaks the YAML, and the installer then skips the skill');
-		if (/[<>]/.test(description)) warn('SKILL.md', line, 'angle brackets show as &lt; and &gt; in Claude Code and are rejected by claude.ai uploads');
+		if (/[<>]/.test(description)) warn('SKILL.md', line, 'Claude Code shows angle brackets as &lt; and &gt;, and Anthropic\'s skill documentation does not allow XML tags in a description');
 		if (manual) {
 			if (description.length > MANUAL_DESCRIPTION_MAX) warn('SKILL.md', line, `a manual-only description is a menu label; ${description.length} characters is long for one line`);
 			if (/\buse (this |it )?(when|whenever)\b/i.test(description)) warn('SKILL.md', line, 'a manual-only skill needs no trigger phrases; say what the workflow produces');
@@ -658,6 +701,11 @@ function checkSkill(dir, context, report) {
 
 	// Who can start it, in Codex as well as in Claude Code and Pi.
 	const policy = codexPolicy(path.join(real, 'agents', 'openai.yaml'));
+	if (policy.exists) {
+		for (const e of yamlLineErrors(readText(path.join(real, 'agents', 'openai.yaml')) ?? '')) {
+			error('agents/openai.yaml', e.line, `${e.message}. Codex ignores a file it cannot parse, policy included`);
+		}
+	}
 	if (manual && !policy.exists) {
 		error('SKILL.md', lineOf('disable-model-invocation'), 'manual-only, but agents/openai.yaml is missing, so Codex may start it on its own; add agents/openai.yaml with "policy:" and, indented under it, "allow_implicit_invocation: false"');
 	} else if (manual && policy.value !== false) {
@@ -673,10 +721,10 @@ function checkSkill(dir, context, report) {
 	// Files in the folder.
 	const files = walk(real);
 	for (const top of readdir(real)) {
-		if (!top.startsWith('.') && !TOP_LEVEL_OK.has(top)) warn(top, null, 'not part of a skill; README, changelog and notes on how the skill was made belong in the commit message, other files in references/, scripts/ or assets/');
+		if (!WALK_SKIP.has(top) && !TOP_LEVEL_OK.has(top)) warn(top, null, 'not part of a skill, but installers copy it with the skill; README, changelog and notes on how the skill was made belong in the commit message, other files in references/, scripts/ or assets/');
 	}
 	for (const f of files) {
-		if (f !== 'SKILL.md' && path.posix.basename(f).toLowerCase() === 'skill.md') error(f, null, 'a second SKILL.md inside a skill is found by installers and harnesses as a separate skill; rename it');
+		if (f !== 'SKILL.md' && path.posix.basename(f).toLowerCase() === 'skill.md') error(f, null, 'Codex scans skill folders recursively and loads a second SKILL.md as a separate skill; give it another name');
 	}
 
 	// Size.
@@ -699,35 +747,43 @@ function checkSkill(dir, context, report) {
 		lines.forEach((line, i) => {
 			if (f === 'SKILL.md' && i + 1 < fm.bodyLine) return;
 			const prose = line.replace(/`[^`]*`/g, ' ');
-			if (/\b(TODO|TBD|FIXME)\b|\[\[fill/.test(prose)) error(f, i + 1, 'unfinished: a placeholder is left in');
+			if (/\[\[fill/.test(prose)) error(f, i + 1, 'unfinished: a [[fill]] placeholder is left in');
+			else if (/^\s*(?:[-*+]\s+|\d+\.\s+|#+\s+)?(?:\*\*)?(?:TODO|TBD|FIXME)\b/.test(prose)) warn(f, i + 1, 'a line that starts with TODO, TBD or FIXME: is it unfinished?');
 		});
-		// The specification resolves every path from the skill folder; a path
-		// that only works relative to the file it is in gets a warning.
+		// The specification resolves every path from the skill folder. A path
+		// that only works relative to the file it is in gets a warning. A link
+		// that leads nowhere is an error; a mention may name a file in another
+		// project, so it gets a warning.
 		const there = p => isFile(path.join(real, p)) || isDir(path.join(real, p));
 		for (const p of pointers(lines)) {
 			const fromRoot = path.posix.normalize(p.target).replace(/\/$/, '');
 			const fromFile = path.posix.normalize(path.posix.join(path.posix.dirname(f), p.target)).replace(/\/$/, '');
+			const flag = p.link ? error : warn;
 			let target = null;
-			if (fromRoot.startsWith('..')) {
-				error(f, p.line, `points to ${p.target}, outside the skill folder; installers copy only the skill folder, so the link breaks`);
-				continue;
-			}
-			if (there(fromRoot)) target = fromRoot;
+			if (!fromRoot.startsWith('..') && there(fromRoot)) target = fromRoot;
 			else if (!fromFile.startsWith('..') && there(fromFile)) {
 				target = fromFile;
 				warn(f, p.line, `write ${p.target} as ${fromFile}: paths in a skill are relative to the skill folder, not to the file`);
+			} else if (fromRoot.startsWith('..') && fromFile.startsWith('..')) {
+				flag(f, p.line, `${p.link ? 'links to' : 'mentions'} ${p.target}, outside the skill folder; installers copy only the skill folder${p.link ? ', so the link breaks' : ''}`);
+				continue;
 			} else {
-				error(f, p.line, `points to ${p.target}, which is not in the skill folder`);
+				flag(f, p.line, p.link ? `links to ${p.target}, which is not in the skill folder` : `${p.target} is not in the skill folder: add it if the skill should ship it, or ignore this if it names a file elsewhere`);
 				continue;
 			}
 			mentioned.add(target);
 			if (f === 'SKILL.md') mentionedFromSkill.add(target);
 		}
 		if (f === 'SKILL.md') {
-			lines.forEach((line, i) => {
+			// Claude Code substitutes these everywhere in SKILL.md, code blocks included.
+			text.split(/\r?\n/).forEach((line, i) => {
 				if (i + 1 < fm.bodyLine) return;
 				if (/\$ARGUMENTS\b|\$\{CLAUDE_[A-Z_]+\}/.test(line)) warn(f, i + 1, 'works only in Claude Code; Codex and Pi show the text as written');
-				if (/!`[^`]+`/.test(line)) warn(f, i + 1, 'shell injection works only in Claude Code');
+				const dollar = line.match(/(?:^|[^\\])(\$[0-9])/);
+				if (dollar) warn(f, i + 1, `Claude Code replaces ${dollar[1]} with a word of the request and then leaves out the "ARGUMENTS:" line that carries the whole request; write \\${dollar[1]} for a literal ${dollar[1]}`);
+			});
+			lines.forEach((line, i) => {
+				if (i + 1 >= fm.bodyLine && /!`[^`]+`/.test(line)) warn(f, i + 1, 'shell injection works only in Claude Code');
 			});
 			if (/^\s*```!/m.test(text)) warn(f, null, 'a ```! block works only in Claude Code');
 		}
@@ -778,7 +834,7 @@ function checkSkill(dir, context, report) {
 
 function commandRepo() {
 	const repo = findRepo();
-	if (!repo) fail('no skills repository found. Run from inside it, or set SKILLS_REPO to its path, for example in your shell profile.');
+	if (!repo) fail('no skills repository found. Run from inside it, or put SKILLS_REPO=<its path> before the command; to make that permanent, set it in your shell profile.');
 	process.stdout.write(`${repo}\n`);
 }
 
@@ -792,16 +848,13 @@ function commandList(args) {
 	const unknown = args.filter(a => a !== '--installed');
 	if (unknown.length) fail(`list: unexpected argument ${unknown[0]}; see \`node skill.mjs help\``);
 	const repo = findRepo();
+	if (!repo) fail('list: no skills repository found. Run from inside it, or put SKILLS_REPO=<its path> before the command.');
 	const rows = [['name', 'invocation', 'folder', 'description']];
 	const seen = new Set();
-	if (repo) {
-		for (const s of repoSkills(repo)) {
-			const info = readLoosely(readText(path.join(s.dir, 'SKILL.md')) ?? '');
-			seen.add(realpath(s.dir));
-			rows.push([info.name ?? '?', info.manual ? 'manual' : 'model', posix(path.relative(repo, s.dir)), oneLine(info.description, LIST_DESCRIPTION_MAX)]);
-		}
-	} else {
-		process.stderr.write('skill.mjs: no skills repository found; set SKILLS_REPO to list its skills\n');
+	for (const s of repoSkills(repo)) {
+		const info = readLoosely(readText(path.join(s.dir, 'SKILL.md')) ?? '');
+		seen.add(realpath(s.dir));
+		rows.push([info.name ?? '?', info.manual ? 'manual' : 'model', posix(path.relative(repo, s.dir)), oneLine(info.description, LIST_DESCRIPTION_MAX)]);
 	}
 	if (installed) {
 		for (const dir of installedSkillDirs()) {

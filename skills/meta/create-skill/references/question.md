@@ -2,7 +2,7 @@
 
 Goal: no open questions remain, and the owner has approved a written plan. You find the facts; the owner makes the decisions.
 
-Re-read the plan file first, including the unknowns from step 1.
+Re-read the plan file, `skills/in-progress/<name>.plan.md` in the skills repository, first, including the unknowns from step 1.
 
 ## Clear enough means the plan can state
 
@@ -11,7 +11,7 @@ Re-read the plan file first, including the unknowns from step 1.
 - **Start:** how a run begins and what text comes with the invocation. For a model-invoked skill, the requests that should load it and the near misses that should not.
 - **Steps:** what each one does, its done condition, and whether the owner approves it.
 - **State:** inputs, outputs, and where the run keeps its state between steps.
-- **Side effects:** what it writes, sends or deletes, and what needs confirmation first.
+- **Side effects:** what it writes, sends, publishes or deletes, what needs confirmation first, and a safe target for the trial in step 7: a dry run, a sandbox or a scratch copy.
 - **Failure:** what happens when a step fails or a loop does not converge.
 - **Files:** SKILL.md, step files, scripts and assets, each with a one-line purpose.
 - **Borrowed:** what comes from where, with source, commit and licence.
@@ -29,7 +29,7 @@ Re-read the plan file first, including the unknowns from step 1.
 
 ## Write the plan
 
-Write it into the plan file: name, description, invocation, shape, the file list, the steps with their done conditions and approvals, what is borrowed from where, and two or three realistic requests that step 7 will use to try the skill, each with what a good result looks like.
+Write it into the plan file: name, description, invocation, shape, the file list, the steps with their done conditions and approvals, what is borrowed from where, the safe target for trials, and two or three realistic requests that step 7 will use to try the skill, each with what a good result looks like.
 
 **Approval 3.** Show the plan. No skill file is written before the owner approves it.
 

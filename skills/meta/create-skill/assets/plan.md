@@ -4,12 +4,13 @@ State of one create-skill run. Its instructions are in `[[fill: absolute path of
 
 Status: 1 Capture
 Started: [[fill: date]]
+Repository: [[fill: absolute path of the skills repository]]
 Mode: [[fill: new or edit]]
 Skill folder: [[fill: path once known]]
 
 ## Request
 
-[[fill: the text that came with the invocation, or "from the conversation"]]
+[[fill: the text that came with the invocation, or "From the conversation:" and a one-line topic]]
 
 ## Capture
 

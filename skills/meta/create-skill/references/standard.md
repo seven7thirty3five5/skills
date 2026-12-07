@@ -49,5 +49,6 @@ Claude Code alone supports `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}`, shell injection 
 - `npx skills add <owner>/<repo> [--skill <name>]` finds every SKILL.md under the repository's `skills/` folder, drafts in `skills/in-progress/` included. It installs each skill flat in the project's `.agents/skills/<name>`, or in `~/.agents/skills/<name>` with `-g`, and links it into the skill folders of the agents chosen. Domain folders are dropped, so links between skills written as repository paths break.
 - It parses frontmatter with the `yaml` package and skips a skill whose frontmatter does not parse. Of two skills with the same name in one repository, the first found wins.
 - `metadata.internal` set to `"true"` hides a skill unless it is asked for by name.
-- `npx skills update` reinstalls changed skills over the installed copies, local edits included. `npx skills check` reports local edits without changing anything.
+- `npx skills add <path>` also installs from a local folder, such as this repository before a push.
+- `npx skills update` reinstalls changed skills over the installed copies, local edits included. `npx skills check` reports local edits to project installs without changing anything.
 - `npx skills find <query>` searches the registry at skills.sh, and `npx skills list` shows what is installed.
