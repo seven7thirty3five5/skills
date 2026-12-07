@@ -56,7 +56,7 @@ All text in the draft is written for this repository; ideas were paraphrased, no
 ## Tests run
 
 - `check` on `create-skill` itself: 0 errors, 0 warnings.
-- `check --all` on the repository: the three stubs (`research`, `publish`, `evaluate-skill`) fail, each for a `TODO` description and a missing `agents/openai.yaml`; `delegate` gets two warnings (unquoted description; a draft in `in-progress` without `metadata.internal`). These are real findings, left for the owner.
+- `check --all` on the repository: the three stubs (`research`, `publish`, `evaluate-skill`) fail, each for a placeholder description and a missing `agents/openai.yaml`, with a warning for the unquoted description; `delegate` gets two warnings (unquoted description; a draft in `in-progress` without `metadata.internal`). These are real findings, left for the owner.
 - 62 fixture skills, one or more per rule: every expected error and warning fires, and the clean fixtures get none.
 - 80 parser edge cases compared with the `yaml` package (2.9.1, the installer's parser).
 - Differential run over every SKILL.md in the research corpus, 2,954 unique files: of the 2,034 frontmatters the subset parser accepts, all 2,034 parse to exactly what `yaml` returns. The 909 it rejects use block scalars, lists or nested maps, which the house style replaces with one-line quoted values.
