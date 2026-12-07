@@ -1,17 +1,26 @@
 # create-skill draft: sources, tests and open decisions
 
-The draft in `skills/meta/create-skill/` implements the eight-step flow recommended in `reports/Skills that create skills.md`: capture, gate, find, question, draft, check, refine, promote, with four owner approvals and an edit mode. This file records where each part came from, what was tested, and what is left for the owner to decide. Nothing here is loaded by the skill.
+The draft in `skills/meta/create-skill/` is a workflow skill: the owner brings a rough idea, as text or as the work in the conversation, and the agent works with them until they approve a skill. It has five steps (understand, plan, draft, refine, finish) and three owner approvals (direction, plan, finished skill). This file records where each part came from, what was tested, and what is left for the owner to decide. Nothing here is loaded by the skill.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Rules that hold in every step, the step table with done conditions and approvals, resuming |
-| `references/capture.md` … `promote.md` | One file per step; `edit.md` replaces the draft step when changing an existing skill |
-| `references/standard.md` | Links to the live Agent Skills specification (`llms.txt`, `specification.md`, sitemap, full text) and the Claude Code, Codex, Pi and installer docs, plus a dated summary |
-| `assets/plan.md`, `SKILL.template.md`, `step.template.md` | The run's state file and the templates for new skills |
+| `SKILL.md` | Rules that hold in every step, the step table, how to improve an existing skill, resuming |
+| `references/UNDERSTAND.md`, `PLAN.md`, `REFINE.md`, `FINISH.md` | One file per step. Step 3, Draft, has no file of its own: it reads the standard and one type file |
+| `references/WORKFLOW-SKILL.md`, `references/ABILITY-SKILL.md` | Everything specific to each of the two types: direction, what the plan must settle, how to write it, how to try it |
+| `references/STANDARD.md` | Links to the live Agent Skills specification (`llms.txt`, `specification.md`, sitemap, full text) and the Claude Code, Codex, Pi and installer docs; the one exception to the standard; a dated summary; the house rules for every skill; the check list |
 | `agents/openai.yaml` | Codex's manual-only switch |
-| `scripts/skill.mjs` | `repo`, `list`, `check`: Node, no packages |
+
+There are no scripts and no assets. An earlier version had a 900-line checking script, `scripts/skill.mjs`, and three templates; they are in the history at commit 2240f71.
+
+## The owner's preferences, and how they were applied
+
+1. **`create-skill` is itself a workflow skill.** SKILL.md says so, and it is built as `references/WORKFLOW-SKILL.md` prescribes, so it serves as the worked example.
+2. **Type instructions live in `references/WORKFLOW-SKILL.md` and `references/ABILITY-SKILL.md`.** Each holds only what differs by type. What applies to every skill is in `references/STANDARD.md` once, instead of twice.
+3. **Plain language before scripts.** The checking script is gone. Its checks are a ten-item list in `references/STANDARD.md`, and the one check prose cannot do, whether the YAML parses, is done by the installer itself: `npx skills add <skill folder> --list --skill <name>`. The house rules tell every new skill to bundle a script only when the same code must be exactly right every time and could not reliably be rewritten from a description.
+4. **`disable-model-invocation` is the one exception to the standard**, stated under its own heading in `references/STANDARD.md`. One correction: Codex does not honour the frontmatter key. It reads the setting from `agents/openai.yaml`, which is why a manual-only skill carries both.
+5. **Rough idea in, refinement with the owner, approval out.** The eight steps and four approvals of the first draft became five steps and three approvals. Capture, gate and search merged into one step with one approval; step 4 is an open-ended loop that the owner ends.
 
 ## Where each part came from
 
@@ -51,31 +60,31 @@ All text in the draft is written for this repository; ideas were paraphrased, no
 | Edit mode: read everything first, keep the name, show a diff | Hermes read-before-write; Anthropic ("Preserve the original name") |
 | Promotion chores and a hand-off with one command to run next | Every's repository inventory; Toolsmith `ship.md` |
 | `metadata.internal` hides drafts from installs | Vercel installer source (vercel-labs/skills, 71e158f) |
-| Validator: allowed keys, name and description limits, placeholders, quoted descriptions | Anthropic and OpenAI `quick_validate.py`; Pocock `check-frontmatter.mjs` and PR 911 (an unquoted ": " made six skills invalid YAML); agnix; `skills-ref` |
-| Validator: `$0` to `$9`, and the names `ship`, `ship-local`, `steward`, `synced`, `anthropic-skills` | Claude Code skills docs ("Available string substitutions", "Resolve skills that share a name", reserved names) |
-| Validator: "anthropic" and "claude" in names, XML tags in descriptions | Anthropic's Agent Skills overview and best practices (platform.claude.com) |
-| Validator: an invalid `agents/openai.yaml` loses its policy; a nested SKILL.md is a second skill in Codex | Codex source, `codex-rs/ext/skills/src/loader/metadata.rs` (ignores a file it cannot parse) and `discovery.rs` (recursive scan) (openai/codex, Apache-2.0) |
+| Check list: name, keys, quoted description, placeholders | Anthropic and OpenAI `quick_validate.py`; Pocock `check-frontmatter.mjs` and PR 911 (an unquoted ": " made six skills invalid YAML); agnix; `skills-ref` |
+| Check list: the installer as the YAML check | Installer docs (`--list`), and a test with a broken and a hidden skill |
+| `$0` to `$9`, and the names `ship`, `ship-local`, `steward`, `synced`, `anthropic-skills` | Claude Code skills docs ("Available string substitutions", "Resolve skills that share a name", reserved names) |
+| An invalid `agents/openai.yaml` loses its policy; a nested SKILL.md is a second skill in Codex | Codex source, `codex-rs/ext/skills/src/loader/metadata.rs` (ignores a file it cannot parse) and `discovery.rs` (recursive scan) (openai/codex, Apache-2.0) |
 | "All three follow symlinked skill folders" | Claude Code docs; Codex docs ("Build skills") and `codex-rs/ext/skills/src/loader/host.rs`; Pi `packages/coding-agent/src/core/skills.ts` (badlogic/pi-mono, main as fetched on 2026-12-07) |
-| Hand-over install from the local repository, `-g` for every project; `check` reports local edits only for project installs | Installer docs, `docs/commands.md` (vercel-labs/skills, MIT), and a test install into a throwaway home folder |
+| Hand-over install from the local repository, `-g` for every project | Installer docs, `docs/commands.md` (vercel-labs/skills, MIT), and a test install into a throwaway home folder |
 
 ## Tests run
 
-- `check` on `create-skill` itself: 0 errors, 0 warnings.
-- `check --all` on the repository: the three stubs (`research`, `publish`, `evaluate-skill`) fail, each for a placeholder description and a missing `agents/openai.yaml`, with a warning for the unquoted description; `delegate` gets two warnings (unquoted description; a draft in `in-progress` without `metadata.internal`). These are real findings, left for the owner.
-- 66 fixture skills, one or more per rule (74 expectations), plus 4 command tests (a project's own skill is not flagged as an installed copy; one listed in `skills-lock.json` is; `list` exits 1 without a repository and works with `SKILLS_REPO`): all 78 expectations pass, and nothing unexpected is reported.
-- 80 parser edge cases compared with the `yaml` package (2.9.1, the installer's parser): all as expected.
-- Differential run over every SKILL.md in the research corpus, 2,966 unique files: of the 2,045 frontmatters the subset parser accepts, all 2,045 parse to exactly what `yaml` returns. The 909 it rejects use block scalars, lists or nested maps, which the house style replaces with one-line quoted values.
-- Every URL in `references/standard.md` fetched with status 200 on 2026-12-07.
-- The hand-over command, `npx skills add <repository path> -g --skill create-skill`, run against a throwaway home folder: it installs to `~/.agents/skills/create-skill` with a Claude Code symlink. From outside the repository, the installed copy's script finds the repository only through `SKILLS_REPO`, and `check` flags the installed copy.
-- In a scratch git repository: `mv` of an untracked draft (where `git mv` fails), and `git add -N` before `git diff` so that new files show in edit mode.
+On the current draft:
+
+- Its own check list, by hand: every reference file is linked from SKILL.md, every path it names exists, both switches agree, and nothing but SKILL.md, `references/` and `agents/` is in the folder.
+- The installer reads it: `npx skills add <skill folder> --list --skill create-skill` finds the skill. The same command reports a skill with an unquoted ": " in its description as skipped, and shows a hidden draft only when it is asked for by name.
+- The removed checking script, run once more from the history: no errors.
+- The hand-over command, `npx skills add <repository path> -g --skill create-skill`, run against a throwaway home folder: it installs to `~/.agents/skills/create-skill` with a Claude Code symlink.
+- In a scratch git repository: `mv` of an untracked draft (where `git mv` fails), and `git add -N` before `git diff` so that new files show.
+- Links in `references/STANDARD.md`: all fetched with status 200 earlier on 2026-12-07. A recheck after the restructure got 200 from nine and a "Vercel Security Checkpoint" page (403, retry later) from five on agentskills.io and learn.chatgpt.com, after many fetches from one address. The addresses are unchanged.
 
 Not tested: a real run of `create-skill` in Claude Code, Codex or Pi. The report's suggested first test still applies: in a fresh session, use it to recreate one of the existing skills and compare the result with the original.
 
 ## Independent review
 
-A separate agent dry-ran three scenarios against the draft, fact-checked it against the saved sources and tried to break the validator. It reported 10 defects and 8 judgement calls. Each claim was checked before it was acted on.
+A separate agent dry-ran three scenarios against the first draft (eight steps, with the checking script), fact-checked it against the saved sources and tried to break the script. It reported 10 defects and 8 judgement calls. Each claim was checked before it was acted on. The fixes to the steps carried over into the current draft; the fixes to the script went with the script, and what it had learned is now in the check list and the summary in `references/STANDARD.md`.
 
-Fixed:
+Fixed (step numbers in this list are those of the first draft):
 
 - A trial run could push, publish or deploy for real. Step 4 now records a safe target for trials, step 7 runs only against it (or treats the skill as interactive), and rule 8 asks before anything that leaves the machine or cannot be undone.
 - A single-project skill had no path through the steps. Rule 3 now covers skills and plan files, other writes need the owner's approval of the text, and the gate, draft and promote steps describe the project branch.
@@ -92,7 +101,7 @@ Fixed:
 Not changed:
 
 - "Pi follows symlinked folders" was called unsupported. Pi's loader source follows symlinked folders, so the sentence stays, with the source recorded above.
-- Name clashes with installed skills from elsewhere are left to the gate, which now runs `list --installed`, rather than to `check`: a copy of the owner's own skill is installed too, and the script cannot tell a copy from a clash.
+- Name clashes with installed skills from elsewhere are caught when the name is chosen in step 1, not in the check: a copy of the owner's own skill is installed too, and a check cannot tell a copy from a clash.
 
 ## Open decisions for the owner
 
@@ -100,8 +109,9 @@ Not changed:
 2. **Where `create-skill` itself lives.** Its own rule keeps an interactive skill in `skills/in-progress/` until its first real use. It stays in `skills/meta/`, where the stub was, until you decide.
 3. **The plan file** lives at `skills/in-progress/<name>.plan.md` during a run and is deleted at promotion. Add `skills/in-progress/*.plan.md` to `.gitignore` if runs should never be committed.
 4. **Material for `evaluate-skill`** goes to `evals/<name>.md` at the repository root, so it is not installed with the skill. `evaluate-skill` should read it from there, or the location should change before the first promotion.
-5. **Drafts in the README.** Step 5 adds a draft to the README's in-progress row, as the README does for `delegate` today.
-6. **`SKILLS_REPO`.** The installer copies skills, so an installed `create-skill` finds the repository only through `SKILLS_REPO` (or by being run from inside the repository). Set it in your shell profile, or answer the question once per run.
+5. **Drafts in the README.** Step 3 adds a draft to the README's in-progress row, as the README does for `delegate` today.
+6. **`SKILLS_REPO`.** Started outside the repository, `create-skill` finds it through the `SKILLS_REPO` variable, or asks once per run.
 7. **Fix the existing skills' findings**: quoted descriptions, `agents/openai.yaml` for the manual-only stubs, and the `internal` flag for `delegate`.
-8. **Project skills.** The gate can place a single-project workflow in that project's `.agents/skills/`, written only with your approval. Remove that branch if `create-skill` should only ever write to this repository.
-9. **`evaluate-skill` is a stub.** Promotion names it as the next command and says that it is not written yet.
+8. **Project skills.** Step 1 can place a single-project workflow in that project's `.agents/skills/`, written only with your approval. Remove that branch if `create-skill` should only ever write to this repository.
+9. **`evaluate-skill` is a stub.** The last step names it as the next command and says that it is not written yet.
+10. **Ability skills and the README.** The README allows a model-invoked skill in two cases only: a step promoted out of a workflow, or a cross-domain capability in `misc`. `references/ABILITY-SKILL.md` holds to that; an ability that fits neither is steered into a workflow's reference files.
