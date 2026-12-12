@@ -1,13 +1,13 @@
 # Workflow skills
 
-A workflow skill is the entry point to a complete workflow. It defines how a job gets done, with steps, gates and exit criteria, in plain language that sets the approach and the order and leaves the choice of tools to the agent. It is always the owner's own, and a run usually starts and ends in a fresh session. `create-skill` is one: its own files are the worked example.
+A workflow skill is the entry point to a complete workflow. It defines how a job gets done, with steps, gates and exit criteria, in plain language that sets the approach and the order and leaves the choice of tools to the agent. It is always the owner's own, and a run usually starts and ends in a fresh session. `create-skill` is one.
 
-Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.md` holds the rules that apply to every skill.
+Steps 1 to 4 of `create-skill` each use one section below. What applies to every skill is in SKILL.md, under "Every skill".
 
 ## Direction (step 1)
 
-- **Invocation.** The owner starts it; the model never does. That takes both switches described under "The one exception" in `references/STANDARD.md`.
-- **Place.** A domain folder: `software-engineering`, `deep-research` or `meta`. A workflow that only makes sense inside one project can instead live in that project's `.agents/skills/<name>/`, with a `.claude/skills/<name>` symlink to it for Claude Code, if the owner agrees; it is drafted in place, gets no `internal` flag and no README entry, and is committed in the project.
+- **Invocation.** The owner starts it; the model never does. That takes both switches described in SKILL.md, under "Every skill".
+- **Place.** A domain folder: `software-engineering`, `deep-research` or `meta`.
 - **Search.** A quick pass is enough: the answer is nearly always to write it. Borrow structure, not text.
 
 ## Settle in the plan (step 2)
@@ -16,14 +16,15 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 - **Steps:** what each one does, the state that shows it is done, and whether the owner approves it.
 - **State:** where the run keeps its state between steps.
 - **Shape:**
-  - Router, the default: SKILL.md holds the rules and a step table, and each step has its own reference file.
-  - Single file: the whole workflow in SKILL.md, when the agent must know every step before it starts, or the workflow is short.
+  - Router, for a large multi-step workflow: SKILL.md holds the rules and a step table, and each step has its own reference file.
+  - Single file: the whole workflow in SKILL.md, when it is short or the agent must know every step before it starts.
+  - Either way, what every step needs stays in SKILL.md. A reference file is for one step, one branch or one subagent's brief.
   - More than one skill: decided in step 1, not here. If the plan now shows a part that needs its own session, different side effects or different permissions, go back to the owner with it.
 
 ## Write it (step 3)
 
 - **Description:** one line for the owner's menu, saying what the workflow produces. The model never chooses a manual-only skill, so it needs no trigger phrases.
-- **SKILL.md**, in this order: what a run produces and how to treat the text that came with the invocation; the rules that hold in every step; the step table; where the state lives. Write the rules as standing rules: after a compaction Claude Code keeps only the start of a skill, and Codex and Pi document no guarantee at all.
+- **SKILL.md**, in this order: what a run produces and how to treat the text that came with the invocation; the rules that hold in every step; the steps, or for a router the step table; where the state lives. Write the rules as standing rules: after a compaction Claude Code keeps only the start of a skill, and Codex and Pi document no guarantee at all.
 
   ```markdown
   # <What the workflow does>
@@ -38,14 +39,15 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 
   1. **<The rule>.** <One clause of reason.>
 
-  ## Steps
+  ## Steps (router)
 
   | # | Step | Read | Done when | Owner |
   |---|---|---|---|---|
   | 1 | <Name> | `references/<NAME>.md` | <A state that can be checked> | <approves, or blank> |
   ```
 
-- **Step files** are named in capitals after the step or the role, like `PLAN.md` or `WORKER.md`. Each one stands alone, because it may be read after a compaction with nothing else in view: it states its goal, names the state file to re-read by path, lists the actions, and ends with "Done when:", a state that can be checked, and the Status to set next.
+- **Every step** ends with "Done when:" and a state that can be checked.
+- **Reference files** are named in capitals after the step, branch or role, like `PLAN.md` or `WORKER.md`. Each one stands alone, because it may be read after a compaction with nothing else in view: it states its goal and names the state file to re-read by path.
 - **Gates.** Put the owner's approvals between analysis and action, and before anything that cannot be undone. Give every loop a cap and say what happens when it is reached.
 - **State on disk** for any workflow that runs across many turns: a plan or progress file, written as decisions are made.
 - **Subagents.** To hand part of the work to a subagent, make a reference file its brief and say so in as many words ("spawn a subagent whose prompt is `references/WORKER.md` plus the ticket path"); Codex otherwise discourages delegating skill instructions.

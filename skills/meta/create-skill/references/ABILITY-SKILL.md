@@ -2,7 +2,7 @@
 
 An ability skill teaches a capability the agent lacks: a CLI, an API, a schema, a procedure. The model loads it by itself when a task calls for it, so its description is in context in every session and decides everything.
 
-Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.md` holds the rules that apply to every skill.
+Steps 1 to 4 of `create-skill` each use one section below. What applies to every skill is in SKILL.md, under "Every skill".
 
 ## Direction (step 1)
 
@@ -22,7 +22,7 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 
 ## Write it (step 3)
 
-- **Description:** the trigger, and the only part of the skill the model sees before loading it. What it does, then "Use when" with the situations and words that should load it, main use first: Codex cuts the listing at 1,024 characters and Claude Code at 1,536. Add "Not for" only if a neighbouring skill could be confused with it. For more, fetch "Descriptions for model-invoked skills" from the links in `references/STANDARD.md`.
+- **Description:** the trigger, and the only part of the skill the model sees before loading it. What it does, then "Use when" with the situations and words that should load it, main use first: Codex cuts the listing at 1,024 characters and Claude Code at 1,536. Add "Not for" only if a neighbouring skill could be confused with it. For more, fetch https://agentskills.io/skill-creation/optimizing-descriptions.md
 - **SKILL.md** holds the rules that must always be followed and the most common path. Detail that only some tasks need goes in reference files by topic, each linked from SKILL.md with when to read it.
 - **Commands** come from the source of truth settled in the plan. Where the tool can describe itself (`--help`, a schema endpoint), tell the agent to ask it instead of copying its output into the skill: copied output drifts.
 - **Verification:** say how the agent can tell that the thing worked.
