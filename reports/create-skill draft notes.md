@@ -6,8 +6,9 @@ The draft in `skills/meta/create-skill/` is a workflow skill: the owner brings a
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Rules that hold in every step, the step table, how to improve an existing skill, resuming |
+| `SKILL.md` | Rules that hold in every step, the step table, resuming: 41 lines, about 650 words |
 | `references/UNDERSTAND.md`, `PLAN.md`, `REFINE.md`, `FINISH.md` | One file per step. Step 3, Draft, has no file of its own: it reads the standard and one type file |
+| `references/IMPROVE.md` | What differs when the run changes an existing skill instead of drafting a new one |
 | `references/WORKFLOW-SKILL.md`, `references/ABILITY-SKILL.md` | Everything specific to each of the two types: direction, what the plan must settle, how to write it, how to try it |
 | `references/STANDARD.md` | Links to the live Agent Skills specification (`llms.txt`, `specification.md`, sitemap, full text) and the Claude Code, Codex, Pi and installer docs; the one exception to the standard; a dated summary; the house rules for every skill; the check list |
 | `agents/openai.yaml` | Codex's manual-only switch |

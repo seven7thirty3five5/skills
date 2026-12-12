@@ -70,7 +70,7 @@ Claude Code alone supports `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}`, shell injection 
 - **Plain language before scripts.** A bundled script drifts and has to be maintained; an instruction mostly does not. Describe what has to happen and let the agent write whatever code it needs when it runs. Bundle a script only when the same code must be exactly right every time and the agent could not reliably rewrite it from a description, such as a fragile command sequence or a parser for an awkward format, and say in the plan why prose would not do.
 - **Nothing else in the skill folder.** No README, changelog, notes on how the skill was made, or dot files. Notes go in the commit message. The one exception is a licence file that a forked skill's licence requires.
 - **Write what the agent would miss.** The owner's corrections, conventions and quirks, fragile sequences, facts it cannot look up, and dead ends. Test each line by asking whether the agent would get its task wrong without it, and cut the line if not.
-- **Most important first.** SKILL.md under 500 lines, and most skills far shorter.
+- **Small and to the point.** SKILL.md holds what every run needs, most important first, and stays far under the 500-line limit; detail that only some runs or steps need goes in reference files.
 - **Rules** are imperative, with one clause of reason. No capitals for emphasis.
 - **Match prescriptiveness to fragility.** Give exact commands, order and formats for a brittle operation, where one deviation breaks things. Give the goal and the criteria, and leave the method to the agent, where judgement is the point.
 - **Defaults, not menus.** Name the one way to do it; mention an alternative only for when the default fails.
