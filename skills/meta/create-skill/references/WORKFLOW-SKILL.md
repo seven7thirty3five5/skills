@@ -18,11 +18,11 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 - **Shape:**
   - Router, the default: SKILL.md holds the rules and a step table, and each step has its own reference file.
   - Single file: the whole workflow in SKILL.md, when the agent must know every step before it starts, or the workflow is short.
-  - Two skills: only when part of the work needs its own session, different side effects or different permissions.
+  - More than one skill: decided in step 1, not here. If the plan now shows a part that needs its own session, different side effects or different permissions, go back to the owner with it.
 
 ## Write it (step 3)
 
-- **Description:** one line for the owner's menu, saying what the workflow produces. No trigger phrases.
+- **Description:** one line for the owner's menu, saying what the workflow produces. The model never chooses a manual-only skill, so it needs no trigger phrases.
 - **SKILL.md**, in this order: what a run produces and how to treat the text that came with the invocation; the rules that hold in every step; the step table; where the state lives. Write the rules as standing rules: after a compaction Claude Code keeps only the start of a skill, and Codex and Pi document no guarantee at all.
 
   ```markdown

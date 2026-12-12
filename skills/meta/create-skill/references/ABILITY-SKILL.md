@@ -14,7 +14,7 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 ## Settle in the plan (step 2)
 
 - **The gap:** what the agent does wrong, or cannot do, without the skill. No gap, no skill.
-- **Triggers:** five requests that should load it, in the owner's words, and five near misses that should not.
+- **Triggers:** five requests that should load it, in the owner's words and starting from step 1's examples, and five near misses that should not.
 - **Source of truth:** where the commands or fields come from: the tool's own help, schema or documentation, not memory.
 - **Access:** the authentication and permissions it needs, and where they come from. Never a secret in the skill.
 - **Writes:** what needs confirmation first, and whether the tool has a dry run.
@@ -22,7 +22,7 @@ Steps 1 to 4 of `create-skill` each use one section below. `references/STANDARD.
 
 ## Write it (step 3)
 
-- **Description:** what it does, then "Use when" with the situations and words that should load it, main use first: Codex cuts the listing at 1,024 characters and Claude Code at 1,536. Add "Not for" only if a neighbouring skill could be confused with it. For more, fetch "Descriptions for model-invoked skills" from the links in `references/STANDARD.md`.
+- **Description:** the trigger, and the only part of the skill the model sees before loading it. What it does, then "Use when" with the situations and words that should load it, main use first: Codex cuts the listing at 1,024 characters and Claude Code at 1,536. Add "Not for" only if a neighbouring skill could be confused with it. For more, fetch "Descriptions for model-invoked skills" from the links in `references/STANDARD.md`.
 - **SKILL.md** holds the rules that must always be followed and the most common path. Detail that only some tasks need goes in reference files by topic, each linked from SKILL.md with when to read it.
 - **Commands** come from the source of truth settled in the plan. Where the tool can describe itself (`--help`, a schema endpoint), tell the agent to ask it instead of copying its output into the skill: copied output drifts.
 - **Verification:** say how the agent can tell that the thing worked.

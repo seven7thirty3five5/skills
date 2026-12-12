@@ -65,22 +65,24 @@ Claude Code alone supports `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}`, shell injection 
 
 - **Place.** `skills/<domain>/<name>/SKILL.md`, with the folder named after the skill. Draft in `skills/in-progress/<name>/`; while a skill is there, add `metadata:` with `internal: "true"` under it, so that `npx skills add` does not offer the draft to everyone, and list it in the in-progress row of the README's "My skills" table.
 - **Frontmatter.** `name`, then `description` in double quotes on one line: an unquoted description that later gains a ": " stops parsing, and the installer then skips the skill. Nothing else unless the plan needs it.
-- **Description.** Never summarise the steps there: a model that reads a summary follows the summary and skips the body.
+- **Description.** In the third person, never "I" or "you". It says what the skill does and, for a model-invoked skill, when to use it: there it is the only text the model sees when it decides whether to load the skill. Never summarise the steps: a model that reads a summary follows the summary and skips the body.
+- **Folders by job.** `references/` holds documentation read on demand, `assets/` holds templates for output, and `scripts/` holds code, under the next rule.
 - **Plain language before scripts.** A bundled script drifts and has to be maintained; an instruction mostly does not. Describe what has to happen and let the agent write whatever code it needs when it runs. Bundle a script only when the same code must be exactly right every time and the agent could not reliably rewrite it from a description, such as a fragile command sequence or a parser for an awkward format, and say in the plan why prose would not do.
 - **Nothing else in the skill folder.** No README, changelog, notes on how the skill was made, or dot files. Notes go in the commit message. The one exception is a licence file that a forked skill's licence requires.
 - **Write what the agent would miss.** The owner's corrections, conventions and quirks, fragile sequences, facts it cannot look up, and dead ends. Test each line by asking whether the agent would get its task wrong without it, and cut the line if not.
 - **Most important first.** SKILL.md under 500 lines, and most skills far shorter.
 - **Rules** are imperative, with one clause of reason. No capitals for emphasis.
-- **Defaults, not menus.** Name the one way to do it; mention an alternative only for when the default fails. Give exact commands, paths and formats.
+- **Match prescriptiveness to fragility.** Give exact commands, order and formats for a brittle operation, where one deviation breaks things. Give the goal and the criteria, and leave the method to the agent, where judgement is the point.
+- **Defaults, not menus.** Name the one way to do it; mention an alternative only for when the default fails.
 - **Paths** are relative to the skill folder and written in backticks. Link every reference file from SKILL.md itself, with when to read it: Codex prefers files linked directly from SKILL.md.
 - **Portable body.** In every harness the text after the invocation reaches the skill as plain text, so refer to it as "the text that came with the invocation".
 - **No dependence on another skill at run time.** A skill cannot start a manual-only one, and a skill named in prose may not load. Inline what every path needs.
 
 ## Check
 
-Go through this list before showing a draft and again before finishing. Fix what fails; do not report a draft as checked without doing it.
+Go through this list before showing a draft and again before finishing. Fix what fails; do not report a draft as checked without doing it. Do items 1 and 2 mechanically, with commands, not by eye: count the characters, test the pattern, run the installer.
 
-1. The folder name equals `name`, and no other skill in the repository uses it.
+1. `name` is 1 to 64 characters, matches `^[a-z0-9]+(-[a-z0-9]+)*$`, equals the folder name, and is used by no other skill in the repository. `description` is 1 to 1,024 characters.
 2. The installer reads the frontmatter. Run `npx skills add <skill folder> --list --skill <name>` and look for the skill in the output: a "Skipped" warning means the YAML is broken. With no network, read the frontmatter for an unquoted value that holds ": " or " #".
 3. The frontmatter holds only specification keys, plus `disable-model-invocation` for a manual-only skill.
 4. A manual-only skill has both switches, and they agree. A model-invoked skill has no `disable-model-invocation: true` and no `allow_implicit_invocation: false`.

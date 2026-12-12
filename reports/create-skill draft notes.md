@@ -22,6 +22,17 @@ There are no scripts and no assets. An earlier version had a 900-line checking s
 4. **`disable-model-invocation` is the one exception to the standard**, stated under its own heading in `references/STANDARD.md`. One correction: Codex does not honour the frontmatter key. It reads the setting from `agents/openai.yaml`, which is why a manual-only skill carries both.
 5. **Rough idea in, refinement with the owner, approval out.** The eight steps and four approvals of the first draft became five steps and three approvals. Capture, gate and search merged into one step with one approval; step 4 is an open-ended loop that the owner ends.
 
+A second round of notes from the owner changed these parts:
+
+6. **Willing to say no.** Step 1 judges whether the idea should be a skill at all and recommends against one when an AGENTS.md line, a hook, an MCP server, a CLI, a subagent or nothing fits better, even though the owner asked for a skill. The owner can overrule.
+7. **One skill or several.** Step 1 also judges the split: one skill by default; several only when a part needs its own session, has different side effects or permissions, or is wanted outside the workflow. It judges the reverse too, an idea that is really a step of an existing skill.
+8. **The conversation is evidence, not the design.** Step 1 cleans up what it captured: detours dropped, steps reordered, this run's particulars generalised, each step questioned. Every change from what actually happened is listed as a proposal and confirmed in step 2, so neither the mess nor an unseen improvement reaches the skill.
+9. **Grilling.** Rule 7 and step 2: facts are researched; decisions, taste and discretion are the owner's and are never settled silently. Questions come in rounds with a recommended answer, vague answers get follow-ups, and anything the owner hands back is recorded as delegated.
+10. **Concrete examples first.** Step 1 collects two or three real uses with what a good result looks like; the plan, the ability skill's trigger list and the trial in step 4 all start from them.
+11. **Descriptions** are in the third person everywhere. "The description is the trigger" holds for model-invoked skills only: the model never chooses a manual-only skill, so a workflow skill's description is a menu line for the owner.
+12. **Prescriptiveness matches fragility**, and folders are split by job (`references/` documentation, `assets/` output templates, `scripts/` code). Two of the notes pull against the preference for plain language: "scripts handle repeated work" and "validate mechanically". The draft resolves them this way: repetition alone does not earn a bundled script, and the mechanical checks (name pattern, lengths, YAML) are run with one-off commands and the installer, not with a script kept in the skill.
+
+
 ## Where each part came from
 
 All text in the draft is written for this repository; ideas were paraphrased, not copied. Dates and commits are those read during the research (December 2026).

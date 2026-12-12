@@ -6,7 +6,7 @@ Re-read the plan file, `skills/in-progress/<name>.plan.md` in the skills reposit
 
 1. **Move it** to `skills/<domain>/<name>`: with `git mv` if the draft is tracked (`git ls-files skills/in-progress/<name>` prints its files), otherwise with `mv`. Delete `internal: "true"` from the frontmatter, and the `metadata` key if nothing is left under it.
 2. **README.** Move the skill's link from the in-progress row of the "My skills" table to its domain's row, in the format of the existing entries.
-3. **Leave the material for `evaluate-skill`** in `evals/<name>.md` at the repository root, outside the skill folder so that it is not installed with the skill: the realistic requests from the plan, what a good result looks like for each, what the real runs in step 4 showed, and, for a changed skill, the baseline commit.
+3. **Leave the material for `evaluate-skill`** in `evals/<name>.md` at the repository root, outside the skill folder so that it is not installed with the skill: the examples from the plan, what a good result looks like for each, what the real runs in step 4 showed, and, for a changed skill, the baseline commit.
 4. **Check** once more, with the list in `references/STANDARD.md`.
 5. **Delete the plan file.** Carry its essentials into the commit message: what the skill is for, the direction decided in step 1, what was borrowed from where (source, commit, licence), and what the real run showed.
 6. **Offer to commit**, showing the message. Do not push unless the owner asks.
