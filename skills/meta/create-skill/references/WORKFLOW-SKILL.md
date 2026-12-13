@@ -1,58 +1,27 @@
 # Workflow skills
 
-A workflow skill is the entry point to a complete workflow. It defines how a job gets done, with steps, gates and exit criteria, in plain language that sets the approach and the order and leaves the choice of tools to the agent. It is always the owner's own, and a run usually starts and ends in a fresh session. `create-skill` is one.
+A workflow skill defines how a job gets done, with steps, gates and exit criteria, in plain language that sets the approach and the order and leaves the choice of tools to the agent. The owner starts it by hand, and the model never does: it carries both switches described under "The one exception" in SKILL.md.
 
-Steps 1 to 4 of `create-skill` each use one section below. What applies to every skill is in SKILL.md, under "Every skill".
+## Design
 
-## Direction (step 1)
+Ask these after the questions in SKILL.md, wherever the owner has not already answered.
 
-- **Invocation.** The owner starts it; the model never does. That takes both switches described in SKILL.md, under "Every skill".
-- **Place.** A domain folder: `software-engineering`, `deep-research` or `meta`.
-- **Search.** A quick pass is enough: the answer is nearly always to write it. Borrow structure, not text.
+| # | Question | Notes |
+|---|---|---|
+| W1 | Is it an orchestrator? | An orchestrator does none of the work itself: it starts subagents, follows them, and decides what happens next. Otherwise the agent that runs the skill does the work |
+| W2 | What are the steps? | For each: what it does, and the state that shows it is done |
+| W3 | Where does it stop for the owner? | Before anything that cannot be undone, and between analysis and action |
+| W4 | Will a run fit in one session? | If a run is likely to outgrow one session's usable context, lean towards subagents: hand the heavy reading and the heavy work to them, so that the agent running the skill holds only decisions and results |
+| W5 | Where does a run keep its state? | Needed whenever a run can be compacted or handed to a fresh session: a file on disk, written as decisions are made, that a new session can continue from |
+| W6 | Does every loop have an end? | A cap, and what happens when it is reached |
 
-## Settle in the plan (step 2)
+## Write it
 
-- **Start:** what the text that comes with the invocation means, and what the run does when there is none.
-- **Steps:** what each one does, the state that shows it is done, and whether the owner approves it.
-- **State:** where the run keeps its state between steps.
-- **Shape:**
-  - Router, for a large multi-step workflow: SKILL.md holds the rules and a step table, and each step has its own reference file.
-  - Single file: the whole workflow in SKILL.md, when it is short or the agent must know every step before it starts.
-  - Either way, what every step needs stays in SKILL.md. A reference file is for one step, one branch or one subagent's brief.
-  - More than one skill: decided in step 1, not here. If the plan now shows a part that needs its own session, different side effects or different permissions, go back to the owner with it.
-
-## Write it (step 3)
-
-- **Description:** one line for the owner's menu, saying what the workflow produces. The model never chooses a manual-only skill, so it needs no trigger phrases.
-- **SKILL.md**, in this order: what a run produces and how to treat the text that came with the invocation; the rules that hold in every step; the steps, or for a router the step table; where the state lives. Write the rules as standing rules: after a compaction Claude Code keeps only the start of a skill, and Codex and Pi document no guarantee at all.
-
-  ```markdown
-  # <What the workflow does>
-
-  <What a run produces. What the text that came with the invocation means, and what to do with none.>
-
-  Paths in this skill are relative to its folder.
-
-  ## Rules
-
-  These hold in every step.
-
-  1. **<The rule>.** <One clause of reason.>
-
-  ## Steps (router)
-
-  | # | Step | Read | Done when | Owner |
-  |---|---|---|---|---|
-  | 1 | <Name> | `references/<NAME>.md` | <A state that can be checked> | <approves, or blank> |
-  ```
-
+- **Description:** one line saying what the workflow produces. The model never chooses a manual-only skill, so it needs no trigger phrases.
+- **SKILL.md**, in this order: what a run produces and what the text that came with the invocation means; the rules that hold in every step; the steps. Write the rules as standing rules, near the top: after a compaction the harness may keep only the start of a skill.
 - **Every step** ends with "Done when:" and a state that can be checked.
-- **Reference files** are named in capitals after the step, branch or role, like `PLAN.md` or `WORKER.md`. Each one stands alone, because it may be read after a compaction with nothing else in view: it states its goal and names the state file to re-read by path.
-- **Gates.** Put the owner's approvals between analysis and action, and before anything that cannot be undone. Give every loop a cap and say what happens when it is reached.
-- **State on disk** for any workflow that runs across many turns: a plan or progress file, written as decisions are made.
-- **Subagents.** To hand part of the work to a subagent, make a reference file its brief and say so in as many words ("spawn a subagent whose prompt is `references/WORKER.md` plus the ticket path"); Codex otherwise discourages delegating skill instructions.
+- **What every run needs stays in SKILL.md.** A reference file is for a branch that only some runs take, a step too long for the body, or a subagent's brief.
+- **Subagents.** Each kind of subagent has a reference file named for its role, such as `references/WORKER.md`, and the skill says in as many words to spawn a subagent with that file as its prompt, plus the task. A subagent starts with nothing, so its brief stands alone: what it was given, what to do, what to report, and what it must not do.
+- **An orchestrator** says plainly that the agent running it does not do the work itself, and how it follows its subagents: what each reports, what to do when one fails or stalls, and when the job is done. An orchestrator does not start another orchestrator.
+- **Hand-off.** Where a run can outlast a session, the skill names its state file, says to re-read it at the start of each step, and says how a fresh session picks the run up.
 - **"Common rationalisations" or "Red flags" sections** only in a workflow that enforces a discipline agents have been seen to skip, such as test-first development or review, and only for failures actually seen.
-
-## Try it (step 4)
-
-A workflow with questions or approvals for the owner cannot be tried by a subagent: its real run is the owner's own first use in a fresh session. Only a workflow that asks nothing mid-run can be tried unattended.
