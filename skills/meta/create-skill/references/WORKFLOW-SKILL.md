@@ -1,6 +1,6 @@
 # Workflow skills
 
-A workflow skill fixes how a job is done: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. Like every skill, it also carries what the owner knows about doing the job well. The owner starts it by hand, and the model never does: it carries both switches described under "The one exception" in SKILL.md.
+A workflow skill fixes how a job is done: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. Like every skill, it also carries what the owner knows about doing the job well. The owner starts it by hand, and the model never does.
 
 ## Design
 
@@ -18,6 +18,7 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 
 ## Write it
 
+- **Frontmatter:** `disable-model-invocation: true`, the one exception to the standard that the house rules in SKILL.md name, so that only the owner can start it.
 - **Description:** one line saying what the workflow produces, ending with "Use for /<skill-name>." The model never chooses a manual-only skill, so the description needs no trigger phrases and no optimising.
 - **SKILL.md**, in this order: what a run produces and what the text that came with the invocation means; the prerequisites and what done is; the progress checklist; the rules that hold in every step; the steps. Keep all of that near the top: after a compaction the harness may keep only the start of a skill.
 - **Prerequisites are checked first**, before any step. If one is missing, the run stops and says which. The steps then work from whatever state the workspace is in; none of them assumes how the owner got there.

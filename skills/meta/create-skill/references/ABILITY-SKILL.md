@@ -2,8 +2,6 @@
 
 An ability skill is knowledge that the agent applies inside whatever task it is doing, such as a CLI, an API, a schema or a convention. It fixes no procedure of its own. The model loads it by itself when a task calls for it, so its description is in context all the time and decides whether it is ever used. It carries no `disable-model-invocation`.
 
-A skill with side effects, or one that runs other work, is not an ability: make it a workflow skill, started by hand.
-
 In step 2, look hard for the skill that the tool's own vendor publishes. Where one exists, it is usually the one to use.
 
 ## Design
@@ -31,7 +29,7 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 A light test, in step 5, that the description loads the skill when it should and stays quiet when it should not. The method is on the page linked above, and is not repeated here: fetch the page and follow it. Full optimisation is a separate evaluation, so the light version stops short of the page in the two places marked below.
 
 1. **Write the queries** the page asks for, in the numbers it gives, starting from the answers to A2. Show them to the owner before running them.
-2. **Run them** as the page says, in fresh sessions of a harness the skill is for, with the skill in place. Write whatever script this takes when you run it. Light: use all the queries together, without the page's split into sets.
+2. **Run them** as the page says, in fresh sessions of a harness the skill is for, with the skill in place. Each query is a real request to a live session, so run them where nothing can be changed, and stop each run as soon as it is clear whether the skill loaded. Write whatever script this takes when you run it. Light: use all the queries together, without the page's split into sets.
 3. **Revise the description for the failures**, the way the page says to, and run again. Light: stop when everything passes, or after three revisions.
 4. **Confirm** with fresh queries, as the page describes for its final check.
 5. **Report** to the owner: the results before and after, the queries that still fail, and the queries themselves, which are the start of any later evaluation. Keep them out of the skill folder.
