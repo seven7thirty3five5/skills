@@ -1,6 +1,6 @@
 # Workflow skills
 
-A workflow skill turns a multi-step task into a consistent, auditable procedure: steps, gates and exit criteria, in plain language that sets the approach and the order and leaves the choice of tools to the agent. Like every skill it also carries domain expertise: what the owner knows about doing this job well. The owner starts it by hand, and the model never does: it carries both switches described under "The one exception" in SKILL.md.
+A workflow skill fixes how a job is done: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. Like every skill, it also carries what the owner knows about doing the job well. The owner starts it by hand, and the model never does: it carries both switches described under "The one exception" in SKILL.md.
 
 ## Design
 
@@ -21,9 +21,8 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 - **Description:** one line saying what the workflow produces, ending with "Use for /<skill-name>." The model never chooses a manual-only skill, so the description needs no trigger phrases and no optimising.
 - **SKILL.md**, in this order: what a run produces and what the text that came with the invocation means; the prerequisites and what done is; the progress checklist; the rules that hold in every step; the steps. Keep all of that near the top: after a compaction the harness may keep only the start of a skill.
 - **Prerequisites are checked first**, before any step. If one is missing, the run stops and says which. The steps then work from whatever state the workspace is in; none of them assumes how the owner got there.
-- **A progress checklist**, one line per step and per gate, which the agent keeps and ticks off as it goes. It is what stops a step from being skipped when steps depend on each other or have a gate between them.
-- **Every step** ends with "Done when:" and a state that can be checked. The skill tells the agent to check its own work against that state before moving on and, where it does not hold, to stay in the step or stop and say so.
-- **A reference as the validator.** Where the answer to W7 is yes, have the agent check its work against that document before it finishes, instead of repeating the document's rules in the steps. It may be a section of SKILL.md, a reference file, or a page the skill links to.
+- **Two patterns, always.** The standard's best practices page describes patterns for instructions and leaves each one optional. A workflow skill always uses two of them, written the way that page says: the checklist for its steps and gates, and validation of its own work before moving on. Where the answer to W7 is yes, that document is what the work is validated against.
+- **Every step** ends with "Done when:" and a state that can be checked. Where it does not hold, the agent stays in the step or stops and says so.
 - **Subagents.** Each kind of subagent has a brief under a heading named for its role, and the skill says in as many words to spawn a subagent with that brief as its prompt, plus the task. A subagent starts with nothing, so its brief stands alone: what it was given, what to do, what to report, and what it must not do. The brief is a section of SKILL.md if every run uses it, and a reference file such as `references/WORKER.md` if only some paths do.
 - **An orchestrator** says plainly that the agent running it does not do the work itself, and how it follows its subagents: what each reports, what to do when one fails or stalls, and when the job is done. An orchestrator does not start another orchestrator.
 - **Hand-off.** Where a run can outlast a session, the skill names its state file, says to re-read it at the start of each step, and says how a fresh session picks the run up.
