@@ -56,7 +56,7 @@ These hold in every step.
    | A skill the owner already has covers it | A change to that skill |
    | Otherwise | A new skill |
 
-   A change to a skill the owner already has goes through the same steps, each cut down to the change. Read all of that skill now, from the folder the owner gives. Step 2 researches only what the change touches, and ends when the owner has seen what it found. Step 3 asks only the questions the change reopens. Step 4 edits the skill in place, under its name, and fixes the line that is wrong instead of appending a correction. "Check" then covers what was changed: tell the owner what else in the skill fails it, and fix that only if they ask.
+   A change to a skill the owner already has goes through the same steps, each cut down to the change. Read all of that skill now, from the folder the owner gives. Step 2 researches only what the change touches, and ends when the owner has seen what it found. Step 3 asks only the questions the change reopens. Step 4 edits the skill in place, under its name, and puts each correction where the house rule on gotchas says. "Check" then covers what was changed: tell the owner what else in the skill fails it, and fix that only if they ask.
 
 5. **Judge whether it is one skill or several.** One per workflow or capability is the default, with the request as its argument. Split only when a part needs its own session, has different side effects or permissions, or is wanted outside this workflow. A variant is a branch inside one skill. An idea that is a fragment of a workflow the owner already has belongs in that skill. If it is several, the owner picks the one this run writes; name the others for later runs.
 6. **Choose the type**, and read its file. Both types carry what the owner knows about a subject. The type says whether the skill also fixes how a job is done:
@@ -140,7 +140,7 @@ A conversation: show, listen, change and show again, for as many rounds as the o
 1. **Show the draft**: where it is, and how each design answer shows up in it.
 2. **Walk one example through it**, as an agent that knows nothing but the skill. At each step: is it clear what to do, and when it is done? Fix every place where that agent would have to guess.
 3. **For an ability skill, test the trigger**, as its type file describes. Beyond these two tests, evaluating a skill is a separate job.
-4. **Change it, subtracting first**: replace, narrow or delete a line before adding one. Prefer a narrow correction to a new general rule, and do not turn one example into a requirement for every case.
+4. **Change it, subtracting first**: replace, narrow or delete a line before adding one. Prefer a narrow correction to a new general rule, and do not turn one example into a requirement for every case. What the owner corrects goes where the house rule on gotchas says.
 5. **Tell the owner** what you removed, replaced and added. If two rounds bring no progress, say so and ask how to proceed.
 
 Done when: the owner approved the skill and it passes the check.
@@ -164,6 +164,7 @@ These are the owner's own, on top of the standard.
 - **Frontmatter.** The name first, then the description in double quotes on one line: an unquoted description that gains a ": " is no longer valid YAML.
 - **Description.** Never "I" or "you". Never a summary of the steps: a model that reads a summary follows it and skips the body. What else it holds depends on the type, and is in the type file.
 - **Prerequisites and Done.** Every skill states both, even when the prerequisites are none. A prerequisite is a gate on what the skill cannot go ahead without: "needs the issue number". It is not a starting state: the skill never says how the owner must have got there and assumes nothing about the rest of the workspace, so not "start by cloning the repository". When a prerequisite is missing, or done cannot be reached, the skill has the agent stop and say what is missing, never carry on as if it were met.
+- **Gotchas.** Whatever the owner had to put right goes into the skill: from the conversation it came from, and from every correction after. A correction to a step or rule changes that step or rule, with no note left beside it. Any other goes in a gotchas section, written the way the standard's best practices page describes, which appears with the first one.
 - **Small.** Aim well inside the standard's limits for SKILL.md, not at them. Most important first.
 - **Reference files are for paths.** SKILL.md holds what every run needs. A reference file holds what only some paths through the skill need, and SKILL.md says at which point to read it. Do not move text out only to make the body shorter: if the body is too long with nothing but what every run needs, cut.
 - **Plain language before scripts.** A bundled script drifts and has to be maintained. Describe what has to happen and let the agent write the code when it runs. Bundle a script only when the same code must be exactly right every time and could not be reliably rewritten from a description.
