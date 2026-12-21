@@ -60,8 +60,8 @@ These hold in every step.
 
 5. **Judge whether it is one skill or several.** One per workflow or capability is the default, with the request as its argument. Split only when a part needs its own session, has different side effects or permissions, or is wanted outside this workflow. A variant is a branch inside one skill. An idea that is a fragment of a workflow the owner already has belongs in that skill. If it is several, the owner picks the one this run writes; name the others for later runs.
 6. **Choose the type**, and read its file. Both types carry what the owner knows about a subject. The type says whether the skill also fixes how a job is done:
-   - A **workflow skill** fixes a procedure: steps, gates and exit criteria that run the same way every time. The owner starts it by hand. Read `references/WORKFLOW-SKILL.md`.
-   - An **ability skill** fixes no procedure. It is knowledge the agent applies inside whatever task it is doing: a CLI, an API, a schema, a convention. The model loads it when a task calls for it. Read `references/ABILITY-SKILL.md`.
+   - A **workflow skill** fixes a procedure: steps, gates and exit criteria that run the same way every time. The owner starts it by hand. Read `references/workflow-skill.md`.
+   - An **ability skill** fixes no procedure. It is knowledge the agent applies inside whatever task it is doing: a CLI, an API, a schema, a convention. The model loads it when a task calls for it. Read `references/ability-skill.md`.
 
 Done when: you have put the idea back to the owner in a few lines, with the examples and your answers to 4, 5 and 6, and they confirmed it. Or: you recommended something other than a skill, they agreed, and the run has stopped.
 
@@ -167,6 +167,7 @@ These are the owner's own, on top of the standard.
 - **Gotchas.** Whatever the owner had to put right goes into the skill: from the conversation it came from, and from every correction after. A correction to a step or rule changes that step or rule, with no note left beside it. Any other goes in a gotchas section, written the way the standard's best practices page describes, which appears with the first one.
 - **Small.** Aim well inside the standard's limits for SKILL.md, not at them. Most important first.
 - **Reference files are for paths.** SKILL.md holds what every run needs. A reference file holds what only some paths through the skill need, and SKILL.md says at which point to read it. Do not move text out only to make the body shorter: if the body is too long with nothing but what every run needs, cut.
+- **File names.** A reference file is named for what it is about, in lowercase: `best-practices.md`. A subagent's brief is named for the role, a noun, in capitals: `WORKER.md`, not `WORK.md`. The name only labels the file: SKILL.md still says in words what to do with it. No two names differ only by case.
 - **Plain language before scripts.** A bundled script drifts and has to be maintained. Describe what has to happen and let the agent write the code when it runs. Bundle a script only when the same code must be exactly right every time and could not be reliably rewritten from a description.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. No capitals for emphasis.
 - **Folder.** Only SKILL.md and the directories the specification names. Paths in backticks.
