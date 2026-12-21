@@ -167,10 +167,10 @@ These are the owner's own, on top of the standard.
 - **Gotchas.** Whatever the owner had to put right goes into the skill: from the conversation it came from, and from every correction after. A correction to a step or rule changes that step or rule, with no note left beside it. Any other goes in a gotchas section, written the way the standard's best practices page describes, which appears with the first one.
 - **Small.** Aim well inside the standard's limits for SKILL.md, not at them. Most important first.
 - **Reference files are for paths.** SKILL.md holds what every run needs. A reference file holds what only some paths through the skill need, and SKILL.md says at which point to read it. Do not move text out only to make the body shorter: if the body is too long with nothing but what every run needs, cut.
-- **File names.** A reference file is named for what it is about, in lowercase: `best-practices.md`. A subagent's brief is named for the role, a noun, in capitals: `WORKER.md`, not `WORK.md`. The name only labels the file: SKILL.md still says in words what to do with it. No two names differ only by case.
+- **File names.** A reference file is named for what it is about: `best-practices.md`. A subagent's brief with its own file goes in `agents/`, named for the role, a noun: `agents/worker.md`, not `agents/work.md`. Both in lowercase. A folder or a name only labels a file: SKILL.md still says in words what to do with it.
 - **Plain language before scripts.** A bundled script drifts and has to be maintained. Describe what has to happen and let the agent write the code when it runs. Bundle a script only when the same code must be exactly right every time and could not be reliably rewritten from a description.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. No capitals for emphasis.
-- **Folder.** Only SKILL.md and the directories the specification names. Paths in backticks.
+- **Folder.** Only SKILL.md, the directories the specification names, and `agents/`. Paths in backticks.
 - **Self-contained.** Refer to "the text that came with the invocation". Do not depend on another skill at run time: a skill named in prose may not load.
 
 ## Check
