@@ -113,7 +113,7 @@ Every skill is built on the same questions, so that all of the owner's skills sh
 | 11 | Is it read-only? | If not: what it may change, and what needs the owner's yes first |
 | 12 | What does its environment need? | Tools, network, access. Declared the way the standard provides, and checked with the prerequisites |
 | 13 | What does the owner know about this job that an agent would not? | The answer is the skill's content |
-| 14 | Which parts are done by code? | The work that needs no judgement: see the house rule on code. For each part: a check outside the skill, or a script the skill bundles. For a script, read `references/scripts.md` now and settle its language |
+| 14 | Which parts are done by code? | The work that needs no judgement: see the house rule on code. For each part: a check outside the skill, or a script the skill bundles. For a script, read `references/scripts.md` now, and settle its language and what it must run on |
 | 15 | How does it check its own work? | |
 | 16 | What happens when something fails? | When to retry, when to stop and ask |
 | 17 | What is it not for? | |
