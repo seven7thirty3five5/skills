@@ -1,5 +1,6 @@
 ---
 # Adapted from https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff (MIT)
+# Needs the multiplex skill installed with it: multiplex opens and closes the panes.
 name: handoff
 description: Hand the current conversation off to a fresh agent in a new pane, then close this one.
 argument-hint: "What will the next session be used for?"
@@ -26,8 +27,6 @@ If the user passed arguments, treat them as a description of what the next sessi
 
 Handing over closes your pane, which ends your session and anything still running in it, such as a dev server. Finish or stop that work first, and tell the next agent what to restart.
 
-Then open a pane to the left of yours, in the multiplexer you're running in (Rex or Herdr), and start a fresh agent there with the handoff as its first prompt. Use your own kind of agent and no extra flags, unless the user asked otherwise. Once it's working, close your own pane.
-
-On a machine without `herdr-app`, Herdr can't open a pane on the left. Instead, start the agent with `herdr-core run` and your terminal's `herdr.space` and `herdr.tab` labels (from `herdr-core get`), and it opens in your tab.
+Then use the `multiplex` skill to open a pane to the left of yours and start a fresh agent there with the handoff as its first prompt. Use your own kind of agent and no extra flags, unless the user asked otherwise. Once it's working, close your own pane.
 
 If it doesn't start working, leave your pane open and tell the user why.
