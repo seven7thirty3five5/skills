@@ -113,9 +113,10 @@ Every skill is built on the same questions, so that all of the owner's skills sh
 | 11 | Is it read-only? | If not: what it may change, and what needs the owner's yes first |
 | 12 | What does its environment need? | Tools, network, access. Declared the way the standard provides, and checked with the prerequisites |
 | 13 | What does the owner know about this job that an agent would not? | The answer is the skill's content |
-| 14 | How does it check its own work? | |
-| 15 | What happens when something fails? | When to retry, when to stop and ask |
-| 16 | What is it not for? | |
+| 14 | Which parts are done by code? | The work that needs no judgement: see the house rule on code. For each part: a script the skill bundles, and in which language, or a check outside the skill |
+| 15 | How does it check its own work? | |
+| 16 | What happens when something fails? | When to retry, when to stop and ask |
+| 17 | What is it not for? | |
 
 Then the questions under "Design" in the type file.
 
@@ -170,7 +171,7 @@ These are the owner's own, on top of the standard.
 - **Subagent briefs go in `agents/`.** A brief is written for the subagent, not for the agent running the skill, so it is always its own file, whether or not every run uses it.
 - **File names.** A reference file is named for what it is about: `best-practices.md`. A subagent's brief is named for the role, a noun: `agents/worker.md`, not `agents/work.md`. Both in lowercase. A folder or a name only labels a file: SKILL.md still says in words what to do with it.
 - **Code for what needs no judgement.** Code is free to run, and a model's reasoning is not. Deterministic work, which comes out the same every time and needs no judgement, goes to code: a script, a hook, a linter, a type check or a CI check. That saves the model's reasoning and context for what needs its intelligence.
-- **Plain language before scripts.** A bundled script drifts and has to be maintained. Describe what has to happen and let the agent write the code when it runs. Bundle a script only when the same code must be exactly right every time and could not be reliably rewritten from a description.
+- **Scripts.** A skill bundles a script for the work the rule above sends to code, and wherever the standard's pages say one is worth bundling. Before writing one, read `references/scripts.md`.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. No capitals for emphasis.
 - **Folder.** Only SKILL.md, the directories the specification names, and `agents/`. Paths in backticks.
 - **Self-contained.** Refer to "the text that came with the invocation". Do not depend on another skill at run time: a skill named in prose may not load.
@@ -184,4 +185,4 @@ Go through this before showing a draft and after every change.
 3. **Files.** Every file the skill names exists, and every file in the folder is linked from SKILL.md.
 4. **Private details.** No placeholder is left, and no secret, email address or path inside one person's home folder.
 5. **The design.** Every answer from step 3 shows up in the skill: prerequisites and done, the argument and its bad cases, what it may change, how it checks its work, what happens on failure.
-6. **The house rules, and "Write it" in the type file**, one by one.
+6. **The house rules, and "Write it" in the type file**, one by one. For a bundled script, also "Check" in `references/scripts.md`.
