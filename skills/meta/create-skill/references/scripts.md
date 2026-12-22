@@ -6,23 +6,23 @@ How a script that a skill bundles is written and checked, so that all of the own
 
 ## Every script
 
-- **Language.** The owner settled it in the design. Recommend Bash where the script mostly runs other commands, Python where it handles data or has logic worth testing, and JavaScript where the skill's subject is JavaScript.
+- **Language.** Settled with the owner in the design. Recommend Bash where the script mostly runs other commands, Python where it handles data or has logic worth testing, and JavaScript where the skill's subject is JavaScript.
 - **Name.** What the script does, a verb, in lowercase: `scripts/check-links.sh`.
 - **Opening comment.** What the script does, and what it was written for: the oldest version of the language and the systems it must run on.
 - **Dependencies.** Use what ships with the language where that is enough. Whatever else a script needs, such as an interpreter or another command, is a prerequisite of the skill and is checked with the others.
 - **Paths.** A script finds the skill's other files from its own location, not from the current directory, so that it works wherever it is run from.
-- **Failures.** The script deals with each failure it can foresee and says what to do next, so that the agent is not left to work it out. It never hides one: a command's error output is discarded only where the script handles the failure it reports.
-- **Nothing found is not a failure, and nothing checked is not a pass.** A search that finds nothing exits 0. A check that had nothing to check fails, because passing would hide a wrong path or pattern.
+- **Failures.** The script handles each failure it can foresee itself, and does not leave the agent to work it out from a raw error. It never hides one: a command's error output is discarded only where the script handles the failure it reports.
+- **Nothing found is not a failure, and nothing checked is not a pass.** A search that ran and found nothing exits 0. A check that had nothing to check fails, because passing would hide a wrong path or pattern.
 - **Constants.** Each one has its reason beside it.
 - **Secrets.** A script holds none and prints none: its output goes wherever the skill's text goes.
-- **In SKILL.md.** Run the script through its interpreter, such as `bash scripts/check-links.sh`, because some installers drop the executable bit. Give it a shebang line and the executable bit all the same. SKILL.md says when to run it, what comes back and what to do if it fails. It does not copy the script's options, which would drift: it points to the script's own help.
+- **In SKILL.md.** Call the script through its interpreter, as in `bash scripts/check-links.sh <folder>`, because some installers drop the executable bit. Give it a shebang line and the executable bit all the same. SKILL.md gives the usual call, when to make it, what comes back and what to do if it fails. For the rest it points to the script's own help: a copy of the options would drift.
 
 ## Check
 
 Before the skill is shown:
 
-1. **Format and lint** the script with the tools for its language, below. Give them the script, not the skill folder, and no style options or configuration file of your own, so that every script comes out the same. Where a tool reports something that is not a fault, silence that one line with the tool's own comment, and give the reason in the same comment.
-2. **Run it**: with `--help`, with input that should work and with input that should not. A script that changes anything is run with its dry run, or where nothing can be harmed.
+1. **Format and lint** the script with the tools for its language, below. Point them at the script, not at the skill folder, where some of them also check the code blocks in Markdown files. Give them no style options and no configuration file of your own, so that every script comes out the same. Where a tool reports something that is not a fault, silence that one line with the tool's own comment, and give the reason in the same comment.
+2. **Run it**, from a directory other than the skill's: with `--help`, with input that should work and with input that should not. A script that changes anything is run with its dry run, or where nothing can be harmed.
 3. **Say what was not done.** If a tool is not installed, or the script could not be run, tell the owner, and ask before installing anything. Never report a check that was not run.
 
 ## Bash
@@ -39,5 +39,6 @@ Before the skill is shown:
 
 ## JavaScript
 
-- A `.mjs` file that starts `#!/usr/bin/env node`, runs as `node scripts/<name>.mjs` and imports only Node's built-in modules. Parse arguments with `parseArgs` from `node:util`.
-- Check with `npx @biomejs/biome check`, which covers both formatting and linting.
+- A `.mjs` file that starts `#!/usr/bin/env node`, runs as `node scripts/<name>.mjs` and imports only Node's built-in modules. Node cannot declare a package inside the file: for a script that needs one, the standard's page shows the runtimes that can, and the choice is the owner's.
+- Parse arguments with `parseArgs` from `node:util`. It writes no help, so the script writes its own.
+- Check with `biome check --error-on-warnings`, which covers formatting and linting. Without the option, a script that Biome only warns about passes.
