@@ -100,7 +100,7 @@ Done when: a `FINAL CHECK: pass` summary that shows no failure names the head of
 
 ## Step 4: Hand over
 
-Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open, what they noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
+Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open, what they noted for a later ticket and the reviewers' notes that were left as they are, each as `none` when there is none, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
 
 Done when: the user has merged the spec's branch.
 

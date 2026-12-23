@@ -5,7 +5,7 @@ For a run whose assignment names other sessions that run this skill at the same 
 ## What the one who starts the sessions does
 
 - Takes the starting record once, before any session starts, and tells each session where it is.
-- Gives each session, in its assignment: a letter, project names that are its own, cases that are its own, its log file, the shared findings file, how many builds it may run at once, and who edits the skills.
+- Gives each session, in its assignment: a letter, project names that are its own, cases that are its own, its log file, the shared findings file, how many builds it may run at once, and who edits the skills. A vendor's usage window is one for all the sessions: divide what it holds among them, and count the vendor's reviewers and final checkers as well as its main agent.
 - Is the only one who edits the skills, or names the one session that does. Two editors in one folder overwrite each other.
 - Puts the agents' settings, history files and session records back at the end, once every session has finished. Those files are shared, and putting one back while another session's agents are running breaks them.
 

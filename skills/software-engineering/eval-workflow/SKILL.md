@@ -72,7 +72,7 @@ Done when: `start` holds a file for each line above, and the log has its first e
 
 A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the workflow's paths, and over the things that happen to a project after its first merge.
 
-Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side. Keep to about three builds at once for one vendor's main agent: their usage is shared.
+Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
 Done when: every case is in the log with those five things.
 
@@ -142,6 +142,6 @@ Done when: the user has the report, and the log ends with the same.
 - Text typed into a tab that is showing a question answers the question. Read a tab before you type into it.
 - A typed line can sit unsent in an agent's input box. After typing, check that its turn started.
 - A status of idle straight after a start does not mean finished.
-- Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85.
+- Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, used 71% of one in 32 minutes.
 - Agents leave things running: test runners, servers, tabs of their own. Look for them when you judge a case, and again in step 6.
 - Multiplexers cap the length of a tab's name, one takes lower case only, and some agents rename the session they run in.
