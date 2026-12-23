@@ -91,6 +91,8 @@ Three rules decide who may do a job:
 
 If the rules can't be met, the build starts nothing and tells me.
 
+When a job's agent is out of usage or can't start, the stand-in takes the job. When the stand-in is the one that is out, another agent from the table takes it, as long as the three rules still hold, and the orchestrator says so when it hands over.
+
 ## Where specs and tickets are kept
 
 `prepare-repo` asks, once per project. Local means no GitHub at all.
@@ -116,14 +118,14 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 1. The orchestrator makes the spec's branch, runs the check command on it, and works out which tickets are free to start. If the checks fail before anything is built, it starts nothing and tells me, unless fixing them is what the work is for.
 2. It starts a builder for each, three at most at once, and only side by side when they don't touch the same code. A builder works in its own worktree, proves its change with a test that fails without it, and reports when the checks pass.
 3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
-4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket.
+4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Failures become fix tickets. After a second failed final check, the branch comes to me with the failures shown.
-6. I review and merge. If I ask for changes, each becomes a fix ticket.
+6. I review and merge. With the branch I get the list of those choices again. If I ask for changes, each becomes a fix ticket.
 7. The orchestrator cleans up and opens `retro` in a new tab.
 
 A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
 
-The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing, and one that runs out of usage carries on when the usage comes back.
+The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing, and one that runs out of usage carries on when the usage comes back. On a long build it hands the build to a fresh session after every third merged ticket, at a moment when no agent is open, so that its conversation stays small.
 
 ### What waits for me
 
@@ -192,6 +194,12 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 **Reports are plain words.** A report was first the command itself, typed into the orchestrator's tab. In Rex that reloaded the whole skill on every report: ten copies in one build, a third of that orchestrator's conversation. A report is now a short line, `implement 45 02`, that only says "look".
 
 **A loop watches the tabs, so nobody waits on a timer.** The first loop typed a wake-up line every 30 minutes, and a builder once sat at a question for 10 minutes with nothing else running. Multiplexers report each tab's state, so the loop now asks every 20 seconds and types when an agent stops working. A killed builder was replaced in about 100 seconds.
+
+**A fresh orchestrator every few tickets.** The first orchestrator's conversation grew by about 25,000 tokens a ticket, and every later request paid for all of it. Because the build's state is in its notes, a new session can take a build over in about 90 seconds, which a deliberately killed orchestrator showed. So after three merged tickets the orchestrator hands over at a quiet moment.
+
+**When the stand-in is out, another agent takes the job.** The defaults name one agent as final checker and as stand-in. When that vendor ran out of usage, a finished spec had nobody to check it and waited for me. Any agent in the table may now take a job, as long as no vendor checks its own work.
+
+**Builders say what they decided, and the build notes carry the time.** Both came from the first retro. Three of four builders had settled a behaviour their ticket left open, I overruled one of them late, and it cost a review round and a fix. And the retro couldn't read the time from launch to merge off the notes.
 
 **One change is a single issue, not a spec.** A spec brings a branch of its own, a final check and a retro. The two benchmark bugs were built as single issues in 19 and 8 minutes. As a spec, the first would have had one ticket and three extra steps.
 
