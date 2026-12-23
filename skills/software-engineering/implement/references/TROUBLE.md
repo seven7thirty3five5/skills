@@ -20,7 +20,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
-**An agent is out of usage, or won't start.** "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. Never let a vendor review its own work.
+**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. If the screen said when the usage comes back, don't leave it at that: open a tab that types the wake-up line into yours once, just after that time, say so in the build notes, and start the job then unless the user has said otherwise. Never let a vendor review its own work.
 
 **The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop keeps typing its line every 10 minutes, and the first one after the reset starts you again.
 
