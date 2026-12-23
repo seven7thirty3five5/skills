@@ -51,7 +51,7 @@ These hold in every step.
 
 ## Step 1: Take the build
 
-1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it, say so in the notes, restart the wake-up loop, and type to each surviving agent where to report now.
+1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it, say so in the notes, restart the wake-up loop, and type to each surviving agent that has a report command where to report now.
 2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. Builds share only the default branch: the user merges them one at a time, and one that is merged later is rebased first if it has to be.
 
 Done when: the build notes name your tab and no other.
@@ -86,7 +86,7 @@ When no review is left, an unanswered `changes` verdict is still to fix, and a s
 
 **Merge.** First look at the checks on the head of the spec's branch, on every run: wait if they are running, and if they have failed, only a fix ticket may be merged. Then merge the ticket into the spec's branch as one commit, in a way that is refused if the ticket's head is no longer the commit you just found fit. Tell the user, once, the choices its builder's notes list as left open by the ticket, and keep them in the build notes: that holds nothing up, and one they overrule becomes a fix ticket. Then close the ticket, its tabs, its worktrees and its branch, and check the spec's branch at its new commit. If that fails, open a fix ticket under the spec that names what failed, and start a builder on it.
 
-**A fresh session.** Your conversation grows with every run, and every run costs more for it. When you have merged three or more tickets since you took the build, no agent of this build is open and nothing waits for the user, hand the build over before you start anything else, the final check included. Write in the build notes that you are handing over, open the main agent on this command with the spec's number in a new tab in the project's main folder, and end your turn. That session takes the build as step 1 says, and closes your tab.
+**A fresh session.** Your conversation grows with every run, and every run costs more for it. When you have merged three or more tickets since you took the build, no agent of this build is open and nothing waits for the user, hand the build over before you start anything else, the final check included. Write in the build notes that you are handing over, open the main agent on this command with the spec's number in a new tab in the project's main folder, see that it is working, and end your turn. That session takes the build as step 1 says, and closes your tab.
 
 Done when: every ticket is merged, and the checks pass at the head of the spec's branch.
 
@@ -120,7 +120,7 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Mark the ticket, or the spec when no one ticket is concerned, as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. From then on their answer says what happens to that ticket, and a limit it had reached counts anew from the answer. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Mark the ticket, or the spec when no one ticket is concerned, as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew from the answer. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 
@@ -145,7 +145,7 @@ An agent's session is live and keeps its context. To give it a second task, type
 
 1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
-3. The builders of one spec never come from every vendor in the table: one vendor is left for the final check.
+3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check.
 4. When a job's agent is out of usage, can't start, or is ruled out by rules 1 to 3, the stand-in takes the job if the rules hold with it. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, the main agent aside, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
 
 Write every agent and model that will work on a ticket into the build notes before it starts. That is how rules 1 and 3 are checked after a restart.

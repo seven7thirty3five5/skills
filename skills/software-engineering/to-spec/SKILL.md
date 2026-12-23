@@ -102,7 +102,7 @@ What is wrong or missing, for whom, and the evidence. For a bug, the reproductio
 What will be true when this is done, in the user's terms.
 
 ## Acceptance criteria
-- [ ] AC1: <behaviour someone can observe>. Verify: `<command>`, or by hand: <steps>
+- [ ] AC1: <behaviour someone can observe>. Verify: `<command>`, or by hand: <steps an agent can carry out itself>
 
 ## Out of scope
 What a reader might expect this to do that it won't.

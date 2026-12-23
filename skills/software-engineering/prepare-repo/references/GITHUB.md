@@ -99,7 +99,7 @@ GitHub skips a line it can't parse without saying so. Check the pull request's b
 
 ## Part 3: The merge rule
 
-Propose these, and apply each on a yes.
+Propose these, and apply each on a yes. On a private repository on the free plan GitHub refuses rulesets: skip them, say so, and let the final table say that nothing enforces the merge rule there.
 
 **Merge settings.** Squash and rebase only, with the pull request's title and description as the squash commit's message, and branches deleted on merge.
 

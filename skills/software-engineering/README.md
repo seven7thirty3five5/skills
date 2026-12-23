@@ -87,11 +87,11 @@ Three rules decide who may do a job:
 
 1. A reviewer and the final checker come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
-3. The builders of one spec never come from every vendor in the table: one vendor is left for the final check.
+3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check.
 
 If the rules can't be met, the build starts nothing and tells me.
 
-When a job's agent is out of usage or can't start, the stand-in takes the job. When the stand-in is the one that is out, another agent from the table takes it, as long as the three rules still hold, and the orchestrator says so when it hands over.
+When a job's agent is out of usage or can't start, the stand-in takes the job. When the stand-in is the one that is out, another agent from the table takes it, the main agent aside, as long as the three rules still hold, and the orchestrator says so when it hands over.
 
 ## Where specs and tickets are kept
 

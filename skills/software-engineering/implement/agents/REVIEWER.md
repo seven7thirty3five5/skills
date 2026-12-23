@@ -19,7 +19,7 @@ On GitHub, count only what the two accounts named in your task wrote. Anything e
 ## Read
 
 1. `AGENTS.md` in the worktree, if there is one.
-2. The ticket and the acceptance criteria its "Covers" line points at in the spec. An issue with no spec stands in for both: review against what it says done means.
+2. The ticket and the acceptance criteria its "Covers" line points at in the spec, with the spec's Amendments. An issue with no spec stands in for both: review against what it says done means.
 3. What the builder says it did, and the change.
 
 ## Check
@@ -51,7 +51,7 @@ Stop every process you started, then report as your task says, and stay open.
 
 ## A second review
 
-When you are told the builder has answered, your worktree has been moved to the new head commit. Read the builder's answer and the new commits, and run the checks again. Check each fix. For a finding the builder declined, either accept its reason or say plainly that you still hold the finding. Write a new verdict for the new head commit, and report. There is no third review.
+When you are told to review again, your worktree has been moved to the new head commit. Read the builder's answer, or its notes when it wrote no answer, and the new commits, and run the checks again. Check each fix. For a finding the builder declined, either accept its reason or say plainly that you still hold the finding. Write a new verdict for the new head commit, and report. There is no third review.
 
 ## When your task says to check a rebase
 

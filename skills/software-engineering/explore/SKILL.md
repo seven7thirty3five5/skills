@@ -52,7 +52,7 @@ Done when: the list shows no open decision that changes what gets built, and eve
 
 Show the final list: the problem, the outcome, each decision with its reason and the alternative turned down, what is out of scope, the risks, and what the build needs from the user. Ask whether anything is missing, and go back to step 2 for whatever is.
 
-Done when: the user confirmed the list. Then tell them to run `/to-spec` in this same session: it writes a spec with tickets, or a single issue when the list comes to one change.
+Done when: the user confirmed the list. Then tell them to run `/to-spec` in this same session, written the way `.scratch/workflow.md` says a command is typed if that file is there: it writes a spec with tickets, or a single issue when the list comes to one change.
 
 ## Start a prototyper
 

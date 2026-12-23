@@ -28,7 +28,7 @@ The checks pass on the spec's branch when the check command passes in that workt
 | Agent | Give it | Take from it |
 | --- | --- | --- |
 | Builder | `spec.md`, and its ticket as `ticket.md`. Later, each review as `review.md` | `notes.md`. Later, `answer.md` |
-| Reviewer | `spec.md`, `ticket.md`, and the builder's `notes.md`. For its second review, the builder's `answer.md` | `review.md` |
+| Reviewer | `spec.md`, `ticket.md`, and the builder's `notes.md`. For its second review, the builder's `answer.md` if there is one, and its `notes.md` as they are then | `review.md` |
 | Final checker | `spec.md` and the whole `tickets/` folder | `final-check.md`, which you add to the one beside the spec, above what is there |
 | Builder resolving a rebase | `spec.md`. Later, a review of it as `review.md` | `rebase.md`, which goes into the build notes. Later, `answer.md` |
 | Reviewer checking a rebase | `spec.md` and the builder's `rebase.md`. For its second review, the builder's `answer.md` | `review.md`, which goes into the build notes |

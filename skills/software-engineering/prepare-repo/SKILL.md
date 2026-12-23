@@ -74,7 +74,7 @@ With local specs and tickets, skip this step and say so.
 
 With specs and tickets on GitHub, read `references/GITHUB.md` now and do its steps: the agent account, the files in one pull request, the merge rule, and the user's merge of that pull request.
 
-Done when: every step in that file is done and read back from GitHub, or everything is local.
+Done when: every step in that file is done and read back from GitHub or skipped for a reason that file gives, or everything is local.
 
 ## Step 6: The settings file
 
@@ -108,7 +108,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
 - Antigravity gets no report command, because it asks before it runs one. A build sees its turn end instead.
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
-- The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, as long as no vendor checks its own work.
+- The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
 - A prototype is built by the builder's agent.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 

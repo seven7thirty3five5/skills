@@ -8,7 +8,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 
 | Part of the record | On GitHub |
 | --- | --- |
-| The spec | the issue with that number, labelled `spec`. Any other issue is a single issue |
+| The spec | the issue with that number, labelled `spec`. An issue that is neither a spec nor a spec's sub-issue is a single issue |
 | Its tickets | its sub-issues, with their blocked-by links |
 | The approval line | under `## Approval` in the spec |
 | The build notes | one comment on the spec, edited in place, starting `## Build notes` |
@@ -19,7 +19,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 | Waiting for the user | the `needs-human` label on the ticket, or on the spec when no one ticket is concerned |
 | The final check's summary | a comment on the spec's pull request that starts `FINAL CHECK:` |
 
-**The spec's branch.** Cut `spec/NUMBER-SLUG` from the default branch and push it. When the first ticket is merged, open a draft pull request from it into the default branch whose body says `Closes #NUMBER`. For step 3, check it out in a worktree at `~/worktrees/REPOSITORY/NUMBER/final`, and after a rebase push it with `--force-with-lease`. Tickets are merged on GitHub, so fetch before you cut a branch from the spec's branch or work in that worktree, and use `origin/spec/NUMBER-SLUG`.
+**The spec's branch.** Make the branch `spec/NUMBER-SLUG` from the default branch with `git branch`, so that the main folder stays on the default branch, and push it. When the first ticket is merged, open a draft pull request from it into the default branch whose body says `Closes #NUMBER`. For step 3, check it out in a worktree at `~/worktrees/REPOSITORY/NUMBER/final`, and after a rebase push it with `--force-with-lease`. Tickets are merged on GitHub, so fetch before you cut a branch from the spec's branch or work in that worktree, and use `origin/spec/NUMBER-SLUG`.
 
 **The line for an agent's task.**
 
