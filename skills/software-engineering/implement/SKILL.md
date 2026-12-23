@@ -146,7 +146,7 @@ An agent's session is live and keeps its context. To give it a second task, type
 1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
 3. At most two vendors build any one spec, so that one is left for the final check.
-4. When a job's agent is out of usage or can't start, the stand-in takes the job if rules 1 to 3 still hold. If they can't hold, start nothing and tell the user.
+4. When a job's agent is out of usage or can't start, the stand-in takes the job if rules 1 to 3 still hold. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
 
 Write every agent and model that will work on a ticket into the build notes before it starts. That is how rules 1 and 3 are checked after a restart.
 

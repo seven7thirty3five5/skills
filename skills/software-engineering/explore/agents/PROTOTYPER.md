@@ -10,6 +10,6 @@ You are building a throwaway prototype to answer one question. With these instru
 - what you built and the commands you ran, with what each showed;
 - what you did not try, and anything that surprised you.
 
-Then report as you were told, and stay open.
+Stop every process you started, then report as you were told, and stay open.
 
 **Limits.** Stay inside the worktree, push nothing, leave GitHub alone, and start no other agent.
