@@ -20,7 +20,7 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 - **Description:** the trigger, and the only part of the skill the model sees before loading it. The standard has a page on writing and testing one: https://agentskills.io/skill-creation/optimizing-descriptions.md. Fetch it before writing the description, and write it the way the page says, within the house rule on descriptions in SKILL.md.
 - **SKILL.md** holds the rules that must always be followed and the most common path. Detail that only some tasks need goes in reference files by topic.
 - **Prerequisites and done** are short here: what must be installed or reachable, which the agent checks before relying on the skill, and how it can tell that the thing worked.
-- **Facts** come from the source settled in A3. Where the tool can describe itself (`--help`, a schema), tell the agent to ask it instead of copying its output into the skill: copied output drifts.
+- **Facts** come from the source settled in A3. What the tool can describe itself (`--help`, a schema) stays with the tool, as the house rules in SKILL.md say.
 - **Changes:** confirm before a change that cannot be undone, and use the tool's dry run where it has one.
 - **Examples** only where an input or output format matters, and short.
 
