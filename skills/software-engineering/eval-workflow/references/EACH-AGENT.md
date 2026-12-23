@@ -1,6 +1,6 @@
 # What is known about each agent
 
-For steps 1, 4 and 6: how the main agent loads the skills under test, what each agent asks when it starts, and where it keeps records of a session. Seen on 2026-12-23 on macOS, with the versions named. An agent's own help and folders are the authority: check a path here before you rely on it, and correct this file when one has moved.
+For steps 1, 3, 4 and 6: how the main agent loads the skills under test, what each agent asks when it starts, and where it keeps records of a session. Seen on 2026-12-23 on macOS, with the versions named. An agent's own help and folders are the authority: check a path here before you rely on it, and correct this file when one has moved.
 
 Two things hold for all of them:
 
@@ -9,7 +9,7 @@ Two things hold for all of them:
 
 ## Pi 1.10.0, the main agent
 
-- **Loading the skills under test:** `pi -e FOLDER` loads them for one run from the repository that holds them, ahead of an installed copy. Add the model and thinking options from the settings template in `prepare-repo`, and the command as the first prompt: `/skill:NAME TEXT`. Type the same line into a running Pi to give it a command. The settings file that `prepare-repo` writes holds Pi's start command without `-e FOLDER`: add it there, because `to-spec`, `implement` and `retro` open their tabs from that line.
+- **Loading the skills under test:** `pi -e FOLDER` loads them for one run from the repository that holds them, ahead of an installed copy. Add the model and thinking options from the settings template in `prepare-repo`, and the command as the first prompt: `/skill:NAME TEXT`. Type the same line into a running Pi to give it a command. The settings file that `prepare-repo` writes holds Pi's start command without `-e FOLDER`: add it there, because `to-spec` and `implement` open their tabs from that line, the retro's among them.
 - **Asks at start:** nothing.
 - **Records:** `~/.pi/agent/sessions`, one folder for each folder it ran in, named from that path. It can leave an empty `~/.pi/agent/web-search-cache`.
 

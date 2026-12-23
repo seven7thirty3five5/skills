@@ -14,4 +14,4 @@ SWE-bench Verified is one such benchmark: 500 tasks, published as the dataset `p
 
 ## The comparison
 
-Give the same problem statement to one agent directly, in a fresh clone at the same commit, and grade it the same way. Write both times and both results in the log. Where the two results differ, look at what the workflow's reviewer caught or missed.
+Give the same problem statement to one agent directly, in a second copy of the project set up the same way, its remote removed too, and grade it the same way. Write both times and both results in the log. Where the two results differ, look at what the workflow's reviewer caught or missed.

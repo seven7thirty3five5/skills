@@ -57,7 +57,7 @@ Done when: those numbers are written down for every ticket and for the build.
 
 ## Step 3: Propose
 
-Look for the same kind of trouble twice, in this build or across earlier retros: a mistake the user caught in two reviews, a question two builders asked, a check that failed the same way twice. A single incident is an anecdote, unless it was costly. Look hardest at what the user had to do by hand. A reviewer's note, or a risk from the final check, that turned out to be a bug is evidence that the bar for findings sits too low. A review finding that turned out wrong is evidence too: it cost a builder a round.
+Look for the same kind of trouble twice, in this build or across earlier retros: a mistake the user caught in two reviews, a question two builders asked, a check that failed the same way twice. A single incident is an anecdote, unless it was costly. Look hardest at what the user had to do by hand. A reviewer's note, or a risk from the final check, that turned out to be a bug is evidence that the reviewers' rule lets too little count as a finding. A review finding that turned out wrong is evidence too: it cost a builder a round.
 
 Five proposals at most. For each cause, pick the strongest form that fits, in this order:
 
