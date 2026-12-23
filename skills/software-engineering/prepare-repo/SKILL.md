@@ -66,7 +66,7 @@ Show the user the list in step 6's template: which agent does which job, and the
 
 The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's.
 
-Some agents ask once per repository whether to trust it, as the template's notes say. A build's orchestrator may not answer that: it may trust only the one worktree it starts an agent in. So the first build would stop there and wait. Offer to open each such agent once now, in a tab in the project's main folder, for the user to answer there, and close the tab after.
+Some agents ask once per repository whether to trust it, as the template's notes say. A build's orchestrator may not answer that: it may trust only the one worktree it starts an agent in. So the first build would stop there and wait. Offer to open each such agent once now, in a tab in the project's main folder, for the user to answer there, and close the tab after. If this session can't open a tab, tell them to start each one there themselves.
 
 Done when: the user has agreed the list, every program in it is installed, and each agent that asks once per repository has been answered by the user, or they said to leave it.
 
@@ -143,6 +143,6 @@ Be direct about what "only instructions" means: local tracking is for trying the
 Then list what the user has to do before the first build, so that it doesn't stop a minute after it starts:
 
 - Commit what is uncommitted and belongs in the project. A build starts from the default branch's last commit.
-- Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers. From "What each agent asks when it starts", name each such agent and tell the user to start it once in this folder and answer it there.
+- Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers, unless they answered it in step 4. From "What each agent asks when it starts", name each agent that is still to be answered and tell the user to start it once in this folder and answer it there.
 
 Done when: the user has the table and that list.

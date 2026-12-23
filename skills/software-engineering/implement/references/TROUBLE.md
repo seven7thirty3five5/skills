@@ -20,7 +20,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
-**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. If the screen said when the usage comes back, don't leave it at that: open a tab that types the wake-up line into yours once, just after that time, say so in the build notes, and start the job then unless the user has said otherwise. Never let a vendor review its own work.
+**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met and no screen says when the usage comes back, it waits for the user. If a screen says when, the job waits for that time and not for the user, so don't mark it as waiting for them: write in the build notes what waits and until when, open a tab that types the wake-up line into yours once, just after that time, tell the user, and start the job when that line wakes you. Never let a vendor review its own work.
 
 **The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop keeps typing its line every 10 minutes, and the first one after the reset starts you again.
 
@@ -41,5 +41,5 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 - An agent's first turn can fail with an error on its screen while the agent stays open. Type to it to do its task, once, before you treat it as unable to start.
 - A typed line can sit in an agent's input box until Enter is pressed again. After typing to an agent, check that its turn started.
 - Depending on the multiplexer, an agent's line arrives marked with the tab it came from, as a message that doesn't run as a command, or exactly as if the user had typed it.
-- To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
+- To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. If that isn't the choice you want, move to yours first with the keys the question shows, and read the tab again to see that it is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
 - `.scratch/workflow.md` lists what each agent asks when it starts.

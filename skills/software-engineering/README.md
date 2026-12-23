@@ -2,7 +2,7 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and three cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and four cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ The retro ran five times, and each time something came back into the skills or t
 - Pi's retro of the server's last spec proposed one change, to the project and not to the skills. It became an issue and was built.
 - Pi's retro of the first build proposed three. I accepted one: a final check's findings outrank its first line, after a checker had written `pass` above a failing case.
 
-Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking.
+Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking. A fourth read was given only the day's later edits and asked what they had broken elsewhere. It found eight places where one file had gained a rule and another had not followed, and all eight are fixed.
 
 Things that went wrong, on purpose or not:
 
