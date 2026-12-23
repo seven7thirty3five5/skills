@@ -51,7 +51,7 @@ These hold in every step.
 
 ## Step 1: Take the build
 
-1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, take over: close it, say so in the notes, restart the wake-up loop, and type to each surviving agent where to report now.
+1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it, say so in the notes, restart the wake-up loop, and type to each surviving agent where to report now.
 2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. Builds share only the default branch: the user merges them one at a time, and one that is merged later is rebased first if it has to be.
 
 Done when: the build notes name your tab and no other.
@@ -85,6 +85,8 @@ When no review is left, an unanswered `changes` verdict is still to fix, and a s
 **Review.** Make a detached worktree of the ticket's head commit at the builder's path with `-review` added, and start the reviewer's agent on it with `agents/REVIEWER.md`. A second review is the same reviewer's second turn: move its worktree to the new head, then type to it. A ticket gets two reviews at most.
 
 **Merge.** First look at the checks on the head of the spec's branch, on every run: wait if they are running, and if they have failed, only a fix ticket may be merged. Then merge the ticket into the spec's branch as one commit, in a way that is refused if the ticket's head is no longer the commit you just found fit. Then close the ticket, its tabs, its worktrees and its branch, and check the spec's branch at its new commit. If that fails, open a fix ticket under the spec that names what failed, and start a builder on it.
+
+**A fresh session.** Your conversation grows with every run, and every run costs more for it. When you have merged three or more tickets since you took the build, no agent of this build is open and nothing waits for the user, hand the build over before you start anything else, the final check included. Write in the build notes that you are handing over, open the main agent on this command with the spec's number in a new tab in the project's main folder, and end your turn. That session takes the build as step 1 says, and closes your tab.
 
 Done when: every ticket is merged, and the checks pass at the head of the spec's branch.
 
@@ -150,11 +152,12 @@ Write every agent and model that will work on a ticket into the build notes befo
 
 ## Questions on an agent's screen
 
-An agent stopped at a question can't report. Answer one only when the agent's row in `.scratch/workflow.md` says you may, it is one of these three, and what it names matches exactly:
+An agent stopped at a question can't report. Answer one only when the agent's row in `.scratch/workflow.md` says you may, it is one of these four, and what it names matches exactly:
 
 1. whether to trust a folder, and the folder is the worktree you started that agent in;
 2. whether it may read a file, and the file is inside that worktree;
-3. whether it may run a command, and the command is the report command from its prompt, character for character.
+3. whether it may run a command, and the command is the report command from its prompt, character for character;
+4. whether it may run a command, and the command is the check command or the ticket's Verify command, a part of one of them, or the same test program with other arguments, with nothing else joined to it.
 
 Press Enter on the choice that answers this one question, then read the screen again. Leave alone every choice that allows more than was asked: always, for this conversation, saved to settings. Every other question waits for the user: a sign-in, hooks, a credential, any other file or command, and every question from an agent whose row says no. Tell them which tab and what it asks.
 
