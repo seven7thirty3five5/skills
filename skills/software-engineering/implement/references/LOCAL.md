@@ -23,15 +23,15 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 
 The checks pass on the spec's branch when the check command passes in that worktree, run by you.
 
-**Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. Git ignores that folder in every worktree. After an agent reports, read what it wrote there and add it to the record as a new section, unless the same text is already there. Where the record has several sections of one kind, the latest is the one that counts.
+**Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. Git ignores that folder in every worktree. After an agent reports or its turn ends, read what it wrote there and add it to the record as a new section, unless the same text is already there. Where the record has several sections of one kind, the latest is the one that counts.
 
 | Agent | Give it | Take from it |
 | --- | --- | --- |
 | Builder | `spec.md`, and its ticket as `ticket.md`. Later, each review as `review.md` | `notes.md`. Later, `answer.md` |
 | Reviewer | `spec.md`, `ticket.md`, and the builder's `notes.md`. For its second review, the builder's `answer.md` | `review.md` |
-| Final checker | `spec.md` and the whole `tickets/` folder | `final-check.md`, which you copy beside the spec |
-| Builder resolving a rebase | `spec.md` | `rebase.md`, which goes into the build notes |
-| Reviewer checking a rebase | `spec.md` and the builder's `rebase.md` | `review.md`, which goes into the build notes |
+| Final checker | `spec.md` and the whole `tickets/` folder | `final-check.md`, which you add to the one beside the spec, above what is there |
+| Builder resolving a rebase | `spec.md`. Later, a review of it as `review.md` | `rebase.md`, which goes into the build notes. Later, `answer.md` |
+| Reviewer checking a rebase | `spec.md` and the builder's `rebase.md`. For its second review, the builder's `answer.md` | `review.md`, which goes into the build notes |
 
 **The line for an agent's task.**
 

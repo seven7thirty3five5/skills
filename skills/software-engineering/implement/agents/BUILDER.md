@@ -57,7 +57,7 @@ When you are told a review is in, read it. For each finding, check it yourself, 
 
 ## When you are told something else
 
-The orchestrator may type to you to rebase your branch, or to make a change the user asked for. Do it, get the checks to pass, set your notes back to `in review` with the new `Head:`, and report again.
+The orchestrator may type to you to rebase your branch, or to make a change the user asked for. Do it, get the checks to pass, set your notes back to `in review` with the new `Head:`, and report again. After a rebase, say in your notes whether it had conflicts.
 
 ## When you can't go on
 

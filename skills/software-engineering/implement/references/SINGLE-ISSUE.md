@@ -14,7 +14,7 @@ In local files, the issue is `.scratch/NUMBER-NAME/issue.md`, which is what you 
     git diff DEFAULT_BRANCH...issue/NUMBER-SLUG
     git merge --squash issue/NUMBER-SLUG && git commit -m "TITLE"
 
-A question whose answer changes what the product does ends the build: say so, and tell the user to run `/explore`.
+A question whose answer changes what the product does waits for the user, as for a ticket, and their answer goes on the issue. If the answer makes this more than one issue's work, say so and tell the user to run `/explore`. When they drop the issue, clean up as after a merge.
 
 ## From the user's own words
 

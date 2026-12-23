@@ -92,11 +92,11 @@ Done when: every ticket is merged, and the checks pass at the head of the spec's
 
 ## Step 3: Final check
 
-When every ticket is merged and the spec's branch passes its checks, work in the worktree of the spec's branch at `~/worktrees/REPOSITORY/NUMBER/final`. If the default branch has moved, rebase onto it there and check again. If the rebase conflicts, leave it stopped there, start a builder to resolve it and then a reviewer to check the resolution, and say so in each task: their instructions have a section for it. Treat the pair as a ticket's: `changes` goes back to that builder, a `STOP:` line waits for the user, two reviews at most, and nothing goes on without a `pass` on the rebased head.
+When every ticket is merged and the spec's branch passes its checks, work in the worktree of the spec's branch at `~/worktrees/REPOSITORY/NUMBER/final`. If the default branch has moved, rebase onto it there and check again. If the rebase conflicts, leave it stopped there, start a builder to resolve it and then a reviewer to check the resolution, and say so in each task: their instructions have a section for it. Treat the pair as a ticket's: `changes` goes back to that builder, a `STOP:` line waits for the user, two reviews at most, and the rebased head goes on to the final check when a ticket in its state would be merged.
 
 Then start the final checker there with `agents/FINAL-CHECKER.md`, from a vendor that built none of this spec, and name in its task the commits that were merged without a review of their final form. A criterion it couldn't run for want of access waits for the user. Every other failure it reports becomes a fix ticket through the same steps, and then the final check runs again. Each final check is done by a fresh agent: close the last one and bring the worktree to the head of the spec's branch first. After a second failure, start nothing more, and hand the branch over with the failures shown.
 
-Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch, or a second final check has failed and the build notes say so.
+Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch, or its head before a rebase that didn't conflict, or a second final check has failed and the build notes say so.
 
 ## Step 4: Hand over
 
@@ -146,7 +146,7 @@ An agent's session is live and keeps its context. To give it a second task, type
 1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
 3. The builders of one spec never come from every vendor in the table: one vendor is left for the final check.
-4. When a job's agent is out of usage or can't start, the stand-in takes the job if rules 1 to 3 still hold. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
+4. When a job's agent is out of usage, can't start, or is ruled out by rules 1 to 3, the stand-in takes the job if the rules hold with it. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, the main agent aside, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
 
 Write every agent and model that will work on a ticket into the build notes before it starts. That is how rules 1 and 3 are checked after a restart.
 

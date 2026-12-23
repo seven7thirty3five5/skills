@@ -184,7 +184,7 @@ The table for step 7 of the skill, filled in for this repository:
 | The checks passed on an up-to-date branch | The ruleset |
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request the user has approved, unless the stricter ruleset is added |
 | Agents can't change CI | The agent token's missing `workflow` scope |
-| Changes to other check-defining files get seen | The reviewer's `STOP:` line and the user's own review |
+| A change that makes the checks require less gets seen | The reviewer's `STOP:` line and the user's own review |
 | A build starts only on an approved spec | The approval line, which is a record and not a lock |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 

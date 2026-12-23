@@ -33,7 +33,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 1. **Show each change before you make it, and wait for a yes.** Settings outlast this session.
 2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
-3. **Nothing of the workflow is committed here.** The settings file and every local spec live under `.scratch/`, which git is told to ignore.
+3. **Nothing of the workflow is committed here without the user's say.** The settings file and every local spec live under `.scratch/`, which git is told to ignore. With specs and tickets on GitHub, step 5 adds a CI workflow, `CODEOWNERS` and a block in `AGENTS.md`, in one pull request that the user merges.
 
 ## Step 1: Look
 
@@ -107,7 +107,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 - A start command takes the agent's first prompt as its last argument and stays open as a live session. Leave out any flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
 - Antigravity gets no report command, because it asks before it runs one. A build sees its turn end instead.
-- A command of this workflow is typed to the main agent as `/skill:NAME TEXT`.
+- A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, as long as no vendor checks its own work.
 - A prototype is built by the builder's agent.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.

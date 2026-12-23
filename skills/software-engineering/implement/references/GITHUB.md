@@ -14,18 +14,18 @@ For the orchestrator. Where each part of the record is, and the commands.
 | The build notes | one comment on the spec, edited in place, starting `## Build notes` |
 | A builder's notes | one comment on the ticket, starting `## Builder's notes` |
 | A ticket's work | a pull request from the ticket's branch into the spec's branch |
-| Its checks pass | every check on the pull request's head commit is green |
+| Its checks pass | the builder's notes say `in review`, their `Head:` line names the pull request's head commit, and every check on that commit is green |
 | A verdict, an answer | comments on the pull request that start `VERDICT:` and `ANSWER:` |
 | Waiting for the user | the `needs-human` label on the ticket, or on the spec when no one ticket is concerned |
 | The final check's summary | a comment on the spec's pull request that starts `FINAL CHECK:` |
 
-**The spec's branch.** Cut `spec/NUMBER-SLUG` from the default branch and push it. When the first ticket is merged, open a draft pull request from it into the default branch whose body says `Closes #NUMBER`. For step 3, check it out in a worktree at `~/worktrees/REPOSITORY/NUMBER/final`, and push after a rebase.
+**The spec's branch.** Cut `spec/NUMBER-SLUG` from the default branch and push it. When the first ticket is merged, open a draft pull request from it into the default branch whose body says `Closes #NUMBER`. For step 3, check it out in a worktree at `~/worktrees/REPOSITORY/NUMBER/final`, and after a rebase push it with `--force-with-lease`. Tickets are merged on GitHub, so fetch before you cut a branch from the spec's branch or work in that worktree, and use `origin/spec/NUMBER-SLUG`.
 
 **The line for an agent's task.**
 
     Specs and tickets are on GitHub. The maintainer is @USER and you act as @AGENT.
 
-For a reviewer or a final checker, add `The pull request is #NUMBER.`
+For a reviewer, a final checker or a builder resolving a rebase, add `The pull request is #NUMBER.`
 
 **The start line.** `AGENT_ACCOUNT`, `NAME` and `EMAIL` are in `.scratch/workflow.md`, and `START` is the job's start command, character for character:
 

@@ -2,23 +2,23 @@
 
 For the orchestrator. Find the case, do what it says, and write one line in the build notes.
 
-**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record, and in local files what it wrote in its worktree, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
 **The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
 
-**A builder's tab is gone, or its agent has exited.** What it committed is on its branch. Start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. It counts as a failed builder.
+**A builder's tab is gone, or its agent has exited.** What it committed is on its branch. If its notes say `in review` and name the branch's head, nothing is owed yet: leave it so until something is asked of the builder. Otherwise, or then, start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. One that went before it had handed in its work counts as a failed builder.
 
 **A reviewer's tab, or the final checker's, is gone.** If it wrote its verdict or summary, carry on from that. If not, start another for the same job. It doesn't count as a review.
 
-**A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder, from another vendor if the rules allow, with the first one's notes as part of its task. Two failed builders on one ticket waits for the user.
+**A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder in the same worktree, from another vendor if the rules allow, with the first one's notes as part of its task. Once the build notes show the second builder, the first one's `failed` no longer says where the ticket stands. Two failed builders on one ticket waits for the user.
 
 **A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. Decide yourself only how to build, never what the product does.
 
-**The builder declined a finding.** After the first review, the second review decides. After the second, it waits for the user: quote the finding and the builder's reason.
+**The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason.
 
 **A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head goes through the states like any other.
 
-**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
+**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
 **An agent is out of usage, or won't start.** "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. Never let a vendor review its own work.
 
@@ -32,7 +32,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch that was squash-merged doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into.
 
 ## Things seen when starting and following agents
 

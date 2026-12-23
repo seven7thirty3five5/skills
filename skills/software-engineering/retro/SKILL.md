@@ -81,7 +81,7 @@ Done when: the retro record shows the user's answer to every proposal.
 
 ## Step 5: An issue for each accepted change
 
-Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/prepare-repo` like any other. If it has none, write the issue's text into the retro record and tell the user.
+Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/prepare-repo` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
 
 An issue says what done means and carries the diff, with a Conventional Commit as its title. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
 
