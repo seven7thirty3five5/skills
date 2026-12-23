@@ -100,7 +100,7 @@ Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch, or
 
 ## Step 4: Hand over
 
-Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open and what they noted for a later ticket, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
+Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open, what they noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
 
 Done when: the user has merged the spec's branch.
 
@@ -139,7 +139,7 @@ An agent you start is a new session with a fresh context, so it carries none of 
 
 3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: a first question takes time to appear, and one answer often brings the next. Then remove both files.
 
-An agent's session is live and keeps its context. To give it a second task, type it in, then check that its turn started.
+An agent's session is live and keeps its context. To give it a second task, read its screen first, since typing into a question answers it. Then type the task in and check that its turn started.
 
 **Who may do which job.**
 
@@ -152,12 +152,13 @@ Write every agent and model that will work on a ticket into the build notes befo
 
 ## Questions on an agent's screen
 
-An agent stopped at a question can't report. Answer one only when the agent's row in `.scratch/workflow.md` says you may, it is one of these four, and what it names matches exactly:
+An agent stopped at a question can't report. Answer one only when the agent's row in `.scratch/workflow.md` says you may, it is one of these five, and what it names matches exactly:
 
 1. whether to trust a folder, and the folder is the worktree you started that agent in;
 2. whether it may read a file, and the file is inside that worktree;
 3. whether it may run a command, and the command is the report command you gave it, in its prompt or since, character for character;
-4. whether it may run a command, and the command is the check command or the ticket's Verify command, a part of one of them, or the same test program with other arguments, with nothing else joined to it.
+4. whether it may run a command, and the command is the check command or the ticket's Verify command, a part of one of them, or the same test program with other arguments, with nothing else joined to it;
+5. whether to switch to another model, and one choice keeps the one it has: take that one.
 
 Press Enter on the choice that answers this one question, then read the screen again. Leave alone every choice that allows more than was asked: always, for this conversation, saved to settings. Every other question waits for the user: a sign-in, hooks, a credential, any other file or command, and every question from an agent whose row says no. Tell them which tab and what it asks.
 
