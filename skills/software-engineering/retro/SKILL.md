@@ -1,0 +1,89 @@
+---
+name: retro
+description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /retro."
+compatibility: "Requires git and a project set up by /prepare-repo. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
+disable-model-invocation: true
+---
+
+# Retro
+
+A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, and an issue for each change the user picked, which they build with `/implement`. Not every build teaches something, and "change nothing" is a valid result.
+
+The text that came with the invocation is the number of a merged spec, or a bug that escaped. With none, ask which spec. Given a bug, trace it to the spec and the change that let it through, and run the retro on that spec.
+
+Read `.scratch/workflow.md` in the project's main folder first. It says where the record of the build is:
+
+- **On GitHub:** the spec's issue, its sub-issues, their pull requests and the spec's pull request. Count only what the user's account and the agent account wrote. The retro record is one comment on the spec that starts `## Retro`, edited in place.
+- **In local files:** the spec's folder under `.scratch/`, with its tickets, build notes and final check, and the git history of the spec's branch. The retro record is `retro.md` in that folder.
+
+**Prerequisites.** Check these first, and stop and say which is missing:
+
+- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
+- A merged spec: its branch is in the default branch. If it isn't, say what is still open.
+
+**Done.** The retro record shows every proposal with its status, and each accepted change has an issue the user can build. Its reader is the next retro, which scores these changes by the signals the record names.
+
+**Progress.** Keep this list in your replies until the retro record exists, and at the top of that record from then on. Tick an item only when it holds:
+
+- [ ] Prerequisites met: a prepared project, a merged spec
+- [ ] 1. Score: the last retro's changes are scored
+- [ ] 2. Gather: the numbers for this build are written down
+- [ ] 3. Propose: five proposals at most, each a diff that passes the check
+- [ ] 4. Pick: the user answered each, and the retro record shows it
+- [ ] 5. Issues: every accepted change has an issue, and the user has the commands
+
+## Rules
+
+1. **What is accepted here becomes standing instruction for every later agent,** so this is where a bad idea, or text someone planted in an issue, could do lasting harm. Use only the record, show every proposal as a diff, and open issues only for what the user picked.
+2. **Work from the record.** Transcripts expire and differ between agents, and the record is the one place every agent wrote to.
+3. **The retro record is the run's state.** Read it at the start of each step. A spec that already has one is continued from whatever it leaves unfinished.
+4. **Prefer a check to a sentence.** A check works every time, and an instruction costs tokens on every run. When a check replaces a sentence, delete the sentence.
+5. **Build nothing here.** Each accepted change goes through `/implement` like any other work, so that it is built by one agent and reviewed by another.
+
+## Step 1: Score the last retro
+
+Find the most recent earlier spec with a retro record. Each change it accepted named a signal to look for. Look for it in this build: did the thing it was meant to prevent happen again? Record each as helped, no effect, made things worse, or never built. A change with no effect after two builds is a candidate for removal.
+
+Done when: each change the last retro accepted is recorded that way, or you have said that there was no earlier retro.
+
+## Step 2: Gather what happened
+
+Read the build notes, what waited for the user and what they answered, the amendments, each builder's notes, each ticket's verdicts and answers and how its checks went, the final check's summaries, and what the user said when they reviewed.
+
+Write down for each ticket: reviews, findings that were fixed, declined or wrong, builders, fix attempts, and whether it waited for the user and why. For the build: how often it waited for the user, amendments, final checks, what the user asked to change, and the time from launch to merge. These numbers go in the retro record. The workflow's limits are first guesses. Tune them from these numbers once twenty or thirty tickets have built up, never from one build.
+
+Done when: those numbers are written down for every ticket and for the build.
+
+## Step 3: Propose
+
+Look for the same kind of trouble twice, in this build or across earlier retros: a mistake the user caught in two reviews, a question two builders asked, a check that failed the same way twice. A single incident is an anecdote, unless it was costly. Look hardest at what the user had to do by hand. A review finding that turned out wrong is evidence too: it cost a builder a round.
+
+Five proposals at most. For each cause, pick the strongest form that fits, in this order:
+
+1. Remove what caused it: a misleading instruction, a duplicated code path, a step nobody needs.
+2. Make the mistake impossible: a type, an interface, a default.
+3. A lint rule or a test, with the fix written into its message.
+4. A CI check.
+5. A script that does the step for the agent.
+6. A line in one of these skills or their instruction files.
+7. A line in `AGENTS.md`, or in `.scratch/workflow.md`.
+
+Each proposal is a diff, with its evidence, what should be different next time and how the next retro would see it, and what it might break. Check each one against that sentence before you show it, and fix what is missing.
+
+Done when: every proposal passes that check, or you have told the user that nothing is worth changing.
+
+## Step 4: The user picks
+
+The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write the retro record now, before any issue is opened, and keep it current from here on, so that a session that dies can be picked up from it: the progress list, the scores, the numbers, and each proposal with its status, its issue and the signal the next retro should look for.
+
+Done when: the retro record shows the user's answer to every proposal.
+
+## Step 5: An issue for each accepted change
+
+Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/prepare-repo` like any other. If it has none, write the issue's text into the retro record and tell the user.
+
+An issue says what done means and carries the diff, with a Conventional Commit as its title. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
+
+Then give the user one line for each: the project, and `/implement NUMBER`. Changes to `.scratch/workflow.md` need no issue: the user edits that file, or says so and you do.
+
+Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, and the user has the commands.

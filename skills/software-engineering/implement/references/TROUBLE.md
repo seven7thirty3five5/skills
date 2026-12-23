@@ -1,0 +1,42 @@
+# When a build goes wrong
+
+For the orchestrator. Find the case, do what it says, and write one line in the build notes.
+
+**An agent has been quiet for 30 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+
+**A builder's tab is gone, or its agent has exited.** What it committed is on its branch. Start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. It counts as a failed builder.
+
+**A reviewer's tab, or the final checker's, is gone.** If it wrote its verdict or summary, carry on from that. If not, start another for the same job. It doesn't count as a review.
+
+**A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder, from another vendor if the rules allow, with the first one's notes as part of its task. Two failed builders on one ticket waits for the user.
+
+**A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. Decide yourself only how to build, never what the product does.
+
+**The builder declined a finding.** After the first review, the second review decides. After the second, it waits for the user: quote the finding and the builder's reason.
+
+**A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head goes through the states like any other.
+
+**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three failed fix attempts waits for the user.
+
+**An agent is out of usage, or won't start.** "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. Never let a vendor review its own work.
+
+**The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop's next line after the reset starts you again.
+
+**Work or a comment you don't recognise.** Leave it alone. Merge only what your own builders did, and count only the record.
+
+**A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out the ticket's state again.
+
+**You were started and the build notes name another tab.** See "One orchestrator per build" in the skill.
+
+**The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
+
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits that are nowhere else, leave it and tell the user.
+
+## Things seen when starting and following agents
+
+- An agent stopped at a question can't report, and its status doesn't always say so: one showed no status at its questions. Read a new agent's screen shortly after it starts, and again after each answer you give, until it is working.
+- A status of idle straight after starting doesn't mean finished.
+- A typed line can sit in an agent's input box until Enter is pressed again. After typing to an agent, check that its turn started.
+- Depending on the multiplexer, an agent's line arrives marked with the tab it came from, as a message that doesn't run as a command, or exactly as if the user had typed it.
+- To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
+- `.scratch/workflow.md` lists what each agent asks when it starts.

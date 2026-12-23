@@ -1,0 +1,19 @@
+# A single issue
+
+For one issue that isn't a spec and says what done means. It replaces steps 2 to 5 of `SKILL.md`. Step 1, the rules, what waits for the user and the limits apply as they are, with the issue standing in for both the spec and its one ticket: the build notes, the builder's notes, the verdicts and the user's answers go on it.
+
+1. **Build.** Branch `issue/NUMBER-SLUG` from the default branch, in a worktree at `~/worktrees/REPOSITORY/NUMBER/build`. Start a builder there with `agents/BUILDER.md`. Its base is the default branch.
+2. **Review.** In a detached worktree at `~/worktrees/REPOSITORY/NUMBER/review`, start a reviewer with `agents/REVIEWER.md`. A `changes` verdict goes back to the builder, and there are two reviews at most, as for a ticket.
+3. **Hand over.** There is no spec's branch and no final check, and you merge nothing. Hand the issue's branch to the user, with a note of any commit no review saw. If they ask for changes, type them to the builder, have the new commit reviewed if a review is left, and hand it back.
+4. **After the merge.** Remove the worktrees and their folder, the branch, the tabs and the wake-up loop. No retro follows.
+
+On GitHub, the builder's pull request goes into the default branch and says `Closes #NUMBER`. Handing over means marking it ready and asking for the user's review, and they merge it with the squash method.
+
+In local files, the issue is `.scratch/NUMBER-NAME/issue.md`, which is what you give each agent as `ticket.md`, with no `spec.md`. Handing over means giving the user these commands, to run in the project's main folder on the default branch:
+
+    git diff DEFAULT_BRANCH...issue/NUMBER-SLUG
+    git merge --squash issue/NUMBER-SLUG && git commit -m "TITLE"
+
+A question whose answer changes what the product does ends the build: say so, and tell the user to run `/explore`.
+
+Done when: the user has merged the issue's branch or dropped it, and nothing of the build is left running or on disk.

@@ -1,0 +1,133 @@
+---
+name: prepare-repo
+description: "Produces a project set up for the software-engineering workflow, with its specs and tickets kept on GitHub or in local files, and a report of what is enforced there and what is not. Use for /prepare-repo."
+compatibility: "Requires git. Keeping specs and tickets on GitHub also requires the gh CLI signed in with admin rights on the repository."
+disable-model-invocation: true
+---
+
+# Prepare a repository
+
+A run produces the settings file that every other command of this workflow reads: `.scratch/workflow.md` in the project's main folder. It says where specs and tickets are kept, the one command that checks a change, and which agent does which job. With specs and tickets on GitHub, a run also sets up an account for the agents and a rule that only the user merges. It ends with a report of what holds each promise. Run it as the user.
+
+The text that came with the invocation names a step to redo, or is empty. With none, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. If the text names no step, ask which is meant.
+
+**Prerequisites.** Check these first, and stop and say which is missing:
+
+- You are in the main folder of a git repository, not in a worktree of it.
+- To keep specs and tickets on GitHub: the repository's remote is on GitHub, and `gh` is signed in as the user with admin rights on it.
+
+**Done.** `.scratch/workflow.md` is written, and the user has the report from step 7. With specs and tickets on GitHub, the pull request from step 5 is merged too.
+
+**Progress.** Keep this list in your replies, and tick an item only when it holds:
+
+- [ ] Prerequisites met
+- [ ] 1. Look: the user has the report of what is there
+- [ ] 2. Where specs and tickets are kept: chosen by the user
+- [ ] 3. Check command: one command agreed, and it runs
+- [ ] 4. Agents: the list agreed, and every program in it is installed
+- [ ] 5. GitHub setup: done and read back, or skipped because everything is local
+- [ ] 6. Settings file: written, and kept out of git
+- [ ] 7. Report: the user has the table
+
+## Rules
+
+1. **Show each change before you make it, and wait for a yes.** Settings outlast this session.
+2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
+3. **Nothing of the workflow is committed here.** The settings file and every local spec live under `.scratch/`, which git is told to ignore.
+
+## Step 1: Look
+
+Report before proposing anything: the default branch, whether there is a remote and whether it is on GitHub, an existing `.scratch/workflow.md` and what it says, the commands the project already has for formatting, lint, types and tests, and whether `AGENTS.md` exists.
+
+Done when: the user has that report.
+
+## Step 2: Where specs and tickets are kept
+
+Ask, and recommend one:
+
+- **GitHub.** A spec is an issue and its tickets are sub-issues. Each ticket's work is a pull request. The user reviews and merges on GitHub, where a rule can require their approval. Recommend it when the repository is on GitHub and the work should be seen there.
+- **Local.** A spec and its tickets are files under `.scratch/` in the project. Nothing touches GitHub: no issue, no pull request, no push. Agents still work on branches in worktrees, reviews are written into the ticket files, and the user merges the finished branch themselves. Recommend it for trying the workflow, for a repository with no GitHub remote, and when planning tickets shouldn't fill a public repository.
+
+Done when: the user has chosen one.
+
+## Step 3: One check command
+
+Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one.
+
+Done when: one command is agreed, and you have run it in the repository.
+
+## Step 4: The agents
+
+Show the user the list in step 6's template: which agent does which job, and the command that starts each. They keep it or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
+
+The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things.
+
+Done when: the user has agreed the list, and every program in it is installed.
+
+## Step 5: GitHub setup
+
+With local specs and tickets, skip this step and say so.
+
+With specs and tickets on GitHub, read `references/GITHUB.md` now and do its steps: the agent account, the files in one pull request, the merge rule, and the user's merge of that pull request.
+
+Done when: every step in that file is done and read back from GitHub, or everything is local.
+
+## Step 6: The settings file
+
+Tell git to ignore the folder without changing any file in the repository:
+
+    f="$(git rev-parse --git-common-dir)/info/exclude"; grep -qxF '.scratch/' "$f" || echo '.scratch/' >> "$f"
+
+Then write `.scratch/workflow.md` from this template, filled in. This template is the one place in the workflow that names an agent, its command or its model.
+
+```markdown
+# Workflow settings
+
+Written by /prepare-repo on DATE. Edit it by hand: every command of the workflow reads it when it starts.
+
+- Specs and tickets: local
+- Default branch: main
+- Check command: `COMMAND`
+- Agent account: none
+
+## Agents
+
+| Job | Agent | Vendor | Start command | Orchestrator may answer its questions |
+| --- | --- | --- | --- | --- |
+| Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
+| Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto` | no |
+| Reviewer | Antigravity | Google | `agy --model gemini-4-neon-high --effort high --mode auto -i` | yes |
+| Final checker | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Stand-in | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+
+- A start command takes the agent's first prompt as its last argument and stays open as a live session. Leave out any flag that prints one answer and exits.
+- A command of this workflow is typed to the main agent as `/skill:NAME TEXT`.
+- The stand-in takes a job when that job's agent is out of usage or can't start.
+- A prototype is built by the builder's agent.
+
+## What each agent asks when it starts
+
+- Claude Code: whether to trust the repository, once. Its worktrees are covered.
+- Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
+- Antigravity: whether to trust the project, for every new folder, a worktree included. Then whether it may read the worktree's `.git` file. Before it runs the command that reports back, it asks whether it may run that command. Its always-allow choice ends that last question for good, and only the user may take it.
+- Pi: nothing, unless the repository has its own `.pi` folder.
+```
+
+With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5.
+
+Done when: the file is written, the user has seen it, and `git status` doesn't show `.scratch/`.
+
+## Step 7: Report
+
+End with a table of what holds each promise, filled in for this repository. With specs and tickets on GitHub, use the table in `references/GITHUB.md`. With everything local, use this one:
+
+| Promise | Held by |
+| --- | --- |
+| Nothing reaches the default branch unless the user merged it | Agents' instructions only. They never commit to, merge into or push the default branch, but nothing on this machine stops one that ignores them |
+| The checks passed | The orchestrator, which runs the check command on the spec's branch after every ticket and before handing over. Nothing forces it |
+| A build starts only on an approved spec | The approval line in the spec's file, which is a record and not a lock |
+| Agents can't act as the user | Nothing. Agents run on the user's machine as the user |
+
+Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.
+
+Done when: the user has the table.
