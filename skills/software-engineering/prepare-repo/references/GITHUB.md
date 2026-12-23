@@ -84,9 +84,9 @@ on:
 
     * @<maintainer>
 
-GitHub skips a line it can't parse without saying so. Check with:
+GitHub skips a line it can't parse without saying so. Check the pull request's branch. Without `ref`, this reads the default branch, where the file isn't yet, and answers 404:
 
-    gh api repos/{owner}/{repo}/codeowners/errors
+    gh api "repos/{owner}/{repo}/codeowners/errors?ref=<branch>"
 
 **`AGENTS.md`.** This block, for any agent that works in the repository. Keep it to what an agent can't work out from the repository, because it is read on every run.
 

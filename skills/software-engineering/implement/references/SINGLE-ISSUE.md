@@ -1,6 +1,6 @@
 # A single issue
 
-For one issue that isn't a spec and says what done means. It replaces steps 2 to 5 of `SKILL.md`. Step 1, the rules, what waits for the user and the limits apply as they are, with the issue standing in for both the spec and its one ticket: the build notes, the builder's notes, the verdicts and the user's answers go on it.
+For one issue that isn't a spec and says what done means. It replaces steps 2 to 5 of `SKILL.md`. Step 1, the rules, what waits for the user and the limits apply as they are, with the issue standing in for both the spec and its one ticket: each part of the record is kept where it would be for a ticket, and the build notes where they would be for a spec.
 
 1. **Build.** Branch `issue/NUMBER-SLUG` from the default branch, in a worktree at `~/worktrees/REPOSITORY/NUMBER/build`. Run the check command there first: if it fails before anything has changed, and the issue isn't there to fix that failure, start nothing and tell the user what failed. Then start a builder there with `agents/BUILDER.md`. Its base is the default branch.
 2. **Review.** In a detached worktree at `~/worktrees/REPOSITORY/NUMBER/review`, start a reviewer with `agents/REVIEWER.md`. A `changes` verdict goes back to the builder, and there are two reviews at most, as for a ticket.

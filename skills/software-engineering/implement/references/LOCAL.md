@@ -14,7 +14,7 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 | A builder's notes, a verdict, an answer, the user's answer | sections you add at the end of the ticket's file, each headed `### WHAT, by WHO, DATE and TIME` |
 | A ticket's work | the commits on its branch. There is no pull request |
 | Its checks pass | the builder's notes say `in review`, and their `Head:` line names the branch's head commit |
-| Waiting for the user | `Status: Waiting for the user` in the ticket's file, and a line in the build notes saying what for |
+| Waiting for the user | `Status: Waiting for the user` in the ticket's file, and a line in the build notes saying what for. When no one ticket is concerned, only that line |
 | The final check's summary | `.scratch/NUMBER-NAME/final-check.md`. A later final check's summary goes above the earlier one, which stays |
 
 **The spec's branch.** Make it at the start of step 2, in the worktree that step 3 uses too. Tickets are merged there and the check command runs there:
@@ -49,7 +49,7 @@ The checks pass on the spec's branch when the check command passes in that workt
 
 **A fix ticket** is a new file in `tickets/` with the next number.
 
-**Waiting for the user.** Set the ticket's `Status:`, add the line to the build notes, and tell the user in this tab. They answer in this tab. Add their answer to the ticket's file as a section.
+**Waiting for the user.** Set the ticket's `Status:`, add the line to the build notes, and tell the user in this tab. They answer in this tab. Add their answer to the ticket's file as a section, or to the build notes when no one ticket is concerned.
 
 **Hand over.** Tell the user in this tab that the branch is ready and where the final check's summary is. Give them these commands, to run in the project's main folder on the default branch:
 

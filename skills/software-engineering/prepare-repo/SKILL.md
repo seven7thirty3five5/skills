@@ -120,7 +120,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 - Pi: nothing, unless the repository has its own `.pi` folder.
 ```
 
-With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5.
+With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it goes a line `- Maintainer: LOGIN`, with the user's own login.
 
 Done when: the file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
 

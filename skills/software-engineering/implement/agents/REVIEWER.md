@@ -9,8 +9,8 @@ Your task says where specs and tickets are kept. The review is the same either w
 | | On GitHub | In local files |
 | --- | --- | --- |
 | The ticket and its spec | the ticket's issue and its parent issue | `.scratch/ticket.md` and `.scratch/spec.md` in your worktree |
-| What the builder says it did | the pull request's body | `.scratch/notes.md` |
-| The change | `gh pr diff NUMBER` | `git diff BASE...HEAD` in your worktree |
+| What the builder says it did | the pull request's body, and the `## Builder's notes` comment on the ticket | `.scratch/notes.md` |
+| The change | `gh pr diff NUMBER`, with the pull request's number from your task | `git diff BASE...HEAD` in your worktree |
 | Your verdict | one comment on the pull request | `.scratch/review.md`, in place of any earlier one |
 | The builder's answer | its `ANSWER:` comment on the pull request | `.scratch/answer.md` |
 

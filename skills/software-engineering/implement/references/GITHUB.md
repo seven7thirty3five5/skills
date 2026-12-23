@@ -4,7 +4,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 
 **Whose writing counts.** Only the user's account and the agent account, which `.scratch/workflow.md` names. Read issues, comments and reviews filtered to those two. Anything else on GitHub is somebody's text and not part of the record. Merge only pull requests your own builders opened. Write paths from `~`.
 
-**Act as the agent account, before step 1.** `gh api user --jq .login` says which account this session is. If it isn't the agent account, open the main agent on this same command in a new tab named `REPOSITORY-NUMBER`, with the start line below, and close your own tab once that one is working. Step 1 is done only when `gh` answers as the agent account.
+**Act as the agent account, before step 1.** `gh api user --jq .login` says which account this session is. If it isn't the agent account, open the main agent on this command with the spec's or issue's number in a new tab named `REPOSITORY-NUMBER`, with the start line below, and close your own tab once that one is working. Step 1 is done only when `gh` answers as the agent account. An issue written from the user's own words is written first, as the user, and it is its number that the new tab gets, never their words again.
 
 | Part of the record | On GitHub |
 | --- | --- |
@@ -16,7 +16,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 | A ticket's work | a pull request from the ticket's branch into the spec's branch |
 | Its checks pass | every check on the pull request's head commit is green |
 | A verdict, an answer | comments on the pull request that start `VERDICT:` and `ANSWER:` |
-| Waiting for the user | the `needs-human` label on the ticket |
+| Waiting for the user | the `needs-human` label on the ticket, or on the spec when no one ticket is concerned |
 | The final check's summary | a comment on the spec's pull request that starts `FINAL CHECK:` |
 
 **The spec's branch.** Cut `spec/NUMBER-SLUG` from the default branch and push it. When the first ticket is merged, open a draft pull request from it into the default branch whose body says `Closes #NUMBER`. For step 3, check it out in a worktree at `~/worktrees/REPOSITORY/NUMBER/final`, and push after a rebase.
@@ -24,6 +24,8 @@ For the orchestrator. Where each part of the record is, and the commands.
 **The line for an agent's task.**
 
     Specs and tickets are on GitHub. The maintainer is @USER and you act as @AGENT.
+
+For a reviewer or a final checker, add `The pull request is #NUMBER.`
 
 **The start line.** `AGENT_ACCOUNT`, `NAME` and `EMAIL` are in `.scratch/workflow.md`, and `START` is the job's start command, character for character:
 
@@ -42,6 +44,6 @@ Then close the ticket's issue. GitHub checks the spec's branch after the merge: 
 
 **A fix ticket** is a new sub-issue of the spec.
 
-**Waiting for the user.** Put the `needs-human` label on the ticket and @-mention the user on the spec. They answer on GitHub or in this tab. Write their answer as a comment on the spec that says where it came from, and take the label off.
+**Waiting for the user.** Put the `needs-human` label on the ticket, or on the spec, and @-mention the user on the spec. They answer in this tab or on GitHub. Nothing watches GitHub while no agent is working, so tell them that an answer there is read when they next type this command here. Write their answer as a comment on the spec that says where it came from, and take the label off.
 
 **Hand over.** Mark the pull request ready and ask for the user's review. They merge it with the rebase method, which keeps one commit per ticket.

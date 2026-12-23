@@ -120,7 +120,7 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Mark the ticket as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. From then on their answer says what happens to that ticket, and a limit it had reached counts anew from the answer. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Mark the ticket, or the spec when no one ticket is concerned, as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. From then on their answer says what happens to that ticket, and a limit it had reached counts anew from the answer. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 
