@@ -60,6 +60,7 @@ In the log folder, make a folder `start` and write into it what exists now, one 
 
 - the projects folder, the worktrees folder (or that there is none), and the top level of the home folder, of the user's cache folders and of the system's temporary folder;
 - the multiplexer's tabs and sessions, which shows which are the user's;
+- any tool of the user's that records shell commands or agents' sessions, with how many it holds now;
 - for each agent this run may start: the list of its session records, and a checksum of each settings file it can change. `references/EACH-AGENT.md` says where those are;
 - the branches and worktrees of the repository that holds the skills under test;
 - the time.
@@ -117,7 +118,7 @@ Done when: every finding carries one of the four marks.
 ## Step 6: Clean up
 
 1. Close every tab you opened and every tab your agents opened, and stop any process still running from your projects.
-2. Make one dated folder in the system's trash. Move each project and its worktrees folder there. Then search the cache and temporary folders for anything that carries a project's name or was made since the start, and move that too: tools keep files by the path of what they ran.
+2. Make one dated folder in the system's trash. Move each project and its worktrees folder there. Then search the cache and temporary folders for anything that carries a project's name or was made since the start, and move that too: tools keep files by the path of what they ran. Search what files say as well as what they are called, in the shell's history files and package managers' logs too.
 3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records. Put each settings file back and compare its checksum with the starting record. Where it doesn't match, leave the file and write down the difference.
 4. Compare every file in `start` with the machine as it is now.
 
@@ -145,4 +146,6 @@ Done when: the user has the report, and the log ends with the same.
 - Apple's Python keeps the byte code of every file it runs under `~/Library/Caches/com.apple.python`, in folders named by the file's path, so each project and worktree leaves one there. A tool's own tests can leave a cache folder in the home folder too. A package manager keeps a build of each project it installed in editable mode, in folders named by a hash, as uv does under `~/.cache/uv`: search inside a cache for the project's name, not only its top level.
 - Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, emptied one in 46 minutes as well.
 - Agents leave things running: test runners, servers, tabs of their own. Look for them when you judge a case, and again in step 6.
+- A tool that records the user's shell or their agents' sessions, as atuin does, records every session of the run as well, and may have no command that removes one. Report how many it took.
+- A starting record made after an earlier run hides what that run left. Search for the earlier run's project names too.
 - Multiplexers cap the length of a tab's name, one takes lower case only, and some agents rename the session they run in.

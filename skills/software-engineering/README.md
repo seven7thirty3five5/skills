@@ -299,6 +299,7 @@ Things that went wrong, on purpose or not:
 - **I told a builder in its own tab to leave a finding.** The builder declined the finding and named me. One orchestrator asked me, without quoting the finding or the reason. Another said it couldn't verify the approval, and asked. The skill now says to ask at once and to quote both.
 - **Two tickets built side by side met in the tests.** The first ticket had left two tests that assert the later commands don't exist yet, and the second builder was told to leave shared tests alone. The orchestrator turned the pair into a chain by itself. Now a ticket asserts nothing about what a later ticket builds, and a builder may update an assertion that its ticket is there to change.
 - **Nobody was left to review.** With Claude Code building, only the two other vendors may review, and both were out of usage. The stand-in orchestrator wrote down what was waiting and until when, left one tab to wake it after the reset, and stopped.
+- **Cleaning up after the trials took three passes.** Each pass found records the one before had missed: first caches named by a project's path, then the agents' own lists of sessions, which outlive the session files and still offered sessions that were gone. A history tool of mine that records agents' sessions kept all of theirs, and has no command to remove one. `swe-eval` now says where each of these is.
 - **Commands run when they shouldn't be.** `swe-implement` with a number that doesn't exist, `swe-retro` on a spec that isn't merged and `swe-spec` with nothing decided each said what was missing and changed nothing. `swe-setup` run a second time skipped every step.
 
 Not tried yet:
@@ -350,6 +351,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All five are commands I start myself. None loads another of the five. A sixth skill, `swe-eval`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and removes every trace. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All five are commands I start myself. None loads another of the five. A sixth skill, `swe-eval`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.
