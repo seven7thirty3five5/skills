@@ -51,7 +51,7 @@ Done when: each change the last retro accepted is recorded that way, or you have
 
 Read the build notes, what waited for the user and what they answered, the amendments, each builder's notes, each ticket's verdicts and answers and how its checks went, the final check's summaries, and what the user said when they reviewed.
 
-Write down for each ticket: reviews, findings that were fixed, declined or wrong, builders, fix attempts, and whether it waited for the user and why. For the build: how often it waited for the user, amendments, final checks, what the user asked to change, and the time from launch to merge. These numbers go in the retro record. The workflow's limits are first guesses. Tune them from these numbers once twenty or thirty tickets have built up, never from one build.
+Write down for each ticket: reviews, findings that were fixed, declined or wrong, builders, and whether it waited for the user and why. For the build: fix tickets, how often it waited for the user, amendments, final checks, what the user asked to change, and the time from launch to merge. These numbers go in the retro record. The workflow's limits are first guesses. Tune them from these numbers once twenty or thirty tickets have built up, never from one build.
 
 Done when: those numbers are written down for every ticket and for the build.
 

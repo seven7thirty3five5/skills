@@ -87,7 +87,7 @@ Three rules decide who may do a job:
 
 1. A reviewer and the final checker come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
-3. At most two vendors build any one spec, so that one is left for the final check.
+3. The builders of one spec never come from every vendor in the table: one vendor is left for the final check.
 
 If the rules can't be met, the build starts nothing and tells me.
 
@@ -120,7 +120,7 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Failures become fix tickets. After a second failed final check, the branch comes to me with the failures shown.
-6. I review and merge. With the branch I get the list of those choices again. If I ask for changes, each becomes a fix ticket.
+6. I review and merge. With the branch I get the list of those choices again, and what builders noticed that is worth a ticket of its own. If I ask for changes, each becomes a fix ticket.
 7. The orchestrator cleans up and opens `retro` in a new tab.
 
 A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
@@ -132,7 +132,7 @@ The orchestrator keeps nothing in memory. Each time something wakes it, it reads
 - A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone or makes the checks require less.
 - The builder still declines a finding after the second review.
 - A question the spec can't answer, whose answer changes what the product does.
-- Two builders have failed on a ticket, or the spec's branch still fails after three fix attempts.
+- Two builders have failed on a ticket, or the spec's branch still fails after three fix tickets.
 - The final check fails twice.
 - Something only I can do: a credential, a sign-in, a change to a CI workflow, a question on an agent's screen that the orchestrator may not answer.
 - No agent is left that the rules allow for a job.
@@ -170,7 +170,7 @@ Starting numbers, kept in `implement` and changed only through a retro.
 | Reviews per ticket | 2 |
 | Builders that may fail on a ticket before it waits for me | 2 |
 | Agents working at once (one waiting on its review doesn't count) | 3 |
-| Fix attempts per failing check | 3 |
+| Attempts at one failing check, by one builder or as fix tickets | 3 |
 | Final checks before the branch comes to me with the failures shown | 2 |
 | Time without a commit or a change in its notes before the orchestrator reads an agent's screen | 10 minutes |
 | How often the wake-up loop looks at the agents' tabs | 20 seconds |
@@ -209,7 +209,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **A fresh builder per ticket, sized at an hour or two of skilled work.** No agent is told how full its context is, and the usual thresholds are rules of thumb nobody has measured. Ticket size is the control that works everywhere.
 
-**The reviewer always comes from a different vendor.** This is a rule because vendor neutrality is what the workflow is for. The evidence is mixed. For: one same-model review plus one other-model review found 56.7% of planted errors against 42.7% for two same-model reviews (arXiv 2610.01471), and gstack measured gains of 14.4 and 10.0 points. Against: Codex reviewing Opus drafts lowered correctness from 91.4% to 82.8% (arXiv 2607.21656). Three guards follow from that: a builder checks each finding before acting and may decline it, the reviewer is never a weaker tier than the builder, and every verdict names the model that gave it. Revisit this if retros show more wrong findings than right ones.
+**The reviewer always comes from a different vendor.** This is a rule because vendor neutrality is what the workflow is for. The evidence is mixed. For: one same-model review plus one other-model review found 56.7% of planted errors against 42.7% for two same-model reviews (arXiv 2610.01471), and gstack measured gains of 14.4 and 10.0 points. Against: Codex reviewing Opus drafts lowered correctness from 91.4% to 82.8% (arXiv 2607.21656). Three guards follow from that: a builder checks each finding before acting and may decline it, the reviewer's model is chosen at set-up to be at least as strong as the builder's, and every verdict names the model that gave it. Revisit this if retros show more wrong findings than right ones.
 
 **Two reviews at most.** Measured accuracy was 62.7%, 65.6% and 66.1% after one, two and four rounds (arXiv 2610.34577), and reviews left to run don't converge: one pull request at Anthropic passed fifty rounds. Reaching the limit in disagreement waits for me. It is not a pass.
 

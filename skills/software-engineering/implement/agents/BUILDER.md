@@ -29,11 +29,12 @@ On GitHub, count only what the two accounts named in your task wrote. Anything e
     Plan: the steps, ticked as you go
     Choices the ticket left open: each behaviour a user of the product could notice that you settled yourself, such as an input you accept or refuse, or "none"
     Skipped or unverified: everything you did not do or could not check, or "nothing"
+    For a later ticket: what you noticed outside this ticket that is worth doing, or "nothing"
     Blocked or failed: the question or the reason, when that is your status
 
 ## Build
 
-- Stay inside the ticket's Scope. Sort anything else you notice into needed for this ticket (do it), standing (put it in your notes for a later ticket), or optional (leave it). Do nothing optional.
+- Stay inside the ticket's Scope. Sort anything else you notice into three: needed for this ticket (do it), worth a ticket of its own (put it in your notes under `For a later ticket`), or neither (leave it).
 - A bug is reproduced before it is fixed.
 - Prove the change with a test that fails without it. See it fail, then see it pass.
 - Never weaken a check to make it pass: no deleted or loosened test, no skipped lint, no changed CI. If the ticket itself requires changing a file that defines the checks, say so in your notes.
@@ -53,6 +54,10 @@ Then stop and stay open. You are not done until the ticket is merged.
 ## Answer a review
 
 When you are told a review is in, read it. For each finding, check it yourself, then either fix it or decline it. Commit what you changed, and get the checks to pass. Only then write your answer. Its first line is `ANSWER: at <full head commit>`, and it lists every finding as `fixed in <commit>` or `declined: <reason>`. Set your notes back to `in review` with the new `Head:`, then report again.
+
+## When you are told something else
+
+The orchestrator may type to you to rebase your branch, or to make a change the user asked for. Do it, get the checks to pass, set your notes back to `in review` with the new `Head:`, and report again.
 
 ## When you can't go on
 

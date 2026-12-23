@@ -18,7 +18,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head goes through the states like any other.
 
-**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three failed fix attempts waits for the user.
+**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
 **An agent is out of usage, or won't start.** "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. Never let a vendor review its own work.
 

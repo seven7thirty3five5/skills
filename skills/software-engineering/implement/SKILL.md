@@ -100,7 +100,7 @@ Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch, or
 
 ## Step 4: Hand over
 
-Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
+Hand the spec's branch to the user as the file for where the record is kept says, with the choices that builders made where a ticket left one open and what they noted for a later ticket, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
 
 Done when: the user has merged the spec's branch.
 
@@ -115,12 +115,12 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - A ticket that needs the user's OK would otherwise be merged.
 - The builder declines a finding in its answer to the second review.
 - A question the spec can't answer, whose answer changes what the product does.
-- Two builders have failed on the ticket, or the spec's branch still fails its checks after three fix attempts.
+- Two builders have failed on the ticket, or the spec's branch still fails its checks after three fix tickets.
 - The final check fails a second time.
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Mark the ticket as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Mark the ticket as waiting for the user and tell them, as the file for where the record is kept says: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and take the mark off. From then on their answer says what happens to that ticket, and a limit it had reached counts anew from the answer. For a ticket that needs the user's OK, the answer is whether it may be merged. With a yes it is merged at that head. With anything else, type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 
@@ -145,7 +145,7 @@ An agent's session is live and keeps its context. To give it a second task, type
 
 1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
-3. At most two vendors build any one spec, so that one is left for the final check.
+3. The builders of one spec never come from every vendor in the table: one vendor is left for the final check.
 4. When a job's agent is out of usage or can't start, the stand-in takes the job if rules 1 to 3 still hold. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
 
 Write every agent and model that will work on a ticket into the build notes before it starts. That is how rules 1 and 3 are checked after a restart.
@@ -165,4 +165,4 @@ Press Enter on the choice that answers this one question, then read the screen a
 
 - **Build notes:** one place in the record, edited in place. They name your tab. For every ticket they name each agent and model that worked on it, its tab and its worktree, written before that agent starts. They list the commits merged without a review, and have one line for each thing you did, starting with the date and time from `date '+%F %H:%M'`. The first line is the launch, and the last is the user's merge. A run that did nothing writes nothing.
 - **The wake-up loop:** an agent that has crashed, hung, stopped at a question or has no report command can't tell you, and a minute lost there is a minute nobody is working. So keep one more tab per build, named after your own tab with `-wake` added, running a shell loop that asks the multiplexer every 20 seconds for the state of your tab and of every agent tab of this build. A multiplexer reports for each tab whether the agent in it is working, has finished its turn, is blocked at a question, or has ended: use that report, found in the multiplexer's skill or its help, and don't work a state out from the text on a screen. The loop types `implement NUMBER wake` into your tab, and presses Enter there, in two cases. One: an agent's tab has changed to anything but working, or has gone. It types once for each such change, not on every pass, and waits to do so while your own tab is working. Two: 10 minutes have passed since it last typed, whatever any agent's tab shows, and also while your own tab is working. In both cases it holds the line back while your own tab is blocked at a question, because Enter would answer it, and types it once the question is gone. The second case catches an agent that hangs while looking busy, and starts you again after your own usage has run out and come back. Start it with the first agent and close it when no agent is running.
-- **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 fix attempts per failing check; 2 final checks; 10 minutes without a new commit or a change in its notes before you read an agent's screen.
+- **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 attempts at one failing check, by one builder or as fix tickets on the spec's branch; 2 final checks; 10 minutes without a new commit or a change in its notes before you read an agent's screen.
