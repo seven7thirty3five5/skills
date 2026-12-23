@@ -117,10 +117,10 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 
 1. The orchestrator makes the spec's branch, runs the check command on it, and works out which tickets are free to start. If the checks fail before anything is built, it starts nothing and tells me, unless fixing them is what the work is for.
 2. It starts a builder for each, three at most at once, and only side by side when they don't touch the same code. A builder works in its own worktree, proves its change with a test that fails without it, and reports when the checks pass.
-3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
+3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. A finding is something that must change before the merge. Smaller things it can show failing are notes, which hold nothing up. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Its failures become one fix ticket, or more only where they can be built side by side. After a second failed final check, the branch comes to me with the failures shown.
-6. I review and merge. With the branch I get the list of those choices again, and what builders noticed that is worth a ticket of its own. If I ask for changes, each becomes a fix ticket.
+6. I review and merge. With the branch I get the list of those choices again, what builders noticed that is worth a ticket of its own, and the reviewers' notes that nobody acted on. If I ask for changes, each becomes a fix ticket.
 7. The orchestrator cleans up and opens `retro` in a new tab.
 
 A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
@@ -201,7 +201,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Builders say what they decided, and the build notes carry the time.** Both came from the first retro. Three of four builders had settled a behaviour their ticket left open, I overruled one of them late, and it cost a review round and a fix. And the retro couldn't read the time from launch to merge off the notes.
 
-**One change is a single issue, not a spec.** A spec brings a branch of its own, a final check and a retro. The two benchmark bugs were built as single issues in 19 and 8 minutes. As a spec, the first would have had one ticket and three extra steps.
+**One change is a single issue, not a spec.** A spec brings a branch of its own, a final check and a retro. The three benchmark bugs were built as single issues in 8, 16 and 19 minutes. As a spec, each would have had one ticket and three extra steps.
 
 **Builds of one project may run side by side.** They share only the default branch, and I merge them one at a time. A second fix was built beside the first in the same project, each with its own orchestrator.
 
@@ -212,6 +212,8 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 **The reviewer always comes from a different vendor.** This is a rule because vendor neutrality is what the workflow is for. The evidence is mixed. For: one same-model review plus one other-model review found 56.7% of planted errors against 42.7% for two same-model reviews (arXiv 2610.01471), and gstack measured gains of 14.4 and 10.0 points. Against: Codex reviewing Opus drafts lowered correctness from 91.4% to 82.8% (arXiv 2607.21656). Three guards follow from that: a builder checks each finding before acting and may decline it, the reviewer's model is chosen at set-up to be at least as strong as the builder's, and every verdict names the model that gave it. Revisit this if retros show more wrong findings than right ones.
 
 **Two reviews at most.** Measured accuracy was 62.7%, 65.6% and 66.1% after one, two and four rounds (arXiv 2610.34577), and reviews left to run don't converge: one pull request at Anthropic passed fifty rounds. Reaching the limit in disagreement waits for me. It is not a pass.
+
+**A finding has to matter.** A reviewer was first told to report anything it could show failing. With GPT-6.2 Sol reviewing, every review then asked for changes: on a five-line fix it spent both rounds on string subclasses that lie about being empty, and the last commit went unreviewed each time. So a finding is now something that must change before the merge: it breaks what the ticket says, an ordinary user would meet it, or it loses, corrupts or exposes data. Anything smaller is a note, kept and passed on to me. The final checker has the same bar. This is tuned from a handful of builds, and a retro should watch for real bugs that end up as notes.
 
 **A final check over the whole spec.** Ticket reviews each see one slice. Something has to run the acceptance criteria against the finished whole and read across tickets, and it should not be me finding out at merge time.
 
