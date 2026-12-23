@@ -2,7 +2,7 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and four cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and five cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ The retro ran five times, and each time something came back into the skills or t
 - Pi's retro of the server's last spec proposed one change, to the project and not to the skills. It became an issue and was built.
 - Pi's retro of the first build proposed three. I accepted one: a final check's findings outrank its first line, after a checker had written `pass` above a failing case.
 
-Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking. A fourth read was given only the day's later edits and asked what they had broken elsewhere. It found eight places where one file had gained a rule and another had not followed, and all eight are fixed.
+Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking. A fourth read was given only the day's later edits and asked what they had broken elsewhere. It found eight places where one file had gained a rule and another had not followed, and all eight are fixed. A fifth walked through a build with specs and tickets on GitHub, step by step, as each agent in turn. It found six places where the walk stops, such as a spec's branch cut from a local default branch that GitHub has moved past, and no way given to tell a squash-merged ticket from an unmerged one. Those are fixed too, in a way of working that still has never run.
 
 Things that went wrong, on purpose or not:
 
@@ -285,7 +285,7 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **Specs and tickets on GitHub.** The rules come from the docs and from three cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
+- **Specs and tickets on GitHub.** The rules come from the docs and from four cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** The loop that Pi writes does type its line every 10 minutes, but no build was waiting on one when the limit reset.
 - **The bar for findings on a large change.** It was set at the end. One commit reviewed three times by the same model showed where it falls: a broken acceptance criterion is a finding however rare the case, and an encoding corner that no criterion covers is a note. No spec with many tickets has been built under it.

@@ -32,7 +32,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch that was squash-merged doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch that was squash-merged, or merged on GitHub with the rebase method, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.
 
 ## Things seen when starting and following agents
 
