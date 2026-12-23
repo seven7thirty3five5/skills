@@ -1,10 +1,10 @@
 ---
-name: create-skill
-description: "Turns a rough idea, or the work done in a conversation, into a new or improved agent skill that the owner approves. Use for /create-skill."
+name: make-skill
+description: "Turns a rough idea, or the work done in a conversation, into a new or improved agent skill that the owner approves. Use for /make-skill."
 disable-model-invocation: true
 ---
 
-# Create or improve a skill
+# Make or improve a skill
 
 Work with the owner to turn a rough idea into a skill they approve: understand the idea, research what already exists, settle the design, draft, refine.
 
