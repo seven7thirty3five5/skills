@@ -36,7 +36,7 @@ Read `.scratch/workflow.md` in the project's main folder first. It says whether 
 
 ## Step 1: Write
 
-**A single issue or a spec.** Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 changed lines without the tests, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it against "Formats", and go to step 2. Anything bigger is a spec with tickets:
+**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it against "Formats", and go to step 2. Anything bigger is a spec with tickets:
 
 **The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
 
@@ -44,13 +44,13 @@ Read `.scratch/workflow.md` in the project's main folder first. It says whether 
 
 **Tickets that need the user's OK.** Propose which tickets must wait for the user's OK before they are merged: anything that can't be undone, such as a migration, deleted data or a published interface, and anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow. Adding a dependency, a script or an entry point to a file that also holds check settings doesn't count. Each such ticket stops the build until the user answers, so propose only the ones that need it.
 
-Then check your work against "Formats": every heading is present, every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Fix what fails and check again.
+Then check your work against "Formats": every heading is present, every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again.
 
 Done when: the spec and its tickets, or the single issue, are written where they are kept, and that check passes.
 
 ## Step 2: Approve
 
-Show one page: the outcome, the criteria, the tickets in order with what each delivers and which need the user's OK, what the build will need from the user, and where to read the spec. For a single issue, show the issue itself. Then wait for the user.
+Show one page: the outcome, the criteria, the tickets in order with what each delivers, its estimated size and which need the user's OK, what the build will need from the user, and where to read the spec. For a single issue, show the issue itself. Then wait for the user.
 
 Done when: the user said "launch".
 
