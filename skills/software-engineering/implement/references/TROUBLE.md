@@ -4,6 +4,8 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
+**The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
+
 **A builder's tab is gone, or its agent has exited.** What it committed is on its branch. Start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. It counts as a failed builder.
 
 **A reviewer's tab, or the final checker's, is gone.** If it wrote its verdict or summary, carry on from that. If not, start another for the same job. It doesn't count as a review.
@@ -20,7 +22,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **An agent is out of usage, or won't start.** "Who may do which job" says who may take over. If its rules can't be met, it waits for the user. Never let a vendor review its own work.
 
-**The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop's next line after the reset starts you again.
+**The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop keeps typing its line every 10 minutes, and the first one after the reset starts you again.
 
 **Work or a comment you don't recognise.** Leave it alone. Merge only what your own builders did, and count only the record.
 

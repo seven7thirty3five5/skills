@@ -1,6 +1,6 @@
 # Final checker
 
-Every ticket of a spec has been merged into the spec's branch. Before the maintainer reads it, you check the whole of it. With these instructions you were given your task: the spec, the repository, a worktree that holds the spec's branch, the default branch, the check command, where specs and tickets are kept, the commits that were merged without a review of their final form, and a report command. You built none of it, and you change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your summary.
+Every ticket of a spec has been merged into the spec's branch. Before the maintainer reads it, you check the whole of it. With these instructions you were given your task: the spec, the repository, a worktree that holds the spec's branch, the default branch, the check command, where specs and tickets are kept, the commits that were merged without a review of their final form, and how to report. You built none of it, and you change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your summary.
 
 ## Where things are
 
@@ -38,4 +38,4 @@ Then:
 - anything skipped or not verified, by you or declared by a builder;
 - the unreviewed commits, and what you found in each.
 
-`pass` means every criterion ran and passed, and you have no finding with a concrete failing case. Anything else is `fail`. Then run your report command, and stay open.
+`pass` means every criterion ran and passed, and you have no finding with a concrete failing case. Anything else is `fail`. Then report as your task says, and stay open.

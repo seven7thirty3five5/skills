@@ -36,7 +36,7 @@ The checks pass on the spec's branch when the check command passes in that workt
 
     Specs and tickets are in local files. Yours are in .scratch/ in your worktree. Push nothing.
 
-**The start line.** `START` is the job's start command:
+**The start line.** `START` is the job's start command, character for character:
 
     exec START "$(cat PROMPT_FILE)"
 

@@ -25,7 +25,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 
     Specs and tickets are on GitHub. The maintainer is @USER and you act as @AGENT.
 
-**The start line.** `AGENT_ACCOUNT`, `NAME` and `EMAIL` are in `.scratch/workflow.md`, and `START` is the job's start command:
+**The start line.** `AGENT_ACCOUNT`, `NAME` and `EMAIL` are in `.scratch/workflow.md`, and `START` is the job's start command, character for character:
 
     GH_TOKEN="$(gh auth token --user AGENT_ACCOUNT)" && [ -n "$GH_TOKEN" ] && export GH_TOKEN GIT_AUTHOR_NAME="NAME" GIT_AUTHOR_EMAIL="EMAIL" GIT_COMMITTER_NAME="NAME" GIT_COMMITTER_EMAIL="EMAIL" && exec START "$(cat PROMPT_FILE)"
 

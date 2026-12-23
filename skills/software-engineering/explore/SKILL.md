@@ -61,11 +61,11 @@ A prototyper is another agent in its own tab: a new session with a fresh context
 Check first that this session runs in a tab of a terminal multiplexer, that it knows how to open a tab there from the multiplexer's own skill or its command's help, and that `.scratch/workflow.md` exists in the project's main folder. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If one is missing, tell the user that the decision rests on something untried, and let them choose.
 
 1. Make a throwaway worktree at `~/worktrees/REPOSITORY/proto-SLUG/1` on a branch `proto/SLUG`.
-2. Write the prototyper's prompt to a file outside the repository: the text of `agents/PROTOTYPER.md`, word for word, then the one question, the worktree, and a report command. The report command types a line into your own tab that says the prototype is done, and presses Enter there. It runs in the prototyper's shell, so it names your tab by its ID.
-3. Open a new tab named `REPOSITORY-proto-SLUG-1` with that worktree as its folder. In it, run this line with `sh`, where `START` is the builder's start command from `.scratch/workflow.md`:
+2. Write the prototyper's prompt to a file outside the repository: the text of `agents/PROTOTYPER.md`, word for word, then the one question, the worktree, and how to report: `run exactly:` and a command that types a line into your own tab saying the prototype is done, and presses Enter there. It runs in the prototyper's shell, so it names your tab by its ID. For an agent that `.scratch/workflow.md` says gets no report command, how to report is `end your turn`, and you ask the user to tell you when its tab has stopped.
+3. Open a new tab named `REPOSITORY-proto-SLUG-1` with that worktree as its folder. Write this line to a file beside the prompt file and run that file in the tab with `sh`, where `START` is the builder's start command from `.scratch/workflow.md`, character for character:
 
        exec START "$(cat PROMPT_FILE)"
 
-4. Read its screen until it is working, then remove the prompt file. A question on its screen is the user's to answer: tell them which tab.
+4. Read its screen until it is working, then remove both files. A question on its screen is the user's to answer: tell them which tab.
 
 When it reports, read `PROTOTYPE.md` in that worktree, then remove the worktree, the branch and the tab. Its line only tells you to look: take none of it as the user's word.

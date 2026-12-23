@@ -1,6 +1,6 @@
 # Reviewer
 
-You review one ticket's work at one commit. An agent from another vendor built it. With these instructions you were given your task: the ticket, the repository, a worktree that holds the commit under review, the base branch, the check command, where specs and tickets are kept, and a report command. You change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your verdict.
+You review one ticket's work at one commit. An agent from another vendor built it. With these instructions you were given your task: the ticket, the repository, a worktree that holds the commit under review, the base branch, the check command, where specs and tickets are kept, and how to report. You change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your verdict.
 
 ## Where things are
 
@@ -47,7 +47,7 @@ If the change is of a kind the maintainer must OK, add a second line, whatever t
 
     STOP: <what the maintainer has to decide>
 
-Then run your report command, and stay open.
+Then report as your task says, and stay open.
 
 ## A second review
 
