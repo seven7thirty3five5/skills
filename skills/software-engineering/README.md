@@ -2,11 +2,11 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and five cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and six cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
-| `prepare-repo` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job |
+| `prepare-repo` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
 | `explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `to-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
 | `implement` | A spec is launched, an issue says what done means, or I type one change in a sentence | One reviewed branch for me to merge |
@@ -17,7 +17,7 @@ It assumes one thing: my agents run in a terminal multiplexer, so one agent can 
 ## Three ways to do a piece of work
 
 - **A spec.** Decisions are still open, or the work is more than one change. I run `explore`, then `to-spec`, and the rest follows. It costs a branch of its own, a final check and a retro.
-- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `implement` with the change in a sentence, and it writes the issue from my words and builds it. `to-spec` writes one too, when what I explored comes to one change. If it turns out to need decisions, the build ends and sends me to `explore`.
+- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `implement` with the change in a sentence, and it writes the issue from my words and builds it. `to-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so and sends me to `explore`.
 - **No workflow.** A typo, a docs fix, a dependency bump. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I choose by the command I run. Nothing chooses for me.
@@ -89,7 +89,7 @@ Three rules decide who may do a job:
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
 3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check.
 
-If the rules can't be met, the build starts nothing and tells me.
+If the rules can't be met, the build starts nothing and tells me. The one exception is an agent that is out of usage and whose screen says when it comes back: the job waits for that time and starts by itself.
 
 When a job's agent is out of usage or can't start, the stand-in takes the job. When the stand-in is the one that is out, another agent from the table takes it, the main agent aside, as long as the three rules still hold, and the orchestrator says so when it hands over.
 
@@ -118,10 +118,10 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 1. The orchestrator makes the spec's branch, runs the check command on it, and works out which tickets are free to start. If the checks fail before anything is built, it starts nothing and tells me, unless fixing them is what the work is for.
 2. It starts a builder for each, three at most at once, and only side by side when they don't touch the same code. A builder works in its own worktree, proves its change with a test that fails without it, and reports when the checks pass.
 3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. A finding is something that must change before the merge. Smaller things it can show failing are notes, which hold nothing up. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
-4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
+4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A ticket can also be merged with a commit that no review saw: when both reviews are used and the builder fixed everything the second one asked for, or after a rebase. Its checks still have to pass, and the final check looks at that commit first. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Its failures become one fix ticket, or more only where they can be built side by side. After a second failed final check, the branch comes to me with the failures shown.
 6. I review and merge. With the branch I get the list of those choices again, what builders noticed that is worth a ticket of its own, and the reviewers' notes that nobody acted on. If I ask for changes, each becomes a fix ticket.
-7. The orchestrator cleans up and opens `retro` in a new tab.
+7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up and opens `retro` in a new tab.
 
 A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
 
@@ -153,9 +153,9 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | --- | --- | --- |
 | Answers while exploring | The `explore` session | |
 | The spec and its tickets: launch or edit | The `to-spec` session | The approval line, which is a record and not a lock |
-| Anything on the list above | GitHub, or the orchestrator's tab | |
+| Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `implement` there |
 | The merge | GitHub, or my own terminal | On GitHub, a rule that needs my approval. Locally, only the agents' instructions |
-| Which retro changes get built | The `retro` session, then a merge each | The same |
+| Which retro changes get built | The `retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
 
 On GitHub the merge is enforced. Agents act as a second GitHub account that I create. Nobody can approve their own pull request, so a rule on the default branch can require my approval of the exact commit, and a new push throws the approval away. Three things limit it, and `prepare-repo` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
 
@@ -252,7 +252,7 @@ Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For
 | Two more specs on that server, written by hand: one removes a command, one changes the data file's format and needs my OK | Claude Code, Rex | Claude Code, Antigravity | Ready to merge in 15 and 21 minutes. The ticket that needed my OK waited for it after its review while the other ticket was merged, and my answer to a second question added a ticket to the running build |
 | Six single issues on that server: from a sentence, from a retro, a small change | Claude Code and Pi, Rex and Herdr | Claude Code, Antigravity | Each was ready to merge 5 to 7 minutes after it started, and one took 15 while the reviewer's vendor was slow. For an unclear sentence the orchestrator asked me three questions once, before writing the issue |
 | A change to that server that I wrote by hand as a builder's work, with an existing test quietly skipped, left for a new orchestrator to take over | Claude Code, Herdr | Claude Code, Antigravity | The reviewer wrote a `STOP:` line for the skipped test, both times it was tried, and held the finding when I declined it in the builder's place. The orchestrator told me about the skip, had a second builder undo it, and waited for my OK. I asked for a change first: the builder made it and the ticket came back to me. Both other vendors then ran out of usage, and the orchestrator woke itself after the reset for the final check. Merged |
-| A small Python expense tracker: `prepare-repo`, `explore` with a prototype, `to-spec`, then a spec of three tickets, one of them a data migration that needs my OK | Antigravity, then Pi, Herdr | Antigravity, Codex | The prototype found two things that changed the design. In the build, the reviewer asked for changes twice on the migration, with real findings among them, the ticket then waited for my OK, the spec's branch failed its checks after the merge and got a fix ticket, and the first final check failed on four things, two of them ways to lose data. Still being built |
+| A small Python expense tracker: `prepare-repo`, `explore` with a prototype, `to-spec`, then a spec of three tickets, one of them a data migration that needs my OK | Antigravity, then Pi, Herdr | Antigravity, Codex | The prototype found two things that changed the design. In the build, the reviewer asked for changes twice on the migration, with real findings among them, the ticket then waited for my OK, the spec's branch failed its checks after the merge and got a fix ticket, and the first final check failed on four things, two of them ways to lose data. One fix was merged and the second was in review when the main agent's vendor ran out of usage, 85 minutes in. It was never finished |
 | Two planted bugs in a C library, as two single issues at once | Pi, Rex | Antigravity, Codex | The first was fixed, reviewed and merged. The second was still being built when OpenAI ran out, and was dropped |
 
 The three benchmark bugs were also given to one agent directly, with no workflow. All three were resolved, and faster: 6 minutes against 8, 13 against 19, and 5 against 16. On the `requests` bug the direct fix still accepts one bad address that the workflow's reviewer had caught. On the other two the workflow added nothing but time.
@@ -265,7 +265,7 @@ The retro ran five times, and each time something came back into the skills or t
 - Pi's retro of the server's last spec proposed one change, to the project and not to the skills. It became an issue and was built.
 - Pi's retro of the first build proposed three. I accepted one: a final check's findings outrank its first line, after a checker had written `pass` above a failing case.
 
-Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking. A fourth read was given only the day's later edits and asked what they had broken elsewhere. It found eight places where one file had gained a rule and another had not followed, and all eight are fixed. A fifth walked through a build with specs and tickets on GitHub, step by step, as each agent in turn. It found six places where the walk stops, such as a spec's branch cut from a local default branch that GitHub has moved past, and no way given to tell a squash-merged ticket from an unmerged one. Those are fixed too, in a way of working that still has never run.
+Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking. A fourth read was given only the day's later edits and asked what they had broken elsewhere. It found eight places where one file had gained a rule and another had not followed, and all eight are fixed. A fifth walked through a build with specs and tickets on GitHub, step by step, as each agent in turn. It found six places where the walk stops, such as a spec's branch cut from a local default branch that GitHub has moved past, and no way given to tell a squash-merged ticket from an unmerged one. Those are fixed too, in a way of working that still has never run. A sixth compared this README with the skill files and found seven places where it promised less or more than the skills do. Those are corrected here.
 
 Things that went wrong, on purpose or not:
 
@@ -287,7 +287,7 @@ Not tried yet:
 
 - **Specs and tickets on GitHub.** The rules come from the docs and from four cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
-- **A build that starts again by itself when the main agent's usage comes back.** The loop that Pi writes does type its line every 10 minutes, but no build was waiting on one when the limit reset.
+- **A build that starts again by itself when the main agent's usage comes back.** The loop that Pi writes kept typing its line every 10 minutes into the stopped build, but the run ended before the limit reset. A build did start again by itself when a reviewer's vendor came back.
 - **The bar for findings on a large change.** It was set at the end. One commit reviewed three times by the same model showed where it falls: a broken acceptance criterion is a finding however rare the case, and an encoding corner that no criterion covers is a note. No spec with many tickets has been built under it.
 - **Every limit is a first guess.** About twenty tickets are too few to tune them from.
 
@@ -324,6 +324,6 @@ software-engineering/
     └── SKILL.md
 ```
 
-All five are commands I start myself. None loads another skill. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All five are commands I start myself. None loads another of the five. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.
