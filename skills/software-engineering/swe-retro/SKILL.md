@@ -1,13 +1,13 @@
 ---
-name: retro
-description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /retro."
-compatibility: "Requires git and a project set up by /prepare-repo. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
+name: swe-retro
+description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /swe-retro."
+compatibility: "Requires git and a project set up by /swe-setup. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
 disable-model-invocation: true
 ---
 
 # Retro
 
-A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, and an issue for each change the user picked, which they build with `/implement`. Not every build teaches something, and "change nothing" is a valid result.
+A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, and an issue for each change the user picked, which they build with `/swe-implement`. Not every build teaches something, and "change nothing" is a valid result.
 
 The text that came with the invocation is the number of a merged spec, or a bug that escaped. With none, ask which spec. Given a bug, trace it to the spec and the change that let it through, and run the retro on that spec.
 
@@ -18,7 +18,7 @@ Read `.scratch/workflow.md` in the project's main folder first. It says where th
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
+- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/swe-setup`.
 - A merged spec: the work of its branch, `spec/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork.
 
@@ -39,7 +39,7 @@ Read `.scratch/workflow.md` in the project's main folder first. It says where th
 2. **Work from the record.** Transcripts expire and differ between agents, and the record is the one place every agent wrote to.
 3. **The retro record is the run's state.** Read it at the start of each step. A spec that already has one is continued from whatever it leaves unfinished. Given a bug on a spec whose retro is finished, add a section for the bug to that record and keep what is there.
 4. **Prefer a check to a sentence.** A check works every time, and an instruction costs tokens on every run. When a check replaces a sentence, delete the sentence.
-5. **Build nothing here.** Each accepted change goes through `/implement` like any other work, so that it is built by one agent and reviewed by another.
+5. **Build nothing here.** Each accepted change goes through `/swe-implement` like any other work, so that it is built by one agent and reviewed by another.
 
 ## Step 1: Score the last retro
 
@@ -81,10 +81,10 @@ Done when: the retro record shows the user's answer to every proposal.
 
 ## Step 5: An issue for each accepted change
 
-Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/prepare-repo` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
+Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
 
 An issue says what done means and carries the diff, with a Conventional Commit as its title. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
 
-Then give the user one line for each: the project, and `/implement NUMBER`, written the way that project's `.scratch/workflow.md` says a command is typed. Changes to `.scratch/workflow.md` need no issue: the user edits that file, or says so and you do.
+Then give the user one line for each: the project, and `/swe-implement NUMBER`, written the way that project's `.scratch/workflow.md` says a command is typed. Changes to `.scratch/workflow.md` need no issue: the user edits that file, or says so and you do.
 
 Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, and the user has the commands.

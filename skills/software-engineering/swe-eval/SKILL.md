@@ -1,6 +1,6 @@
 ---
-name: eval-workflow
-description: "Produces a log of what worked and what went wrong when the software-engineering workflow was used on real projects, with the changes made to its skills because of it, and leaves the machine as it was found. Use for /eval-workflow."
+name: swe-eval
+description: "Produces a log of what worked and what went wrong when the software-engineering workflow was used on real projects, with the changes made to its skills because of it, and leaves the machine as it was found. Use for /swe-eval."
 compatibility: "Requires git, a terminal multiplexer whose tabs this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Use the software-engineering workflow on real projects the way its user would, and find where it stops, loses time or gets a wrong result. In a run you play the user: you type the commands, answer the agents, approve and merge. A run produces a log of each case, a list of findings with what was changed in the skills for each, and a machine with no trace of the projects.
 
-The skills under test are the folders beside this one: `prepare-repo`, `explore`, `to-spec`, `implement` and `retro`. The `README.md` beside them describes the workflow and lists what earlier runs tried.
+The skills under test are the folders beside this one: `swe-setup`, `swe-explore`, `swe-spec`, `swe-implement` and `swe-retro`. The `README.md` beside them describes the workflow and lists what earlier runs tried.
 
 The text that came with the invocation is the assignment. It may name the cases to run, the projects that are yours, where the log goes, who edits the skills, and other sessions that run this at the same time. What it leaves open, the steps decide. If it names other sessions, read `references/SEVERAL-AT-ONCE.md` now: it changes how every step is done.
 
@@ -80,9 +80,9 @@ Done when: every case is in the log with those five things.
 
 Make each project in the projects folder as its owner would have it before turning to the workflow: a new repository with a first commit, or a clone of an existing one. Give it a short name, because tab names are built from it. If the case plants something, plant it now, as `references/CASES.md` describes, and write what you planted in the log, never in the project. Before a benchmark case, read `references/BENCHMARKS.md`.
 
-Then run `prepare-repo` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
+Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
 
-Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `prepare-repo` wrote starts the main agent with the skills under test.
+Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `swe-setup` wrote starts the main agent with the skills under test.
 
 ## Step 4: Run and judge the cases
 

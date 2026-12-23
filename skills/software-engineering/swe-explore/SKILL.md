@@ -1,7 +1,7 @@
 ---
-name: explore
-description: "Produces the settled decisions a spec needs, worked out with the user from an idea, a bug or an unsettled issue. Use for /explore."
-compatibility: "Requires git. A prototype also needs a terminal multiplexer whose tabs agents can open and a project set up by /prepare-repo."
+name: swe-explore
+description: "Produces the settled decisions a spec needs, worked out with the user from an idea, a bug or an unsettled issue. Use for /swe-explore."
+compatibility: "Requires git. A prototype also needs a terminal multiplexer whose tabs agents can open and a project set up by /swe-setup."
 disable-model-invocation: true
 ---
 
@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Reach the decisions a spec needs, together with the user. A run produces one list in this conversation: every decision with its reason, and nothing that matters left open. It writes no spec and no production code.
 
-The text that came with the invocation is the idea, the bug, or the number of an issue to settle. With none, ask the user what they want to work through. If it turns out to be one clear change with nothing to decide, say so: the user can ask an agent for it directly, or run `/implement` with the change in a sentence, which builds it as a single issue with a review from another vendor.
+The text that came with the invocation is the idea, the bug, or the number of an issue to settle. With none, ask the user what they want to work through. If it turns out to be one clear change with nothing to decide, say so: the user can ask an agent for it directly, or run `/swe-implement` with the change in a sentence, which builds it as a single issue with a review from another vendor.
 
 **Prerequisites.** One, checked first: something to explore, as above. A prototype needs more, which step 2 checks when one is wanted.
 
-**Done.** The user has confirmed the final list, and it leaves no decision open that a build would have to guess. Its reader is `/to-spec`, run in this same session, which writes the spec from this conversation.
+**Done.** The user has confirmed the final list, and it leaves no decision open that a build would have to guess. Its reader is `/swe-spec`, run in this same session, which writes the spec from this conversation.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
@@ -52,7 +52,7 @@ Done when: the list shows no open decision that changes what gets built, and eve
 
 Show the final list: the problem, the outcome, each decision with its reason and the alternative turned down, what is out of scope, the risks, and what the build needs from the user. Ask whether anything is missing, and go back to step 2 for whatever is.
 
-Done when: the user confirmed the list. Then tell them to run `/to-spec` in this same session, written the way `.scratch/workflow.md` says a command is typed if that file is there: it writes a spec with tickets, or a single issue when the list comes to one change.
+Done when: the user confirmed the list. Then tell them to run `/swe-spec` in this same session, written the way `.scratch/workflow.md` says a command is typed if that file is there: it writes a spec with tickets, or a single issue when the list comes to one change.
 
 ## Start a prototyper
 

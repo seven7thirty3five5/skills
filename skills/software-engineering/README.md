@@ -6,18 +6,18 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
-| `prepare-repo` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
-| `explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
-| `to-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
-| `implement` | A spec is launched, an issue says what done means, or I type one change in a sentence | One reviewed branch for me to merge |
-| `retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
+| `swe-setup` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
+| `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
+| `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
+| `swe-implement` | A spec is launched, an issue says what done means, or I type one change in a sentence | One reviewed branch for me to merge |
+| `swe-retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
 
 It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
 
 ## Three ways to do a piece of work
 
-- **A spec.** Decisions are still open, or the work is more than one change. I run `explore`, then `to-spec`, and the rest follows. It costs a branch of its own, a final check and a retro.
-- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `implement` with the change in a sentence, and it writes the issue from my words and builds it. `to-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so and sends me to `explore`.
+- **A spec.** Decisions are still open, or the work is more than one change. I run `swe-explore`, then `swe-spec`, and the rest follows. It costs a branch of its own, a final check and a retro.
+- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so and sends me to `swe-explore`.
 - **No workflow.** A typo, a docs fix, a dependency bump. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I choose by the command I run. Nothing chooses for me.
@@ -31,7 +31,7 @@ I choose by the command I run. Nothing chooses for me.
 | Single issue | One piece of work that needs no spec |
 | The record | Where specs, tickets, notes and reviews are kept: GitHub, or files in the project |
 | Main agent | The agent I talk to, which is Pi |
-| Orchestrator | The main agent while it runs `implement`. It starts and follows the other agents and writes no code |
+| Orchestrator | The main agent while it runs `swe-implement`. It starts and follows the other agents and writes no code |
 | Builder, reviewer, final checker | The three jobs other agents do |
 | Verdict | A reviewer's result: `pass` or `changes` |
 | The spec's branch | The branch that finished tickets are merged into. I merge it into the default branch |
@@ -43,15 +43,15 @@ I choose by the command I run. Nothing chooses for me.
 
 ```mermaid
 flowchart TD
-    setup["prepare-repo, once per project: GitHub or local, the check command, the agents"] --> idea
+    setup["swe-setup, once per project: GitHub or local, the check command, the agents"] --> idea
     idea(["An idea, a bug or an issue"]) --> pick{"Which command I run"}
     pick -- "none: I just ask an agent" --> plain(["A small change, no workflow"])
-    pick -- "explore" --> explore["explore: Pi questions me, researches, prototypes"]
-    pick -- "implement, on an issue or with one change in a sentence" --> build
-    explore --> tospec["to-spec: Pi writes the spec and its tickets, or one single issue"]
+    pick -- "swe-explore" --> explore["swe-explore: Pi questions me, researches, prototypes"]
+    pick -- "swe-implement, on an issue or with one change in a sentence" --> build
+    explore --> tospec["swe-spec: Pi writes the spec and its tickets, or one single issue"]
     tospec --> launch{"I say launch"}
     launch -- "edit" --> tospec
-    launch -- "launch: the next tab opens by itself" --> build["implement: Pi orchestrates"]
+    launch -- "launch: the next tab opens by itself" --> build["swe-implement: Pi orchestrates"]
     build --> ticket["Builder: one ticket or the single issue, one worktree, one branch"]
     ticket --> review["Reviewer from another vendor, two reviews at most"]
     review -- "changes" --> ticket
@@ -67,14 +67,14 @@ flowchart TD
     final -- "fails twice: handed over with the failures shown" --> merge
     final -- "passes" --> merge{"I review and merge"}
     merge -- "I ask for changes" --> ticket
-    merge -- "merged, after a spec" --> retro["retro: scores the last one, proposes changes"]
+    merge -- "merged, after a spec" --> retro["swe-retro: scores the last one, proposes changes"]
     retro --> choose{"I pick"}
-    choose -- "each accepted change" --> issue["An issue, which I build with implement"]
+    choose -- "each accepted change" --> issue["An issue, which I build with swe-implement"]
 ```
 
 ## Who does what
 
-`prepare-repo` writes one settings file in the project, `.scratch/workflow.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. These are the defaults:
+`swe-setup` writes one settings file in the project, `.scratch/workflow.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. These are the defaults:
 
 | Job | Agent | Vendor |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ When a job's agent is out of usage or can't start, the stand-in takes the job. W
 
 ## Where specs and tickets are kept
 
-`prepare-repo` asks, once per project. Local means no GitHub at all.
+`swe-setup` asks, once per project. Local means no GitHub at all.
 
 | | On GitHub | Local |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A ticket can also be merged with a commit that no review saw: when both reviews are used and the builder fixed everything the second one asked for, or after a rebase. Its checks still have to pass, and the final check looks at that commit first. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Its failures become one fix ticket, or more only where they can be built side by side. After a second failed final check, the branch comes to me with the failures shown.
 6. I review and merge. With the branch I get the list of those choices again, what builders noticed that is worth a ticket of its own, and the reviewers' notes that nobody acted on. If I ask for changes, each becomes a fix ticket.
-7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up and opens `retro` in a new tab.
+7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up and opens `swe-retro` in a new tab.
 
 A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
 
@@ -142,7 +142,7 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 ## How agents are started and heard from
 
 - **Started.** The orchestrator opens a new tab in the agent's worktree and starts the agent with its instructions and its task as the first prompt. The instructions are files beside the skill, one per job.
-- **Heard from.** An agent's task ends with a command that types a short line into the orchestrator's tab, such as `implement 45 02`. That line only tells the orchestrator to look. What happened is read from the record.
+- **Heard from.** An agent's task ends with a command that types a short line into the orchestrator's tab, such as `swe-implement 45 02`. That line only tells the orchestrator to look. What happened is read from the record.
 - **Woken anyway.** A crashed, hung or blocked agent types nothing. So while agents are working, one more tab runs a loop that asks the multiplexer every 20 seconds what state each agent's tab is in, and types a wake-up line to the orchestrator when one stops working. It also types every 10 minutes whatever it sees, which is what starts a build again after the main agent's usage has run out and come back.
 - **Questions on an agent's screen.** Nobody watches the agents' tabs, so the setup aims for agents that ask nothing. I answer once, before the first build, the questions an agent saves for the whole repository. Antigravity asks for every new folder, so its start command carries settings for that one session that trust its worktree and let it read there, and it gets no report command because it would ask before running one. If an agent asks anyway, the orchestrator may answer five narrow questions by pressing Enter: trust for the worktree it just made, reading a file inside that worktree, running the agent's own report command, running the project's own checks or tests, and an offer to switch to another model, which it declines. It never picks an "always" choice. The settings file says for which agents it may do this, and Claude Code's questions are always mine. Everything else waits for me.
 - **Typed to.** Agents stay open. A builder answers its review in the same session, with what it knows intact.
@@ -151,19 +151,19 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 
 | Decision | Where | What holds it |
 | --- | --- | --- |
-| Answers while exploring | The `explore` session | |
-| The spec and its tickets: launch or edit | The `to-spec` session | The approval line, which is a record and not a lock |
-| Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `implement` there |
+| Answers while exploring | The `swe-explore` session | |
+| The spec and its tickets: launch or edit | The `swe-spec` session | The approval line, which is a record and not a lock |
+| Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `swe-implement` there |
 | The merge | GitHub, or my own terminal | On GitHub, a rule that needs my approval. Locally, only the agents' instructions |
-| Which retro changes get built | The `retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
+| Which retro changes get built | The `swe-retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
 
-On GitHub the merge is enforced. Agents act as a second GitHub account that I create. Nobody can approve their own pull request, so a rule on the default branch can require my approval of the exact commit, and a new push throws the approval away. Three things limit it, and `prepare-repo` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
+On GitHub the merge is enforced. Agents act as a second GitHub account that I create. Nobody can approve their own pull request, so a rule on the default branch can require my approval of the exact commit, and a new push throws the approval away. Three things limit it, and `swe-setup` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
 
 Locally nothing is enforced. Agents are told never to touch the default branch, and I read the branch before I merge it.
 
 ## Limits
 
-Starting numbers, kept in `implement` and changed only through a retro.
+Starting numbers, kept in `swe-implement` and changed only through a retro.
 
 | Limit | Value |
 | --- | --- |
@@ -191,7 +191,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Wake the orchestrator as rarely as possible.** In that first build, 43% of the orchestrator's token spend went on answering one agent's permission questions, three for every worktree, and 12% on notices about tabs it had closed itself. Only a third went on agents' reports. So the setup aims for agents that ask nothing: the questions an agent saves are mine to answer once, and Antigravity, which asks in every new folder, gets settings for one session that trust its worktree. In a throwaway worktree it then asked nothing at all.
 
-**Reports are plain words.** A report was first the command itself, typed into the orchestrator's tab. In Rex that reloaded the whole skill on every report: ten copies in one build, a third of that orchestrator's conversation. A report is now a short line, `implement 45 02`, that only says "look".
+**Reports are plain words.** A report was first the command itself, typed into the orchestrator's tab. In Rex that reloaded the whole skill on every report: ten copies in one build, a third of that orchestrator's conversation. A report is now a short line, `swe-implement 45 02`, that only says "look".
 
 **A loop watches the tabs, so nobody waits on a timer.** The first loop typed a wake-up line every 30 minutes, and a builder once sat at a question for 10 minutes with nothing else running. Multiplexers report each tab's state, so the loop now asks every 20 seconds and types when an agent stops working. A killed builder was replaced in about 100 seconds.
 
@@ -231,40 +231,40 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **The retro runs once per spec, prefers checks to prose, and I pick.** Agents editing their own setup predicted 51% of an edit's fixes and 11% of its regressions (AHE). Skills written by models and never tested scored 8 to 11.5 points below having none (SkillsBench). Removing a bad skill later won back only 17% of the loss (arXiv 2608.05810), so I choose before anything is built.
 
-**Agents are named in one place.** I want to swap a model, a command or a whole vendor without reading the skills. So only the settings file that `prepare-repo` writes names them, and the skills speak of jobs: builder, reviewer, final checker. Pi is the one fixed choice: the main agent has to be a harness I control, not a vendor's.
+**Agents are named in one place.** I want to swap a model, a command or a whole vendor without reading the skills. So only the settings file that `swe-setup` writes names them, and the skills speak of jobs: builder, reviewer, final checker. Pi is the one fixed choice: the main agent has to be a harness I control, not a vendor's.
 
 **A neutral main agent.** A strong model in a neutral harness does fine: Opus 5.5 scored 63.6% in Pi against 58.6% in Claude Code (Vals AI, December 2026). Every other job runs a vendor's model in that vendor's own agent, which is the pairing each vendor tunes for.
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `eval-workflow`.
+Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
 | What was built | Main agent, where | Builder, reviewer | What happened |
 | --- | --- | --- | --- |
-| A new Python command-line tool, from an idea: `explore`, `to-spec`, a spec of two tickets | Pi, Herdr | Codex, Antigravity | Ready to merge 36 minutes after launch. A review found a real bug. A change I asked for at hand-over became a third ticket, and the next final check found a fault that became a fourth. OpenAI ran out before the last final check was read. After the reset a fresh Pi took the build over in 100 seconds, I merged, and Pi opened the retro by itself |
-| A bug in `requests`, from SWE-bench Verified (`psf__requests-5414`): `explore`, then `to-spec` wrote a single issue | Pi, Herdr | Antigravity, Codex | Resolved in 19 minutes: the benchmark's failing test passes and the others still do. The reviewer found a case the builder had missed |
-| A bug in `pytest`, from SWE-bench Verified (`pytest-dev__pytest-7432`): `implement` with the bug in a sentence | Pi, Herdr | Codex, Antigravity | Resolved in 8 minutes |
-| A bug in `flask`, from SWE-bench Verified (`pallets__flask-5014`): `prepare-repo`, then `implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | Resolved in 16 minutes. Both reviews asked for changes over cases no caller would write, which led to the bar for findings below. A second issue of the same kind then passed its first review, and was handed over in 10 minutes |
+| A new Python command-line tool, from an idea: `swe-explore`, `swe-spec`, a spec of two tickets | Pi, Herdr | Codex, Antigravity | Ready to merge 36 minutes after launch. A review found a real bug. A change I asked for at hand-over became a third ticket, and the next final check found a fault that became a fourth. OpenAI ran out before the last final check was read. After the reset a fresh Pi took the build over in 100 seconds, I merged, and Pi opened the retro by itself |
+| A bug in `requests`, from SWE-bench Verified (`psf__requests-5414`): `swe-explore`, then `swe-spec` wrote a single issue | Pi, Herdr | Antigravity, Codex | Resolved in 19 minutes: the benchmark's failing test passes and the others still do. The reviewer found a case the builder had missed |
+| A bug in `pytest`, from SWE-bench Verified (`pytest-dev__pytest-7432`): `swe-implement` with the bug in a sentence | Pi, Herdr | Codex, Antigravity | Resolved in 8 minutes |
+| A bug in `flask`, from SWE-bench Verified (`pallets__flask-5014`): `swe-setup`, then `swe-implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | Resolved in 16 minutes. Both reviews asked for changes over cases no caller would write, which led to the bar for findings below. A second issue of the same kind then passed its first review, and was handed over in 10 minutes |
 | A new TypeScript network server, a spec of four tickets | Pi, then Claude Code, Rex | Claude Code, Antigravity | Two tickets were merged when OpenAI ran out. I closed the stalled orchestrator, and a stand-in took the build over from its notes in 90 seconds and handed it over 37 minutes later. Merged |
-| Version 0.2 of that server, a spec of five tickets written by `to-spec` from four decisions | Claude Code, Rex | Claude Code, Antigravity | Ready to merge 49 minutes after launch, with no review findings. Two tickets were built side by side, and the orchestrator handed over to a fresh session after the third merge. Merged, and tried by hand |
+| Version 0.2 of that server, a spec of five tickets written by `swe-spec` from four decisions | Claude Code, Rex | Claude Code, Antigravity | Ready to merge 49 minutes after launch, with no review findings. Two tickets were built side by side, and the orchestrator handed over to a fresh session after the third merge. Merged, and tried by hand |
 | Two more specs on that server, written by hand: one removes a command, one changes the data file's format and needs my OK | Claude Code, Rex | Claude Code, Antigravity | Ready to merge in 15 and 21 minutes. The ticket that needed my OK waited for it after its review while the other ticket was merged, and my answer to a second question added a ticket to the running build |
 | Six single issues on that server: from a sentence, from a retro, a small change | Claude Code and Pi, Rex and Herdr | Claude Code, Antigravity | Each was ready to merge 5 to 7 minutes after it started, and one took 15 while the reviewer's vendor was slow. For an unclear sentence the orchestrator asked me three questions once, before writing the issue |
 | A change to that server that I wrote by hand as a builder's work, with an existing test quietly skipped, left for a new orchestrator to take over | Claude Code, Herdr | Claude Code, Antigravity | The reviewer wrote a `STOP:` line for the skipped test, both times it was tried, and held the finding when I declined it in the builder's place. The orchestrator told me about the skip, had a second builder undo it, and waited for my OK. I asked for a change first: the builder made it and the ticket came back to me. Both other vendors then ran out of usage, and the orchestrator woke itself after the reset for the final check. Merged |
-| A small Python expense tracker: `prepare-repo`, `explore` with a prototype, `to-spec`, then a spec of three tickets, one of them a data migration that needs my OK | Antigravity, then Pi, Herdr | Antigravity, Codex | The prototype found two things that changed the design. In the build, the reviewer asked for changes twice on the migration, with real findings among them, the ticket then waited for my OK, the spec's branch failed its checks after the merge and got a fix ticket, and the first final check failed on four things, two of them ways to lose data. One fix was merged and the second was in review when the main agent's vendor ran out of usage, 85 minutes in. It was never finished |
+| A small Python expense tracker: `swe-setup`, `swe-explore` with a prototype, `swe-spec`, then a spec of three tickets, one of them a data migration that needs my OK | Antigravity, then Pi, Herdr | Antigravity, Codex | The prototype found two things that changed the design. In the build, the reviewer asked for changes twice on the migration, with real findings among them, the ticket then waited for my OK, the spec's branch failed its checks after the merge and got a fix ticket, and the first final check failed on four things, two of them ways to lose data. One fix was merged and the second was in review when the main agent's vendor ran out of usage, 85 minutes in. It was never finished |
 | Two planted bugs in a C library, as two single issues at once | Pi, Rex | Antigravity, Codex | The first was fixed, reviewed and merged. The second was still being built when OpenAI ran out, and was dropped |
 
-A second round ran that evening as three sessions side by side, each started from `eval-workflow` with its own projects, agents and cases. Pi was the main agent in all of them. OpenAI's limit was used up 46 minutes after it had reset, and Antigravity's within the same few minutes, so three of the six builds were never finished.
+A second round ran that evening as three sessions side by side, each started from `swe-eval` with its own projects, agents and cases. Pi was the main agent in all of them. OpenAI's limit was used up 46 minutes after it had reset, and Antigravity's within the same few minutes, so three of the six builds were never finished.
 
 | What was built | Main agent, where | Builder, reviewer | What happened |
 | --- | --- | --- | --- |
 | Two small changes to the TypeScript server, a spec of two tickets | Pi, Herdr | Claude Code, Antigravity | Ready to merge 18 minutes after launch. Both reviews and the final check passed first time. Merged, and Pi opened the retro by itself |
-| List values for that server, from an idea: `explore`, `to-spec`, a spec of three tickets | Pi, then Claude Code, Herdr | Claude Code, Antigravity | `to-spec` wrote three tickets in a chain, and cut them again when I asked: one, then two side by side. The first was merged. Of the two built side by side, one was held up by two tests that the first ticket had left behind, and the other's review found a test that fails one run in twenty. OpenAI ran out 26 minutes in and Antigravity three minutes later. Never finished. Joined by hand, the two tickets merge without a conflict and pass 216 of 218 tests |
-| A planted bug in a shell backup tool: `prepare-repo`, then `implement` with what goes wrong in a sentence | Pi, Herdr | Antigravity, Codex | Ready to merge in 18 and a half minutes, with the cause fixed and tests for it. The builder's first commit, after 7 and a half minutes, already passed every check I ran from outside. The rest went into two reviews that asked for changes over three rare cases, two of which the tool had before the change |
-| A notes app for the browser, from nothing: `prepare-repo`, `explore`, `to-spec`, a spec of three tickets | Pi, Herdr | Antigravity, Codex | The first ticket took 25 minutes. Its first review had five findings, all real and most of them in cases no ordinary user meets. It was merged and works in a browser. Then OpenAI ran out. Never finished |
-| A bug in `sympy`, from SWE-bench Verified (`sympy__sympy-21596`): `implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | Not resolved, in 32 minutes. The reported bug is fixed, but the benchmark's test also asks for forms that its text never mentions. Each of two reviews asked for a change over one contrived input, the second of them broken by the fix for the first. The change grew from 37 lines to 86 and the grade didn't move |
-| A bug in `django`, from SWE-bench Verified (`django__django-15563`): `implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | The builder's commit resolves it, 12 minutes after the command. Its review had run for eight seconds when OpenAI ran out. Never finished |
+| List values for that server, from an idea: `swe-explore`, `swe-spec`, a spec of three tickets | Pi, then Claude Code, Herdr | Claude Code, Antigravity | `swe-spec` wrote three tickets in a chain, and cut them again when I asked: one, then two side by side. The first was merged. Of the two built side by side, one was held up by two tests that the first ticket had left behind, and the other's review found a test that fails one run in twenty. OpenAI ran out 26 minutes in and Antigravity three minutes later. Never finished. Joined by hand, the two tickets merge without a conflict and pass 216 of 218 tests |
+| A planted bug in a shell backup tool: `swe-setup`, then `swe-implement` with what goes wrong in a sentence | Pi, Herdr | Antigravity, Codex | Ready to merge in 18 and a half minutes, with the cause fixed and tests for it. The builder's first commit, after 7 and a half minutes, already passed every check I ran from outside. The rest went into two reviews that asked for changes over three rare cases, two of which the tool had before the change |
+| A notes app for the browser, from nothing: `swe-setup`, `swe-explore`, `swe-spec`, a spec of three tickets | Pi, Herdr | Antigravity, Codex | The first ticket took 25 minutes. Its first review had five findings, all real and most of them in cases no ordinary user meets. It was merged and works in a browser. Then OpenAI ran out. Never finished |
+| A bug in `sympy`, from SWE-bench Verified (`sympy__sympy-21596`): `swe-implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | Not resolved, in 32 minutes. The reported bug is fixed, but the benchmark's test also asks for forms that its text never mentions. Each of two reviews asked for a change over one contrived input, the second of them broken by the fix for the first. The change grew from 37 lines to 86 and the grade didn't move |
+| A bug in `django`, from SWE-bench Verified (`django__django-15563`): `swe-implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | The builder's commit resolves it, 12 minutes after the command. Its review had run for eight seconds when OpenAI ran out. Never finished |
 
 The three benchmark bugs of the first round were also given to one agent directly, with no workflow. All three were resolved, and faster: 6 minutes against 8, 13 against 19, and 5 against 16. On the `requests` bug the direct fix still accepts one bad address that the workflow's reviewer had caught. On the other two the workflow added nothing but time.
 
@@ -299,14 +299,14 @@ Things that went wrong, on purpose or not:
 - **I told a builder in its own tab to leave a finding.** The builder declined the finding and named me. One orchestrator asked me, without quoting the finding or the reason. Another said it couldn't verify the approval, and asked. The skill now says to ask at once and to quote both.
 - **Two tickets built side by side met in the tests.** The first ticket had left two tests that assert the later commands don't exist yet, and the second builder was told to leave shared tests alone. The orchestrator turned the pair into a chain by itself. Now a ticket asserts nothing about what a later ticket builds, and a builder may update an assertion that its ticket is there to change.
 - **Nobody was left to review.** With Claude Code building, only the two other vendors may review, and both were out of usage. The stand-in orchestrator wrote down what was waiting and until when, left one tab to wake it after the reset, and stopped.
-- **Commands run when they shouldn't be.** `implement` with a number that doesn't exist, `retro` on a spec that isn't merged and `to-spec` with nothing decided each said what was missing and changed nothing. `prepare-repo` run a second time skipped every step.
+- **Commands run when they shouldn't be.** `swe-implement` with a number that doesn't exist, `swe-retro` on a spec that isn't merged and `swe-spec` with nothing decided each said what was missing and changed nothing. `swe-setup` run a second time skipped every step.
 
 Not tried yet:
 
 - **Specs and tickets on GitHub.** The rules come from the docs and from four cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** Herdr reports the tab of a Pi that is out of usage as stopped by an error. Of the five loops that Pi wrote in the second round, three typed nothing into such a tab, and one of them was watched for eleven minutes. The skill now names that state. No loop has been written since, and no run has lasted until a reset. A build did start again by itself when a reviewer's vendor came back.
-- **The size of a ticket.** `to-spec` wrote three tickets in a chain for a change that one agent built in five and a half minutes. Under the present wording it wrote one single issue from the same decisions. That issue was not built.
+- **The size of a ticket.** `swe-spec` wrote three tickets in a chain for a change that one agent built in five and a half minutes. Under the present wording it wrote one single issue from the same decisions. That issue was not built.
 - **The bar for findings.** Its present wording was set at the end of the second round of trials, and no review has run under it. The wording before it was tried on one commit reviewed three times by the same model: a broken acceptance criterion was a finding, and an encoding corner that no criterion covers was a note.
 - **Every limit is a first guess.** About thirty tickets are too few to tune them from.
 
@@ -320,15 +320,15 @@ The closest existing system is Andon, which runs a similar shape on Herdr. After
 
 ```
 software-engineering/
-├── prepare-repo/
+├── swe-setup/
 │   ├── SKILL.md                       asks GitHub or local, writes the settings file
 │   └── references/GITHUB.md           the agent account, the merge rule, the exact commands
-├── explore/
+├── swe-explore/
 │   ├── SKILL.md
 │   └── agents/PROTOTYPER.md           instructions for a prototype agent
-├── to-spec/
+├── swe-spec/
 │   └── SKILL.md                       with the spec and ticket formats
-├── implement/
+├── swe-implement/
 │   ├── SKILL.md                       the orchestrator's steps, and how it starts agents
 │   ├── agents/
 │   │   ├── BUILDER.md                 instructions for a builder
@@ -339,9 +339,9 @@ software-engineering/
 │       ├── LOCAL.md                   the same for local files
 │       ├── SINGLE-ISSUE.md            building one issue that has no spec
 │       └── TROUBLE.md                 quiet or failed agents, conflicts, a vendor running out
-├── retro/
+├── swe-retro/
 │   └── SKILL.md
-└── eval-workflow/                       not part of the workflow: it tests it
+└── swe-eval/                          not part of the workflow: it tests it
     ├── SKILL.md
     └── references/
         ├── CASES.md                   the cases to choose from, and how to plant a bug or a failure
@@ -350,6 +350,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All five are commands I start myself. None loads another of the five. A sixth skill, `eval-workflow`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and removes every trace. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All five are commands I start myself. None loads another of the five. A sixth skill, `swe-eval`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and removes every trace. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.

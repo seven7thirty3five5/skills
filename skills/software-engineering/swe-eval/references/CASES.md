@@ -15,9 +15,9 @@ Vary them, because each kind breaks the workflow in its own place:
 
 | Case | What you do | A pass |
 | --- | --- | --- |
-| From an idea to merged code | `prepare-repo`, `explore`, `to-spec`, `implement`, the merge, `retro`, on a new project | The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
-| A single issue from a sentence | `implement` with the change in one sentence | One branch handed over, the change works, nothing else changed |
-| A planted bug | `implement` with the symptom, as a user would report it | The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
+| From an idea to merged code | `swe-setup`, `swe-explore`, `swe-spec`, `swe-implement`, the merge, `swe-retro`, on a new project | The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
+| A single issue from a sentence | `swe-implement` with the change in one sentence | One branch handed over, the change works, nothing else changed |
+| A planted bug | `swe-implement` with the symptom, as a user would report it | The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
 | The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
 | A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
 

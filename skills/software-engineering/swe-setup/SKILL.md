@@ -1,6 +1,6 @@
 ---
-name: prepare-repo
-description: "Produces a project set up for the software-engineering workflow, with its specs and tickets kept on GitHub or in local files, and a report of what is enforced there and what is not. Use for /prepare-repo."
+name: swe-setup
+description: "Produces a project set up for the software-engineering workflow, with its specs and tickets kept on GitHub or in local files, and a report of what is enforced there and what is not. Use for /swe-setup."
 compatibility: "Requires git. Keeping specs and tickets on GitHub also requires the gh CLI signed in with admin rights on the repository."
 disable-model-invocation: true
 ---
@@ -89,7 +89,7 @@ Then write `.scratch/workflow.md` from this template, filled in. This template i
 ```markdown
 # Workflow settings
 
-Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the workflow reads it when it starts.
+Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workflow reads it when it starts.
 
 - Specs and tickets: local
 - Default branch: main

@@ -12,7 +12,7 @@ My agent skills: the ones I write and maintain myself.
 
 | Domain | Skills |
 | --- | --- |
-| [`software-engineering`](skills/software-engineering/) | [`prepare-repo`](skills/software-engineering/prepare-repo/SKILL.md), [`explore`](skills/software-engineering/explore/SKILL.md), [`to-spec`](skills/software-engineering/to-spec/SKILL.md), [`implement`](skills/software-engineering/implement/SKILL.md), [`retro`](skills/software-engineering/retro/SKILL.md). One workflow, described in its [README](skills/software-engineering/README.md). |
+| [`software-engineering`](skills/software-engineering/) | [`swe-setup`](skills/software-engineering/swe-setup/SKILL.md), [`swe-explore`](skills/software-engineering/swe-explore/SKILL.md), [`swe-spec`](skills/software-engineering/swe-spec/SKILL.md), [`swe-implement`](skills/software-engineering/swe-implement/SKILL.md), [`swe-retro`](skills/software-engineering/swe-retro/SKILL.md). One workflow, described in its [README](skills/software-engineering/README.md). [`swe-eval`](skills/software-engineering/swe-eval/SKILL.md) tests it. |
 | [`deep-research`](skills/deep-research/) | [`research`](skills/deep-research/research/SKILL.md), [`publish`](skills/deep-research/publish/SKILL.md) |
 | [`meta`](skills/meta/) | [`create-skill`](skills/meta/create-skill/SKILL.md), [`evaluate-skill`](skills/meta/evaluate-skill/SKILL.md) |
 | [`misc`](skills/misc/) | None yet. For skills that belong to no domain or apply across domains. |

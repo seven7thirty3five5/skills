@@ -1,7 +1,7 @@
 ---
-name: to-spec
-description: "Produces a spec and its tickets, or one single issue for one change, from decisions already made, kept on GitHub or in local files, approved by the user and handed to the build. Use for /to-spec."
-compatibility: "Requires git, a terminal multiplexer whose tabs agents can open, and a project set up by /prepare-repo. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
+name: swe-spec
+description: "Produces a spec and its tickets, or one single issue for one change, from decisions already made, kept on GitHub or in local files, approved by the user and handed to the build. Use for /swe-spec."
+compatibility: "Requires git, a terminal multiplexer whose tabs agents can open, and a project set up by /swe-setup. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
 disable-model-invocation: true
 ---
 
@@ -15,8 +15,8 @@ Read `.scratch/workflow.md` in the project's main folder first. It says whether 
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/explore` first.
-- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
+- Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/swe-explore` first.
+- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/swe-setup`.
 
 **Done.** The spec or the single issue carries an approval line, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
@@ -58,10 +58,10 @@ Done when: the user said "launch".
 
 1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue.
 2. Finish or stop anything still running in your tab.
-3. Open the main agent on the `implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
+3. Open the main agent on the `swe-implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
 4. Once it is working, close your own tab, as the last thing you do: the user goes on in the build's tab, so no report follows the launch. If it doesn't start, keep your tab and say why.
 
-Opening a tab needs this session to run in a tab of a terminal multiplexer and to know how to open one there, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If it can't, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/implement NUMBER`.
+Opening a tab needs this session to run in a tab of a terminal multiplexer and to know how to open one there, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If it can't, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/swe-implement NUMBER`.
 
 Done when: the spec or the single issue has its approval line, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
 
