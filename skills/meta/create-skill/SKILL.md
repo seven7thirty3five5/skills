@@ -161,7 +161,7 @@ Where the standard and the house rules disagree, the house rules win only on the
 
 These are the owner's own, on top of the standard.
 
-- **The one exception to the standard.** A skill the owner starts by hand carries `disable-model-invocation: true` in its frontmatter. The key is not in the specification, but most harnesses honour it.
+- **The two exceptions to the standard.** Neither is in the specification. A skill the owner starts by hand carries `disable-model-invocation: true` in its frontmatter, a key most harnesses honour. A skill that uses subagents keeps their briefs in an `agents/` folder, as the rule below says.
 - **Frontmatter.** The name first, then the description in double quotes on one line: an unquoted description that gains a ": " is no longer valid YAML.
 - **Description.** Never "I" or "you". Never a summary of the steps: a model that reads a summary follows it and skips the body. What else it holds depends on the type, and is in the type file.
 - **Prerequisites and Done.** Every skill states both, even when the prerequisites are none. A prerequisite is a gate on what the skill cannot go ahead without: "needs the issue number". It is not a starting state: the skill never says how the owner must have got there and assumes nothing about the rest of the workspace, so not "start by cloning the repository". When a prerequisite is missing, or done cannot be reached, the skill has the agent stop and say what is missing, never carry on as if it were met.
