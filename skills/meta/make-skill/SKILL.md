@@ -20,7 +20,7 @@ Work with the owner to turn a rough idea into a skill they approve.
 
 If the run ends any other way, say at which step it stopped and what is missing. Never present an unfinished skill as done.
 
-**Progress.** Keep this list, and tick an item only when it holds:
+**Progress.** Keep this list in your replies, and tick an item only when it holds:
 
 - [ ] Prerequisites met: an idea, and the standard fetched in this run
 - [ ] 1. Understand: the owner confirmed the idea
@@ -42,8 +42,8 @@ These hold in every step.
 
 ## Step 1: Understand
 
-1. **Capture the idea.** From a conversation, take what the standard's best practices page says to extract, and above all each place the owner corrected the work: those corrections are what the skill exists to encode. Leave out failures that were never resolved.
-2. **Clean it up.** A conversation shows one messy run of the job, not the job. Work out how it should go next time: drop the detours and keep what they taught, put the steps in the order that would have worked from the start, replace this run's particulars with what changes from run to run, and question whether each step was needed. Tell the owner each place where you changed what actually happened.
+1. **Capture the idea.** From a conversation, take what the standard's best practices page says to extract, and above all each place the owner corrected the work: those corrections are what the skill exists to encode. Leave out failures that were never resolved. Where the owner has had this job done before, outside this conversation, ask what they had to correct.
+2. **Clean up what came from a conversation.** It shows one messy run of the job, not the job. Work out how it should go next time: drop the detours and keep what they taught, put the steps in the order that would have worked from the start, replace this run's particulars with what changes from run to run, and question whether each step was needed. Tell the owner each place where you changed what actually happened.
 3. **Collect two or three concrete examples**: a request in the owner's words, and what a good result looks like. If the idea arrived as an abstraction, ask for examples or propose some.
 4. **Judge whether it should be a skill at all**, and recommend against one when something else fits better, even though the owner asked for a skill:
 
@@ -53,7 +53,7 @@ These hold in every step.
    | It is a rule or fact needed on most tasks | A line in AGENTS.md |
    | It must hold every time and needs no judgement | A hook, a script, or a lint, type or CI check |
    | What is missing is access to a system, not knowledge | An MCP server, or a CLI, which a skill can then teach |
-   | A skill the owner already has covers it | A change to that skill |
+   | A skill the owner already has covers it: ask where they keep their skills, if they have not said | A change to that skill |
    | Otherwise | A new skill |
 
    A change to a skill the owner already has goes through the same steps, each cut down to the change: read `references/CHANGING-A-SKILL.md` now.
@@ -63,7 +63,7 @@ These hold in every step.
    - A **workflow skill** fixes a procedure: steps, gates and exit criteria that run the same way every time. The owner starts it by hand. Read `references/WORKFLOW-SKILL.md`.
    - An **ability skill** fixes no procedure. It is knowledge the agent applies inside whatever task it is doing: a CLI, an API, a schema, a convention. The model loads it when a task calls for it. Read `references/ABILITY-SKILL.md`.
 
-Done when: you have put the idea back to the owner in a few lines, with the examples and your answers to 4, 5 and 6, and they confirmed it. Or: you recommended something other than a skill, they agreed, and the run has stopped.
+Done when: you have put the idea back to the owner, with the examples and your answers to 4, 5 and 6, and they confirmed it. Or: you recommended something other than a skill, they agreed, and the run has stopped.
 
 ## Step 2: Research
 
