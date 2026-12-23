@@ -30,7 +30,7 @@ Run the ticket's Verify command and the check command yourself, in your worktree
 - Is it sound? Look at the ticket's "Review focus" first.
 - Is it safe at its boundaries: input from outside, permissions, secrets, anything built into a command or a query?
 - Did it weaken a check: a deleted or loosened test, a skipped lint, a changed CI file?
-- Is it of a kind the maintainer must OK: something that can't be undone, such as a migration, deleted data or a published interface, or a change that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed, where the spec's Approval doesn't already list this ticket?
+- Does it do something of a kind the maintainer must OK, which the spec doesn't ask for and its Approval doesn't list this ticket for: something that can't be undone, such as a migration, deleted data or a changed published interface, or something that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed?
 
 A finding needs a concrete failing case: the input or the steps, what happens, and what should. Give the file and line. Leave out style and anything you can't show failing. Five findings at most, worst first.
 
