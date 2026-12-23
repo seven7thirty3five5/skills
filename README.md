@@ -15,8 +15,8 @@ My agent skills: the ones I write and maintain myself.
 | [`software-engineering`](skills/software-engineering/) | None yet |
 | [`deep-research`](skills/deep-research/) | [`research`](skills/deep-research/research/SKILL.md), [`publish`](skills/deep-research/publish/SKILL.md) |
 | [`meta`](skills/meta/) | [`create-skill`](skills/meta/create-skill/SKILL.md), [`evaluate-skill`](skills/meta/evaluate-skill/SKILL.md) |
-| [`misc`](skills/misc/) | [`multiplex`](skills/misc/multiplex/SKILL.md). For skills that belong to no domain or apply across domains. |
-| [`in-progress`](skills/in-progress/) | [`handoff`](skills/in-progress/handoff/SKILL.md) |
+| [`misc`](skills/misc/) | [`multiplex`](skills/misc/multiplex/SKILL.md), [`handoff`](skills/misc/handoff/SKILL.md). For skills that belong to no domain or apply across domains. |
+| [`in-progress`](skills/in-progress/) | None yet |
 
 ## Philosophy
 
