@@ -34,7 +34,7 @@ On GitHub, keep your notes in the one comment: `gh issue comment --edit-last` ed
 
 ## Build
 
-- Stay inside the ticket's Scope. Sort anything else you notice into three: needed for this ticket (do it), worth a ticket of its own (put it in your notes under `For a later ticket`), or neither (leave it).
+- Stay inside the ticket's Scope. Sort anything else you notice into three: needed for this ticket (do it), worth a ticket of its own (put it in your notes under `For a later ticket`), or neither (leave it). Documentation, a help text or a comment that your change makes untrue is needed for this ticket, wherever it is. Only if the ticket says not to touch that file does it go in your notes instead.
 - A bug is reproduced before it is fixed.
 - Prove the change with a test that fails without it. See it fail, then see it pass.
 - Never weaken a check to make it pass: no deleted or loosened test, no skipped lint, no changed CI. If the ticket itself requires changing a file that defines the checks, say so in your notes.
