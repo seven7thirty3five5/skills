@@ -14,12 +14,12 @@ The text that came with the invocation is the number of a merged spec, or a bug 
 Read `.scratch/workflow.md` in the project's main folder first. It says where the record of the build is:
 
 - **On GitHub:** the spec's issue, its sub-issues, their pull requests and the spec's pull request. Count only what the user's account and the agent account wrote. The retro record is one comment on the spec that starts `## Retro`, edited in place.
-- **In local files:** the spec's folder under `.scratch/`, with its tickets, build notes and final check, and the git history of the spec's branch. The retro record is `retro.md` in that folder.
+- **In local files:** the spec's folder under `.scratch/`, with its tickets, build notes and final check, and the commits that the spec's branch brought into the default branch. The retro record is `retro.md` in that folder.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
-- A merged spec: its branch, `spec/NUMBER-SLUG`, is in the default branch. If it isn't, say what is still open.
+- A merged spec: the work of its branch, `spec/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork.
 
 **Done.** The retro record shows every proposal with its status, and each accepted change has an issue the user can build. Its reader is the next retro, which scores these changes by the signals the record names.

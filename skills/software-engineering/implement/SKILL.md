@@ -96,7 +96,7 @@ When every ticket is merged and the spec's branch passes its checks, work in the
 
 Then start the final checker there with `agents/FINAL-CHECKER.md`, from a vendor that built none of this spec, and name in its task the commits that were merged without a review of their final form. A criterion it couldn't run for want of access waits for the user. Every other failure it reports becomes a fix ticket through the same steps, and then the final check runs again. Each final check is done by a fresh agent: close the last one and bring the worktree to the head of the spec's branch first. After a second failure, start nothing more, and hand the branch over with the failures shown.
 
-Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch.
+Done when: a `FINAL CHECK: pass` summary names the head of the spec's branch, or a second final check has failed and the build notes say so.
 
 ## Step 4: Hand over
 
@@ -156,7 +156,7 @@ An agent stopped at a question can't report. Answer one only when the agent's ro
 
 1. whether to trust a folder, and the folder is the worktree you started that agent in;
 2. whether it may read a file, and the file is inside that worktree;
-3. whether it may run a command, and the command is the report command from its prompt, character for character;
+3. whether it may run a command, and the command is the report command you gave it, in its prompt or since, character for character;
 4. whether it may run a command, and the command is the check command or the ticket's Verify command, a part of one of them, or the same test program with other arguments, with nothing else joined to it.
 
 Press Enter on the choice that answers this one question, then read the screen again. Leave alone every choice that allows more than was asked: always, for this conversation, saved to settings. Every other question waits for the user: a sign-in, hooks, a credential, any other file or command, and every question from an agent whose row says no. Tell them which tab and what it asks.

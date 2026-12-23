@@ -32,7 +32,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits that are nowhere else, leave it and tell the user.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user.
 
 ## Things seen when starting and following agents
 

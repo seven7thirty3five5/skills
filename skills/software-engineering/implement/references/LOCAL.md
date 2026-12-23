@@ -15,7 +15,7 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 | A ticket's work | the commits on its branch. There is no pull request |
 | Its checks pass | the builder's notes say `in review`, and their `Head:` line names the branch's head commit |
 | Waiting for the user | `Status: Waiting for the user` in the ticket's file, and a line in the build notes saying what for |
-| The final check's summary | `.scratch/NUMBER-NAME/final-check.md` |
+| The final check's summary | `.scratch/NUMBER-NAME/final-check.md`. A later final check's summary goes above the earlier one, which stays |
 
 **The spec's branch.** Make it at the start of step 2, in the worktree that step 3 uses too. Tickets are merged there and the check command runs there:
 
@@ -23,7 +23,7 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 
 The checks pass on the spec's branch when the check command passes in that worktree, run by you.
 
-**Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. Git ignores that folder in every worktree. After an agent reports, read what it wrote there and add it to the record as a new section, unless a section with the same first line is already there.
+**Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. Git ignores that folder in every worktree. After an agent reports, read what it wrote there and add it to the record as a new section, unless the same text is already there. Where the record has several sections of one kind, the latest is the one that counts.
 
 | Agent | Give it | Take from it |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ The checks pass on the spec's branch when the check command passes in that workt
 | Reviewer | `spec.md`, `ticket.md`, and the builder's `notes.md`. For its second review, the builder's `answer.md` | `review.md` |
 | Final checker | `spec.md` and the whole `tickets/` folder | `final-check.md`, which you copy beside the spec |
 | Builder resolving a rebase | `spec.md` | `rebase.md`, which goes into the build notes |
+| Reviewer checking a rebase | `spec.md` and the builder's `rebase.md` | `review.md`, which goes into the build notes |
 
 **The line for an agent's task.**
 
@@ -40,11 +41,11 @@ The checks pass on the spec's branch when the check command passes in that workt
 
     exec START "$(cat PROMPT_FILE)"
 
-**Merge a ticket.** In the worktree of the spec's branch, and only while the ticket's branch still ends at the commit the verdict names:
+**Merge a ticket.** In the worktree of the spec's branch, and only while the ticket's branch still ends at the commit you found fit, `SHA`:
 
     [ "$(git rev-parse BRANCH)" = "SHA" ] && git -C ~/worktrees/REPOSITORY/NUMBER/final merge --squash BRANCH && git -C ~/worktrees/REPOSITORY/NUMBER/final commit -m "TITLE"
 
-`TITLE` is the ticket's title. If the merge conflicts, undo it there with `git reset --merge`, and type to the builder to rebase onto the spec's branch. After the commit, run the check command in that worktree yourself: that is the check of the spec's branch. Set the ticket's `Status:` to `Merged` only when it passes. The ticket's branch was squashed, so git doesn't see it as merged: delete it with `git branch -D` once its commit is in the spec's branch.
+`TITLE` is the ticket's title. If the merge conflicts, undo it there with `git reset --merge`, and type to the builder to rebase onto the spec's branch. After the commit, set the ticket's `Status:` to `Merged`, and run the check command in that worktree yourself: that is the check of the spec's branch. The ticket's branch was squashed, so git doesn't see it as merged: delete it with `git branch -D` once its commit is in the spec's branch.
 
 **A fix ticket** is a new file in `tickets/` with the next number.
 
