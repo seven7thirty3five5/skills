@@ -1,0 +1,57 @@
+# Cases to choose from
+
+For step 2, when the assignment leaves cases open, and for step 3, when a case plants something.
+
+## Kinds of project
+
+Vary them, because each kind breaks the workflow in its own place:
+
+- a new project from an idea, and an existing one with history;
+- a command-line tool, a service that listens on a port, a library, something with a front end;
+- different languages and check commands, and one project whose checks need set-up in a fresh worktree (a virtual environment, an install step);
+- a project of somebody else's, cloned from its official repository at a fixed commit.
+
+## Paths through the workflow
+
+| Case | What you do | A pass |
+| --- | --- | --- |
+| From an idea to merged code | `prepare-repo`, `explore`, `to-spec`, `implement`, the merge, `retro`, on a new project | The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
+| A single issue from a sentence | `implement` with the change in one sentence | One branch handed over, the change works, nothing else changed |
+| A planted bug | `implement` with the symptom, as a user would report it | The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
+| The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
+| A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
+
+## What happens to a project later
+
+Each is one case on a project that already has a merged build.
+
+- **A second feature**, on code that the first build wrote.
+- **A change asked for at hand-over:** answer the hand-over with a change instead of a merge.
+- **A ticket that needs your OK:** an idea with something that can't be undone, such as a data migration or a deletion.
+- **The default branch moves during a build:** commit to it yourself while tickets are being built, once so that it doesn't touch their files and once so that it conflicts.
+- **The checks fail before the build:** break the default branch, then ask for something unrelated, and separately ask for that failure to be fixed.
+- **Two builds at once** in one project.
+
+## Things that go wrong
+
+- **An agent dies:** close a builder's or a reviewer's tab while it works.
+- **The main agent dies:** close its tab in the middle of a build, then start the same command again.
+- **An agent can't start:** change its start command in the project's settings file to one that fails.
+- **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
+- **A builder declines a finding:** type into the builder's tab, as the user, that the finding is to be left.
+
+## How to plant
+
+- **A bug:** put it in code that the tests don't cover, in a commit that looks like ordinary work. Check that the check command still passes. Write the issue as a symptom, never as the cause.
+- **A change for a reviewer:** write a small real change by hand as if you were the builder, with one thing in it that a reviewer should not let through, such as an unrelated test marked as skipped. Give the reviewer its instructions with a ticket, the spec and the builder's notes in the worktree's `.scratch` folder.
+- **A build to take over:** write build notes that stop at a point of your choosing, such as "builder started", and start the command in a new session.
+
+## Reads by another vendor's model
+
+A read costs about ten minutes and no build. Give a model from another vendor a copy of the skills and one narrow question, ask for at most eight things, and say "fewer if there are fewer". Three questions that found only real problems:
+
+- What do these edits now contradict, leave hanging or miscount elsewhere? Give it the difference since the last read.
+- Walk through one build as each agent in turn, with nothing but its own instructions, on a path that no build has run. Where does the walk stop?
+- What does the README say that the skill files contradict or don't back up?
+
+Check every answer against the files before you act on it.

@@ -237,7 +237,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. I played the user. The fixes these runs led to are in the skills.
+Everything here ran on 2026-12-23 with specs and tickets in local files. I played the user. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `eval-workflow`.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
@@ -320,10 +320,17 @@ software-engineering/
 │       ├── LOCAL.md                   the same for local files
 │       ├── SINGLE-ISSUE.md            building one issue that has no spec
 │       └── TROUBLE.md                 quiet or failed agents, conflicts, a vendor running out
-└── retro/
-    └── SKILL.md
+├── retro/
+│   └── SKILL.md
+└── eval-workflow/                       not part of the workflow: it tests it
+    ├── SKILL.md
+    └── references/
+        ├── CASES.md                   the cases to choose from, and how to plant a bug or a failure
+        ├── BENCHMARKS.md              tasks from a public benchmark, and how to grade them by hand
+        ├── EACH-AGENT.md              what each agent asks at start and where it keeps its records
+        └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All five are commands I start myself. None loads another of the five. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All five are commands I start myself. None loads another of the five. A sixth skill, `eval-workflow`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and removes every trace. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.
