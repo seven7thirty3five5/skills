@@ -2,7 +2,7 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about fifteen live builds, in local files only.** Two tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and three retros fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty live builds, in local files only.** Three tasks from SWE-bench Verified were resolved, two projects were built from an idea to merged code, and five retros and three cold reads by another vendor's model fed changes back into these skills. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
@@ -237,41 +237,54 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 Everything here ran on 2026-12-23 with specs and tickets in local files. I played the user. The fixes these runs led to are in the skills.
 
-Pi on GPT-6.2 Sol was the main agent for the first seven builds, until OpenAI's 5-hour limit ran out. After that the same commands were run by stand-ins, Claude Code and Antigravity, each told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
+Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
 | What was built | Main agent, where | Builder, reviewer | What happened |
 | --- | --- | --- | --- |
-| A new Python command-line tool, from an idea: `explore`, `to-spec`, a spec of two tickets | Pi, Herdr | Codex, Antigravity | Ready to merge 36 minutes after launch. A review found a real bug, which the builder fixed. A change I asked for at hand-over became a third ticket, and the next final check found a fault that became a fourth |
+| A new Python command-line tool, from an idea: `explore`, `to-spec`, a spec of two tickets | Pi, Herdr | Codex, Antigravity | Ready to merge 36 minutes after launch. A review found a real bug. A change I asked for at hand-over became a third ticket, and the next final check found a fault that became a fourth. OpenAI ran out before the last final check was read. After the reset a fresh Pi took the build over in 100 seconds, I merged, and Pi opened the retro by itself |
 | A bug in `requests`, from SWE-bench Verified (`psf__requests-5414`): `explore`, then `to-spec` wrote a single issue | Pi, Herdr | Antigravity, Codex | Resolved in 19 minutes: the benchmark's failing test passes and the others still do. The reviewer found a case the builder had missed |
 | A bug in `pytest`, from SWE-bench Verified (`pytest-dev__pytest-7432`): `implement` with the bug in a sentence | Pi, Herdr | Codex, Antigravity | Resolved in 8 minutes |
-| A new TypeScript network server, a spec of four tickets | Pi, then Claude Code, Rex | Claude Code, Antigravity | Two tickets were merged when OpenAI ran out. I closed the stalled orchestrator, and a new one took the build over from its notes in 90 seconds and handed it over 37 minutes later. Merged |
+| A bug in `flask`, from SWE-bench Verified (`pallets__flask-5014`): `prepare-repo`, then `implement` with the benchmark's text | Pi, Herdr | Antigravity, Codex | Resolved in 16 minutes. Both reviews asked for changes over cases no caller would write, which led to the bar for findings below. A second issue of the same kind then passed its first review, in 8 minutes |
+| A new TypeScript network server, a spec of four tickets | Pi, then Claude Code, Rex | Claude Code, Antigravity | Two tickets were merged when OpenAI ran out. I closed the stalled orchestrator, and a stand-in took the build over from its notes in 90 seconds and handed it over 37 minutes later. Merged |
 | Version 0.2 of that server, a spec of five tickets written by `to-spec` from four decisions | Claude Code, Rex | Claude Code, Antigravity | Ready to merge 49 minutes after launch, with no review findings. Two tickets were built side by side, and the orchestrator handed over to a fresh session after the third merge. Merged, and tried by hand |
-| Three single issues on that server: one from a sentence, one from a retro, one small change | Claude Code, Rex | Claude Code, Antigravity | Each was ready to merge 6 or 7 minutes after it started. For the unclear sentence the orchestrator asked me three questions once, before writing the issue |
-| Two planted bugs in a C library, as two single issues at once | Pi, Rex | Antigravity, Codex | The first was fixed, reviewed and merged. The second was still being built when OpenAI ran out |
-| A small Python expense tracker: `prepare-repo`, `explore` with a prototype, `to-spec` | Antigravity, Herdr | | A spec of three tickets, one of which needs my OK because it migrates data. The prototype found two things that changed the design. Not built yet |
+| Two more specs on that server, written by hand: one removes a command, one changes the data file's format and needs my OK | Claude Code, Rex | Claude Code, Antigravity | Ready to merge in 15 and 21 minutes. The ticket that needed my OK waited for it after its review while the other ticket was merged, and my answer to a second question added a ticket to the running build |
+| Five single issues on that server: from a sentence, from a retro, a small change | Claude Code and Pi, Rex and Herdr | Claude Code, Antigravity | Each was ready to merge 5 to 7 minutes after it started. For an unclear sentence the orchestrator asked me three questions once, before writing the issue |
+| A small Python expense tracker: `prepare-repo`, `explore` with a prototype, `to-spec`, then a spec of three tickets, one of them a data migration that needs my OK | Antigravity, then Pi, Herdr | Antigravity, Codex | The prototype found two things that changed the design. In the build, the reviewer asked for changes twice on the migration, with real findings among them, the ticket then waited for my OK, the spec's branch failed its checks after the merge and got a fix ticket, and the first final check failed on four things, two of them ways to lose data. Still being built |
+| Two planted bugs in a C library, as two single issues at once | Pi, Rex | Antigravity, Codex | The first was fixed, reviewed and merged. The second was still being built when OpenAI ran out, and was dropped |
 
-The same two benchmark bugs were also given to one agent directly, with no workflow. Both were resolved, a little faster: 6 minutes against 8, and 13 against 19. On the `requests` bug the direct fix still accepts one bad address that the workflow's reviewer had caught.
+The three benchmark bugs were also given to one agent directly, with no workflow. All three were resolved, and faster: 6 minutes against 8, 13 against 19, and 5 against 16. On the `requests` bug the direct fix still accepts one bad address that the workflow's reviewer had caught. On the other two the workflow added nothing but time.
 
-The retro ran three times. The first proposed four changes as diffs, and I accepted two: every line of the build notes carries the time, and builders list what they decided where a ticket left a choice open. The second scored both as having helped, and proposed that the wake-up loop hold its line back while the orchestrator's tab shows a question. The third was given a bug that had got through, traced it to the ticket and to each step that let it pass, and opened an issue for the fix, which was then built and merged.
+The retro ran five times, and each time something came back into the skills or the project:
 
-Things made to go wrong on purpose:
+- The first proposed four changes as diffs, and I accepted two: every line of the build notes carries the time, and builders list what they decided where a ticket left a choice open.
+- The second scored both as having helped, and proposed that the wake-up loop hold its line back while the orchestrator's tab shows a question.
+- The third was given a bug that had got through. It traced it to the ticket and to each step that let it pass, and opened an issue for the fix, which was then built and merged.
+- Pi's retro of the server's last spec proposed one change, to the project and not to the skills. It became an issue and was built.
+- Pi's retro of the first build proposed three. I accepted one: a final check's findings outrank its first line, after a checker had written `pass` above a failing case.
+
+Another vendor's model also read the skills cold three times, with nothing but the files, and listed what would stop a build, cost time or be misread. It found 25, 20 and 20 things, and 59 of them are fixed. The later lists were about corners that no build has reached, most of them in GitHub tracking.
+
+Things that went wrong, on purpose or not:
 
 - **A builder's tab was closed while it worked.** The wake-up loop saw it, and a new builder carried on in the same worktree about 100 seconds later.
-- **The orchestrator's tab was closed in the middle of a build.** A new one took the build over from the notes.
+- **The orchestrator's tab was closed in the middle of a build.** A new one took the build over from the notes, once as a stand-in and once as Pi.
 - **The reviewer could not start.** The stand-in took the review.
 - **The final checker's vendor was out of usage, and the stand-in was the same agent.** The build stopped and asked me. Now another agent from the table takes the job.
 - **The default branch moved under a build, so that the rebase conflicted.** A builder resolved it and a reviewer checked the result. The reviewer found two builds that disagreed about one rule, and the orchestrator asked me which should hold.
-- **The checks already failed on the default branch.** With a fix for that failure asked for, the build went ahead. Otherwise it stops and says so.
+- **The checks already failed on the default branch.** With a fix for that failure asked for, the build went ahead. Otherwise it stops and says so. Setting up `flask`, Pi tried the check in a throwaway worktree, found nine tests failing on a wrong dependency, and proposed fixing the environment before anything was written.
+- **The spec's branch failed its checks after a merge.** A test that passed in the builder's worktree failed on the spec's branch. The orchestrator held the other tickets, opened a fix ticket, and went on when the branch passed.
 - **The main agent ran out of usage.** Seven builds side by side used up OpenAI's 5-hour limit in under an hour, and every orchestrator stopped. Nothing was lost, because each build's state is in its files.
+- **An agent asked for more than the orchestrator may give.** Codex asked to trust the whole repository, not the one worktree. The orchestrator left the question alone and told me. Setting a project up now offers to get that question answered first.
+- **A reviewer wrote a `STOP:` line**, on a migration that the spec had already listed as needing my OK. The ticket waited for me either way.
 - **Commands run when they shouldn't be.** `implement` with a number that doesn't exist, `retro` on a spec that isn't merged and `to-spec` with nothing decided each said what was missing and changed nothing. `prepare-repo` run a second time skipped every step.
 
 Not tried yet:
 
-- **Specs and tickets on GitHub.** The rules come from the docs. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
-- **Pi with the latest changes.** The plain report lines, the 20-second loop, the hand-over to a fresh session and the retro were only run by the stand-ins.
-- **A ticket that waits for my OK, and a `STOP:` line from a reviewer.** One spec that asked for a command to be removed was passed without a `STOP:` line, which is right, because I had asked for exactly that.
-- **A second failed builder, and a finding that a builder declines.**
-- **Every limit is a first guess.** Ten tickets are too few to tune them from.
+- **Specs and tickets on GitHub.** The rules come from the docs and from three cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
+- **A `STOP:` line on a ticket the spec didn't list, a second failed builder, and a finding that a builder declines.**
+- **A build that starts again by itself when the main agent's usage comes back.** The loop that Pi writes does type its line every 10 minutes, but no build was waiting on one when the limit reset.
+- **The bar for findings.** It was added at the end, from two builds, and has one build after it.
+- **Every limit is a first guess.** About twenty tickets are too few to tune them from.
 
 ## Where it came from
 
