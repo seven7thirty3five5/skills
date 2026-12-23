@@ -60,8 +60,8 @@ These hold in every step.
 
 5. **Judge whether it is one skill or several.** One per workflow or capability is the default, with the request as its argument. Split only when a part needs its own session, has different side effects or permissions, or is wanted outside this workflow. A variant is a branch inside one skill. An idea that is a fragment of a workflow the owner already has belongs in that skill. If it is several, the owner picks the one this run writes; name the others for later runs.
 6. **Choose the type**, and read its file. Both types carry what the owner knows about a subject. The type says whether the skill also fixes how a job is done:
-   - A **workflow skill** fixes a procedure: steps, gates and exit criteria that run the same way every time. The owner starts it by hand. Read `references/workflow-skill.md`.
-   - An **ability skill** fixes no procedure. It is knowledge the agent applies inside whatever task it is doing: a CLI, an API, a schema, a convention. The model loads it when a task calls for it. Read `references/ability-skill.md`.
+   - A **workflow skill** fixes a procedure: steps, gates and exit criteria that run the same way every time. The owner starts it by hand. Read `references/WORKFLOW-SKILL.md`.
+   - An **ability skill** fixes no procedure. It is knowledge the agent applies inside whatever task it is doing: a CLI, an API, a schema, a convention. The model loads it when a task calls for it. Read `references/ABILITY-SKILL.md`.
 
 Done when: you have put the idea back to the owner in a few lines, with the examples and your answers to 4, 5 and 6, and they confirmed it. Or: you recommended something other than a skill, they agreed, and the run has stopped.
 
@@ -78,7 +78,7 @@ Find the existing skills that resemble the proposed one, so that the owner can u
    - neighbouring formats that do the same job: slash commands, rules files, prompts, custom agents;
    - write-ups and discussions that point to skills;
    - the skills already installed on this machine, which count whatever their source.
-2. **Fan out.** Spawn one subagent per angle, as many as the angles need, in parallel. Give each one the text of `agents/researcher.md` as its prompt, word for word, plus the idea as confirmed in step 1 and its angle. If you cannot spawn subagents, work through the angles yourself, following that file.
+2. **Fan out.** Spawn one subagent per angle, as many as the angles need, in parallel. Give each one the text of `agents/RESEARCHER.md` as its prompt, word for word, plus the idea as confirmed in step 1 and its angle. If you cannot spawn subagents, work through the angles yourself, following that file.
 3. **Follow the leads.** The reports name collections, authors and terms you had not thought of. Send out another wave for those, and repeat until a wave finds nothing new from a reputable source.
 4. **Distill.** Across everything found:
    - what the skills have in common: structure, steps, rules, wording;
@@ -113,7 +113,7 @@ Every skill is built on the same questions, so that all of the owner's skills sh
 | 11 | Is it read-only? | If not: what it may change, and what needs the owner's yes first |
 | 12 | What does its environment need? | Tools, network, access. Declared the way the standard provides, and checked with the prerequisites |
 | 13 | What does the owner know about this job that an agent would not? | The answer is the skill's content |
-| 14 | Which parts are done by code? | The work that needs no judgement: see the house rule on code. For each part: a check outside the skill, or a script the skill bundles. For a script, read `references/scripts.md` now, and settle its language and what it must run on |
+| 14 | Which parts are done by code? | The work that needs no judgement: see the house rule on code. For each part: a check outside the skill, or a script the skill bundles. For a script, read `references/WRITING-SCRIPTS.md` now, and settle its language and what it must run on |
 | 15 | How does it check its own work? | |
 | 16 | What happens when something fails? | When to retry, when to stop and ask |
 | 17 | What is it not for? | |
@@ -169,9 +169,9 @@ These are the owner's own, on top of the standard.
 - **Small.** Aim well inside the standard's limits for SKILL.md, not at them. Most important first.
 - **Reference files are for paths.** SKILL.md holds what every run needs. A reference file holds what only some paths through the skill need, and SKILL.md says at which point to read it. Do not move text out only to make the body shorter: if the body is too long with nothing but what every run needs, cut.
 - **Subagent briefs go in `agents/`.** A brief is written for the subagent, not for the agent running the skill, so it is always its own file, whether or not every run uses it.
-- **File names.** A reference file is named for what it is about: `best-practices.md`. A subagent's brief is named for the role, a noun: `agents/worker.md`, not `agents/work.md`. Both in lowercase. A folder or a name only labels a file: SKILL.md still says in words what to do with it.
+- **File names.** Reference files and subagent briefs are named in capitals, as SKILL.md is. A reference file is named for what it is about: `references/BEST-PRACTICES.md`. A brief is named for the role, a noun: `agents/WORKER.md`, not `agents/WORK.md`. A folder or a name only labels a file: SKILL.md still says in words what to do with it.
 - **Code for what needs no judgement.** Code is free to run, and a model's reasoning is not. Deterministic work, which comes out the same every time and needs no judgement, goes to code: a script, a hook, a linter, a type check or a CI check. That saves the model's reasoning and context for what needs its intelligence.
-- **Scripts.** A skill bundles a script for the work the rule above sends to code, and wherever the standard's pages say one is worth bundling. Before writing one, read `references/scripts.md`.
+- **Scripts.** A skill bundles a script for the work the rule above sends to code, and wherever the standard's pages say one is worth bundling. Before writing one, read `references/WRITING-SCRIPTS.md`.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. No capitals for emphasis.
 - **Folder.** Only SKILL.md, the directories the specification names, and `agents/`. Paths in backticks.
 - **Self-contained.** Refer to "the text that came with the invocation". Do not depend on another skill at run time: a skill named in prose may not load.
@@ -185,4 +185,4 @@ Go through this before showing a draft and after every change.
 3. **Files.** Every file the skill names exists, and every file in the folder is linked from SKILL.md.
 4. **Private details.** No placeholder is left, and no secret, email address or path inside one person's home folder.
 5. **The design.** Every answer from step 3 shows up in the skill: prerequisites and done, the argument and its bad cases, what it may change, how it checks its work, what happens on failure.
-6. **The house rules, and "Write it" in the type file**, one by one. For a bundled script, also "Check" in `references/scripts.md`.
+6. **The house rules, and "Write it" in the type file**, one by one. For a bundled script, also "Check" in `references/WRITING-SCRIPTS.md`.

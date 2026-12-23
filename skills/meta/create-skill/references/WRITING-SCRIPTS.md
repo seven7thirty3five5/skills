@@ -1,4 +1,4 @@
-# Scripts
+# Writing scripts
 
 How a script that a skill bundles is written and checked, so that all of the owner's scripts are alike. The house rules in SKILL.md say when a skill bundles one.
 
