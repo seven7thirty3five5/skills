@@ -21,7 +21,7 @@ That file says where each part of the record is, and gives the commands. The ste
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
-- Something approved to build. A spec carries an approval line: without one, tell the user to run `/to-spec`. A single issue says what done means: without that, tell them to run `/explore`. A ticket of a spec is built only through its spec.
+- Something approved to build. If nothing in the record has that number, say so and stop. A spec carries an approval line: without one, tell the user to run `/to-spec`. A single issue says what done means: without that, tell them to run `/explore`. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.

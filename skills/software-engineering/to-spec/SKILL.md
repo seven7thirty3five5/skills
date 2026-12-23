@@ -17,16 +17,15 @@ Read `.scratch/workflow.md` in the project's main folder first. It says whether 
 
 - Decisions to write from: in this conversation, or in the spec named. With neither, tell the user to run `/explore` first.
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
-- This session runs in a tab of a terminal multiplexer and knows how to open a tab there, from the multiplexer's own skill or its command's help.
 
-**Done.** The spec carries an approval line, and the build is working in its own tab. The build reads the spec and its tickets and nothing from this conversation, so everything it needs is in them.
+**Done.** The spec carries an approval line, and the build is working in its own tab, or the user has the command that starts it. The build reads the spec and its tickets and nothing from this conversation, so everything it needs is in them.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
-- [ ] Prerequisites met: decisions, a prepared project, a multiplexer
+- [ ] Prerequisites met: decisions, a prepared project
 - [ ] 1. Write: the spec and its tickets are written and pass the check
 - [ ] 2. Approve: the user said "launch"
-- [ ] 3. Launch: the approval line is written and the build is working
+- [ ] 3. Launch: the approval line is written, and the build is working or the user has its command
 
 ## Rules
 
@@ -59,7 +58,9 @@ Done when: the user said "launch".
 3. Open the main agent on the `implement` command with the spec's number, in a new tab named `REPOSITORY-NUMBER`, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
 4. Once it is working, close your own tab. If it doesn't start, keep your tab and say why.
 
-Done when: the spec has its approval line and the new tab shows the main agent working.
+Opening a tab needs this session to run in a tab of a terminal multiplexer and to know how to open one there, from the multiplexer's own skill or its command's help. If it can't, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/implement NUMBER`.
+
+Done when: the spec has its approval line, and either the new tab shows the main agent working or the user has that command.
 
 ## Where they are kept
 

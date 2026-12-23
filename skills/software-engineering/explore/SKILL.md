@@ -32,7 +32,7 @@ The text that came with the invocation is the idea, the bug, or the number of an
 
 ## Step 1: Understand
 
-Read before you ask: `AGENTS.md`, the code and tests near the idea, and any issue named: on GitHub with its comments, or its file under `.scratch/`. Then say in a few lines what you take the idea to be and what you already see in the code.
+Read before you ask: `AGENTS.md` if there is one, the code and tests near the idea, and any issue named: on GitHub with its comments, or its file under `.scratch/`. Then say in a few lines what you take the idea to be and what you already see in the code.
 
 Reproduce a bug first. The reproduction becomes the check that says the fix worked, and a stack trace is evidence, so keep both.
 

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A run produces the settings file that every other command of this workflow reads: `.scratch/workflow.md` in the project's main folder. It says where specs and tickets are kept, the one command that checks a change, and which agent does which job. With specs and tickets on GitHub, a run also sets up an account for the agents and a rule that only the user merges. It ends with a report of what holds each promise. Run it as the user.
 
-The text that came with the invocation names a step to redo, or is empty. With none, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. If the text names no step, ask which is meant.
+The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. An answer given ahead of time counts as the user's answer to that step's question.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
@@ -54,7 +54,7 @@ Done when: the user has chosen one.
 
 Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one.
 
-Done when: one command is agreed, and you have run it in the repository.
+Done when: one command is agreed, and you have run it in the repository. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
 
 ## Step 4: The agents
 
@@ -83,7 +83,7 @@ Then write `.scratch/workflow.md` from this template, filled in. This template i
 ```markdown
 # Workflow settings
 
-Written by /prepare-repo on DATE. Edit it by hand: every command of the workflow reads it when it starts.
+Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the workflow reads it when it starts.
 
 - Specs and tickets: local
 - Default branch: main
@@ -115,7 +115,7 @@ Written by /prepare-repo on DATE. Edit it by hand: every command of the workflow
 
 With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5.
 
-Done when: the file is written, the user has seen it, and `git status` doesn't show `.scratch/`.
+Done when: the file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
 
 ## Step 7: Report
 

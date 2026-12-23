@@ -19,13 +19,14 @@ Read `.scratch/workflow.md` in the project's main folder first. It says where th
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
-- A merged spec: its branch is in the default branch. If it isn't, say what is still open.
+- A merged spec: its branch, `spec/NUMBER-SLUG`, is in the default branch. If it isn't, say what is still open.
+- The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork.
 
 **Done.** The retro record shows every proposal with its status, and each accepted change has an issue the user can build. Its reader is the next retro, which scores these changes by the signals the record names.
 
 **Progress.** Keep this list in your replies until the retro record exists, and at the top of that record from then on. Tick an item only when it holds:
 
-- [ ] Prerequisites met: a prepared project, a merged spec
+- [ ] Prerequisites met: a prepared project, a merged spec, its record
 - [ ] 1. Score: the last retro's changes are scored
 - [ ] 2. Gather: the numbers for this build are written down
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
