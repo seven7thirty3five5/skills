@@ -100,7 +100,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 | --- | --- | --- | --- | --- |
 | Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
 | Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto` | no |
-| Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --effort high --mode auto -i` | yes |
+| Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
 | Final checker | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 | Stand-in | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 

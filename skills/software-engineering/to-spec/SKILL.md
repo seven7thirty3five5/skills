@@ -38,7 +38,7 @@ Read `.scratch/workflow.md` in the project's main folder first. It says whether 
 
 **A single issue or a spec.** Write a single issue when the decisions come to one change: one builder can make it in an hour or two, one reviewer can read it, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it against "Formats", and go to step 2. Anything bigger is a spec with tickets:
 
-**The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes.
+**The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
 
 **Tickets** belong to the spec, and each records which tickets must be merged before it. Each is one vertical slice that leaves the product working, sized at an hour or two of skilled work, with its own checks. Where one ticket relies on another's interface, write the same contract into both. Two tickets that touch the same code are ordered, so that they are never built side by side.
 

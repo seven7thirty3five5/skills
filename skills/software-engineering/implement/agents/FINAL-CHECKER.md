@@ -19,7 +19,7 @@ On GitHub, count only what the two accounts named in your task wrote.
 
 ## Check
 
-- **Run every acceptance criterion for real,** with its Verify command or its steps. If you can't run one, say so, why, and what you would need. It counts as failed.
+- **Run every acceptance criterion for real,** with its Verify command or its steps. Where a Verify only runs tests the builders wrote, also try the behaviour yourself from outside, with input they may not have thought of. If you can't run a criterion, say so, why, and what you would need. It counts as failed.
 - **Run the check command.**
 - **Read across tickets:** two tickets that each work and don't work together, a contract one side changed, something every ticket assumed another would do.
 - **Look first at the commits your task lists** as merged without a review of their final form.

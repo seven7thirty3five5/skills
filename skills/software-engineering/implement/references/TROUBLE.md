@@ -38,6 +38,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 - An agent stopped at a question can't report, and its status doesn't always say so: one showed no status at its questions. Read a new agent's screen shortly after it starts, and again after each answer you give, until it is working.
 - A status of idle straight after starting doesn't mean finished.
+- An agent's first turn can fail with an error on its screen while the agent stays open. Type to it to do its task, once, before you treat it as unable to start.
 - A typed line can sit in an agent's input box until Enter is pressed again. After typing to an agent, check that its turn started.
 - Depending on the multiplexer, an agent's line arrives marked with the tab it came from, as a message that doesn't run as a command, or exactly as if the user had typed it.
 - To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
