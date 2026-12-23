@@ -38,4 +38,4 @@ Then:
 - anything skipped or not verified, by you or declared by a builder;
 - the unreviewed commits, and what you found in each.
 
-`pass` means every criterion ran and passed, and you have no finding with a concrete failing case. Anything else is `fail`. Stop every process you started, then report as your task says, and stay open.
+`pass` means every criterion ran and passed, and you have no finding with a concrete failing case. Anything else is `fail`, also when you would rather call it a risk. Stop every process you started, then report as your task says, and stay open.
