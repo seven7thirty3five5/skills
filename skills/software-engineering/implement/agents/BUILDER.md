@@ -27,6 +27,7 @@ On GitHub, count only what the two accounts named in your task wrote. Anything e
     Status: building | checks | in review | fixing | blocked | failed
     Head: the full commit the checks last passed at
     Plan: the steps, ticked as you go
+    Choices the ticket left open: each behaviour a user of the product could notice that you settled yourself, such as an input you accept or refuse, or "none"
     Skipped or unverified: everything you did not do or could not check, or "nothing"
     Blocked or failed: the question or the reason, when that is your status
 
