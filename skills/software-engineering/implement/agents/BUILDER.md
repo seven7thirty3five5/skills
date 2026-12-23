@@ -46,7 +46,7 @@ On GitHub, count only what the two accounts named in your task wrote. Anything e
 - If the base branch has moved, rebase onto it first. On GitHub, fetch first and rebase onto the base as it is on `origin`, and force-push only your own ticket branch, with `--force-with-lease`.
 - On GitHub, open the pull request, as a draft when its base is the default branch. Its title is the ticket's title, a Conventional Commit. Its body says what changed and why, the commands you ran to verify it with their results, what you skipped or couldn't verify, and `Part of #TICKET`, or `Closes #ISSUE` when the base is the default branch.
 - Get the checks to pass. If one fails, fix it. After three attempts on the same check, set your notes to `failed` with what you tried, and report.
-- Stop every process you started, such as a server you tried the change against. Nobody else knows it is running.
+- Stop every process you started, such as a server you tried the change against, and close every tab you opened. Nobody else knows they are there.
 - When the checks pass, set your notes to `in review` with the head commit, and report as your task says. Your notes are what gets read, so make sure they are current first.
 
 Then stop and stay open. You are not done until the ticket is merged.
