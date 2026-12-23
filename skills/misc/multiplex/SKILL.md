@@ -20,3 +20,7 @@ Use only the multiplexer you're in, even when the other one is installed.
 ## What the guides leave out
 
 **Herdr without `herdr-app`.** `herdr-app` splits and arranges panes. On a machine that doesn't have it, start the program with `herdr-core run`, giving it the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. It opens in your tab, and you can't choose which side.
+
+**Text that waits unsent, in Herdr.** In Herdr, text reaches a program only with Enter attached: that is `herdr-core send`. `herdr-core keys` is for named keys, and prose typed with it comes out garbled. So text can't wait unsent in a program's input box there. Hold it back and send it at the moment it should run.
+
+**Who Herdr says text is from.** Text an agent sends with `herdr-core send` arrives marked with the sender, as `<hc from="t7">TEXT</hc>`. The agent that gets it reads a message from another agent, and a command in it, such as `/skill:name`, is not run as a command. Text the user has approved word for word, such as a handoff prompt, can go unmarked, as if typed: `env -u HC_TERMINAL_ID herdr-core send TERMINAL TEXT`.

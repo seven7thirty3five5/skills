@@ -1,34 +1,52 @@
 ---
-# Adapted from https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff (MIT)
-# Needs the multiplex skill installed with it: multiplex opens and closes the panes.
 name: handoff
-description: Hand the current conversation off to a fresh agent in a new pane, then close this one.
-argument-hint: "What will the next session be used for?"
-disable-model-invocation: true
+description: "Replaces the current agent with a fresh one in a new pane of the terminal multiplexer. Use whenever the user asks to hand off, to pass the work to a new agent, or to carry on in a fresh session or with a clean context, and whenever a skill or task says to hand its next step, prompt or command to a fresh agent, even if nobody says handoff. This is how a handover is carried out, whatever its prompt says. Not for starting a helper, worker or sub-agent while the current session carries on."
+compatibility: "Requires a session running in a pane of a terminal multiplexer, and the multiplex skill."
 ---
 
-Write a handoff summarising the current conversation so a fresh agent can continue the work, then start that agent with it. Don't save it to a file: it becomes the agent's first prompt.
+# Hand off
 
-## Write the handoff
+Move the work to a fresh agent in a new pane, and close your own pane once that agent is working. This skill is only how that is done.
 
-Start with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+**The prompt** is the invoker's to decide. Take it from the text that came with the invocation, or from the request or skill step that sent you here: pass on a prompt as given, or write the one described. With nothing given, write one from which a fresh agent can carry on this conversation's work.
 
-The next agent receives this as a message from the user, so keep what the user asked for and decided apart from your own conclusions.
+**Prerequisites.** Check both first, and stop and say which is missing:
 
-The handoff can't cover what nobody knew when you wrote it. Tell the next agent to stop and ask the user when it meets something that is the user's to decide, such as a result nobody expected or one of the user's rules getting in the way of the work, instead of working around it.
+- Your session runs in a pane of a terminal multiplexer.
+- The `multiplex` skill, which opens, reads, types into and closes panes. Load it now.
 
-Include a "suggested skills" section, naming the skills the next agent should use.
+**Done.** The new agent is working on the prompt and your pane is closed. Otherwise your pane is still open and the user knows why.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+## Steps
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+Keep this order. Your pane stays open until the new agent is working, so a handoff that fails can be seen and put right.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the handoff accordingly. Leave that work to the next agent.
+1. **Start the new agent.** Open a pane to the left of yours and start a fresh agent in it, with no prompt yet. Unless you were asked for something else, start the same agent you are (Pi, Claude Code, Codex CLI, Antigravity CLI and so on) on the model and reasoning level you are on now, and add no other flags. The status line of your own pane, or the command you were started with, shows the model and level if you don't know them.
+2. **Get it ready.** Wait until it is ready for a prompt. If it stops at a question first, such as whether to trust the folder, answer it so that it starts. A question you can't answer for the user, such as a sign-in, goes to them: say what it asks and wait.
+3. **Type the prompt in without sending it**, so the user can see it waiting in the new pane. If your multiplexer can only type text together with Enter, show the user the prompt instead and hold it back until step 5.
+4. **Ask the user to confirm.** Say that on their yes you send the prompt and close your pane, which ends your session and anything still running in it. Say too if the new agent's model or reasoning level is not yours.
+5. **Send, then close.** On their yes, send the prompt. Check that the new agent is working on it, and only then close your own pane.
 
-## Hand over
+## A prompt that runs a skill
 
-Handing over closes your pane, which ends your session and anything still running in it, such as a dev server. Finish or stop that work first, and tell the next agent what to restart.
+The prompt may start a skill by its command, as a person would type it. Each agent writes that differently:
 
-Then use the `multiplex` skill to open a pane to the left of yours and start a fresh agent there with the handoff as its first prompt. Use your own kind of agent and no extra flags, unless the user asked otherwise. Once it's working, close your own pane.
+| New agent | A skill named `review` |
+|---|---|
+| Pi | `/skill:review` |
+| Claude Code | `/review`, or `/plugin:review` when a plugin brings it |
+| Codex CLI | `$review` |
+| Antigravity CLI | `/review` |
 
-If it doesn't start working, leave your pane open and tell the user why.
+- **Write it the new agent's way**, whichever way it was given to you. A new agent of another kind needs that skill installed too.
+- **Put it first.** The command opens the prompt, with nothing before it, and the rest of the prompt follows as the skill's request. Anywhere else, most agents read it as plain text.
+- **Send it as typed.** It runs only if it reaches the new agent bare. A mark the multiplexer puts on text from an agent, or a pasted block, turns it into plain text.
+- **Check that it ran.** After you send, the new pane shows the skill starting, not the command as a line of text. A command that didn't run, or that the new agent doesn't know, is a failed handoff.
+
+## When it fails
+
+If a step fails, read the new pane to see what happened, put it right if you can, and carry on from that step. If you can't, or the new agent never starts working on the prompt, stop. Keep your pane open and tell the user which step failed, what the new pane shows, and what you left open.
+
+## Gotchas
+
+- Claude Code takes a long prompt as a pasted block and runs no command inside one: about 1,000 characters when typed, more than two lines when pasted. Type the command by itself, then the rest after it. Where text can only go in whole, close the waiting agent after the user's yes and start one with the prompt as its start argument.
