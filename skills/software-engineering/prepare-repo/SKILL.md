@@ -103,12 +103,13 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 | Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
 | Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto` | no |
 | Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
-| Final checker | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
-| Stand-in | Codex | OpenAI | `codex -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Final checker | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Stand-in | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 
 - A start command takes the agent's first prompt as its last argument and stays open as a live session. Leave out any flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
 - Antigravity gets no report command, because it asks before it runs one. A build sees its turn end instead.
+- Codex runs with `--no-daemon`, so that the commands it runs stay inside its own tab.
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
 - A prototype is built by the builder's agent.
