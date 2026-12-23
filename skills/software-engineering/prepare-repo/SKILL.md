@@ -23,11 +23,11 @@ The text that came with the invocation names a step to redo, gives the user's an
 - [ ] Prerequisites met
 - [ ] 1. Look: the user has the report of what is there
 - [ ] 2. Where specs and tickets are kept: chosen by the user
-- [ ] 3. Check command: one command agreed, and it runs
+- [ ] 3. Check command: one command agreed, and it passes in a fresh worktree
 - [ ] 4. Agents: the list agreed, and every program in it is installed
 - [ ] 5. GitHub setup: done and read back, or skipped because everything is local
 - [ ] 6. Settings file: written, and kept out of git
-- [ ] 7. Report: the user has the table
+- [ ] 7. Report: the user has the table, and the list of what to do before the first build
 
 ## Rules
 
@@ -54,11 +54,15 @@ Done when: the user has chosen one.
 
 Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one.
 
-Done when: one command is agreed, and you have run it in the repository. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
+Agents run it in worktrees: fresh checkouts that hold only what is committed. So the command can't lean on anything untracked in the main folder, such as installed dependencies or a virtual environment. Either it installs what it needs, or it names what it uses by a full path that every worktree can reach.
+
+It has to pass on the default branch as it is, because a builder can't make a branch pass that failed before it started. If it fails there, settle that with the user before going on: fix the cause, or narrow the command and write down what it leaves out. Files it needs that aren't committed yet are the user's to commit: say which, and wait.
+
+Done when: one command is agreed, and it passed in a throwaway worktree of the default branch's last commit, which you then removed. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
 
 ## Step 4: The agents
 
-Show the user the list in step 6's template: which agent does which job, and the command that starts each. They keep it or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
+Show the user the list in step 6's template: which agent does which job, and the command that starts each. Its last column says whether the orchestrator may answer three questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, and whether it may run the command that reports back. Every other question waits for the user. They keep the list or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
 
 The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things.
 
@@ -104,6 +108,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`.
 - The stand-in takes a job when that job's agent is out of usage or can't start.
 - A prototype is built by the builder's agent.
+- The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
 ## What each agent asks when it starts
 
@@ -130,4 +135,9 @@ End with a table of what holds each promise, filled in for this repository. With
 
 Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.
 
-Done when: the user has the table.
+Then list what the user has to do before the first build, so that it doesn't stop a minute after it starts:
+
+- Commit what is uncommitted and belongs in the project. A build starts from the default branch's last commit.
+- Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers. From "What each agent asks when it starts", name each such agent and tell the user to start it once in this folder and answer it there.
+
+Done when: the user has the table and that list.

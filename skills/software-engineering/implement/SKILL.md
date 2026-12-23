@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 You are the orchestrator of one build. You do none of the work yourself: you start other agents, follow them, and decide what happens next. A run produces one branch for the user to merge, which on GitHub is one pull request. It is built ticket by ticket, each ticket by one agent and reviewed by an agent from another vendor.
 
-The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. With no number, ask the user which spec or issue.
+The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed one change in their own words instead of a number, write it up as a single issue first, as `references/SINGLE-ISSUE.md` says, and build that. With nothing, ask the user which spec or issue.
 
 Read `.scratch/workflow.md` in the project's main folder first. It says where specs and tickets are kept, the check command, and which agent does which job. Then read the one file that matches, now, and keep to it in every step:
 
@@ -22,7 +22,7 @@ That file says where each part of the record is, and gives the commands. The ste
 
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/prepare-repo`.
 - Something approved to build. If nothing in the record has that number, say so and stop. A spec carries an approval line: without one, tell the user to run `/to-spec`. A single issue says what done means: without that, tell them to run `/explore`. A ticket of a spec is built only through its spec.
-- This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help.
+- This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.
 
@@ -58,7 +58,7 @@ Done when: the build notes name your tab and no other.
 
 ## Step 2: Build the tickets
 
-Make the spec's branch, `spec/NUMBER-SLUG`, from the default branch.
+Make the spec's branch, `spec/NUMBER-SLUG`, from the default branch. What isn't committed there isn't in the build: if the main folder shows uncommitted changes, tell the user once. Before the first builder starts, make sure the checks pass on the spec's branch as it is. If they fail, start nothing and tell the user what failed: a builder can't make a branch pass that failed before it began.
 
 On every run, work out where each ticket stands from the record: which tickets block which, the branches, the builders' notes, the verdicts and answers, and the build notes. The build notes say what you have already started and whom you have already told, so that no run does the same thing twice.
 
@@ -66,7 +66,7 @@ On every run, work out where each ticket stands from the record: which tickets b
 | --- | --- | --- |
 | Waiting | a ticket that blocks it isn't merged | nothing |
 | Free to start | nothing blocks it, and the build notes show no builder | start a builder |
-| Being built | the build notes show a builder, and its checks don't pass yet | nothing, unless it is quiet too long or its notes say blocked or failed |
+| Being built | the build notes show a builder, and its checks don't pass yet | nothing, unless it has been quiet too long or its notes say blocked or failed |
 | Under review | the build notes show a review started, and no verdict since | nothing |
 | To review | its checks pass, a review is left, none is running, and one of: no verdict yet; an `ANSWER:` to the last verdict that names the head commit; a head that has moved since a `pass` | start its reviewer, or type to it for its second review |
 | To fix | the latest verdict says `changes`, and no `ANSWER:` follows it yet | tell its builder the review is in, once |
@@ -161,5 +161,5 @@ Press Enter on the choice that answers this one question, then read the screen a
 ## Build notes, the wake-up loop and limits
 
 - **Build notes:** one place in the record, edited in place. They name your tab. For every ticket they name each agent and model that worked on it, its tab and its worktree, written before that agent starts. They list the commits merged without a review, and have one line for each thing you did. A run that did nothing writes nothing.
-- **The wake-up loop:** nothing tells you when an agent crashes or hangs. So keep one more tab per build, named after your own tab with `-wake` added, running a shell loop that types this command, with `wake` in place of the ticket's number, into your tab every 30 minutes. Start it with the first agent and close it when no agent is running.
-- **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 fix attempts per failing check; 2 final checks; 30 minutes of quiet before you look at an agent; 1 build per project.
+- **The wake-up loop:** an agent that has crashed, hung or stopped at a question can't report, and a minute lost there is a minute nobody is working. So keep one more tab per build, named after your own tab with `-wake` added, running a shell loop that asks the multiplexer for the state of every agent tab of this build once a minute. A multiplexer reports for each tab whether the agent in it is working, has finished its turn, is blocked at a question, or has ended: use that report, found in the multiplexer's skill or its help, and don't work a state out from the text on a screen. When a tab is blocked, has ended, or has stopped working, and your own tab isn't working, the loop types this command, with `wake` in place of the ticket's number, into your tab: once for each such change, not once a minute. It also types it every 10 minutes while any agent is working, for the one that hangs while looking busy. Start it with the first agent and close it when no agent is running.
+- **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 fix attempts per failing check; 2 final checks; 10 minutes without a new commit or a change in its notes before you read an agent's screen; 1 build per project.

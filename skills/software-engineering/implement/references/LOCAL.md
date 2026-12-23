@@ -21,6 +21,8 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 
     git worktree add -b spec/NUMBER-SLUG ~/worktrees/REPOSITORY/NUMBER/final DEFAULT_BRANCH
 
+The checks pass on the spec's branch when the check command passes in that worktree, run by you.
+
 **Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. Git ignores that folder in every worktree. After an agent reports, read what it wrote there and add it to the record as a new section, unless a section with the same first line is already there.
 
 | Agent | Give it | Take from it |

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Reach the decisions a spec needs, together with the user. A run produces one list in this conversation: every decision with its reason, and nothing that matters left open. It writes no spec and no production code.
 
-The text that came with the invocation is the idea, the bug, or the number of an issue to settle. With none, ask the user what they want to work through. If it turns out to be one clear change with nothing to decide, say so: the user can ask an agent for it directly, or run `/implement` on a single issue.
+The text that came with the invocation is the idea, the bug, or the number of an issue to settle. With none, ask the user what they want to work through. If it turns out to be one clear change with nothing to decide, say so: the user can ask an agent for it directly, or run `/implement` with the change in a sentence, which builds it as a single issue with a review from another vendor.
 
 **Prerequisites.** One, checked first: something to explore, as above. A prototype needs more, which step 2 checks when one is wanted.
 
@@ -52,13 +52,13 @@ Done when: the list shows no open decision that changes what gets built, and eve
 
 Show the final list: the problem, the outcome, each decision with its reason and the alternative turned down, what is out of scope, the risks, and what the build needs from the user. Ask whether anything is missing, and go back to step 2 for whatever is.
 
-Done when: the user confirmed the list. Then tell them to run `/to-spec` in this same session.
+Done when: the user confirmed the list. Then tell them to run `/to-spec` in this same session: it writes a spec with tickets, or a single issue when the list comes to one change.
 
 ## Start a prototyper
 
 A prototyper is another agent in its own tab: a new session with a fresh context, which builds the least that answers one question and throws nothing into the project.
 
-Check first that this session runs in a tab of a terminal multiplexer, that it knows how to open a tab there from the multiplexer's own skill or its command's help, and that `.scratch/workflow.md` exists in the project's main folder. If one is missing, tell the user that the decision rests on something untried, and let them choose.
+Check first that this session runs in a tab of a terminal multiplexer, that it knows how to open a tab there from the multiplexer's own skill or its command's help, and that `.scratch/workflow.md` exists in the project's main folder. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If one is missing, tell the user that the decision rests on something untried, and let them choose.
 
 1. Make a throwaway worktree at `~/worktrees/REPOSITORY/proto-SLUG/1` on a branch `proto/SLUG`.
 2. Write the prototyper's prompt to a file outside the repository: the text of `agents/PROTOTYPER.md`, word for word, then the one question, the worktree, and a report command. The report command types a line into your own tab that says the prototype is done, and presses Enter there. It runs in the prototyper's shell, so it names your tab by its ID.

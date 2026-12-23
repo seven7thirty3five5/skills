@@ -2,7 +2,7 @@
 
 For the orchestrator. Find the case, do what it says, and write one line in the build notes.
 
-**An agent has been quiet for 30 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
 **A builder's tab is gone, or its agent has exited.** What it committed is on its branch. Start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. It counts as a failed builder.
 

@@ -2,7 +2,7 @@
 
 For one issue that isn't a spec and says what done means. It replaces steps 2 to 5 of `SKILL.md`. Step 1, the rules, what waits for the user and the limits apply as they are, with the issue standing in for both the spec and its one ticket: the build notes, the builder's notes, the verdicts and the user's answers go on it.
 
-1. **Build.** Branch `issue/NUMBER-SLUG` from the default branch, in a worktree at `~/worktrees/REPOSITORY/NUMBER/build`. Start a builder there with `agents/BUILDER.md`. Its base is the default branch.
+1. **Build.** Branch `issue/NUMBER-SLUG` from the default branch, in a worktree at `~/worktrees/REPOSITORY/NUMBER/build`. Run the check command there first: if it fails before anything has changed, start nothing and tell the user what failed. Then start a builder there with `agents/BUILDER.md`. Its base is the default branch.
 2. **Review.** In a detached worktree at `~/worktrees/REPOSITORY/NUMBER/review`, start a reviewer with `agents/REVIEWER.md`. A `changes` verdict goes back to the builder, and there are two reviews at most, as for a ticket.
 3. **Hand over.** There is no spec's branch and no final check, and you merge nothing. Hand the issue's branch to the user, with a note of any commit no review saw. If they ask for changes, type them to the builder, have the new commit reviewed if a review is left, and hand it back.
 4. **After the merge.** Remove the worktrees and their folder, the branch, the tabs and the wake-up loop. No retro follows.
@@ -15,5 +15,16 @@ In local files, the issue is `.scratch/NUMBER-NAME/issue.md`, which is what you 
     git merge --squash issue/NUMBER-SLUG && git commit -m "TITLE"
 
 A question whose answer changes what the product does ends the build: say so, and tell the user to run `/explore`.
+
+## From the user's own words
+
+When the user typed the change itself instead of a number, write the issue before anything else, where issues are kept: on GitHub with `gh issue create` as the user, in local files as `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder under `.scratch/` starts with, or 1, and `NAME` is a short slug of the change. Its title is the Conventional Commit the work will be merged as. Its text has these headings:
+
+- `## Problem`: the user's words, in full and unchanged, and what you see in the code that bears on them.
+- `## Done when`: what a reviewer can check, and `Verify:` with one command that shows it working.
+- `## Scope`: what may be touched, and what is out of scope.
+- `## Approval`: `Asked for by <the user> on <YYYY-MM-DD>, in their own words above.`
+
+If their words and the code don't tell you what done means, ask them once. Then tell the user the issue's number and title, and go on without waiting: they asked for this change. From here on the number stands for the issue, in the report command too.
 
 Done when: the user has merged the issue's branch or dropped it, and nothing of the build is left running or on disk.
