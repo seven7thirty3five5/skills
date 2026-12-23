@@ -142,7 +142,7 @@ Done when: the user has the report, and the log ends with the same.
 - Text typed into a tab that is showing a question answers the question. Read a tab before you type into it.
 - A typed line can sit unsent in an agent's input box. After typing, check that its turn started.
 - A status of idle straight after a start does not mean finished.
-- Apple's Python keeps the byte code of every file it runs under `~/Library/Caches/com.apple.python`, in folders named by the file's path, so each project and worktree leaves one there. A tool's own tests can leave a cache folder in the home folder too.
-- Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, used 71% of one in 32 minutes.
+- Apple's Python keeps the byte code of every file it runs under `~/Library/Caches/com.apple.python`, in folders named by the file's path, so each project and worktree leaves one there. A tool's own tests can leave a cache folder in the home folder too. A package manager keeps a build of each project it installed in editable mode, in folders named by a hash, as uv does under `~/.cache/uv`: search inside a cache for the project's name, not only its top level.
+- Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, emptied one in 46 minutes as well.
 - Agents leave things running: test runners, servers, tabs of their own. Look for them when you judge a case, and again in step 6.
 - Multiplexers cap the length of a tab's name, one takes lower case only, and some agents rename the session they run in.
