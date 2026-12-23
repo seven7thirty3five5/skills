@@ -27,7 +27,7 @@ I choose by the command I run. Nothing chooses for me.
 | Word | What it means |
 | --- | --- |
 | Spec | What will be built, and how I will know it works |
-| Ticket | One slice of a spec: at most an hour or two of a person's work, built by one agent |
+| Ticket | One slice of a spec, built by one agent and small enough for one reviewer to read whole |
 | Single issue | One piece of work that needs no spec |
 | The record | Where specs, tickets, notes and reviews are kept: GitHub, or files in the project |
 | Main agent | The agent I talk to, which is Pi |
@@ -207,7 +207,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **The orchestrator chooses the order, with the evidence in front of it.** On pairs of tasks chosen to conflict, two agents working in sequence passed 54% and two working side by side passed 16% (ParallACT, arXiv 2611.00314). A Carnegie Mellon study found two to four workers best and eight worse, with cost always higher and little time saved (CAID, arXiv 2603.21489). So side by side is for tickets that don't touch the same code, three at most.
 
-**A fresh builder per ticket, no bigger than an hour or two of a person's skilled work, and as few tickets as that allows.** No agent is told how full its context is, and the usual thresholds are rules of thumb nobody has measured. Ticket size is the control that works everywhere. The lower side matters as much. A ticket costs a review, a merge and a check, four or five minutes however small it is. A spec cut into two tickets of about forty lines each took 18 minutes to build, with nothing going wrong, and one agent given the same spec took 74 seconds. So tickets that touch the same code and fit one builder are one ticket, and a spec that comes to one ticket is a single issue.
+**A fresh builder per ticket, no bigger than one reviewer can read whole, and as few tickets as that allows.** No agent is told how full its context is, and the usual thresholds are rules of thumb nobody has measured. Ticket size is the control that works everywhere. The size was first an hour or two of a person's skilled work, which an agent builds in two minutes. A ticket costs a review, a merge and a check, four or five minutes however small it is. So a spec cut into two tickets of about forty lines each took 18 minutes to build, with nothing going wrong, and one agent given the same spec took 74 seconds. The size is now about 500 changed lines without the tests. That number is a guess: one agent built a thousand lines with their tests in under six minutes, so the builder is not the limit, and no review of a change that size has been measured. Tickets that touch the same code and fit that size are one ticket, and a spec that comes to one ticket is a single issue.
 
 **The reviewer always comes from a different vendor.** This is a rule because vendor neutrality is what the workflow is for. The evidence is mixed. For: one same-model review plus one other-model review found 56.7% of planted errors against 42.7% for two same-model reviews (arXiv 2610.01471), and gstack measured gains of 14.4 and 10.0 points. Against: Codex reviewing Opus drafts lowered correctness from 91.4% to 82.8% (arXiv 2607.21656). Three guards follow from that: a builder checks each finding before acting and may decline it, the reviewer's model is chosen at set-up to be at least as strong as the builder's, and every verdict names the model that gave it. Revisit this if retros show more wrong findings than right ones.
 
