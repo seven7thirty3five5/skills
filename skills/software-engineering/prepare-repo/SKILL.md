@@ -101,7 +101,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 | Job | Agent | Vendor | Start command | Orchestrator may answer its questions |
 | --- | --- | --- | --- | --- |
 | Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
-| Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto` | no |
+| Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto --settings '{"promptSuggestionEnabled":false}'` | no |
 | Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
 | Final checker | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 | Stand-in | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
@@ -117,7 +117,7 @@ Written by /prepare-repo on YYYY-MM-DD. Edit it by hand: every command of the wo
 
 ## What each agent asks when it starts
 
-- Claude Code: whether to trust the repository, once. Its worktrees are covered.
+- Claude Code: whether to trust the repository, once. Its worktrees are covered. Its `--settings` hold for that one session and turn off the next prompt it suggests in its empty input box, which an orchestrator reading the screen took for a line somebody had typed.
 - Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
 - Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. It also asks before it runs a command that types into another tab, which is why it gets no report command.
 - Pi: nothing, unless the repository has its own `.pi` folder.
