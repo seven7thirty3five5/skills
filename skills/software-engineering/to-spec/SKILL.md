@@ -58,7 +58,7 @@ Done when: the user said "launch".
 
 1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue.
 2. Finish or stop anything still running in your tab.
-3. Open the main agent on the `implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER`, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
+3. Open the main agent on the `implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
 4. Once it is working, close your own tab. If it doesn't start, keep your tab and say why.
 
 Opening a tab needs this session to run in a tab of a terminal multiplexer and to know how to open one there, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If it can't, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/implement NUMBER`.

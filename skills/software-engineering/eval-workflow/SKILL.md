@@ -144,4 +144,4 @@ Done when: the user has the report, and the log ends with the same.
 - A status of idle straight after a start does not mean finished.
 - Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85.
 - Agents leave things running: test runners, servers, tabs of their own. Look for them when you judge a case, and again in step 6.
-- Multiplexers cap the length of a tab's name, and some agents rename the session they run in.
+- Multiplexers cap the length of a tab's name, one takes lower case only, and some agents rename the session they run in.

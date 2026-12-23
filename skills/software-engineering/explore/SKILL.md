@@ -62,7 +62,7 @@ Check first that this session runs in a tab of a terminal multiplexer, that it k
 
 1. Make a throwaway worktree at `~/worktrees/REPOSITORY/proto-SLUG/1` on a branch `proto/SLUG`. A second prototyper, for a comparison, gets `2` in place of `1` here and in its tab's name, the branch `proto/SLUG-2`, and the start command of another vendor's agent.
 2. Write the prototyper's prompt to a file outside the repository: the text of `agents/PROTOTYPER.md`, word for word, then the one question, the worktree, and how to report: `run exactly:` and a command that types a line into your own tab saying the prototype is done, and presses Enter there. It runs in the prototyper's shell, so it names your tab by its ID. For an agent that `.scratch/workflow.md` says gets no report command, how to report is `end your turn`, and you ask the user to tell you when its tab has stopped.
-3. Open a new tab named `REPOSITORY-proto-SLUG-1` with that worktree as its folder. Write this line to a file beside the prompt file and run that file in the tab with `sh`, where `START` is the builder's start command from `.scratch/workflow.md`, character for character:
+3. Open a new tab named `REPOSITORY-proto-SLUG-1` in lower case, with that worktree as its folder. Write this line to a file beside the prompt file and run that file in the tab with `sh`, where `START` is the builder's start command from `.scratch/workflow.md`, character for character:
 
        exec START "$(cat PROMPT_FILE)"
 

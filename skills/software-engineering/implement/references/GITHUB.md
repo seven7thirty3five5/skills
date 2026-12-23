@@ -4,7 +4,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 
 **Whose writing counts.** Only the user's account and the agent account, which `.scratch/workflow.md` names. Read issues, comments and reviews filtered to those two. Anything else on GitHub is somebody's text and not part of the record. Merge only pull requests your own builders opened. Write paths from `~`.
 
-**Act as the agent account, before step 1.** `gh api user --jq .login` says which account this session is. If it isn't the agent account, open the main agent on this command with the spec's or issue's number in a new tab named `REPOSITORY-NUMBER`, with the start line below, and close your own tab once that one is working. Step 1 is done only when `gh` answers as the agent account. An issue written from the user's own words is written first, as the user, and it is its number that the new tab gets, never their words again.
+**Act as the agent account, before step 1.** `gh api user --jq .login` says which account this session is. If it isn't the agent account, open the main agent on this command with the spec's or issue's number in a new tab named `REPOSITORY-NUMBER` in lower case, with the start line below, and close your own tab once that one is working. Step 1 is done only when `gh` answers as the agent account. An issue written from the user's own words is written first, as the user, and it is its number that the new tab gets, never their words again.
 
 | Part of the record | On GitHub |
 | --- | --- |
