@@ -63,7 +63,7 @@ flowchart TD
     merged --> more{"Tickets left?"}
     more -- "yes" --> ticket
     more -- "no" --> final["Final check by a third vendor: every acceptance criterion run, the whole change read"]
-    final -- "fails: fix tickets, then a fresh final check" --> ticket
+    final -- "fails: a fix ticket, then a fresh final check" --> ticket
     final -- "fails twice: handed over with the failures shown" --> merge
     final -- "passes" --> merge{"I review and merge"}
     merge -- "I ask for changes" --> ticket
@@ -119,7 +119,7 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 2. It starts a builder for each, three at most at once, and only side by side when they don't touch the same code. A builder works in its own worktree, proves its change with a test that fails without it, and reports when the checks pass.
 3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
-5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Failures become fix tickets. After a second failed final check, the branch comes to me with the failures shown.
+5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Its failures become one fix ticket, or more only where they can be built side by side. After a second failed final check, the branch comes to me with the failures shown.
 6. I review and merge. With the branch I get the list of those choices again, and what builders noticed that is worth a ticket of its own. If I ask for changes, each becomes a fix ticket.
 7. The orchestrator cleans up and opens `retro` in a new tab.
 
