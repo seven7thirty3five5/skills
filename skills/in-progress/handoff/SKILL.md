@@ -15,6 +15,8 @@ Start with the date and time you wrote it, and tell the next agent that every cl
 
 The next agent receives this as a message from the user, so keep what the user asked for and decided apart from your own conclusions.
 
+The handoff can't cover what nobody knew when you wrote it. Tell the next agent to stop and ask the user when it meets something that is the user's to decide, such as a result nobody expected or one of the user's rules getting in the way of the work, instead of working around it.
+
 Include a "suggested skills" section, naming the skills the next agent should use.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
