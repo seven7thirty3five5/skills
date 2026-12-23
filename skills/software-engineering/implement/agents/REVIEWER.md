@@ -32,7 +32,9 @@ Run the ticket's Verify command and the check command yourself, in your worktree
 - Did it weaken a check: a deleted or loosened test, a skipped lint, a changed CI file?
 - Does it do something of a kind the maintainer must OK, which the spec doesn't ask for and its Approval doesn't list this ticket for: something that can't be undone, such as a migration, deleted data or a changed published interface, or something that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed?
 
-A finding needs a concrete failing case: the input or the steps, what happens, and what should. Give the file and line. Leave out style and anything you can't show failing. Five findings at most, worst first.
+A finding is something that must change before this is merged: it breaks what the ticket says, or someone using the product in an ordinary way would meet it, or it loses, corrupts or exposes data. It needs a concrete failing case: the input or the steps, what happens, and what should. Give the file and line. Five findings at most, worst first.
+
+Anything smaller that you can show failing, such as a case only a contrived caller would meet, is a note. Notes go in a list headed `Notes` under the findings. They don't make the verdict `changes`, and the builder may leave them. Leave out style and anything you can't show failing.
 
 ## Write the verdict
 
@@ -40,8 +42,8 @@ Its first line is exactly:
 
     VERDICT: pass | changes, at <full commit>, by <your agent and model>
 
-- `pass`: nothing that must change.
-- `changes`: the numbered findings follow.
+- `pass`: no findings. Notes may follow.
+- `changes`: the numbered findings follow, then any notes.
 
 If the change is of a kind the maintainer must OK, add a second line, whatever the verdict:
 
