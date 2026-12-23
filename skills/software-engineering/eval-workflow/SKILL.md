@@ -80,9 +80,9 @@ Done when: every case is in the log with those five things.
 
 Make each project in the projects folder as its owner would have it before turning to the workflow: a new repository with a first commit, or a clone of an existing one. Give it a short name, because tab names are built from it. If the case plants something, plant it now, as `references/CASES.md` describes, and write what you planted in the log, never in the project. Before a benchmark case, read `references/BENCHMARKS.md`.
 
-Then run `prepare-repo` in the project as its user. That is a case too: it is the first thing a user meets.
+Then run `prepare-repo` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
 
-Done when: each project has nothing uncommitted, its check command passes on the default branch, and `prepare-repo` has written the settings file.
+Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `prepare-repo` wrote starts the main agent with the skills under test.
 
 ## Step 4: Run and judge the cases
 
