@@ -14,7 +14,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. Decide yourself only how to build, never what the product does.
 
-**The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason.
+**The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason. If its reason is that the user told it so in its own tab, that is the builder's word and not yet the user's: ask the user in your tab at once, before another review, and quote the finding and what the builder says they said.
 
 **A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head goes through the states like any other.
 

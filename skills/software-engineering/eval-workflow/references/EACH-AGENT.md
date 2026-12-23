@@ -16,7 +16,7 @@ Two things hold for all of them:
 ## Claude Code 2.1
 
 - **Asks at start:** whether to trust the repository, once. The answer covers the repository's worktrees. If your own rules keep that question for a person, use Claude Code only in a project folder where the user has already answered.
-- **Shows by itself:** a suggested next prompt, in grey, in its empty input box when a turn ends. A text read of the tab gives it back like typed text, and an orchestrator took it for the user's unsent draft. Its documentation gives `--settings '{"promptSuggestionEnabled":false}'` to turn it off for one session.
+- **Shows by itself:** a suggested next prompt, in grey, in its empty input box when a turn ends. A text read of the tab gives it back like typed text, and an orchestrator took it for the user's unsent draft. Its documentation gives `--settings '{"promptSuggestionEnabled":false}'` to turn it off for one session: in three sessions of one turn each, the one without it showed a suggestion and the two with it or with the variable `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false` showed none.
 - **Records:** `~/.claude/projects`, one folder for each folder it ran in, named from that path. Files named with a session's id in `~/.claude/file-history` and `~/.claude/session-env`. Folders in the system's temporary folder for Claude Code, one for each folder it ran in and one scratch folder a session.
 - **Leave alone:** `~/.claude.json`, which holds the trust answers, and `~/.claude/history.jsonl`, which a running session may be writing. List both as not put back.
 
