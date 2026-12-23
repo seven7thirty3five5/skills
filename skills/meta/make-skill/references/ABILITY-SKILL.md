@@ -1,6 +1,6 @@
 # Ability skills
 
-An ability skill is knowledge that the agent applies inside whatever task it is doing, such as a CLI, an API, a schema or a convention. It fixes no procedure of its own. The model loads it by itself when a task calls for it, so its description is in context all the time and decides whether it is ever used. It carries no `disable-model-invocation`.
+An ability skill is loaded by the model itself when a task calls for it, so its description is in context all the time and decides whether it is ever used. It carries no `disable-model-invocation`. Most are knowledge that the agent applies inside whatever task it is doing, such as a CLI, an API, a schema or a convention. Some fix a procedure that a plain request or another skill calls on: those also follow `references/PROCEDURE.md`.
 
 In step 2, look hard for the skill that the tool's own vendor publishes. Where one exists, it is usually the one to use.
 
@@ -11,7 +11,7 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 | # | Question | Notes |
 |---|---|---|
 | A1 | What is the gap? | What the agent does wrong, or cannot do, without the skill. No gap, no skill |
-| A2 | When should it load, and when not? | A few requests that should load it, in the owner's words, and a few near misses that should not. These start the trigger test below |
+| A2 | When should it load, and when not? | A few requests that should load it, in the owner's words, and a few near misses that should not. Where other skills rely on it, also the plain words they would ask in. These start the trigger test below |
 | A3 | Where do its facts come from? | The tool's own help, schema or documentation, not memory |
 | A4 | What sits next to it? | Other skills the model could confuse it with, and how the description keeps clear of them |
 

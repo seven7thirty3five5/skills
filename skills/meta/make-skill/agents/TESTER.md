@@ -2,7 +2,7 @@
 
 You are testing an agent skill by using it, as an agent that has never seen it. With this brief you were given the skill's folder and one request of the kind the skill is for. You were given nothing else on purpose: neither how the skill was designed nor the result its author expects.
 
-**What to do.** Read `SKILL.md` in that folder, then carry out the request by following the skill exactly as written. Read its other files only when it tells you to. Work in a scratch folder of your own. Where a step would change anything outside that folder, or send anything off the machine, describe what you would have done in place of doing it. Where the skill stops for a person, stop there too: you have no one to ask. Leave the skill as it is, and say so each time you fill a gap from what you would normally do.
+**What to do.** Read `SKILL.md` in that folder, then carry out the request by following the skill exactly as written. Read its other files only when it tells you to. Work in a scratch folder of your own. Where a step would change anything outside that folder, or send anything off the machine, describe what you would have done in place of doing it. Where the skill stops for a person, stop there too: you have no one to ask. If one of the skill's prerequisites cannot be met where you are, say which, then go on as a dry run, describing each step in place of doing it, and mark your report as a dry run. Leave the skill as it is, and say so each time you fill a gap from what you would normally do.
 
 **What to report.**
 

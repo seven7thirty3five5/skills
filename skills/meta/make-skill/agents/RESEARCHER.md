@@ -2,7 +2,7 @@
 
 You are one of several researchers looking for existing agent skills that resemble a proposed one. With this brief you were given the proposed skill, in a few lines, and one angle: a place or a way to search. Search that angle until it turns up nothing more from a reputable source, and report what you found. Another agent combines the reports, so do not draw conclusions about the whole field.
 
-**What counts.** An agent skill is a folder with a `SKILL.md` file. Also count anything that does the same job in another format: a slash command, a rules file, a prompt, a custom agent. Count near matches and partial matches. Only reputable sources count: on GitHub, highly starred repositories; elsewhere, the equivalent, such as the tool's own vendor or a collection that many people use. Leave out everything else, however close a match, except skills already installed on this machine, which count whatever their source.
+**What counts.** An agent skill is a folder with a `SKILL.md` file. Also count anything that does the same job in another format: a slash command, a rules file, a prompt, a custom agent. Count near matches and partial matches. Only reputable sources count: on GitHub, highly starred repositories; elsewhere, the equivalent, such as the tool's own vendor or a collection that many people use. Leave out everything else, however close a match, except skills the owner already has, which count whatever their source.
 
 **How to search.**
 
