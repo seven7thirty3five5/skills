@@ -2,22 +2,22 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: these skills were rewritten today, and none has run a real build yet.** See [What is not proven yet](#what-is-not-proven-yet).
+> **Status, 2026-12-23: tried on seven live builds, in local files only.** Two tasks from SWE-bench Verified were resolved, and one new project was built from an idea to a branch ready to merge. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `prepare-repo` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job |
 | `explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
-| `to-spec` | The exploring is done | A spec with its tickets, and my word to launch |
-| `implement` | A spec is launched, or one issue already says what done means | One reviewed branch for me to merge |
+| `to-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
+| `implement` | A spec is launched, an issue says what done means, or I type one change in a sentence | One reviewed branch for me to merge |
 | `retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
 
 It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
 
 ## Three ways to do a piece of work
 
-- **Full.** Decisions are still open. I run `explore`, then `to-spec`, and the rest follows.
-- **A single issue.** One issue already says what done means. I run `implement` on it. If it turns out to need decisions, the build ends and sends me to `explore`.
+- **A spec.** Decisions are still open, or the work is more than one change. I run `explore`, then `to-spec`, and the rest follows. It costs a branch of its own, a final check and a retro.
+- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `implement` with the change in a sentence, and it writes the issue from my words and builds it. `to-spec` writes one too, when what I explored comes to one change. If it turns out to need decisions, the build ends and sends me to `explore`.
 - **No workflow.** A typo, a docs fix, a dependency bump. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I choose by the command I run. Nothing chooses for me.
@@ -37,6 +37,7 @@ I choose by the command I run. Nothing chooses for me.
 | The spec's branch | The branch that finished tickets are merged into. I merge it into the default branch |
 | Check command | The one command that runs everything a change must pass |
 | Build notes | The orchestrator's notes in the record. A new session reads them and carries on |
+| Wake-up loop | One more tab per build that watches the agents' tabs and tells the orchestrator when one stops |
 
 ## The flow
 
@@ -46,12 +47,12 @@ flowchart TD
     idea(["An idea, a bug or an issue"]) --> pick{"Which command I run"}
     pick -- "none: I just ask an agent" --> plain(["A small change, no workflow"])
     pick -- "explore" --> explore["explore: Pi questions me, researches, prototypes"]
-    pick -- "implement, on a single issue" --> build
-    explore --> tospec["to-spec: Pi writes the spec and its tickets"]
+    pick -- "implement, on an issue or with one change in a sentence" --> build
+    explore --> tospec["to-spec: Pi writes the spec and its tickets, or one single issue"]
     tospec --> launch{"I say launch"}
     launch -- "edit" --> tospec
     launch -- "launch: the next tab opens by itself" --> build["implement: Pi orchestrates"]
-    build --> ticket["Builder: one ticket, one worktree, one branch"]
+    build --> ticket["Builder: one ticket or the single issue, one worktree, one branch"]
     ticket --> review["Reviewer from another vendor, two reviews at most"]
     review -- "changes" --> ticket
     review -- "something only I can decide" --> wait{"I answer"}
@@ -103,7 +104,7 @@ If the rules can't be met, the build starts nothing and tells me.
 | A review | A comment on the pull request | A section in the ticket's file |
 | The checks | CI | The check command, run by the builder, the reviewer and the orchestrator |
 | Agents act as | A second GitHub account of mine | Me |
-| I merge | The spec's pull request | The spec's branch, with `git merge --ff-only` |
+| I merge | The spec's pull request | The spec's branch, with `git merge --ff-only`. A single issue's branch, with `git merge --squash` |
 | What keeps agents off the default branch | A rule on GitHub that needs my approval | Only their instructions |
 
 Local is for trying the workflow, for a project with no GitHub remote, and for keeping planning tickets out of a public repository. `.scratch/` is kept out of git through `.git/info/exclude`, so nothing in the repository changes. Only the orchestrator writes there. Each other agent gets copies in its own worktree and writes its result there, because agents ask questions or are refused when they reach outside their folder.
@@ -112,7 +113,7 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 
 ## What happens in a build
 
-1. The orchestrator makes the spec's branch and works out which tickets are free to start.
+1. The orchestrator makes the spec's branch, runs the check command on it, and works out which tickets are free to start. If the checks fail before anything is built, it starts nothing and tells me, unless fixing them is what the work is for.
 2. It starts a builder for each, three at most at once, and only side by side when they don't touch the same code. A builder works in its own worktree, proves its change with a test that fails without it, and reports when the checks pass.
 3. It starts a reviewer from another vendor on that commit. The reviewer runs the checks itself and gives a verdict. `changes` goes back to the builder, who fixes or declines each finding. There are two reviews at most.
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A failure there becomes a fix ticket.
@@ -120,11 +121,13 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 6. I review and merge. If I ask for changes, each becomes a fix ticket.
 7. The orchestrator cleans up and opens `retro` in a new tab.
 
-The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing.
+A single issue is built the same way without steps 4, 5 and 7: one builder, one reviewer, then the branch comes to me.
+
+The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing, and one that runs out of usage carries on when the usage comes back.
 
 ### What waits for me
 
-- A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone.
+- A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone or makes the checks require less.
 - The builder still declines a finding after the second review.
 - A question the spec can't answer, whose answer changes what the product does.
 - Two builders have failed on a ticket, or the spec's branch still fails after three fix attempts.
@@ -137,9 +140,9 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 ## How agents are started and heard from
 
 - **Started.** The orchestrator opens a new tab in the agent's worktree and starts the agent with its instructions and its task as the first prompt. The instructions are files beside the skill, one per job.
-- **Heard from.** An agent's task ends with a command that types a line into the orchestrator's tab. That line only tells the orchestrator to look. What happened is read from the record.
-- **Woken anyway.** A crashed or hung agent types nothing. So while agents are working, one more tab runs a loop that types a wake-up line to the orchestrator every 30 minutes.
-- **Questions on an agent's screen.** Nobody watches the agents' tabs. The orchestrator may answer three narrow questions by pressing Enter: trust for the worktree it just made, reading a file inside that worktree, and running the agent's own report command. It never picks an "always" choice. The settings file says for which agents it may do this, and Claude Code's questions are always mine. Everything else waits for me.
+- **Heard from.** An agent's task ends with a command that types a short line into the orchestrator's tab, such as `implement 45 02`. That line only tells the orchestrator to look. What happened is read from the record.
+- **Woken anyway.** A crashed, hung or blocked agent types nothing. So while agents are working, one more tab runs a loop that asks the multiplexer every 20 seconds what state each agent's tab is in, and types a wake-up line to the orchestrator when one stops working. It also types every 10 minutes whatever it sees, which is what starts a build again after the main agent's usage has run out and come back.
+- **Questions on an agent's screen.** Nobody watches the agents' tabs, so the setup aims for agents that ask nothing. I answer once, before the first build, the questions an agent saves for the whole repository. Antigravity asks for every new folder, so its start command carries settings for that one session that trust its worktree and let it read there, and it gets no report command because it would ask before running one. If an agent asks anyway, the orchestrator may answer three narrow questions by pressing Enter: trust for the worktree it just made, reading a file inside that worktree, and running the agent's own report command. It never picks an "always" choice. The settings file says for which agents it may do this, and Claude Code's questions are always mine. Everything else waits for me.
 - **Typed to.** Agents stay open. A builder answers its review in the same session, with what it knows intact.
 
 ## What I decide
@@ -167,8 +170,8 @@ Starting numbers, kept in `implement` and changed only through a retro.
 | Agents working at once (one waiting on its review doesn't count) | 3 |
 | Fix attempts per failing check | 3 |
 | Final checks before the branch comes to me with the failures shown | 2 |
-| Quiet time before the orchestrator looks at its agents | 30 minutes |
-| Builds per project at once | 1 |
+| Time without a commit or a change in its notes before the orchestrator reads an agent's screen | 10 minutes |
+| How often the wake-up loop looks at the agents' tabs | 20 seconds |
 
 ## Decisions
 
@@ -182,7 +185,17 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **The spec holds decisions, not code.** superpowers went back from full code in plans to decisions only. A study of spec files found 77.6% carried implementation detail, which decays as code changes (arXiv 2608.25202).
 
-**An orchestrator that is an agent, with no memory.** Orchestrators that hold the run in their context are what others moved away from: pstack's author built one and removed it, superpowers measured its controller at about half the run's cost, and gstack found 69% of a conductor's spend went on re-reading. This one is woken by each report, starts from the top, reads the record, and can be replaced at any moment.
+**An orchestrator that is an agent, with no memory.** Orchestrators that hold the run in their context are what others moved away from: pstack's author built one and removed it, superpowers measured its controller at about half the run's cost, and gstack found 69% of a conductor's spend went on re-reading. This one is woken by each report, starts from the top, reads the record, and can be replaced at any moment. It still has a cost, measured on the first full build here: 181 requests in an hour, a conversation that grew to 132,000 tokens, and about $2 at API prices, nearly all of it re-reading that conversation on every request.
+
+**Wake the orchestrator as rarely as possible.** In that first build, 43% of the orchestrator's token spend went on answering one agent's permission questions, three for every worktree, and 12% on notices about tabs it had closed itself. Only a third went on agents' reports. So the setup aims for agents that ask nothing: the questions an agent saves are mine to answer once, and Antigravity, which asks in every new folder, gets settings for one session that trust its worktree. In a throwaway worktree it then asked nothing at all.
+
+**Reports are plain words.** A report was first the command itself, typed into the orchestrator's tab. In Rex that reloaded the whole skill on every report: ten copies in one build, a third of that orchestrator's conversation. A report is now a short line, `implement 45 02`, that only says "look".
+
+**A loop watches the tabs, so nobody waits on a timer.** The first loop typed a wake-up line every 30 minutes, and a builder once sat at a question for 10 minutes with nothing else running. Multiplexers report each tab's state, so the loop now asks every 20 seconds and types when an agent stops working. A killed builder was replaced in about 100 seconds.
+
+**One change is a single issue, not a spec.** A spec brings a branch of its own, a final check and a retro. The two benchmark bugs were built as single issues in 19 and 8 minutes. As a spec, the first would have had one ticket and three extra steps.
+
+**Builds of one project may run side by side.** They share only the default branch, and I merge them one at a time. A second fix was built beside the first in the same project, each with its own orchestrator.
 
 **The orchestrator chooses the order, with the evidence in front of it.** On pairs of tasks chosen to conflict, two agents working in sequence passed 54% and two working side by side passed 16% (ParallACT, arXiv 2611.00314). A Carnegie Mellon study found two to four workers best and eight worse, with cost always higher and little time saved (CAID, arXiv 2603.21489). So side by side is for tickets that don't touch the same code, three at most.
 
@@ -212,14 +225,32 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **A neutral main agent.** A strong model in a neutral harness does fine: Opus 5.5 scored 63.6% in Pi against 58.6% in Claude Code (Vals AI, December 2026). Every other job runs a vendor's model in that vendor's own agent, which is the pairing each vendor tunes for.
 
-## What is not proven yet
+## What has been tried
 
-- **No skill here has run a real build.** Skills written by a model and never tested are the kind that score below having none. The first real run is the test: a small spec, kept in local files.
-- **Local tracking is untried.** It was designed and written on 2026-12-23. Nothing has yet merged a ticket locally, carried files into an agent's worktree, or run a final check that way.
-- **The GitHub rules come from the docs.** No rule here has been applied to a live repository, and no agent has pushed as the agent account.
-- **Trials covered how agents are started and heard from, not a build.** On 2026-12-22 and 2026-12-23, in Herdr and in Rex, Claude Code, Codex and Antigravity each started in a git worktree with a task, did it, typed a report into another tab, and took a typed second task. Pi ran toy builds of a few one-line tickets and was woken by reports and by the wake-up loop. A real build, an agent that dies and a day-long run are untried.
-- **Each agent asks different questions when it starts.** Claude Code and Codex ask to trust a repository once. Antigravity asks for every new worktree, and before running its report command. Until I allow that command for good in its own settings, each of its reports can wait for the next wake-up.
-- **The skills were read by another vendor's model twice, before this rewrite.** It found twenty-five problems, all fixed. Nobody has read the rewrite.
+Everything here ran on 2026-12-23 with specs and tickets in local files, and with Pi on GPT-6.2 Sol as the main agent. I played the user. The fixes these runs led to are in the skills.
+
+| What was built | Where | Builder, reviewer | What happened |
+| --- | --- | --- | --- |
+| A new Python command-line tool, from an idea: `explore`, `to-spec`, a spec of two tickets | Herdr | Codex, Antigravity | Ready to merge 36 minutes after launch. A review found a real bug, which the builder fixed. A change I asked for at hand-over became a third ticket, and the next final check found a fault that became a fourth |
+| A bug in `requests`, from SWE-bench Verified (`psf__requests-5414`): `explore`, then `to-spec` wrote a single issue | Herdr | Antigravity, Codex | Resolved in 19 minutes: the benchmark's failing test passes and the others still do. The reviewer found a case the builder had missed |
+| A bug in `pytest`, from SWE-bench Verified (`pytest-dev__pytest-7432`): `implement` with the bug in a sentence | Herdr | Codex, Antigravity | Resolved in 8 minutes |
+| A new TypeScript network server, a spec of four tickets | Rex | Claude Code, Antigravity | Two tickets merged when OpenAI's 5-hour limit ran out |
+| Two planted bugs in a C library, as two single issues at once | Rex | Antigravity, Codex | The first was fixed, reviewed and merged. The second was still being built |
+
+Things made to go wrong on purpose:
+
+- **A builder's tab was closed while it worked.** The wake-up loop saw it, and a new builder carried on in the same worktree about 100 seconds later.
+- **The reviewer could not start.** The stand-in took the review.
+- **The checks already failed on the default branch.** With a fix for that failure asked for, the build went ahead. Otherwise it stops and says so.
+- **The main agent ran out of usage.** Seven builds side by side used up OpenAI's 5-hour limit in under an hour, and every orchestrator stopped. Nothing was lost, because each build's state is in its files.
+
+Not tried yet:
+
+- **Specs and tickets on GitHub.** The rules come from the docs. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
+- **The retro.** No build has been merged and gone on to one.
+- **A long build.** The longest ran an hour. The orchestrator's conversation grows by about 25,000 tokens a ticket, so a spec of ten tickets would cost far more per request by its end. Handing the build to a fresh session at a quiet moment would stop that, and is not built.
+- **Tickets built side by side, a `STOP:` line from a reviewer, a prototype, and an orchestrator that dies.**
+- **The skills were read by another vendor's model twice, before the rewrite.** It found twenty-five problems, all fixed. Nobody outside these runs has read the rewrite.
 - **Every limit is a first guess.**
 
 ## Where it came from
