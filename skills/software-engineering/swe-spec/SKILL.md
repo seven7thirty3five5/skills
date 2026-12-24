@@ -9,14 +9,14 @@ disable-model-invocation: true
 
 Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready-for-agent`, and a new tab in which the build is working.
 
-The text that came with the invocation is the number of a spec or a single issue to write or to continue, or nothing. An exploration comes here in its own session with the number of its draft, whose list, `## Decisions`, holds what was decided. With nothing, write from the decisions in this conversation. If it is a number that is neither, say so and stop.
+The text that came with the invocation is the number of a spec or a single issue to write or to continue, or nothing. An exploration comes here in its own session with the number of its draft, whose list, `## Decisions`, holds what was decided. With nothing, write from the decisions in this conversation, and if there are none, ask which of the drafts that `record.py list` shows is meant. If it is a number that is neither, say so and stop.
 
 Read `.workflow/tracker.md` in the project's main folder first, the tracker notes: it says how specs, tickets and single issues are written, read and changed, and what each state means.
 
 **Prerequisites.** Check these first:
 
 - A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, ask the user to run `/swe-setup` in another tab and to say when it is done. Hand nothing over: the decisions are in this conversation alone.
-- Decisions to write from: in this conversation, or in the spec or issue named. If there are none, or that draft's list still has an open one, hand `/swe-explore` over with the number, or with what the user said, as the tracker notes say under "The next command". If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation. The cause of a bug is no open decision: its builder finds it.
+- Decisions to write from: in this conversation, or in the spec or issue named. If there are none, or that draft's list still has an open one that changes what gets built, hand `/swe-explore` over with the number, or with what the user said, as the tracker notes say under "The next command". If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation. The cause of a bug is no open decision: its builder finds it.
 
 **Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
@@ -36,11 +36,11 @@ Read `.workflow/tracker.md` in the project's main folder first, the tracker note
 
 ## Step 1: Write
 
-Make each file with `record.py`, as the tracker notes say, and fill in what its template asks for. It starts in the state `draft`. If the decisions started from an issue that is already in `draft` there, as those of an exploration do, write over that one instead of beside it, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. Its list, `## Decisions`, stays at the end until you have checked your work. If they started from an issue on the git host, name it as the tracker notes say, and leave it as it is.
+Make each file with `record.py`, as the tracker notes say, and fill in what its template asks for. It starts in the state `draft`. If the decisions started from something that is already in `draft` there, as those of an exploration do, write over it instead of beside it, any tickets it has included, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. Its list, `## Decisions`, stays at the end until you have checked your work. If they started from an issue on the git host, name it as the tracker notes say, and leave it as it is.
 
 The helpers' reports and reproductions are in its `evidence/`: name each where the text relies on it. If it has no `sessions.md` yet, copy that from its template, and give it the rows that the tracker notes say.
 
-**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it as the end of this step says, and go to step 2. Anything bigger is a spec with tickets:
+**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, with what was decided about it and why, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it as the end of this step says, and go to step 2. Anything bigger is a spec with tickets:
 
 **The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
 

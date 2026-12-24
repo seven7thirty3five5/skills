@@ -16,7 +16,7 @@ A run produces the folder that every other command of this workflow reads, `.wor
 
 Finished work reaches the user as one pull request on the project's git host. So a run also sets up an account for the agents there, and rules under which only the user merges, as far as the host can hold them. It ends with a report of what holds each promise. Run it as the user.
 
-The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below a line `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here.
+The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below a line `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here. What stands below a line `To keep as a draft:` waits for step 6 too, which writes it down.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
@@ -149,6 +149,6 @@ Then list what the user has to do before the first build, so that it doesn't sto
 - Commit what is uncommitted and belongs in the project. A build starts from the default branch's last commit.
 - Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers, unless they answered it in step 3. From "What each agent asks when it starts", name each agent that is still to be answered and tell the user to start it once in this folder and answer it there.
 
-Then go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
+Then write down what came along to be kept, as an issue in `draft` with the user's words in it, and tell them its number. Last, go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
 
 Done when: the user has the table and that list, and has said yes or no to the next command where there is one.

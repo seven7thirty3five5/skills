@@ -7,7 +7,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `swe` | I start a piece of work, or come back to one that stopped | A new session working on it: in the command that fits, or for a small change with a plain prompt and no workflow. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. A new request is restated for the agent there |
-| `swe-setup` | Once per project | A `.workflow/` folder that git ignores, with the settings file, which holds the check command and which agent does which job, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS` and a few lines in `AGENTS.md`. Then what I came with is started |
+| `swe-setup` | Once per project, and again when these skills have changed | A `.workflow/` folder that git ignores, with the settings file, which holds the check command and which agent does which job, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS` and a few lines in `AGENTS.md`. Then what I came with is started |
 | `swe-explore` | I have an idea, a problem or an issue that still needs deciding | The decisions, each saved as I make it, and in the same session the spec |
 | `swe-spec` | The exploring goes on to it by itself. I run it for a draft that waits for my launch | A spec with its tickets, or one single issue when it all comes to one change, and on my word to launch the build in a new tab |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence. A bug or a slowdown is one too, whether or not anybody knows its cause | One reviewed branch for me to merge |
@@ -20,7 +20,7 @@ It assumes one thing: my agents run in a terminal multiplexer, so one agent can 
 ## Three ways to do a piece of work
 
 - **A spec.** Decisions are still open, or the work is more than one change. I run `swe-explore`, and the rest follows. It costs a branch of its own, a final check and a retro.
-- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a small feature, or a bug, whose cause the builder finds. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so, and on my yes it is taken back and `swe-explore` goes on with it.
+- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a small feature, or a bug, whose cause the builder finds. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so, and on my yes it is wiped and `swe-explore` goes on with the issue.
 - **No workflow.** A typo, a docs fix, a minor update of a dependency. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I start at `swe`, and come back to it to pick up work that stopped. It first sees that nothing is in the middle. Then it tells me how it read the request and where it is sending it, and nothing starts until I say yes. I can still type any command myself when I know where I am.
@@ -56,11 +56,13 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 flowchart TD
     idea(["A request, or work that stopped"]) --> pick{"swe: sees that nothing is in the middle, says how it read the request and where it goes, and I confirm"}
     pick -- "the project isn't set up yet" --> setup["swe-setup, once per project: the check command, the agents, the git host"]
-    setup -- "goes on with the request it was given" --> pick
+    setup -- "no request yet" --> pick
+    setup -- "goes on with the request it was given" --> explore
+    setup -- "goes on with the request it was given" --> build
     pick -- "a small change: a plain prompt, no skill" --> plain(["A small change, no workflow"])
-    pick -- "decisions still open" --> explore["swe-explore: Pi questions me and saves each decision, and starts a researcher, a debugger or a prototyper when a question needs one"]
+    pick -- "decisions still open, also in a draft" --> explore["swe-explore: Pi questions me and saves each decision, and starts a researcher, a debugger or a prototyper when a question needs one"]
     pick -- "one change or a bug in a sentence, an approved number, or a build whose session is gone" --> build
-    pick -- "a draft" --> tospec
+    pick -- "a draft whose decisions are made" --> tospec
     pick -- "merged, and the retro never ran" --> retro
     explore -- "I confirm the decisions: same session" --> tospec["swe-spec: Pi writes the spec and its tickets, or one single issue"]
     tospec --> launch{"I say launch"}
@@ -409,11 +411,13 @@ That night the new layout ran for the first time, without OpenAI's models: Claud
 - **About 190 small tests** gave a fresh agent one command in a small project prepared for it: 100 for `swe`, the rest for the others. Nothing was started, paused or wiped without a yes. The reviewer found all six faults that had been planted and passed all four clean changes. The retro found what had been planted, and proposed nothing where nothing had gone wrong. All of these agents were Claude, one of them played me, and most cases ran once.
 - **About thirty sentences changed because of it.** The last few, from the end of the night, have been read by a fresh agent and tried by none.
 
-The next day every command learned to start the next one, an exploration to save its decisions, and `swe` to send a bug straight to a build. 18 fresh agents each tried a part of it in a small prepared project, such as a request in a project without the setup, an exploration that had crashed, a slowdown, or the end of a retro. Each ended with the right next command or the right question. Then two builds ran live in Herdr, with Claude Code as the main agent and the builder, and Antigravity as the reviewer:
+The next day every command learned to start the next one, an exploration to save its decisions, and `swe` to send a bug straight to a build. 18 fresh agents each tried a part of it in a small prepared project, such as a request in a project without the setup, an exploration that had crashed, a slowdown, or the end of a retro. Each ended with the right next command or the right question. Then two builds ran live in Herdr, with Claude Code as the main agent and the builder, Antigravity as the reviewer, and a Claude session in my place:
 
-- **An idea, in a project without the setup.** I typed `swe` with the idea and after that only answers. It went on by itself to the setup, the exploring, the issue and the build, and after my merge it offered the next approved piece. I ended its session in the middle of the exploring. Half a minute after `swe where were we?` a new one had named what was decided and the three questions still open, and it went on from there. The branch was ready to merge 23 minutes after I typed the idea, although two merges had moved the default branch under it.
-- **A planted bug, beside that build.** From my complaint to a reviewed fix took 10 minutes. The builder found the cause, and its tests failed without the fix.
+- **An idea, in a project without the setup.** `swe` was typed with the idea, and after that only answers. It went on by itself to the setup, the exploring, the issue and the build, and after the merge it offered the next approved piece. Its session was ended in the middle of the exploring. Half a minute after `swe where were we?` a new one had named what was decided and the three questions still open, and it went on from there. The branch was ready to merge 23 minutes after the idea was typed, although two merges had moved the default branch under it.
+- **A planted bug, beside that build.** From the complaint to a reviewed fix took 10 minutes. The builder found the cause, and its tests failed without the fix.
 - **One thing changed because of it.** In the first small test the main agent took almost seven minutes to start a builder on a bug, because it looked for the cause first, which the builder does again. It now leaves the cause to the builder.
+
+A fresh agent then read all of it and named twelve places where two files disagreed, or where I would have been left without a next step or asked twice. All twelve were real and are fixed. Five more small tests tried the fixes that change what an agent does, and those went right too, up to one step: where an answer of mine outgrew its issue, the build was to be wiped, and the test agent's own permission check didn't let it remove the folder and the branch. It said so, and gave me the commands.
 
 The wake-up script was tested in 43 made-up situations, and then with real Pi sessions in Herdr and Rex: it held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
 
@@ -503,6 +507,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All six are commands I can type, and each starts the next by itself. They hand over to a new session, and only `swe-explore` goes on to `swe-spec` in its own. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All six are commands I can type, and each starts the next by itself. They hand over to a new session, and only `swe-explore` goes on to `swe-spec` in its own. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged. Each project has its own copy of the tracker notes, the record script and the templates, so I run `swe-setup` there again after an update, and it brings them up to date.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.

@@ -55,7 +55,7 @@ Give one line for each piece: its number and title, where it stands, whose move 
 - **Leave it as it is.** Go on with their request, from step 2. A build that is running in its own session, or that the user paused, is left without asking: say which, and where it runs or since when it is paused.
 - **A pull request that waits for them** is theirs to review and merge first, or to leave: item 7.
 
-If nothing is in the middle, the lines are the answer to where things stand. End with the one piece you would go on with, and ask whether to: the exploration or the spec in the making that was saved last and has no session any more, or else the first piece that is approved, or else a draft. On their yes, or when they named a piece that waits, go to step 5 with its command. A piece that waits is dropped on their word, as the tracker notes say. If nothing waits at all, ask what they want done.
+If nothing is in the middle, or only a build that runs or is paused, the lines are the answer to where things stand. End with the one piece you would go on with, show its prompt, and ask whether to: the exploration or the spec in the making that was saved last and has no session any more, or else the first piece that is approved, or else a merged spec whose retro never ran, or else a draft. One yes covers the handover here too. On it, or when they named a piece that waits, go to step 5 with its command. A piece that waits is dropped on their word, as the tracker notes say. If nothing waits at all, ask what they want done.
 
 ## 6. Wiping
 

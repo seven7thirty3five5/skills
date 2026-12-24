@@ -9,12 +9,12 @@ disable-model-invocation: true
 
 Reach the decisions a spec needs, together with the user. A run produces one list, kept in a draft in the project's record: every decision with its reason, and nothing that matters left open. It writes no spec and no production code.
 
-The text that came with the invocation is the idea or the problem, or the number of a draft to settle or to go on with. With none, ask the user what they want to work through.
+The text that came with the invocation is the idea or the problem, or the number of a draft to settle or to go on with. With none, ask whether it is one that `record.py list` shows as being explored, or what else they want to work through.
 
 **Prerequisites.** Check these first:
 
 - A prepared project: `.workflow/settings.md` and the tracker notes, `.workflow/tracker.md`, are in its main folder. Read the notes now. Without them the setup comes first, because the list is kept there: hand `/swe-setup` over with the `handoff` skill, and below it the line `Next, once the setup is done:` and this command with its text.
-- Something to explore, which is an idea or a problem with decisions still open. Two things are not: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe-implement` over with the user's words, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
+- Something to explore, which is an idea or a problem with decisions still open. Two things are not: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe-implement` over with the user's words, or `/swe-spec` with the number of a draft you were given, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 
 **Done.** The user has confirmed the list, it leaves no decision open that a build would have to guess, and you have gone on to `/swe-spec` in this same session.
 
@@ -53,7 +53,7 @@ An open point that is settled turns into the line it became. Save with `python3 
 
 Read before you ask: `AGENTS.md`, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the idea, if they are there, the code and tests near the idea, and any issue named, with its comments. A plain number is one in this project's `.workflow/`, and `#123` or a link is one on the git host: the tracker notes say how to read each.
 
-- **A draft that has a list** was explored before. If the tab on the list's first line still has an agent at it, send the user there and stop. Otherwise put your own tab there, say in a few lines what is decided and what is open, and go on with step 2. Ask nothing again that is decided.
+- **A draft that has a list** was explored before. If the list's first line names another tab, and the agent there is still at this exploration, send the user there and stop. Otherwise put your own tab there, say in a few lines what is decided and what is open, and go on with step 2. Ask nothing again that is decided.
 - **Anything else gets a draft before your first question,** unless you were given one: make an issue with `record.py new issue`, as the tracker notes say. `/swe-spec` turns it into a spec if it needs tickets. Put the user's words under `## Problem`, in full and unchanged, start the list with the decisions you see are open, start `sessions.md`, and save. Tell the user the number.
 
 Then say in a few lines what you take the idea to be and what you already see in the code, and correct the draft by what they answer.

@@ -16,7 +16,7 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: both files are there. Without them, hand `/swe-setup` over with the `handoff` skill, then the line `Next, once the setup is done:` and this command with its text.
-- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. With anything else, or a number that the record doesn't have, say so and stop. A ticket of a spec is built only through its spec.
+- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. With anything else, say so and stop. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help. Don't guess which: each one's skill says how to tell. Check all before you say there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.

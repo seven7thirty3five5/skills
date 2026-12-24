@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Every piece of work starts here, and work that stopped is picked up here. First see that nothing is in the middle. Then take the user's request, work out what they are asking for, and hand it to the right place: the command of this workflow that fits, or, for a small change, an agent with a plain prompt and no skill. A run produces a new session that is working on the request as you restated it, or on the work that had stopped. It builds nothing and decides nothing about the product.
 
-The text that came with the invocation is the request: something new, or work to pick up again. With none, do step 1, and ask the user what they want done.
+The text that came with the invocation is the request: something new, or work to pick up again. With none, do step 1, which says what to offer.
 
 **Prerequisites.** Check these first:
 
@@ -55,7 +55,7 @@ Most work enters at `swe-explore`, which settles the decisions with the user. `s
 
 **A small change** is one the user will read whole when it comes back: a typo, a docs fix, a rename that only the code sees, a minor update of a dependency. A new major version is not small. It decides nothing about what the product does, and reverting it undoes it. Risk counts for more than size: a change to sign-in, permissions, payments or personal data, or to a name that people type or other programs use, is never small, however short. When you can't tell one from a change for `swe-implement`, ask whether a second agent should read the change before the user does. If so, it is not small.
 
-**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along. Restate the request for its command as step 4 says, and hand over `swe-setup`, then the line `Next, once the setup is done:`, and below it that whole prompt. Tell the user that this is what happens.
+**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along. Restate the request for its command as step 4 says, and hand over `swe-setup`, then the line `Next, once the setup is done:`, and below it that whole prompt. What is only to be kept for later has no record to go into yet, so it goes along too, before that, below a line `To keep as a draft:`. Tell the user that this is what happens.
 
 ## Step 1: See that nothing is in the middle
 
@@ -138,4 +138,4 @@ Done when: the user said yes and the new session is working on the prompt, or th
 
 - Don't start on the work to save a step. A request that looks quick is a plain prompt, and a plain prompt is still handed over.
 - `swe-spec` takes a number or the decisions of its own conversation, never a request in words. A request whose decisions all seem made, and that is more than one change, still enters at `swe-explore`, which confirms them and goes on.
-- The user's "launch" is theirs to say to `swe-spec`. A request to build a draft goes there with its number, and never to `swe-implement`.
+- The user's "launch" is theirs to say to `swe-spec`. A request to build a draft goes where `references/RESUME.md` sends it, and never to `swe-implement`.

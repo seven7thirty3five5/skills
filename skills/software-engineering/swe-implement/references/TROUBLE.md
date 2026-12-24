@@ -29,7 +29,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 3. Show the user that list, and wait for their yes. Until then the spec is in `needs-a-human`.
 4. On their yes, write it into the spec's Amendments, change the tickets, add a line with the date under the spec's Approval, and give each agent that goes on the new text. A verdict from before the change no longer counts for a ticket whose text changed, also when its commit is the same: it is reviewed again, and its two reviews start anew. On a no, the builders go on with the old text.
 
-If the change makes most of the tickets wrong, say so: `swe` can wipe the build, and `swe-spec` writes the spec anew under the same number.
+If the change makes most of the tickets wrong, say so, and ask whether to settle the whole anew instead, which wipes this build as above. On their yes, wipe it, and hand `/swe-explore` over with the spec's number and what they want.
 
 **The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again, nothing else is merged, and no builder is started from that branch except the one that fixes it, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
@@ -47,7 +47,7 @@ If the change makes most of the tickets wrong, say so: `swe` can wipe the build,
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged. The copies in a worktree's `.workflow/` go with it, so bring in what an agent wrote there first.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work the user has neither merged nor dropped, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged. The copies in a worktree's `.workflow/` go with it, so bring in what an agent wrote there first.
 
 ## Things seen when starting and following agents
 
