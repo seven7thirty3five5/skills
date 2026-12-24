@@ -2,7 +2,7 @@
 
 For the orchestrator. Find the case, do what it says, and write one line in the build notes.
 
-**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record, and what it wrote in its worktree if the tracker notes have it write there, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, write in the build notes what it is doing, and leave it. A check that is running is no hang: leave it for as long as the tracker notes allow, or for three times what the check command normally takes. If the agent is at the same thing as 10 minutes ago or longer, with no new commit, output or note, it hangs: interrupt its turn, and type to it to stop what hangs and go on another way. The second time, treat its tab as gone. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn has ended, read the record, and what it wrote in its worktree if the tracker notes have it write there, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
 **The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
 
@@ -18,11 +18,22 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head is reviewed and merged like any other.
 
-**The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
+**A check fails that passed before, or that has nothing to do with the change.** Run it once more at the same commit. If it passes, it fails at random: go on, open no fix ticket and count nothing as a failure. Name it in the build notes and in the hand-over. If it fails again, it is a failure like any other: on a ticket whose builder had handed it in, type the failure to that builder. Never run it a third time to get a pass. Stop a check of your own that takes three times as long as it normally does: that is a failure too.
 
-**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met and no screen says when the usage comes back, it waits for the user. If a screen says when, the job waits for that time and not for the user, so don't mark it as waiting for them: write in the build notes what waits and until when, open a tab that types the wake-up line into yours once, just after that time, tell the user, and start the job when that line wakes you. Never let a vendor review its own work.
+**The user wants something else built than the spec says.** A small correction to one ticket is an answer like any other. Otherwise:
 
-**The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop keeps typing its line every 10 minutes, and the first one after the reset starts you again.
+1. Type to the builders whose tickets it touches to commit and stop, and use no verdict that a reviewer of them still gives. The others go on.
+2. Work out what changes in the spec and what follows from it: tickets to change, to add or to drop, and merged work that is no longer right, which gets a fix ticket.
+3. Show the user that list, and wait for their yes. Until then the spec is in `needs-a-human`.
+4. On their yes, write it into the spec's Amendments, change the tickets, add a line with the date under the spec's Approval, and give each agent that goes on the new text. A verdict from before the change no longer counts for a ticket whose text changed, also when its commit is the same: it is reviewed again, and its two reviews start anew. On a no, the builders go on with the old text.
+
+If the change makes most of the tickets wrong, say so: `swe` can wipe the build, and `swe-spec` writes the spec anew under the same number.
+
+**The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again, nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
+
+**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met and no screen says when the usage comes back, it waits for the user. If a screen says when, the job waits for that time and not for the user, so don't mark it as waiting for them: write in the build notes what waits and until when, run `scripts/wake.py` in one more tab, `wake-REPOSITORY-NUMBER`, with `--at 'YYYY-MM-DD HH:MM'` in place of `--watch`, a minute after that time, tell the user, and start the job when its line wakes you. Never let a vendor review its own work.
+
+**The main agent's own subscription is out.** You will fail too, and there is nothing to do. The wake-up loop goes on typing its line every 10 minutes, and the first one after the reset starts you again.
 
 **Work or a comment you don't recognise.** Leave it alone. Merge only what your own builders did, and count only the record.
 
@@ -36,11 +47,11 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 ## Things seen when starting and following agents
 
-- An agent stopped at a question can't report, and its status doesn't always say so: one showed no status at its questions. Read a new agent's screen shortly after it starts, and again after each answer you give, until it is working.
+- An agent stopped at a question can't go on, and its status doesn't always say so: one showed no status at its questions. Read a new agent's screen shortly after it starts, and again after each answer you give, until it is working.
 - A status of idle straight after starting doesn't mean finished.
 - An agent's first turn can fail with an error on its screen while the agent stays open. Type to it to do its task, once, before you treat it as unable to start.
 - A typed line can sit in an agent's input box until Enter is pressed again. After typing to an agent, check that its turn started.
 - An agent can show a suggested next prompt in its empty input box when a turn ends, and a multiplexer's text read can't tell it from typed text. It goes away when a line is typed. It is nobody's draft, so type your line and don't ask the user to clear it. Where an agent has a setting for it, its start command in `.scratch/workflow.md` can turn it off.
-- Depending on the multiplexer, an agent's line arrives marked with the tab it came from, as a message that doesn't run as a command, or exactly as if the user had typed it.
+- Depending on the multiplexer, the wake-up loop's line arrives marked with the tab it came from, or exactly as if the user had typed it.
 - To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. If that isn't the choice you want, move to yours first with the keys the question shows, and read the tab again to see that it is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
 - `.scratch/workflow.md` lists what each agent asks when it starts.
