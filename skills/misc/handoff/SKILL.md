@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: "Replaces the current agent with a fresh one in a new pane of the terminal multiplexer. Use whenever the user asks to hand off, to pass the work to a new agent, or to carry on in a fresh session or with a clean context, and whenever a skill or task says to hand its next step, prompt or command to a fresh agent, even if nobody says handoff. This is how a handover is carried out, whatever its prompt says. Not for starting a helper, worker or sub-agent while the current session carries on."
-compatibility: "Requires a session running in a pane of a terminal multiplexer, and the multiplex skill."
+compatibility: "Requires a session running in a pane of a terminal multiplexer, and a skill for working in that multiplexer."
 ---
 
 # Hand off
@@ -13,7 +13,7 @@ Move the work to a fresh agent in a new pane, and close your own pane once that 
 **Prerequisites.** Check both first, and stop and say which is missing:
 
 - Your session runs in a pane of a terminal multiplexer.
-- The `multiplex` skill, which opens, reads, types into and closes panes. Load it now.
+- The skill this session has for working in the terminal multiplexer it is running in, which says how to open, read, type into and close panes there. Load it now.
 
 **Done.** The new agent is working on the prompt and your pane is closed. Otherwise your pane is still open and the user knows why.
 
@@ -21,7 +21,7 @@ Move the work to a fresh agent in a new pane, and close your own pane once that 
 
 Keep this order. Your pane stays open until the new agent is working, so a handoff that fails can be seen and put right.
 
-1. **Start the new agent.** Open a pane to the left of yours and start a fresh agent in it, with no prompt yet. Unless you were asked for something else, start the same agent you are (Pi, Claude Code, Codex CLI, Antigravity CLI and so on) on the model and reasoning level you are on now, and add no other flags. The status line of your own pane, or the command you were started with, shows the model and level if you don't know them.
+1. **Start the new agent.** Open a pane to the left of yours and start a fresh agent in it, with no prompt yet. Start it so that it keeps running after your pane closes. Unless you were asked for something else, start the same agent you are (Pi, Claude Code, Codex CLI, Antigravity CLI and so on) on the model and reasoning level you are on now, and add no other flags. The status line of your own pane, or the command you were started with, shows the model and level if you don't know them.
 2. **Get it ready.** Wait until it is ready for a prompt. If it stops at a question first, such as whether to trust the folder, answer it so that it starts. A question you can't answer for the user, such as a sign-in, goes to them: say what it asks and wait.
 3. **Type the prompt in without sending it**, so the user can see it waiting in the new pane. If your multiplexer can only type text together with Enter, show the user the prompt instead and hold it back until step 5.
 4. **Ask the user to confirm.** Say that on their yes you send the prompt and close your pane, which ends your session and anything still running in it. Say too if the new agent's model or reasoning level is not yours.
