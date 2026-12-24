@@ -177,7 +177,7 @@ These are the owner's own, on top of the standard.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. Say what to do: a ban puts the unwanted behaviour in front of the model, so keep one for a hard limit, beside what to do instead. No capitals for emphasis.
 - **Folder.** Only SKILL.md, the directories the specification names, `agents/`, and a licence file where the owner wants one. Paths in backticks.
 - **Arguments.** Refer to "the text that came with the invocation".
-- **Other skills.** A skill may rely on what another skill does. It asks in plain words, as a person would ("open a pane to the left of yours"), and the other skill's description loads it: a name breaks when that skill is renamed or replaced. What it relies on is a prerequisite, and the skill stops if it cannot be done.
+- **Other skills.** A skill that cannot work without another says so as a prerequisite, tells the agent to load that skill, by name or by its role ("the skill this session has for its multiplexer"), and stops if it is missing: a description alone often fails to load a skill. Plain words are enough where the skill still works without the other.
 
 ## Check
 
