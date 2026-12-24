@@ -26,7 +26,8 @@ Three things hold for all of them:
 - **Asks at start:** whether to trust the folder, on its first start in a repository. From a worktree it may ask about the whole repository. The answer is saved as a `[projects."PATH"]` block in `~/.codex/config.toml`: remove the blocks your run added, and compare the checksum.
 - **Near its limit** it asks whether to switch to a cheaper model, with switching as the first choice.
 - **Records:** `~/.codex/sessions`, by date, one `rollout-…-ID.jsonl` file a session, with the folder it ran in near the top as `cwd`. Lines that hold that id in `~/.codex/history.jsonl` and `~/.codex/session_index.jsonl`. Files named with that id in `shell_snapshots`, `tui-thread-reference-capabilities` and `thread-writer-locks`.
-- **Its list of sessions** is in sqlite files beside the records, and `codex resume` offers a session whose file is gone. `codex delete --force ID`, once for each session, takes it out of them and out of `session_index.jsonl`, also after its file was moved. Sessions an agent archived are in `archived_sessions`. Its log, `logs_2.sqlite`, has rows that name the folder.
+- **Its list of sessions** is in sqlite files beside the records, and `codex resume` offers a session whose file is gone. `codex delete --force ID`, once for each session, takes it out of them and out of `session_index.jsonl`, also after its file was moved. Sessions an agent archived are in `archived_sessions`.
+- **Its log,** `logs_2.sqlite`, keeps about a thousand rows a session, with what the session read and changed, and few of them name the folder. A session's rows share one `process_uuid`. Their `thread_id` is not the session's id, but both begin with the time and were made in the same second: match them by that.
 
 ## Antigravity 1.6
 

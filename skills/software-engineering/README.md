@@ -299,7 +299,7 @@ Things that went wrong, on purpose or not:
 - **I told a builder in its own tab to leave a finding.** The builder declined the finding and named me. One orchestrator asked me, without quoting the finding or the reason. Another said it couldn't verify the approval, and asked. The skill now says to ask at once and to quote both.
 - **Two tickets built side by side met in the tests.** The first ticket had left two tests that assert the later commands don't exist yet, and the second builder was told to leave shared tests alone. The orchestrator turned the pair into a chain by itself. Now a ticket asserts nothing about what a later ticket builds, and a builder may update an assertion that its ticket is there to change.
 - **Nobody was left to review.** With Claude Code building, only the two other vendors may review, and both were out of usage. The stand-in orchestrator wrote down what was waiting and until when, left one tab to wake it after the reset, and stopped.
-- **Cleaning up after the trials took three passes.** Each pass found records the one before had missed: first caches named by a project's path, then the agents' own lists of sessions, which outlive the session files and still offered sessions that were gone. A history tool of mine that records agents' sessions kept all of theirs, and has no command to remove one. `swe-eval` now says where each of these is.
+- **Cleaning up after the trials took four passes.** Each pass found records the one before had missed: first caches named by a project's path, then the agents' own lists of sessions, which outlive the session files and still offered sessions that were gone, then 692 packed copies of one project in npm's cache, under the package's name and not the folder's. The fourth pass was a script's first run: it searches the machine for the run's names, in file names and inside files, and found those in 19 seconds. A history tool of mine that records agents' sessions kept all of theirs, and has no command to remove one. `swe-eval` now says where each of these is.
 - **Commands run when they shouldn't be.** `swe-implement` with a number that doesn't exist, `swe-retro` on a spec that isn't merged and `swe-spec` with nothing decided each said what was missing and changed nothing. `swe-setup` run a second time skipped every step.
 
 Not tried yet:
@@ -344,6 +344,8 @@ software-engineering/
 │   └── SKILL.md
 └── swe-eval/                          not part of the workflow: it tests it
     ├── SKILL.md
+    ├── assets/REPORT.md               the one shape every run's report takes
+    ├── scripts/check_leftovers.py     records the machine before a run, and finds what the run left
     └── references/
         ├── CASES.md                   the cases to choose from, and how to plant a bug or a failure
         ├── BENCHMARKS.md              tasks from a public benchmark, and how to grade them by hand

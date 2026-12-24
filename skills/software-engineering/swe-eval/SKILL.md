@@ -1,7 +1,7 @@
 ---
 name: swe-eval
 description: "Produces a log of what worked and what went wrong when the software-engineering workflow was used on real projects, with the changes made to its skills because of it, and leaves the machine as it was found. Use for /swe-eval."
-compatibility: "Requires git, a terminal multiplexer whose tabs this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
+compatibility: "Requires git, python3, a terminal multiplexer whose tabs this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
 disable-model-invocation: true
 ---
 
@@ -19,13 +19,14 @@ The text that came with the invocation is the assignment. It may name the cases 
 - A folder for projects and a folder for the log, both from the assignment or the user. The log folder is outside every project.
 - This session's shell can open a tab in the multiplexer, type into it, read it and ask its state. The multiplexer's own guide has the commands.
 - The agents the cases need are installed and signed in: the main agent, and a builder and a reviewer from different vendors.
+- `python3`, version 3.9 or later, which runs the script in `scripts/`.
 
 **Done.** All of these hold:
 
 - every planned case has a result in the log, or a line that says why it was not run;
 - every finding is in the findings list, marked as step 5 says;
-- nothing of the run is left on the machine, checked against the starting record, and what could not be put back is listed;
-- the user has the report.
+- nothing of the run is left on the machine, checked by the search and against the starting record, and what could not be put back is listed;
+- the user has the report, written from `assets/REPORT.md`.
 
 A run that has to stop early still does steps 6 and 7 for what it did.
 
@@ -56,18 +57,21 @@ These hold in every step.
 
 ## Step 1: Record the starting state
 
-In the log folder, make a folder `start` and write into it what exists now, one file each, as a sorted list or a checksum:
+Make the starting record in a folder `start` in the log folder, with the script, before anything of the run exists:
 
-- the projects folder, the worktrees folder (or that there is none), and the top level of the home folder, of the user's cache folders and of the system's temporary folder;
+    python3 scripts/check_leftovers.py record LOG/start --list PROJECTS --tree WORKTREES --tree RECORDS --sum SETTINGS
+
+By itself it lists the top level of the home folder, of the cache folders and of the temporary folders. Give it the projects folder, the worktrees folder even if there is none yet, and for each agent this run may start, its session records as `--tree` and each settings file it can change as `--sum`. `references/EACH-AGENT.md` says where those are. It prints one line for each place. It refuses to write over a record that is there, because a record made after a run has begun hides what the run left.
+
+Beside the record, write what the script can't read, one file each:
+
 - the multiplexer's tabs and sessions, which shows which are the user's;
 - any tool of the user's that records shell commands or agents' sessions, with how many it holds now;
-- for each agent this run may start: the list of its session records, and a checksum of each settings file it can change. `references/EACH-AGENT.md` says where those are;
-- the branches and worktrees of the repository that holds the skills under test;
-- the time.
+- the branches and worktrees of the repository that holds the skills under test.
 
 Start the log: a file `LOG.md` in the log folder, with the time and the assignment.
 
-Done when: `start` holds a file for each line above, and the log has its first entry.
+Done when: `start` holds the script's record and those three files, and the log has its first entry.
 
 ## Step 2: Plan the cases
 
@@ -79,7 +83,7 @@ Done when: every case is in the log with those five things.
 
 ## Step 3: Make the projects
 
-Make each project in the projects folder as its owner would have it before turning to the workflow: a new repository with a first commit, or a clone of an existing one. Give it a short name, because tab names are built from it. If the case plants something, plant it now, as `references/CASES.md` describes, and write what you planted in the log, never in the project. Before a benchmark case, read `references/BENCHMARKS.md`.
+Make each project in the projects folder as its owner would have it before turning to the workflow: a new repository with a first commit, or a clone of an existing one. Give it a short name that nothing else on the machine holds, a made-up word and not a clone's own name: tab names are built from it, and step 6 searches the machine for it. If the case plants something, plant it now, as `references/CASES.md` describes, and write what you planted in the log, never in the project. Before a benchmark case, read `references/BENCHMARKS.md`.
 
 Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
 
@@ -118,24 +122,26 @@ Done when: every finding carries one of the four marks.
 ## Step 6: Clean up
 
 1. Close every tab you opened and every tab your agents opened, and stop any process still running from your projects.
-2. Make one dated folder in the system's trash. Move each project and its worktrees folder there. Then search the cache and temporary folders for anything that carries a project's name or was made since the start, and move that too: tools keep files by the path of what they ran. Search what files say as well as what they are called, in the shell's history files and package managers' logs too.
-3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records. Put each settings file back and compare its checksum with the starting record. Where it doesn't match, leave the file and write down the difference.
-4. Compare every file in `start` with the machine as it is now.
+2. Make one dated folder in the system's trash, and move each project and its worktrees folder there.
+3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records, and put each settings file back.
+4. Search the machine for every name the run used: each project's folder, and what each project builds, as its own manifest names it. Give each name in every form a tool writes, such as `my-proj` and `my_proj`:
 
-Done when: every comparison matches or its difference is written down with the reason, no tab or process of the run is left, and the log lists what could not be put back.
+       python3 scripts/check_leftovers.py search LOG/start NAME NAME --skip LOG
+
+   It prints each file or folder whose name holds one of them, each file changed since the record that holds one inside, and what is new in the cache and temporary folders. Go through every line. Move what is the run's. Write down what is somebody else's, and what is the run's but can't be moved, with the reason. Run it again until every line it prints is written down.
+5. Compare the machine with the starting record, and the three files you wrote by hand with what they list now:
+
+       python3 scripts/check_leftovers.py compare LOG/start
+
+For both commands, exit status 1 means lines to go through, and 3 means it could not check: read its message. `--help` has the options.
+
+Done when: every line of the search and the comparison is written down with its reason, no tab or process of the run is left, and the log lists what could not be put back.
 
 ## Step 7: Report
 
-Tell the user, shortly, with every number taken from the log:
+Copy `assets/REPORT.md` to `REPORT.md` in the log folder and fill it in. It holds the cases with their results and times, what the reviews found, the findings with what changed in the skills, what was not run, what was downloaded, what is in the trash folder and what was left, and the decisions that are the user's. Keep its headings, their order and its columns, so that one run's report can be laid beside another's. Then give the user the report's text.
 
-- the cases, each with its result and its times;
-- the findings: what changed in the skills, and for each whether the fix was seen working;
-- what was not run, and why;
-- what was downloaded, and from where;
-- what is in the trash folder, and what could not be put back;
-- the decisions that are theirs.
-
-Done when: the user has the report, and the log ends with the same.
+Done when: `REPORT.md` has every heading of the template and nothing left to fill in, and the user has its text.
 
 ## Gotchas
 
@@ -143,9 +149,9 @@ Done when: the user has the report, and the log ends with the same.
 - Text typed into a tab that is showing a question answers the question. Read a tab before you type into it.
 - A typed line can sit unsent in an agent's input box. After typing, check that its turn started.
 - A status of idle straight after a start does not mean finished.
-- Apple's Python keeps the byte code of every file it runs under `~/Library/Caches/com.apple.python`, in folders named by the file's path, so each project and worktree leaves one there. A tool's own tests can leave a cache folder in the home folder too. A package manager keeps a build of each project it installed in editable mode, in folders named by a hash, as uv does under `~/.cache/uv`: search inside a cache for the project's name, not only its top level.
+- Caches keep a project under names of their own. Apple's Python keeps byte code under `~/Library/Caches/com.apple.python`, in folders named by path. uv keeps a build of each project installed in editable mode under a hash, and an entry for each virtual environment it met. npm keeps a packed copy for every time a test packed and installed the project, 692 entries after two rounds, under the package's name and not the folder's. A tool's own tests can leave a cache folder in the home folder too.
 - Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, emptied one in 46 minutes as well.
 - Agents leave things running: test runners, servers, tabs of their own. Look for them when you judge a case, and again in step 6.
 - A tool that records the user's shell or their agents' sessions, as atuin does, records every session of the run as well, and may have no command that removes one. Report how many it took.
-- A starting record made after an earlier run hides what that run left. Search for the earlier run's project names too.
+- A starting record made after an earlier run hides what that run left. Search for the earlier run's names too, with `--since` set to when it began.
 - Multiplexers cap the length of a tab's name, one takes lower case only, and some agents rename the session they run in.
