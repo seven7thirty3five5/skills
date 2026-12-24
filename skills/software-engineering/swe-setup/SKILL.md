@@ -18,7 +18,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- You are in the main folder of a git repository, not in a worktree of it.
+- You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. In a new repository, offer to make a first commit with a README, on the user's yes.
 - To keep specs and tickets on GitHub: the repository's remote is on GitHub, and `gh` is signed in as the user with admin rights on it.
 
 **Done.** The tracker notes and the block in `AGENTS.md` are in the default branch, `.scratch/workflow.md` is written, and the user has the report from step 7. With specs and tickets on GitHub, the pull request from step 5 is merged too.
@@ -28,7 +28,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 - [ ] Prerequisites met
 - [ ] 1. Look: the user has the report of what is there
 - [ ] 2. Where specs and tickets are kept: chosen by the user
-- [ ] 3. Check command: one command agreed, and it passes in a fresh worktree
+- [ ] 3. Check command: agreed, with what prepares a worktree, and it passes in a fresh one
 - [ ] 4. Agents: the list agreed, and every program in it is installed
 - [ ] 5. GitHub setup: done and read back, or skipped because everything is local
 - [ ] 6. Tracker notes and settings file: the notes and the block in `AGENTS.md` are committed, and the settings file is written and kept out of git
@@ -57,17 +57,22 @@ Done when: the user has chosen one.
 
 ## Step 3: One check command
 
-Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one.
+Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one. In a project with no code yet, that may only check that the files are there: say so, and write `(provisional: the first ticket brings the real checks)` after it in the settings file. If the command is more than one the project already has, make it a script that is committed, such as `scripts/check`, so that agents, people and CI all call the same thing and a ticket can extend it.
 
-Agents run it in worktrees: fresh checkouts that hold only what is committed. So the command can't lean on anything untracked in the main folder, such as installed dependencies or a virtual environment. Either it installs what it needs, or it names what it uses by a full path that every worktree can reach.
+Agents run it in worktrees: fresh checkouts that hold only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there and no way to read outside its worktree. So agree two more things:
+
+- **What prepares a new worktree:** one command, which the orchestrator runs in each one before anything else and again when its commit changes, such as an install, or a copy of a file with test values. The check command then needs nothing from outside the worktree. Never put real secrets in what it copies. `none` if a fresh checkout is enough.
+- **What worktrees would share:** a database, a port, a service with one account. Give each worktree its own where the project allows it, such as a name taken from the folder. What is left is written down, and builds then let one agent work at a time.
+
+With specs and tickets on GitHub, neither command may name a path of this machine: CI runs them too.
 
 It has to pass on the default branch as it is, because a builder can't make a branch pass that failed before it started. If it fails there, settle that with the user before going on: fix the cause, or narrow the command and write down what it leaves out. Files it needs that aren't committed yet are the user's to commit: say which, and wait.
 
-Done when: one command is agreed, and it passed in a throwaway worktree of the default branch's last commit, which you then removed. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
+Done when: the check command, what prepares a worktree and what worktrees share are agreed, and in a throwaway worktree of the default branch's last commit, which you then removed, the one ran and the other passed. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
 
 ## Step 4: The agents
 
-Show the user the list in step 6's template: which agent does which job, and the command that starts each. Its last column says whether the orchestrator may answer five questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the command that reports back, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. They keep the list or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
+Show the user the list in step 6's template: which agent does which job, and the command that starts each. Its last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. They keep the list or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
 
 The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's.
 
@@ -79,7 +84,7 @@ Done when: the user has agreed the list, every program in it is installed, and e
 
 With local specs and tickets, skip this step and say so.
 
-With specs and tickets on GitHub, read `references/GITHUB.md` now and do its steps: the agent account, the files in one pull request, the merge rule, and the user's merge of that pull request.
+With specs and tickets on GitHub, read `references/GITHUB.md` now and do its steps: the agent account, the labels, the files in one pull request, the merge rule, the user's merge of that pull request, and a trial of the builder as the agent account.
 
 Done when: every step in that file is done and read back from GitHub or skipped for a reason that file gives, or everything is local.
 
@@ -87,7 +92,7 @@ Done when: every step in that file is done and read back from GitHub or skipped 
 
 **The tracker notes and the block.** With specs and tickets on GitHub, step 5's pull request carried what this list says: check that it is in the default branch, and go on to the settings file. With local files, write it now:
 
-1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins, and write in any label that step 5 agreed in place of another: for a state in its "States" table, and for `spec` wherever the notes name that label. Leave every other word in capitals as it is: whoever acts on that line fills it in then.
+1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins, and write in any label that `references/GITHUB.md` had you agree in place of another: for a state in its "States" table, for `spec` wherever the notes name that label, and for both in the search under "List". Leave every other word in capitals as it is: whoever acts on that line fills it in then.
 2. This block in `AGENTS.md`, with its line in capitals filled in. Create the file if the project has none. If it has a block with the same heading, replace that one instead of adding a second, and keep anything in it about other subjects.
 
        ## Agent skills
@@ -109,6 +114,8 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 - Default branch: main
 - Check command: `COMMAND`
+- Prepare a new worktree: none
+- Shared by all worktrees: nothing
 - Agent account: none
 - Session history: none
 
@@ -124,7 +131,6 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 - A start command takes the agent's first prompt as its last argument and stays open as a live session. Leave out any flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
-- Antigravity gets no report command, because it asks before it runs one. A build sees its turn end instead.
 - Codex runs with `--no-daemon`, so that the commands it runs stay inside its own tab.
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
@@ -136,11 +142,11 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 - Claude Code: whether to trust the repository, once. Its worktrees are covered. Its `--settings` hold for that one session and turn off the next prompt it suggests in its empty input box, which an orchestrator reading the screen took for a line somebody had typed.
 - Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
-- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. It also asks before it runs a command that types into another tab, which is why it gets no report command.
+- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. Its commands run in a sandbox with no network and no access outside the worktree, so it can't use `gh`, and a check command that reaches outside makes it ask.
 - Pi: nothing, unless the repository has its own `.pi` folder.
 ```
 
-The session history line names the tool that step 1 found, or `none`. With specs and tickets on GitHub, the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it goes a line `- Maintainer: LOGIN`, with the user's own login.
+The session history line names the tool that step 1 found, or `none`. With specs and tickets on GitHub, the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it go a line `- Maintainer: LOGIN`, with the user's own login, and a line `- Agent account's token expires: DATE`, or `never`.
 
 Done when: the tracker notes and the block are in the default branch's last commit, the settings file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
 
@@ -154,6 +160,7 @@ End with a table of what holds each promise, filled in for this repository. With
 | The checks passed | The orchestrator, which runs the check command on the spec's branch after every ticket and before handing over. Nothing forces it |
 | A build starts only on a spec or issue the user approved | The state `ready-for-agent`, which is a record and not a lock |
 | Agents can't act as the user | Nothing. Agents run on the user's machine as the user |
+| Agents leave live data and services alone | Agents' instructions only. Whatever this machine is logged in to, they can reach |
 
 Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.
 
