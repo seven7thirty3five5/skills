@@ -9,14 +9,14 @@ disable-model-invocation: true
 
 Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready-for-agent`, and a new tab in which the build is working.
 
-The text that came with the invocation is the number of a spec or a single issue to continue, or nothing. With nothing, write from the decisions in this conversation. If it is a number that is neither, say so and stop.
+The text that came with the invocation is the number of a spec or a single issue to write or to continue, or nothing. An exploration comes here in its own session with the number of its draft, whose list, `## Decisions`, holds what was decided. With nothing, write from the decisions in this conversation. If it is a number that is neither, say so and stop.
 
 Read `.workflow/tracker.md` in the project's main folder first, the tracker notes: it says how specs, tickets and single issues are written, read and changed, and what each state means.
 
-**Prerequisites.** Check these first, and stop and say which is missing:
+**Prerequisites.** Check these first:
 
-- Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/swe-explore` first. If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation.
-- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, tell the user to run `/swe-setup`.
+- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, ask the user to run `/swe-setup` in another tab and to say when it is done. Hand nothing over: the decisions are in this conversation alone.
+- Decisions to write from: in this conversation, or in the spec or issue named. If there are none, or that draft's list still has an open one, hand `/swe-explore` over with the number, or with what the user said, as the tracker notes say under "The next command". If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation. The cause of a bug is no open decision: its builder finds it.
 
 **Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
@@ -36,11 +36,9 @@ Read `.workflow/tracker.md` in the project's main folder first, the tracker note
 
 ## Step 1: Write
 
-Make each file with `record.py`, as the tracker notes say, and fill in what its template asks for. It starts in the state `draft`. If the decisions started from an issue that is already in `draft` there, write over that one instead of beside it, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. If they started from an issue on the git host, name it as the tracker notes say, and leave it as it is.
+Make each file with `record.py`, as the tracker notes say, and fill in what its template asks for. It starts in the state `draft`. If the decisions started from an issue that is already in `draft` there, as those of an exploration do, write over that one instead of beside it, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. Its list, `## Decisions`, stays at the end until you have checked your work. If they started from an issue on the git host, name it as the tracker notes say, and leave it as it is.
 
-Copy the helpers' reports and reproductions that the exploration kept into its `evidence/`, and name each where the text relies on it.
-
-Copy `sessions.md` from its template too, and give it its first rows, as the tracker notes say.
+The helpers' reports and reproductions are in its `evidence/`: name each where the text relies on it. If it has no `sessions.md` yet, copy that from its template, and give it the rows that the tracker notes say.
 
 **A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it as the end of this step says, and go to step 2. Anything bigger is a spec with tickets:
 
@@ -57,7 +55,7 @@ Copy `sessions.md` from its template too, and give it its first rows, as the tra
 
 **Tickets that need the user's OK.** Propose which tickets must wait for the user's OK before they are merged: anything that can't be undone, such as a migration, deleted data or a published interface, and anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow. Adding a dependency, a script or an entry point to a file that also holds check settings doesn't count. Each such ticket stops the build until the user answers, so propose only the ones that need it.
 
-Then check your work. Run `record.py check` on it. No text of a template is left, apart from the Approval's. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again.
+Then check your work. Run `record.py check` on it. No text of a template is left, apart from the Approval's. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again. Last, go through the draft's list point by point: once the text and its tickets say all of it, take the list out and save.
 
 Done when: the spec and its tickets, or the single issue, are written in the state `draft`, and that check passes.
 

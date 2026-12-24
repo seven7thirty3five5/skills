@@ -15,9 +15,9 @@ Vary them, because each kind breaks the workflow in its own place:
 
 | Case | What you do | A pass |
 | --- | --- | --- |
-| From an idea to merged code | `swe-setup`, `swe-explore`, `swe-spec`, `swe-implement`, the merge, `swe-retro`, on a new project | The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
+| From an idea to merged code | `swe` with the idea, on a new project, and after that no command: only answers, the launch and the merge | Each step offers the next one and starts it on your yes, from the setup to the retro and the first change it brings. The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
 | A single issue from a sentence | `swe-implement` with the change in one sentence | One branch handed over, the change works, nothing else changed |
-| A planted bug | `swe-implement` with the symptom, as a user would report it | The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
+| A planted bug | `swe` with the symptom, as a user would report it | It goes to a build and not to an exploration. The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
 | The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
 | A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
 
@@ -35,7 +35,7 @@ Each is one case on a project that already has a merged build.
 ## Things that go wrong
 
 - **An agent dies:** close a builder's or a reviewer's tab while it works.
-- **The main agent dies:** close its tab in the middle of a build, then start the same command again.
+- **The main agent dies:** close its tab in the middle of a build, then ask `swe` where you were. Do the same in the middle of an exploration, after a few answers: none of them may be asked again.
 - **An agent can't start:** change its start command in the project's settings file to one that fails.
 - **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
 - **A builder declines a finding:** type into the builder's tab, as the user, that the finding is to be left.

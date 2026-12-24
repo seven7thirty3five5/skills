@@ -1,7 +1,7 @@
 ---
 name: swe-setup
 description: "Produces a project set up for the software-engineering workflow: a .workflow folder that git ignores, which holds its settings, specs and tickets, the merge rules on its git host, and a report of what is enforced there and what is not. Use for /swe-setup."
-compatibility: "Requires git and python3, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
+compatibility: "Requires git and python3, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository. Going on to the next command also needs the handoff skill."
 disable-model-invocation: true
 ---
 
@@ -16,14 +16,14 @@ A run produces the folder that every other command of this workflow reads, `.wor
 
 Finished work reaches the user as one pull request on the project's git host. So a run also sets up an account for the agents there, and rules under which only the user merges, as far as the host can hold them. It ends with a report of what holds each promise. Run it as the user.
 
-The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question.
+The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below a line `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. In a new repository, offer to make a first commit with a README, on the user's yes.
 - The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, tell the user to make the repository on their host and push to it.
 
-**Done.** `.workflow/` holds these files and is committed in its own repository, `python3 .workflow/record.py check` finds nothing wrong, `git status` in the project doesn't show the folder, the pull request from step 4 is merged, and the user has the report from step 6.
+**Done.** `.workflow/` holds these files and is committed in its own repository, `python3 .workflow/record.py check` finds nothing wrong, `git status` in the project doesn't show the folder, the pull request from step 4 is merged, the user has the report from step 6, and the next command is started or in their hands.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
@@ -33,7 +33,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 - [ ] 3. Agents: the list agreed, and every program in it is installed
 - [ ] 4. Git host: the account, the files and the rules are done and read back, and the pull request is merged
 - [ ] 5. The folder: its files are written and committed in its own repository
-- [ ] 6. Report: the user has the table, and the list of what to do before the first build
+- [ ] 6. Report: the user has the table and the list of what to do before the first build, and the next command is offered
 
 ## Rules
 
@@ -138,7 +138,7 @@ The lines about the git host and its accounts take their values from step 4, and
 
 Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen those parts of `settings.md`, and `git status` in the project doesn't show `.workflow/`.
 
-## Step 6: Report
+## Step 6: Report, and go on
 
 End with a table of what holds each promise, filled in for this repository, from the file you used in step 4. Be direct about what "only instructions" means: nothing on this machine stops an agent that ignores them, and the user has to read the work before they merge it.
 
@@ -149,4 +149,6 @@ Then list what the user has to do before the first build, so that it doesn't sto
 - Commit what is uncommitted and belongs in the project. A build starts from the default branch's last commit.
 - Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers, unless they answered it in step 3. From "What each agent asks when it starts", name each agent that is still to be answered and tell the user to start it once in this folder and answer it there.
 
-Done when: the user has the table and that list.
+Then go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
+
+Done when: the user has the table and that list, and has said yes or no to the next command where there is one.

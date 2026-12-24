@@ -38,6 +38,8 @@ SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
 PIECE = re.compile(r"(\d+)-(.+)")
 STATES = {"draft", "ready-for-agent", "needs-a-human", "closed", "dropped"}
 TICKET_STATES = {"open", "merged", "dropped"}
+# The heading under which an exploration keeps its list in a draft.
+DECISIONS = "\n## Decisions\n"
 # What may lie in each kind of folder.
 WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
 PIECE_FILES = r"from-issue-\d+\.md|build-notes\.md|sessions\.md|pull-request\.md"
@@ -168,6 +170,16 @@ def show(everything: bool) -> None:
         if tickets:
             merged = sum(field(t, "Status") == "merged" for t in tickets)
             notes.append(f"{merged} of {len(tickets)} tickets merged")
+        text = read(file)
+        if state == "draft" and DECISIONS in text:
+            listed = text.split(DECISIONS, 1)[1].split("\n## ")[0]
+            still_open = listed.count("\n- Open:")
+            confirmed = "Confirmed: by " in listed
+            notes.append(
+                "decisions confirmed, to be written up"
+                if confirmed
+                else f"being explored, {still_open} open"
+            )
         if state in {"ready-for-agent", "needs-a-human"}:
             started = (folder / "build-notes.md").is_file()
             notes.append("build started" if started else "not started")
@@ -242,6 +254,10 @@ def check_piece(folder: Path) -> list[str]:
         re.MULTILINE,
     ):
         problems.append(f"{file.relative_to(ROOT)}: {state}, and no approval line")
+    if live and DECISIONS in read(file):
+        problems.append(
+            f"{file.relative_to(ROOT)}: still has the exploration's `## Decisions`"
+        )
     for name in ("build-notes.md", "retro.md"):
         if (folder / name).is_file():
             problems += check_text(folder / name, name, False)

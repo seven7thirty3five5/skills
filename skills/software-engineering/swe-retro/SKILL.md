@@ -1,13 +1,13 @@
 ---
 name: swe-retro
 description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /swe-retro."
-compatibility: "Requires git and a project set up by /swe-setup, with whatever its issue tracker needs."
+compatibility: "Requires git and a project set up by /swe-setup, with whatever its issue tracker needs. Starting the first accepted change also needs the handoff skill."
 disable-model-invocation: true
 ---
 
 # Retro
 
-A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, and an issue for each change the user picked, which they build with `/swe-implement`. Not every build teaches something, and "change nothing" is a valid result.
+A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, an issue for each change the user picked, and the first of those on its way to a build. Not every build teaches something, and "change nothing" is a valid result.
 
 The text that came with the invocation is the number of a merged spec, or a bug that escaped. With none, ask which spec. Given a bug, trace it to the spec and the change that let it through, and run the retro on that spec.
 
@@ -15,11 +15,11 @@ Read `.workflow/settings.md` in the project's main folder first, then `.workflow
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist. Without them, tell the user to run `/swe-setup`.
+- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist. Without them there is no record of a build either.
 - A merged spec: the work of its branch, `spec/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork.
 
-**Done.** The retro record shows every proposal with its status, and each accepted change has an issue the user can build. Its reader is the next retro, which scores these changes by the signals the record names.
+**Done.** The retro record shows every proposal with its status, and each accepted change has an issue that can be built, and the next command is started or in the user's hands. The record's reader is the next retro, which scores these changes by the signals the record names.
 
 **Progress.** Keep this list at the top of the retro record, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
@@ -28,7 +28,7 @@ Read `.workflow/settings.md` in the project's main folder first, then `.workflow
 - [ ] 2. Gather: the numbers for this build are written down
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
 - [ ] 4. Pick: the user answered each, and the retro record shows it
-- [ ] 5. Issues: every accepted change has an issue, and the user has the commands
+- [ ] 5. Issues: every accepted change has an issue, the spec is closed, and the next command is offered
 
 ## Rules
 
@@ -97,8 +97,8 @@ Each accepted change gets its own issue, in the project it belongs to: this proj
 
 Make each a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It carries the diff, and its title is a Conventional Commit. Under `## Approval` goes the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. Where that project's `.workflow/settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
 
-Then give the user one line for each: the project, and `/swe-implement NUMBER`, written the way that project's `.workflow/settings.md` says a command is typed. Changes to `.workflow/settings.md` need no issue: the user edits that file, or says so and you do.
+Changes to `.workflow/settings.md` need no issue: the user edits that file, or says so and you do.
 
-Then `close` the spec, as the tracker notes say.
+Give the user one line for each issue: the project, its number and its title. Then `close` the spec, as the tracker notes say. With that this piece of work is finished: go on as they say under "The next command", which offers the first of these issues, and the others one by one as each is finished.
 
-Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, the spec is in `closed/`, and the user has the commands.
+Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, the spec is in `closed/`, and the user has said yes or no to the next command, or knows that nothing waits.

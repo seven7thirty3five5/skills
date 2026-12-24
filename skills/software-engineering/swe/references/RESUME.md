@@ -2,7 +2,7 @@
 
 For step 1 of `SKILL.md` when something is in the middle, and for a request that names a spec, an issue or a pull request by its number, asks to resume or recover work, or asks where things stand.
 
-A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same. An exploration, and a spec that isn't written down yet, keep their decisions in their conversation alone.
+A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same, and so is an exploration, which saves each decision in a draft as the user makes it.
 
 ## 1. Where each piece stands
 
@@ -10,8 +10,10 @@ Take the specs and issues from step 1, or only the one the request names, and re
 
 | What the record shows | Where it stands | What carries it on |
 | --- | --- | --- |
-| `draft`, and it says what done means | A draft that waits for the user's launch | `swe-spec NUMBER` |
-| `draft`, and it doesn't | Raw: decisions are still open | `swe-explore`, with the number in its prompt |
+| `draft`, and `list` says that it is being explored | Decisions are still open. The first line of its list names the tab it was explored in | `swe-explore NUMBER` |
+| `draft`, and `list` says that its decisions are confirmed | Decided, and not written up yet, or only in part | `swe-spec NUMBER` |
+| Any other `draft` that says what done means | It waits for the user's launch | `swe-spec NUMBER` |
+| Any other `draft` | Kept for later, as the user said it | `swe-spec NUMBER` for a bug or one clear change, which it writes up for the launch, and otherwise `swe-explore NUMBER` |
 | `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-implement NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
 | `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
@@ -20,7 +22,7 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
 | Dropped, a merged single issue, or a merged spec with a finished retro | Nothing to carry on | Say so |
 
-Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on the git host, such as `#123`, or a pull request there stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, an issue is raw, and goes to `swe-explore` with the number in its prompt.
+Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on the git host, such as `#123`, or a pull request there stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, an issue about a bug or one clear change goes to `swe-implement`, and any other to `swe-explore`, with the number in the prompt.
 
 ## 2. Whether a build still has its session
 
@@ -31,29 +33,29 @@ Two sessions must never run one build. The build notes name the tab of the build
 
 After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own tab or in a new session.
 
-An exploration and a retro have a session too, and no file names its tab. Before you say that one stopped, or that its worktree was left behind, look for a tab whose agent is at it, and if you can't tell, ask the user whether they still have it open.
+An exploration, a spec in the making and a retro have a session too. An exploration's list names its tab, and for the other two no file does. Before you say that one stopped, or that its worktree was left behind, look for a tab whose agent is at it, and if you can't tell, ask the user whether they still have it open. One that is still open goes on there, and nothing is handed over.
 
 ## 3. What belongs to no piece of work
 
-A worktree, a branch or a tab from step 1 that no row of item 1 accounts for was left by a session that ended early: an exploration's helper, or a build whose spec was dropped. Name each to the user, with what it seems to belong to. It is in the middle too, and the user says whether it is wiped or left.
+A worktree, a branch or a tab from step 1 that no row of item 1 accounts for was left by a session that ended early: a helper that no exploration's list names, or a build whose spec was dropped. Name each to the user, with what it seems to belong to. It is in the middle too, and the user says whether it is wiped or left.
 
 ## 4. What the record doesn't hold
 
-If the user says an exploring session or a spec in the making was lost, the record has nothing of it. Look for a `draft` first: a spec that was partly written is continued with `swe-spec NUMBER`. Where `.workflow/settings.md` names a session history, find the session there: the tool's own help says how to list sessions by folder and time, and how to show one. Take the last list of decisions it showed, and what was still open. Hand over `swe-explore` with the user's request, then that list, marked as taken from an earlier session's last reply and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts again from what they remember.
+An exploration and a spec in the making are in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session where `.workflow/settings.md` names a session history: the tool's own help says how to list sessions by folder and time, and how to show one. Take what was decided in it, and what was still open. Hand over `swe-explore` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts from what they remember.
 
-If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of `.workflow/` is missing, tell the user to run it again: it reports what is there before it does anything.
+If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of `.workflow/` is missing, hand `swe-setup` over again, with the user's request behind it as the map says. It reports what is there before it does anything.
 
 ## 5. Ask the user, and carry on
 
-Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits to be started. For each piece in the middle, ask what happens to it, and say which you would choose:
+Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits, with the explorations that have no session any more at its head. For each piece in the middle, ask what happens to it, and say which you would choose:
 
-- **Carry it on.** Go to step 5 of `SKILL.md` with its command, and the number alone after it. The new session knows only the record. So show the prompt with this question, and one yes covers the note and the handover, and the `handoff` skill doesn't ask again. On it, before you hand over, write into the build notes what it would otherwise miss, dated, and save: under "Waits for the user" the user's answer to an open question, in their words, and in the log anything you saw that the record doesn't say or gets wrong, such as a ticket whose code lacks what its "Done when" asks, marked as seen by `swe` and to be checked. For a retro, write it into the retro record. If the user also brought a new request, tell them to bring it back afterwards.
+- **Carry it on.** Go to step 5 of `SKILL.md` with its command, and the number alone after it. The new session knows only the record. So show the prompt with this question, and one yes covers the note and the handover, and the `handoff` skill doesn't ask again. On it, before you hand over, write into the build notes what it would otherwise miss, dated, and save: under "Waits for the user" the user's answer to an open question, in their words, and in the log anything you saw that the record doesn't say or gets wrong, such as a ticket whose code lacks what its "Done when" asks, marked as seen by `swe` and to be checked. For a retro, write it into the retro record. If the user also brought a new request, write it down as a draft first, as the map says for something to keep for later, and tell them its number.
 - **Pause it.** Item 8. Then go on with their request, from step 2 of `SKILL.md`.
 - **Wipe it.** Item 6. Then go on with their request, from step 2 of `SKILL.md`.
 - **Leave it as it is.** Go on with their request, from step 2. A build that is running in its own session, or that the user paused, is left without asking: say which, and where it runs or since when it is paused.
 - **A pull request that waits for them** is theirs to review and merge first, or to leave: item 7.
 
-If nothing is in the middle and they asked where things stand, the lines are the answer. If they named a piece that waits to be started, go to step 5 with its command. Such a piece is dropped on their word, as the tracker notes say.
+If nothing is in the middle, the lines are the answer to where things stand. End with the one piece you would go on with, and ask whether to: the exploration or the spec in the making that was saved last and has no session any more, or else the first piece that is approved, or else a draft. On their yes, or when they named a piece that waits, go to step 5 with its command. A piece that waits is dropped on their word, as the tracker notes say. If nothing waits at all, ask what they want done.
 
 ## 6. Wiping
 

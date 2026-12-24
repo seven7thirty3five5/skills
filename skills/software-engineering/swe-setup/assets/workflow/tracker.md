@@ -61,6 +61,7 @@ One agent writes each file, and a review, an answer or a final check is never wr
 - **Commit titles** follow the form that the project's `AGENTS.md` gives. Where the skills say Conventional Commit, they mean that form.
 - **Numbers.** `7` is always a piece of work here. `#123` is always an issue or a pull request on the git host. `01` counts a spec's tickets. A fix ticket is one more ticket.
 - **The lines under a title.** `Status:`, and for a spec or an issue `From:`, which names who asked, or `#123, by LOGIN`. The build adds a `Branch:` line when it makes the branch. A ticket's `Blocked by:` names tickets by their numbers, such as `01, 02`, or says `none`. A ticket can start when every ticket it names is merged. If one of them was dropped, it waits for the user, who says whether it still stands.
+- **A draft that is being explored** has one more heading at its end, `## Decisions`: what is decided, what is open, and whether the user has confirmed the list. `/swe-explore` keeps it there from the start, and `/swe-spec` takes it out once the spec or the issue says all of it.
 - **A draft issue that turns out to be a spec** keeps its folder and number: rename its `issue.md` to `spec.md` and write it over from `templates/spec.md`.
 - **Comment,** such as the user's answer to a question: a section at the end of the file it is about, headed `### WHAT, by WHO, DATE and TIME`.
 
@@ -79,7 +80,7 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 
 | Status | Means |
 | --- | --- |
-| `draft` | Written, and not approved |
+| `draft` | Not approved yet: an idea kept for later, one that is being explored, or a spec or an issue that waits for the user's launch |
 | `ready-for-agent` | The user approved it, and the next step is an agent's: to start its build, or to carry it on. A build starts on this state and on no other |
 | `needs-a-human` | The next step on something in it is the user's: a question to answer, an OK to give, or the finished branch to review and merge |
 | `closed` | Merged by the user. A spec stays where it is until its retro is finished, and then goes to `closed/`. A single issue goes there at once |
@@ -89,6 +90,16 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 - A build under way has no state of its own. It stays `ready-for-agent`, and its build notes show that a build has taken it and how far it is.
 - A ticket has no state, and the orchestrator of its build works out where it stands. Its line says `open`, `merged` or `dropped`. The commit that a merged ticket became is the one with its title among those that the spec's branch has and the default branch hasn't. So no two tickets of a spec have the same title.
 
+## The next command
+
+The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Where a skill says to hand `/NAME TEXT` over:
+
+1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
+2. Use the `handoff` skill. The command and its text are the prompt, written the way `settings.md` says a command is typed. The new session runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
+3. On a no, or without that skill or what it needs, give the user the command, to type into a new session of the main agent in that folder. Tell them that `/swe` finds the work again at any time.
+
+**When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and hand `/swe-implement NUMBER` over for the first piece that is `ready-for-agent` and that no build has taken. If there is none, look the same way in the project where the workflow's skills are developed, when `settings.md` names it. If nothing is ready there either, say so, give each draft that waits for the user a line, and tell them that `/swe` takes whatever they want next.
+
 ## The history
 
 Every `save` is a commit in this folder's own repository, so an earlier text of any file is there: `git -C .workflow log -- 7-csv-export` is the timeline of a piece of work. Never rewrite this history. Everything here is private. Where `settings.md` names a backup, which is a remote that setup saw to be private, `save` pushes there, and nothing is ever pushed anywhere else.
@@ -97,7 +108,7 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 
 `sessions.md` ties a piece of work to every agent session that worked on it, so that the retro can look up how long each took and what happened in it. It gets one row for each session: its job, the agent and model, its ID, the folder it ran in, and when it started. No one else reads it, and it stays when a build is wiped.
 
-- `/swe-spec` starts it, with its own session, the exploring one if that was another, and each helper. For a single issue that began without it, the orchestrator does.
+- `/swe-explore` starts it, with its own session and each helper's, and `/swe-spec` adds its own if that is another one. For a piece that began without it, the next command does.
 - The orchestrator adds itself when it takes the build, and each agent when that agent's first turn has ended, which is when its session is sure to be on record.
 - **The ID** comes from the session history that `settings.md` names, which lists sessions by folder: a worktree finds its agent's. The main agent's sessions all share the main folder, so take the one that started when yours did and holds this conversation. Without a session history, take the ID that an agent shows or has in its environment, and otherwise write `unknown`. Don't stop anything for it.
 

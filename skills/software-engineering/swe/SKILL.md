@@ -39,7 +39,7 @@ The text that came with the invocation is the request: something new, or work to
 
 ## The map
 
-Most work enters at `swe-explore`, which settles the decisions with the user. `swe-spec` writes them down as a spec with tickets, or as one issue, and on the user's "launch" opens `swe-implement`. That builds it with other agents and hands the user one branch to merge. `swe-retro` then looks at how the build went. Each command says what comes next, so you choose only where a request enters, or where stopped work carries on. `swe-setup` comes before all of them, once per project.
+Most work enters at `swe-explore`, which settles the decisions with the user. `swe-spec` writes them down as a spec with tickets, or as one issue, and on the user's "launch" opens `swe-implement`. That builds it with other agents and hands the user one branch to merge. `swe-retro` then looks at how the build went. Each command starts the next one on the user's yes, so you choose only where a request enters, or where stopped work carries on. `swe-setup` comes before all of them, once per project.
 
 | The request | Goes to |
 | --- | --- |
@@ -47,15 +47,15 @@ Most work enters at `swe-explore`, which settles the decisions with the user. `s
 | A question about how the workflow works | Nowhere: answer it here, from the commands' own files |
 | Something to keep for later, not to start now | Nowhere: write it down as an issue in `draft`, as the tracker notes say, with the user's words in it, and tell them its number |
 | A new project, or a change to how this one is set up: the check command, which agent does which job, the git host | `swe-setup`, with the step named. A folder that is no repository needs `git init` and a first commit, on the user's yes: agents work in worktrees, and those are made from a commit |
-| An idea, a problem or a raw issue with decisions still open: what to build, which of several ways, what done means. Also a bug or a slowdown whose cause isn't known | `swe-explore` |
-| One change whose result can be checked and should be reviewed: a bug whose cause is plain, a small feature, undoing work that is merged | `swe-implement`, with the change in words. It writes the issue from them |
+| An idea, a problem or a raw issue with decisions still open: what to build, which of several ways, what done means | `swe-explore` |
+| One change whose result can be checked and should be reviewed: a small feature, undoing work that is merged, and any bug or slowdown, also when nobody knows its cause | `swe-implement`, with the change in words. It writes the issue from them, and the builder finds the cause |
 | A question that your reading in step 2 has already answered | Nowhere: give the answer with what shows it, and ask whether that settles it. Route only what is left |
 | How a build went, or a bug that a merged build let through | `swe-retro`. Fixing the bug is a request of its own |
 | A small change, a question about the code, or a review of a pull request that this workflow didn't build | No command: a plain prompt |
 
 **A small change** is one the user will read whole when it comes back: a typo, a docs fix, a rename that only the code sees, a minor update of a dependency. A new major version is not small. It decides nothing about what the product does, and reverting it undoes it. Risk counts for more than size: a change to sign-in, permissions, payments or personal data, or to a name that people type or other programs use, is never small, however short. When you can't tell one from a change for `swe-implement`, ask whether a second agent should read the change before the user does. If so, it is not small.
 
-**Where a command needs a prepared project and there is none,** hand nothing over yet. Tell the user to run `swe-setup` in a session of their own, and go on when they say it is done.
+**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along. Restate the request for its command as step 4 says, and hand over `swe-setup`, then the line `Next, once the setup is done:`, and below it that whole prompt. Tell the user that this is what happens.
 
 ## Step 1: See that nothing is in the middle
 
@@ -66,12 +66,12 @@ Look at four things before you look at the request. A folder that is no reposito
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
 - **The working space:** `git worktree list`, the branches `spec/*`, `issue/*` and `explore/*`, the folders under `~/worktrees/REPOSITORY/`, and the multiplexer's tabs whose names start with the repository's name.
 
-Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, and an approved piece that was never started, are not in the middle: they wait to be started.
+Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being explored, and an approved piece that was never started are not in the middle: they wait.
 
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
 - **Something is in the middle,** or the request names a number, asks to resume or recover work, or asks where things stand: read `references/RESUME.md` and follow it. Nothing new starts until the user has said what happens to each unfinished piece: carry it on, pause it, wipe it, or leave it as it is.
-- **Nothing is in the middle:** say so in a line, name what waits to be started in a line each, and go on. With no request, ask what they want done.
+- **Nothing is in the middle:** say so in a line, name what waits in a line each, and go on. With no request, `references/RESUME.md` says what to offer.
 
 Done when: the working space is clean, or the user has said what happens to each piece that is in the middle.
 
@@ -83,13 +83,13 @@ If the request could be about more than one problem, list the two or three it co
 
 Then tell the user in a few lines, in your own words: what they want to be true when this is done, and the problem behind it. Where the project or its field has a name for something they called by another word, give the name and what it means in a line, because the prompt will use it. Don't wait for an answer: they check your reading in step 5, with the prompt in front of them.
 
-Looking stops at what tells one reading from another. Finding the cause is the destination's work, with what you saw as its start.
+Looking stops at what tells one reading from another. For a bug or a slowdown that is only whether the product is meant to do what the user saw: its route is the same whatever the cause, so don't reproduce it and don't look for the cause. The builder does both.
 
 Done when: the user has that reading, and it names one problem.
 
 ## Step 3: Route
 
-Choose from the map, read the destination's `SKILL.md`, and check that what it needs is there. Tell the user the route in one line, with the reason. A request that holds two pieces of work that don't belong together is two requests: say so, ask which goes first, and tell the user to bring the other one back.
+Choose from the map, read the destination's `SKILL.md`, and check that what it needs is there. Tell the user the route in one line, with the reason. A request that holds two pieces of work that don't belong together is two requests: say so, ask which goes first, and write the other one down as a draft, as the map says for something to keep for later.
 
 Done when: one route is chosen and said, or the user has their answer and nothing is to be handed over.
 
@@ -124,7 +124,7 @@ Write the prompt for the agent that will receive it. That agent knows nothing of
 
 - **A route into the workflow starts with its command,** written the way the `handoff` skill gives for the new agent, and the prompt follows it.
 - **An issue on the git host,** such as `#123` or its link, goes along as the user wrote it, inside their request. A plain number always means a spec or an issue in `.workflow/`: when the user could mean either, ask.
-- **A number for `swe-spec`, `swe-implement` or `swe-retro` goes alone,** as the command and the number. The record already says what is wanted, and `swe-spec` and `swe-implement` read nothing after a number as a request.
+- **A plain number goes alone,** as the command and the number. The record already says what is wanted, and `swe-spec` and `swe-implement` read nothing after a number as a request. Only `swe-explore` also takes what the user said about it.
 
 Done when: the prompt is in your reply, the request is in it unchanged, and nothing in it decides what the user left open.
 
