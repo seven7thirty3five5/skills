@@ -266,7 +266,9 @@ class Loop:
             # The main agent closes tabs whose work is done, during its own turn.
             if address in self.closed and gone.kind == "stopped":
                 self.news.pop(address, None)
-            else:
+            # A tab that never showed a state ran a plain program, such as a check.
+            # An agent that ended and left its shell is in the news already.
+            elif gone.kind != "none" or address in self.news:
                 self.news[address] = f"{gone.name} has gone"
             self.closed.discard(address)
         self.main_kind = main.kind
