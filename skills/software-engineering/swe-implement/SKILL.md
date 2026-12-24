@@ -15,7 +15,7 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
-- A prepared project: both files are there. Without them, hand `/swe-setup` over with the `handoff` skill, then the line `Next, once the setup is done:` and this command with its text.
+- A prepared project: both files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. With anything else, say so and stop. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help. Don't guess which: each one's skill says how to tell. Check all before you say there is none.
 
@@ -80,7 +80,7 @@ When no review is left, an unanswered `changes` verdict is still to fix, and a s
 
 **Merge.** If the checks failed at the head of the spec's branch, only a fix ticket may be merged. Then merge the ticket into the spec's branch as one commit, in a way that is refused if the ticket's head is no longer the commit you just found fit. Tell the user, once, the choices its builder's notes list as left open by the ticket, and keep them in the build notes: that holds nothing up, and one they overrule becomes a fix ticket. Then close the ticket, its tabs, its worktrees and its branch, and check the spec's branch at its new commit. If that fails twice, open a fix ticket under the spec that names what failed, and start a builder on it. If the default branch has moved and no agent is working, rebase as step 3 says before the next builder starts.
 
-**A fresh session.** When you have merged three or more tickets since you took the build, no agent of this build is open and nothing waits for the user, hand the build over before you start anything else, the final check included. Write in the build notes that you are handing over, open the main agent on this command with the spec's number in a new tab in the project's main folder, named `REPOSITORY-NUMBERb`, the next one `c`, see that it is working, and end your turn. It closes your tab.
+**A fresh session.** When you have merged three or more tickets since you took the build, no agent of this build is open and nothing waits for the user, hand the build over before you start anything else, the final check included. Write in the build notes that you are handing over, open the main agent on this command with the spec's number, as the tracker notes say under "The next command", in a new tab in the project's main folder, named `REPOSITORY-NUMBERb`, the next one `c`, and end your turn. It closes your tab.
 
 Done when: every ticket is merged or dropped, and the checks pass at the head of the spec's branch.
 
@@ -100,7 +100,7 @@ Done when: the user has merged the spec's branch.
 
 ## Step 5: After the merge
 
-Remove every worktree, branch and tab of this build, its folder `~/worktrees/REPOSITORY/NUMBER`, and the wake-up loop. Then open the main agent on the `swe-retro` command with the spec's number, in a new tab in the project's main folder, and close your own pane alone once that one is working.
+Remove every worktree, branch and tab of this build, its folder `~/worktrees/REPOSITORY/NUMBER`, and the wake-up loop. Then open the main agent on `/swe-retro NUMBER`, as the tracker notes say, and close your own pane alone once the skill runs there.
 
 Done when: `git worktree list` and the multiplexer show nothing of this build, and the retro's tab shows the main agent working.
 
@@ -123,7 +123,7 @@ Set the spec to `needs-a-human` and tell the user in your tab: what is waiting, 
 
 The Agents table in `.workflow/settings.md` gives each job's agent, its vendor and its start command.
 
-1. Copy what it needs of the record into its worktree, as the tracker notes say. Write its prompt to a file outside the repository: the text of its instructions file, word for word, then these lines, filled in.
+1. Copy what it needs of the record into its worktree, as the tracker notes say. Write its prompt to a file outside the repository: its instructions file, copied by a command and never retyped, then these lines, filled in.
 
        Your task: you are the JOB for TICKET in REPOSITORY. Work in WORKTREE on BRANCH (base: BASE).
        Check command: COMMAND

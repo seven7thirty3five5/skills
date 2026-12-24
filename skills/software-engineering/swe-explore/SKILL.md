@@ -13,7 +13,7 @@ The text that came with the invocation is the idea or the problem, or the number
 
 **Prerequisites.** Check these first:
 
-- A prepared project: `.workflow/settings.md` and the tracker notes, `.workflow/tracker.md`, are in its main folder. Read the notes now. Without them the setup comes first, because the list is kept there: hand `/swe-setup` over with the `handoff` skill, and below it the line `Next, once the setup is done:` and this command with its text.
+- A prepared project: `.workflow/settings.md` and the tracker notes, `.workflow/tracker.md`, are in its main folder. Read the notes now. Without them the setup comes first, because the list is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - Something to explore, which is an idea or a problem with decisions still open. Two things are not: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe-implement` over with the user's words, or `/swe-spec` with the number of a draft you were given, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 
 **Done.** The user has confirmed the list, it leaves no decision open that a build would have to guess, and you have gone on to `/swe-spec` in this same session.
@@ -47,7 +47,7 @@ It stands at the end of the draft, under its own heading, with one line for each
     - Needed from the user: AN ACCOUNT OR A CREDENTIAL, BY NAME
     - Open: QUESTION. Waits for: the user, or the helper in tab TAB, worktree PATH
 
-An open point that is settled turns into the line it became. Save with `python3 .workflow/record.py save NUMBER 'WHAT CHANGED'` in the project's main folder.
+TAB in the first line is the tab this session runs in, by the name or the ID that the multiplexer gives it: by that, another session sees whether you are still at work here, so look it up and never write that it is unknown. An open point that is settled turns into the line it became. Save with `python3 .workflow/record.py save NUMBER 'WHAT CHANGED'` in the project's main folder.
 
 ## Step 1: Understand
 
@@ -78,7 +78,7 @@ Done when: the list shows no open decision that changes what gets built, and eve
 
 Show the whole list, with the problem and the outcome above it, and ask whether anything is missing. Go back to step 2 for whatever is. Say with the question that on their yes you write it up, as a spec with tickets or as a single issue when it comes to one change, and that they see that before anything is built.
 
-On their yes, write `Confirmed: by NAME on DATE` on the list's first line and save. Then go on in this session, because the spec is written from this conversation too: read the `SKILL.md` of `swe-spec`, beside this skill's folder, in full, and follow it from its start with the draft's number. The user has nothing to type for it.
+On their yes, write `Confirmed: by NAME on DATE` on the list's first line and save. Then go on in this session and in this same turn, because the spec is written from this conversation too: read the `SKILL.md` of `swe-spec`, beside this skill's folder, in full, and follow it from its start with the draft's number. The user has nothing to type for it: don't end your turn to tell them that you are going on.
 
 If they decide that it isn't worth building, drop the draft as the tracker notes say, with the reason in it.
 

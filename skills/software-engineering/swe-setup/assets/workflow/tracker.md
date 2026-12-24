@@ -95,8 +95,12 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Where a skill says to hand `/NAME TEXT` over:
 
 1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
-2. Use the `handoff` skill. The command and its text are the prompt, written the way `settings.md` says a command is typed. The new session runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
+2. Use the `handoff` skill. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". Once it is sent, see on its screen that the skill runs, as below. The new session opens beside your own pane, runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
 3. On a no, or without that skill or what it needs, give the user the command, to type into a new session of the main agent in that folder. If the work has a number, tell them that `/swe` finds it again at any time. If it has none, it is written down nowhere yet: offer to keep it as a draft.
+
+**Whatever you open,** a pane, a tab or an agent's tab, goes where your own is: name your own pane when you split it, and your own space or session when you open a tab in it. What you don't name goes to the one the user is looking at, which may be another project's.
+
+**Where a skill has you open the main agent on a command** in a tab of its own, the start line is the main agent's start command from `settings.md`, and as its last argument the command, in the form under "How a command is typed" there. Read both there again when you write it. Then see on the new tab's screen that the skill runs. An agent at work without it took the command for plain text, and may already be changing code: stop it, undo what it changed in the main folder, and start again with the right form.
 
 **When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and hand `/swe-implement NUMBER` over for the first piece that is `ready-for-agent` and that no build has taken. If there is none, look the same way in the project where the workflow's skills are developed, when `settings.md` names it. If nothing is ready there either, say so, give each draft that waits for the user a line, and tell them that `/swe` takes whatever they want next.
 
@@ -106,7 +110,7 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 
 ## The sessions
 
-`sessions.md` ties a piece of work to every agent session that worked on it, so that the retro can look up how long each took and what happened in it. It gets one row for each session: its job, the agent and model, its ID, the folder it ran in, and when it started. No one else reads it, and it stays when a build is wiped.
+`sessions.md` ties a piece of work to every agent session that worked on it, so that the retro can look up how long each took and what happened in it. It gets one row for each session, added below the rows that are there: its job, the agent and model, its ID, the folder it ran in, and when it started. No one else reads it, and it stays when a build is wiped.
 
 - `/swe-explore` starts it, with its own session and each helper's, and `/swe-spec` adds its own if that is another one. For a piece that began without it, the next command does.
 - The orchestrator adds itself when it takes the build, and each agent when that agent's first turn has ended, which is when its session is sure to be on record.

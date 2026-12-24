@@ -16,7 +16,7 @@ A run produces the folder that every other command of this workflow reads, `.wor
 
 Finished work reaches the user as one pull request on the project's git host. So a run also sets up an account for the agents there, and rules under which only the user merges, as far as the host can hold them. It ends with a report of what holds each promise. Run it as the user.
 
-The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below a line `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here. What stands below a line `To keep as a draft:` waits for step 6 too, which writes it down.
+The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in `.workflow/` that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below the words `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here. What stands below a line `To keep as a draft:` is no part of that command: step 6 writes it down.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
@@ -107,6 +107,12 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Session history: none
 - Backup of this folder: none
 
+## How a command is typed
+
+    /skill:NAME TEXT
+
+This is the main agent's own form, such as `/skill:swe-implement 7`, with a space after the name. The skills write `/NAME TEXT`. Pi doesn't run that, nor a command that a line break follows: it takes both for plain text, and the agent does whatever it reads into them.
+
 ## Agents
 
 | Job | Agent | Vendor | Start command | Orchestrator may answer its questions |
@@ -117,10 +123,9 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 | Final checker | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 | Stand-in | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 
-- A start command takes the agent's first prompt as its last argument and stays open as a live session. Leave out any flag that prints one answer and exits.
+- A start command is complete: copy it character for character, and add nothing but the agent's first prompt as its last argument. It stays open as a live session, so it has no flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
-- Codex runs with `--no-daemon`, so that the commands it runs stay inside its own tab.
-- A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
+- The `--no-daemon` in Codex's line keeps the commands it runs inside its own tab. No other agent knows that flag.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
 - A helper that an exploration starts, which is a researcher, a debugger or a prototyper, is the builder's agent. To give one of the three to another agent, add a row for it to the table.
 - Session history is a command that lists and shows every agent's sessions in one place, or `none`. The retro takes each agent's time and tokens from it. atuin is one: when `atuin threads list --limit 1` answers with a session, the line reads `atuin threads`.
