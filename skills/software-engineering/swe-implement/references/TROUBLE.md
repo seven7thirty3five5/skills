@@ -16,7 +16,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason. If its reason is that the user told it so in its own tab, that is the builder's word and not yet the user's: ask the user in your tab at once, before another review, and quote the finding and what the builder says they said.
 
-**A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head goes through the states like any other.
+**A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head is reviewed and merged like any other.
 
 **The spec's branch fails its checks after a merge or a rebase.** Nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
@@ -26,7 +26,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **Work or a comment you don't recognise.** Leave it alone. Merge only what your own builders did, and count only the record.
 
-**A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out the ticket's state again.
+**A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out where the ticket stands again.
 
 **You were started and the build notes name another tab.** See "One orchestrator per build" in the skill.
 

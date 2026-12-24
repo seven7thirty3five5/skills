@@ -62,17 +62,17 @@ Propose each of these, and apply it on a yes. On a private repository on the fre
 - every review thread is resolved;
 - the `check` job has passed, on a branch that is up to date with the default branch;
 - no force push, and no deletion;
-- the repository admin role may bypass it, and only through a pull request.
+- the repository admin role may bypass it, and only through a pull request. Nothing else is on the bypass list. GitHub's API takes a role as a bare number: admin is 5. 4 is write, the role the agent account has, and with it that account could pass every rule here.
 
 The bypass is what lets the user merge their own pull requests, which nobody else can approve. It works on anyone's pull request, so the rule is only as strong as the user's login is private, and it doesn't bind another admin at all. Add the `check` requirement only once a `check` job has run on a pull request: before that, every pull request would wait for a check that never reports.
 
 **Stricter: only an admin can merge.** The ruleset above requires the user's approval of the exact commit. It doesn't stop the agent account pressing merge once that approval is given. A second ruleset closes that: its one rule restricts updates to the default branch, and the admin role is its only bypass, through a pull request. The cost is that every merge then asks the user to confirm that they are bypassing a rule. It is untried: offer it, and test it on the first pull request if the user wants it.
 
-**Labels.** Create the label `spec`, and each label in the "States" table of the tracker notes, where the repository doesn't have it. If it already uses one of those names for something else, agree another label for that state with the user and write it into the table.
+**Labels.** Create the label `spec`, and each label in the "States" table of the tracker notes, where the repository doesn't have it. If it already uses one of those names for something else, `spec` included, agree another label with the user. Step 6 of the skill writes it into the notes.
 
 ## Part 4: Merge, and read back
 
-The user merges the pull request from part 2 once its `check` run is green. Then read back from GitHub the rules that apply to the default branch, and compare them with the list in part 3, line by line. Say which line GitHub doesn't show.
+The user merges the pull request from part 2 once its `check` run is green. Then read the ruleset itself back from GitHub, as the user, and compare it with the list in part 3, line by line: it is active, and its bypass list holds the admin role alone, through a pull request. The rules that GitHub lists for a branch leave the bypass list out, so they are not enough. Say which line GitHub doesn't show, and ask the user to look once at the ruleset's page, where the bypass list is in words.
 
 ## What to report
 
@@ -85,7 +85,7 @@ The table for step 7 of the skill, filled in for this repository:
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request the user has approved, unless the stricter ruleset is added |
 | Agents can't change CI | The agent token's missing `workflow` scope |
 | A change that makes the checks require less gets seen | The reviewer's `STOP:` line and the user's own review |
-| A build starts only on a spec or issue the user approved | The `ready` label. Only accounts with write access can set a label, and the agent account is one of them |
+| A build starts only on a spec or issue the user approved | The `ready-for-agent` label. Only accounts with write access can set a label, and the agent account is one of them |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 
 Be direct about the last row. An agent in a tab on the user's machine can reach the user's own `gh` login. The agent account stops accidents and makes the merge rule real for an agent that follows its instructions. Only a container or a separate operating-system user stops one that doesn't.

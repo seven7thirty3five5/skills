@@ -87,7 +87,7 @@ Done when: every step in that file is done and read back from GitHub or skipped 
 
 **The tracker notes and the block.** With specs and tickets on GitHub, step 5's pull request carried what this list says: check that it is in the default branch, and go on to the settings file. With local files, write it now:
 
-1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins, and in its "States" table any label that step 5 agreed in place of a state's own name. Leave every other word in capitals as it is: whoever acts on that line fills it in then.
+1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins, and write in any label that step 5 agreed in place of another: for a state in its "States" table, and for `spec` wherever the notes name that label. Leave every other word in capitals as it is: whoever acts on that line fills it in then.
 2. This block in `AGENTS.md`, with its line in capitals filled in. Create the file if the project has none. If it has a block with the same heading, replace that one instead of adding a second, and keep anything in it about other subjects.
 
        ## Agent skills
@@ -152,7 +152,7 @@ End with a table of what holds each promise, filled in for this repository. With
 | --- | --- |
 | Nothing reaches the default branch unless the user merged it | Agents' instructions only. They never commit to, merge into or push the default branch, but nothing on this machine stops one that ignores them |
 | The checks passed | The orchestrator, which runs the check command on the spec's branch after every ticket and before handing over. Nothing forces it |
-| A build starts only on a spec or issue the user approved | The state `ready`, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The state `ready-for-agent`, which is a record and not a lock |
 | Agents can't act as the user | Nothing. Agents run on the user's machine as the user |
 
 Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.
