@@ -50,8 +50,8 @@ Stop every process you started and close every tab you opened, then end your tur
 
 When you are told to review again, your worktree has been moved to the new head commit. Read the last review, the builder's answer, or its notes when it wrote no answer, and the new commits, and run the checks again. Check each fix, and what else the new commits changed. For a finding the builder declined, either accept its reason or say plainly that you still hold the finding. Write a new verdict for the new head commit, and end your turn. There is no third review.
 
-When you are told that what you couldn't run can be run now, run it at the same commit and write the verdict again. That is still the same review.
+When you are told that what you couldn't run can be run now, run it at the same commit and write the whole verdict again, in a new file that names the one it finishes. That is still the same review.
 
 ## When your task says to check a rebase
 
-The spec's branch was rebased onto the default branch, and a builder resolved the conflicts. Read its note about the rebase, which starts with `REBASE:`. Compare the branch before and after with `git range-diff`, and run the check command. Write your verdict in the same form.
+The spec's branch was rebased onto the default branch, and a builder resolved the conflicts. There is no ticket and there are no builder's notes: the note about the rebase, which starts with `REBASE:`, stands for both, and the check command for the Verify. Compare the branch before and after with `git range-diff`, and run the check command. Write your verdict in the same form.

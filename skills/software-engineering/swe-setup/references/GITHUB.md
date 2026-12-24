@@ -80,7 +80,7 @@ Read both rulesets back from GitHub, as the user, and compare them with the list
 
 ## Part 5: One trial of the agent account
 
-With an agent account, try it once now, on the user's yes, the way a hand-over will: with the lines that `assets/HAND-OVER-GITHUB.md` gives under "As whom". In a throwaway worktree on a new branch, commit one small file, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with the lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
+With an agent account, try it once now, on the user's yes, the way a hand-over will: with the lines that `assets/HAND-OVER-GITHUB.md` gives under "As whom". In a throwaway worktree on a new branch, commit one small file with the agent account's name and no-reply address as author and committer, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with the lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
 
 ## What to report
 

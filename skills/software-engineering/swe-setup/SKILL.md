@@ -69,7 +69,7 @@ With a hand-over on GitHub, neither command may name a path of this machine: CI 
 
 It has to pass on the default branch as it is, because a builder can't make a branch pass that failed before it started. If it fails there, settle that with the user before going on: fix the cause, or narrow the command and write down what it leaves out. Files it needs that aren't committed yet are the user's to commit: say which, and wait.
 
-Done when: the check command, what prepares a worktree and what worktrees share are agreed, and in a throwaway worktree of the default branch's last commit, which you then removed, the one ran and the other passed. Put a `.workflow/` folder with an untidy Markdown file into that worktree first, because every agent's worktree will hold such files, and some formatters and linters don't know that git ignores them. If the check trips over it, the project's own settings for that tool have to leave the folder out: propose that change. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
+Done when: the check command, what prepares a worktree and what worktrees share are agreed, and in a throwaway worktree of the default branch's last commit, which you then removed, the one ran and the other passed. Do item 1 of step 6 now, and put a `.workflow/` folder with an untidy Markdown file into that worktree first, because every agent's worktree will hold such files, and some formatters and linters don't know that git ignores them. If the check trips over it, the project's own settings for that tool have to leave the folder out: propose that change. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
 
 ## Step 4: The agents
 
@@ -92,7 +92,7 @@ Done when: every part in that file is done and read back from GitHub or skipped 
 ## Step 6: The folder
 
 1. Tell git to ignore `.workflow/` without changing any file in the repository: add the line `.workflow/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place.
-2. Make `.workflow/` in the project's main folder, and a git repository in it. Its history is what brings back a file that was overwritten, and `git clean -fdx` in the project spares a folder that is a repository. Turn commit signing off in that repository: a question for a passphrase would stop a build.
+2. Make `.workflow/` in the project's main folder, and a git repository in it. Its history is what brings back a file that was overwritten, and `git clean -fdx` in the project spares a folder that is a repository. Turn commit signing off in that repository, because a question for a passphrase would stop a build, and give it the project's `user.name` and `user.email`.
 3. Write `tracker.md`: the text of `assets/TRACKER.md`, then that of `assets/HAND-OVER-GITHUB.md` or `assets/HAND-OVER-LOCAL.md`, as step 2 was answered. Write `for-agents.md` from `assets/FOR-AGENTS.md`. Leave every word in capitals as it is: whoever acts on that line fills it in then.
 4. Write `settings.md` from the template below, filled in. An existing one keeps what the user changed in it: show them what would be different. This template is the one place in the workflow that names an agent, its command or its model.
 5. Commit the three in `.workflow/`'s own repository.
@@ -109,6 +109,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Finished work goes to: the user's terminal
 - Agent account: none
 - Session history: none
+- Backup of this folder: none
 
 ## Agents
 
@@ -155,7 +156,7 @@ End with a table of what holds each promise, filled in for this repository. With
 
 Be direct about what "only instructions" means: the user has to read the work before they merge it. A rule that a machine enforces needs GitHub.
 
-Say too that the specs, tickets and notes are on this machine alone. A private repository that the user adds as a remote of `.workflow/` is their backup: every command pushes there once it is set. It must be private, because the notes hold what a public page shouldn't.
+Say too that the specs, tickets and notes are on this machine alone. A private repository of theirs can be its backup. If they name one, see that it is private, add it as a remote of `.workflow/` and name it on the backup line of `settings.md`: every command then pushes there. It must stay private, because the notes hold what a public page shouldn't.
 
 Then list what the user has to do before the first build, so that it doesn't stop a minute after it starts:
 

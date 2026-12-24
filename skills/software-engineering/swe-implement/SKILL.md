@@ -68,7 +68,7 @@ On every run, work out where each ticket stands from the record: which tickets b
 | To fix | the latest verdict says `changes`, and no `ANSWER:` follows it yet | tell its builder the review is in, once |
 | Not verified | the latest verdict says `unverified`, or lists under `Not verified` something that nobody has run since | first what it says to fix. Then it waits for the user, whatever reviews are left: they give what is missing, and the same review is finished, or they say to merge without it |
 | To merge | its checks pass, and a `pass` verdict, or the user's word to merge without one, names the head commit | merge it into the spec's branch |
-| Merged | its commit is in the spec's branch | nothing |
+| Merged | a commit with its title is in the spec's branch | nothing |
 | Waiting for the user | the build notes say so, and no answer follows | nothing until the user answers |
 
 A ticket needs the user's OK if the spec's approval lists it, or a verdict on it carries a `STOP:` line. Such a ticket is never merged without the user's answer: when it would otherwise be merged, it waits for them.
@@ -160,7 +160,7 @@ Press Enter on the choice that answers this one question, then read the screen a
 
 ## Build notes, the wake-up loop and limits
 
-- **Build notes:** `build-notes.md` in the spec's folder, edited in place. They name your tab. For every ticket they name each agent and model that worked on it, its tab and its worktree. They list the commits merged without a review, and have one line for each thing you did, starting with the date and time from `date '+%F %H:%M'`. The first of these is the launch, and the last is the user's merge.
+- **Build notes:** `build-notes.md` in the spec's folder, edited in place. They name your tab. For every ticket they name each agent and model that worked on it, its tab and its worktree. They count each ticket's reviews, list the commits merged without one, and have one line for each thing you did, starting with the date and time from `date '+%F %H:%M'`. The first of these is the launch, and the last is the user's merge.
 - **The wake-up loop** is `scripts/wake.py`, for Herdr and Rex. It runs in a tab of its own, named after yours with `-wake` added:
 
       python3 PATH/scripts/wake.py --main YOUR_TAB_ID --watch REPOSITORY-NUMBER- --line 'swe-implement NUMBER wake'

@@ -260,7 +260,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Agents don't use GitHub.** Antigravity's shell has no network and can't read `gh`'s login, so a reviewer there would have stopped at a question on its first review. Every agent but the orchestrator reads and writes files in its own worktree. They also get a token that GitHub refuses, because `gh` without one would answer as me.
 
-**Nothing of mine goes public unseen.** On a public repository, an issue is readable the moment it is made. So I see the exact text of a spec, an issue or a retro first. A security fault is not published at all before its fix is out.
+**Nothing of mine is public until the pull request is.** Specs, issues, reviews and retros stay in `.workflow/`. The first version published them as issues, so I had to read each text before it went out. Now one text goes out, the pull request's, with the branch, whose name there leaves out the private number.
 
 **Two rules on GitHub, not one.** The right to pass a rule covers all of it. With one rule, merging my own pull request would also have let me skip its checks.
 
@@ -308,7 +308,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes and local pull request files, was written that evening and has not run in a build yet. Neither has anything else written then: `swe`, the three states, the researcher and the debugger, the builder's test rules, the tracker notes in words, and the 28 fixes from the design review, apart from the wake-up script, which was tried by itself.
+Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes and, at the time, local files that stood for pull requests, was written that evening and has not run in a build yet. Neither has anything else written then: `swe`, the three states, the researcher and the debugger, the builder's test rules, the tracker notes in words, and the 28 fixes from the design review, apart from the wake-up script, which was tried by itself.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
