@@ -45,14 +45,14 @@ One agent writes each file, and a review, an answer or a final check is never wr
 
 **`record.py`** does what must not go wrong. Run it from the main folder:
 
-    python3 .workflow/record.py new spec csv-export --title "CSV export" --from "the user"
-    python3 .workflow/record.py new ticket export-button --in 7 --title "feat(export): add a button"
+    python3 .workflow/record.py new spec csv-export --title 'CSV export' --from 'the user'
+    python3 .workflow/record.py new ticket export-button --in 7 --title 'feat(export): add a button'
     python3 .workflow/record.py list
     python3 .workflow/record.py check 7
-    python3 .workflow/record.py save 7 "ticket 01 passed its review"
+    python3 .workflow/record.py save 7 'ticket 01 passed its review'
     python3 .workflow/record.py close 7
 
-- **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
+- **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. Keep titles and messages in single quotes, because in double quotes the shell runs what stands between backticks. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
 - **`list`** shows every open piece with its state and how far it is, and with `--all` the closed ones too. Nothing says which one is "the current" one: several can be under way, and each has its own number.
 - **`check`** names what doesn't belong, headings that are missing, two tickets with one title, an approval that isn't there, and a review without its verdict. Put right what it names.
 - **`save`** checks a piece and commits it alone. It saves nothing while a file lies there that doesn't belong, because such a file may hold a secret, and history keeps what it gets. Save once per turn in which you wrote here. For the files at the top it is `save setup`.
@@ -104,7 +104,7 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 ## Agents in worktrees
 
 - **What an agent gets.** Before you start an agent, and again each time before you type to it, copy into `.workflow/` in its worktree: `for-agents.md`, the `from-issue-N.md` and the `evidence/` if there are any, `spec.md`, and all the files of its ticket's folder. For a single issue, that is its folder's files without `build-notes.md` and `pull-request.md`, with `issue.md` as `ticket.md` and no `spec.md`. For a rebase, it is the files of the `rebase-N/` folder in place of a ticket's, and none are there yet for the first builder. A final checker gets the whole `tickets/` folder and the earlier final checks. Copy over what is there, because an answer or an amendment may have changed it, but never over a file that this agent wrote and you have not brought back yet. When a worktree goes to another agent, as the one of the spec's branch does, bring back what the last one wrote there and empty its `.workflow/` first.
-- **What you bring back.** When its turn has ended, copy what it wrote, and never the copies you gave it, such as `spec.md`, which may be older than the record's, into the folder that its files came from: a builder's `notes.md` and `answer-N.md`, a reviewer's `review-N.md`, a final checker's `final-check-N.md`, the `rebase.md` of one that resolved a conflict, and what any of them added to `evidence/`. A review or a final check without its first line, the verdict, isn't finished: leave it where it is. Nor is one whose agent stopped in the middle of its turn, whatever its first line says. Git ignores these files, so `git status` doesn't show them and removing a worktree deletes them: before you remove one, whatever the reason, bring back all that its agent wrote. An unfinished review or final check comes back as `unfinished-review-N.md` or `unfinished-final-check-N.md`, and counts as nothing.
+- **What you bring back.** When its turn has ended, copy what it wrote, and never the copies you gave it, such as `spec.md`, which may be older than the record's, into the folder that its files came from: a builder's `notes.md` and `answer-N.md`, a reviewer's `review-N.md`, a final checker's `final-check-N.md`, the `rebase.md` of one that resolved a conflict, and what any of them added to `evidence/`, never over a file that is there under the same name. A review or a final check without its first line, the verdict, isn't finished: leave it where it is. Nor is one whose agent stopped in the middle of its turn, whatever its first line says. Git ignores these files, so `git status` doesn't show them and removing a worktree deletes them: before you remove one, whatever the reason, bring back all that its agent wrote. An unfinished review or final check comes back as `unfinished-review-N.md` or `unfinished-final-check-N.md`, and counts as nothing.
 - **The start line,** for every agent but the main agent. It is written out because a slip in it lets the agent act on the git host as the user. `START` is the job's start command from `settings.md`, character for character, and `AGENTS_GET` stands for what its line "Agents get" holds: a token that the host refuses, so that the host's tool fails instead of using the user's login.
 
       export AGENTS_GET && exec START "$(cat PROMPT_FILE)"
@@ -113,12 +113,12 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 
 ## The orchestrator's steps here
 
-- **The default branch** is the one on the git host. The user merges there, so the local one may be behind, and it is theirs to move. Fetch first, and use `origin/DEFAULT_BRANCH` wherever a step names the default branch.
+- **The default branch** is the one on the git host. The user merges there, so the local one may be behind, and it is theirs to move. Fetch first, and use `origin/DEFAULT_BRANCH` wherever a step names the default branch. Make branches from it with `--no-track`, or git offers to push them to it.
 - **The spec's branch** is made at the start in a worktree of its own, `~/worktrees/REPOSITORY/NUMBER/final`, prepared like any other. Tickets are merged there, the check command runs there and the final check too, so the main folder stays as it is. A rebase gives every commit in it a new ID. So name commits by their titles in the build notes, and give the final checker the IDs they have when it starts.
 - **The checks pass** on a ticket when its builder's notes say `in review` and their `Head:` line names the branch's head commit. On the spec's branch they pass when you ran the check command in its worktree at its head commit, and it passed.
 - **Merge a ticket** in the worktree of the spec's branch, as one squashed commit that has the ticket's title, given to `git commit` from a file with `-F`, and only while the ticket's branch still ends at the commit you found fit: compare the two just before you merge. If the merge conflicts, undo it there with `git reset --merge`, because a squash leaves nothing for `git merge --abort` to abort, and type to the builder to rebase onto the spec's branch. After the commit, set the ticket's `Status:` line to `merged` and run the check command there. Git never sees a squashed branch as merged, so delete the ticket's branch by force once its commit is in the spec's branch.
 - **Waiting for the user** is the state `needs-a-human`, with a line in the build notes saying which ticket waits and what for. Tell the user in your tab, and they answer there. Add their answer as a comment to the ticket's file, or to the spec's when no one ticket is concerned, and set the state back to `ready-for-agent` when nothing else waits for them.
-- **Dropped:** set the line to `dropped`, close its pull request if it has one, and `close` the piece.
+- **Dropped:** set the line to `dropped`, close its pull request if it has one, bring back what its agents wrote, clean up its tabs, worktrees and branches as after a merge, and `close` the piece.
 
 ## A wiped build
 
@@ -127,7 +127,7 @@ When the user has a build wiped, the record goes back to before its launch.
 1. Before any worktree goes, bring back what each agent wrote there and save, so that the history keeps everything.
 2. Close its pull request, if there is one.
 3. Of a spec, keep `spec.md`, `from-issue-N.md`, `sessions.md`, each ticket's `ticket.md`, and of `evidence/` what one of these names, and remove everything else, with every ticket that the build opened itself, which its notes name. Set the tickets back to `open`, except one that the user dropped. Of a single issue, keep `issue.md`, `from-issue-N.md`, `sessions.md` and of `evidence/` what these name, and remove everything else.
-4. Take out every `Branch:` and `Pull request:` line, the spec's or the issue's too. Under `## Approval`, add a line saying that the launch was taken back by a wipe, and when. Set the state to `draft`, and save.
+4. Take out every `Branch:` and `Pull request:` line, the spec's or the issue's too. As the first line under `## Approval`, write that the launch was taken back by a wipe, and when: a new approval goes above it, and `check` counts only the first line. Set the state to `draft`, and save.
 
 ## The retro's record
 

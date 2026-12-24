@@ -57,6 +57,10 @@ def fail(text: str) -> None:
     sys.exit(f"record.py: {text}")
 
 
+def read(file: Path) -> str:
+    return file.read_text(encoding="utf-8", errors="replace")
+
+
 def git(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["git", "-C", str(ROOT), *args],
@@ -96,24 +100,26 @@ def main_file(folder: Path) -> Path | None:
 
 def field(file: Path, name: str) -> str:
     """A line such as `Status: draft` from the top of a file."""
-    for line in file.read_text().split("\n## ")[0].splitlines():
+    for line in read(file).split("\n## ")[0].splitlines():
         if line.startswith(name + ":"):
             return line[len(name) + 1 :].strip()
     return ""
 
 
 def title(file: Path) -> str:
-    return file.read_text().partition("\n")[0].lstrip("# ").strip()
+    return read(file).partition("\n")[0].removeprefix("# ").strip()
 
 
-def take_number() -> int:
+def take_number(used: list[int], prefix: str = "") -> int:
+    """The next number, from 1. PREFIX is a spec's, for its tickets."""
     numbers = ROOT / ".numbers"
     numbers.mkdir(exist_ok=True)
-    used = [int(p.name) for p in numbers.iterdir() if p.name.isdigit()]
-    number = max(used + [n for n, _ in pieces()], default=0) + 1
+    pattern = re.compile(re.escape(prefix) + r"(\d+)")
+    taken = [int(m[1]) for p in numbers.iterdir() if (m := pattern.fullmatch(p.name))]
+    number = max(used + taken, default=0) + 1
     while True:
         try:
-            (numbers / str(number)).mkdir()
+            (numbers / f"{prefix}{number}").mkdir()
             return number
         except FileExistsError:
             number += 1
@@ -122,6 +128,8 @@ def take_number() -> int:
 def new(kind: str, slug: str, heading: str, origin: str, inside: str) -> None:
     if not SLUG.fullmatch(slug):
         fail(f"{slug!r}: a slug is two to four words such as csv-export")
+    if "\n" in heading or not heading.strip():
+        fail("a title is one line")
     template = ROOT / "templates" / f"{kind}.md"
     if not template.is_file():
         fail(f"{template} is missing: run /swe-setup")
@@ -134,14 +142,14 @@ def new(kind: str, slug: str, heading: str, origin: str, inside: str) -> None:
         tickets = spec / "tickets"
         tickets.mkdir(exist_ok=True)
         taken = [int(t.name[:2]) for t in tickets.iterdir() if t.name[:2].isdigit()]
-        folder = tickets / f"{max(taken, default=0) + 1:02d}-{slug}"
+        folder = tickets / f"{take_number(taken, f'{int(inside)}-'):02d}-{slug}"
         origin = f"spec {inside}"
     else:
-        folder = ROOT / f"{take_number()}-{slug}"
+        folder = ROOT / f"{take_number([n for n, _ in pieces()])}-{slug}"
     folder.mkdir()
-    text = template.read_text().replace("TITLE", heading, 1)
+    text = read(template).replace("ORIGIN", origin, 1).replace("TITLE", heading, 1)
     file = folder / f"{kind}.md"
-    file.write_text(text.replace("ORIGIN", origin, 1))
+    file.write_text(text, encoding="utf-8")
     print(file)
 
 
@@ -180,8 +188,8 @@ def headings(text: str) -> list[str]:
 
 def check_text(file: Path, template: str, strict: bool) -> list[str]:
     """Headings that are missing and, once approved, text of the template."""
-    text = file.read_text()
-    pattern = (ROOT / "templates" / template).read_text()
+    text = read(file)
+    pattern = read(ROOT / "templates" / template)
     problems = [
         f"no heading `{h}`" for h in headings(pattern) if h not in headings(text)
     ]
@@ -204,7 +212,7 @@ def check_folder(folder: Path, files: str, folders: str = "") -> list[str]:
             problems.append(f"{entry.relative_to(ROOT)}: {STRAY}")
         elif entry.is_file():
             for pattern, start in FIRST_LINE.items():
-                first = entry.read_text().partition("\n")[0]
+                first = read(entry).partition("\n")[0]
                 if re.fullmatch(pattern, name) and not re.match(start, first):
                     where = entry.relative_to(ROOT)
                     problems.append(f"{where}: its first line is not the one it needs")
@@ -220,6 +228,9 @@ def check_piece(folder: Path) -> list[str]:
     problems = check_folder(
         folder, SPEC_FILES if kind == "spec" else ISSUE_FILES, folders
     )
+    problems += [
+        f"{p.parent.relative_to(ROOT)}/.git: {STRAY}" for p in folder.rglob(".git")
+    ]
     state = field(file, "Status")
     if state not in STATES:
         problems.append(f"{file.relative_to(ROOT)}: `Status: {state}` is no state")
@@ -227,7 +238,7 @@ def check_piece(folder: Path) -> list[str]:
     problems += check_text(file, file.name, live)
     if live and not re.search(
         r"^## Approval\n+(Approved|Asked for|Accepted) by ",
-        file.read_text(),
+        read(file),
         re.MULTILINE,
     ):
         problems.append(f"{file.relative_to(ROOT)}: {state}, and no approval line")
@@ -251,6 +262,8 @@ def check_piece(folder: Path) -> list[str]:
             problems.append(f"{where}: its number is used twice")
         problems += check_folder(ticket, TICKET_FILES)
         problems += check_text(text, "ticket.md", live)
+        if state == "closed" and field(text, "Status") == "open":
+            problems.append(f"{where}: is open, and its spec is closed")
         if field(text, "Status") not in TICKET_STATES:
             problems.append(f"{where}: `Status: {field(text, 'Status')}` is no state")
         for blocker in re.findall(r"\d+", field(text, "Blocked by")):
@@ -260,7 +273,7 @@ def check_piece(folder: Path) -> list[str]:
                 )
     if (folder / "evidence").is_dir():
         written = "".join(
-            p.read_text() for p in folder.rglob("*.md") if p.parent.name != "evidence"
+            read(p) for p in folder.rglob("*.md") if p.parent.name != "evidence"
         )
         for entry in sorted((folder / "evidence").iterdir()):
             if entry.name != ".DS_Store" and f"evidence/{entry.name}" not in written:
@@ -323,15 +336,20 @@ def save(which: str, message: str) -> None:
     for _ in range(20):
         # -f, because the user's own ignore rules may name a file in evidence/.
         added = git("add", "-A", "-f", "--", *names, ":(exclude,glob)**/.DS_Store")
-        done = (
-            added if added.returncode else git("commit", "-qm", message, "--", *names)
-        )
+        done = added
+        if not added.returncode:
+            if not git("diff", "--cached", "--quiet", "--", *names).returncode:
+                print("nothing had changed")
+                break
+            done = git("commit", "-qm", message, "--", *names)
+            if not done.returncode:
+                print("saved")
+                break
         if "lock" not in done.stderr:
-            break
+            fail(f"not saved: {(done.stderr or done.stdout).strip()}")
         time.sleep(0.25)  # another session is committing
-    if done.returncode and "nothing " not in done.stdout + done.stderr:
+    else:
         fail(f"not saved: {(done.stderr or done.stdout).strip()}")
-    print("saved" if done.returncode == 0 else "nothing had changed")
     backup = backup_remote()
     if backup and git("push", "-q", backup, "HEAD").returncode:
         print(f"the backup {backup} could not be reached: tell the user once")
@@ -341,7 +359,7 @@ def backup_remote() -> str:
     settings = ROOT / "settings.md"
     if settings.is_file():
         match = re.search(
-            r"^- Backup of this folder: *(\S+)", settings.read_text(), re.MULTILINE
+            r"^- Backup of this folder: *`?([^\s`]+)", read(settings), re.MULTILINE
         )
         if match and match[1] != "none":
             # Only a remote that was added by hand, never an address from the file.
@@ -356,6 +374,9 @@ def close(number: str) -> None:
     file = main_file(folder)
     if file is None or field(file, "Status") not in {"closed", "dropped"}:
         fail(f"{folder.name} is neither closed nor dropped")
+    unscored = file.name == "spec.md" and not (folder / "retro.md").is_file()
+    if unscored and field(file, "Status") == "closed":
+        fail("its retro hasn't run. If the user wants none, say so in retro.md")
     if folder.parent == ROOT:
         refuse_strays(check_piece(folder))
         (ROOT / "closed").mkdir(exist_ok=True)
