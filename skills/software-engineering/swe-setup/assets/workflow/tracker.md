@@ -139,6 +139,7 @@ A finished piece of work goes to the git host as one pull request, which GitLab 
 
 **As whom.** Reading uses the user's own login. Everything that changes something on the host, which is pushing the branch, opening the pull request, changing it and running a check again, is done as the agent account, so that the user's approval can be required. `settings.md` has the two lines for it, tried when the project was set up: "As the agent account", in which `COMMAND` stands for any command, and "Push". With `Agent account: none`, which the user chose, the same things are done as the user.
 
+- `COMMIT` in the push is the commit's ID, written out: zsh reads `$COMMIT:refs` as something else, and the push fails.
 - `BRANCH` in the push is the branch's name on the host. Everybody can read it, so it is the slug alone, without the number: `csv-export` for `spec/7-csv-export`. If something else has that name there, choose another.
 - After a rebase, add `--force-with-lease=refs/heads/BRANCH:OLD` to the push, where `OLD` is the commit you pushed last. Never force a push without it. If it is refused, somebody else pushed: stop, and tell the user.
 - Keep the token out of every file and every line you print, and never switch the account that the host's tool is signed in with: that changes the whole machine.
