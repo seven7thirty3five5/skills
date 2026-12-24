@@ -98,6 +98,8 @@ The settings file needs these lines, with the names filled in. With `Agent accou
 
       git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/OWNER/REPO.git COMMIT:refs/heads/BRANCH
 
+  Put the commit itself in, or `${COMMIT}` with the braces: zsh reads `$COMMIT:r` as something else, and the push fails.
+
 - Agents get: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails instead of using the user's login.
 
 With an agent account, try the first two once now, on the user's yes. In a throwaway worktree on a new branch, commit one small file with the agent account's name and no-reply address as author and committer, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with a lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
