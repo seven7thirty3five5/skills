@@ -8,7 +8,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A builder's tab is gone, or its agent has exited.** What it committed is on its branch. If its notes say `in review` and name the branch's head, nothing is owed yet: leave it so until something is asked of the builder. Otherwise, or then, start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. One that went before it had handed in its work counts as a failed builder, unless the build notes say that the user paused the build while it was working.
 
-**A reviewer's tab, or the final checker's, is gone.** If it wrote its verdict or summary, carry on from that. If not, start another for the same job. It doesn't count as a review.
+**A reviewer's tab, or the final checker's, is gone.** If its turn had ended with a whole verdict or summary, carry on from that. If not, keep what there is as unfinished, as the tracker notes say, and start another for the same job. It doesn't count as a review.
 
 **A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder in the same worktree, from another vendor if the rules allow, with the first one's notes as part of its task. Once the build notes show the second builder, the first one's `failed` no longer says where the ticket stands. Two failed builders on one ticket waits for the user.
 
@@ -29,7 +29,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 If the change makes most of the tickets wrong, say so: `swe` can wipe the build, and `swe-spec` writes the spec anew under the same number.
 
-**The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again, nothing else is merged, and no builder is started from that branch, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
+**The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again, nothing else is merged, and no builder is started from that branch except the one that fixes it, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
 
 **An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its tab. "Who may do which job" says who may take over. If its rules can't be met and no screen says when the usage comes back, it waits for the user. If a screen says when, the job waits for that time and not for the user, so don't mark it as waiting for them: write in the build notes what waits and until when, run `scripts/wake.py` in one more tab, `wake-REPOSITORY-NUMBER`, with `--at 'YYYY-MM-DD HH:MM'` in place of `--watch`, a minute after that time, tell the user, and start the job when its line wakes you. Never let a vendor review its own work.
 

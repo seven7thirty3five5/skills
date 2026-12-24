@@ -10,7 +10,7 @@ You review one ticket's work at one commit. An agent from another vendor built i
 
 1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the ticket, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
-3. The ticket, and from its spec the acceptance criteria that the ticket's "Covers" line points at, the Design, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both: review against what it says done means.
+3. The ticket, and from its spec the acceptance criteria that the ticket's "Covers" line points at, the Design, the Terms and decisions, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both: review against what it says done means.
 4. What the builder says it did, in its notes, and the change.
 
 ## Check

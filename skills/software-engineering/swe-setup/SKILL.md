@@ -134,7 +134,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Pi: nothing, unless the repository has its own `.pi` folder.
 ```
 
-The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the next three are left out. The session history line names the tool that step 1 found, or `none`.
+The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. The session history line names the tool that step 1 found, or `none`.
 
 Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the text of `settings.md` is in your reply to the user, and `git status` in the project doesn't show `.workflow/`.
 
@@ -142,7 +142,7 @@ Done when: the files are in the last commit of `.workflow/`'s repository, `pytho
 
 End with a table of what holds each promise, filled in for this repository, from the file you used in step 4. Be direct about what "only instructions" means: nothing on this machine stops an agent that ignores them, and the user has to read the work before they merge it.
 
-Say too that the specs, tickets and notes are on this machine alone. A private repository of theirs can be its backup. If they name one, see that it is private, add it as a remote of `.workflow/` and name it on the backup line of `settings.md`: every command then pushes there. It must stay private, because the notes hold what a public page shouldn't.
+Say too that the specs, tickets and notes are on this machine alone. A private repository of theirs can be its backup. If they name one, see that it is private, add it as a remote of `.workflow/` and write the remote's name on the backup line of `settings.md`: every command then pushes there. It must stay private, because the notes hold what a public page shouldn't.
 
 Then list what the user has to do before the first build, so that it doesn't stop a minute after it starts:
 

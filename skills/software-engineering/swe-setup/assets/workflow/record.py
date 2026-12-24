@@ -32,13 +32,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TOP = {"settings.md", "tracker.md", "for-agents.md", "record.py"}
 TOP_FOLDERS = {"templates", "closed"}
+TEMPLATES = "spec issue ticket build-notes sessions retro"
+STRAY = "doesn't belong here"
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
 PIECE = re.compile(r"(\d+)-(.+)")
 STATES = {"draft", "ready-for-agent", "needs-a-human", "closed", "dropped"}
 TICKET_STATES = {"open", "merged", "dropped"}
 # What may lie in each kind of folder.
 WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
-PIECE_FILES = r"from-issue-\d+\.md|build-notes\.md|pull-request\.md"
+PIECE_FILES = r"from-issue-\d+\.md|build-notes\.md|sessions\.md|pull-request\.md"
 SPEC_FILES = PIECE_FILES + r"|spec\.md|retro\.md|(unfinished-)?final-check-\d+\.md"
 ISSUE_FILES = PIECE_FILES + r"|issue\.md|" + WORK
 TICKET_FILES = r"ticket\.md|" + WORK
@@ -199,7 +201,7 @@ def check_folder(folder: Path, files: str, folders: str = "") -> list[str]:
             continue
         allowed = folders if entry.is_dir() else files
         if not re.fullmatch(allowed or r"(?!)", name):
-            problems.append(f"{entry.relative_to(ROOT)}: doesn't belong here")
+            problems.append(f"{entry.relative_to(ROOT)}: {STRAY}")
         elif entry.is_file():
             for pattern, start in FIRST_LINE.items():
                 first = entry.read_text().partition("\n")[0]
@@ -236,6 +238,9 @@ def check_piece(folder: Path) -> list[str]:
         problems += check_folder(rebase, REBASE_FILES)
     tickets = sorted(p for p in folder.glob("tickets/*") if p.name != ".DS_Store")
     numbers = [t.name[:2] for t in tickets]
+    titles = [title(t / "ticket.md") for t in tickets if (t / "ticket.md").is_file()]
+    for heading in sorted({t for t in titles if titles.count(t) > 1}):
+        problems.append(f"{folder.name}: two tickets are titled {heading!r}")
     for ticket in tickets:
         where = ticket.relative_to(ROOT)
         text = ticket / "ticket.md"
@@ -265,17 +270,32 @@ def check_piece(folder: Path) -> list[str]:
 
 
 def check_top() -> list[str]:
-    problems = []
-    for entry in sorted(ROOT.iterdir()):
-        known = TOP_FOLDERS if entry.is_dir() else TOP
-        if entry.name.startswith(".") or entry.name in known:
-            continue
-        if not (entry.is_dir() and PIECE.fullmatch(entry.name)):
-            problems.append(f"{entry.name}: doesn't belong here")
+    problems = [
+        f"{name}: is missing, run /swe-setup"
+        for name in sorted(TOP | {f"templates/{t}.md" for t in TEMPLATES.split()})
+        if not (ROOT / name).is_file()
+    ]
+    problems += check_folder(
+        ROOT / "templates", f"({TEMPLATES.replace(' ', '|')})\\.md"
+    )
+    for parent in (ROOT, ROOT / "closed"):
+        for entry in sorted(parent.iterdir()) if parent.is_dir() else []:
+            known = TOP_FOLDERS if entry.is_dir() else TOP
+            if entry.name.startswith(".") or (parent == ROOT and entry.name in known):
+                continue
+            if not (entry.is_dir() and PIECE.fullmatch(entry.name)):
+                problems.append(f"{entry.relative_to(ROOT)}: {STRAY}")
     numbers = [n for n, _ in pieces()]
     for number in sorted({n for n in numbers if numbers.count(n) > 1}):
         problems.append(f"the number {number} is used twice")
     return problems
+
+
+def refuse_strays(problems: list[str]) -> None:
+    """A file nobody expects may hold a secret, and history keeps what it gets."""
+    strays = [p for p in problems if p.endswith(STRAY)]
+    if strays:
+        fail("nothing saved. Move these away or into evidence/:\n" + "\n".join(strays))
 
 
 def save(which: str, message: str) -> None:
@@ -292,6 +312,7 @@ def save(which: str, message: str) -> None:
         name = find(which).name
         names = [name, f"closed/{name}"]
         message = f"{which}: {message}"
+    refuse_strays(problems)
     print("\n".join(problems) or "check: nothing wrong")
     tracked = git("ls-files", "--", *names).stdout.splitlines()
     names = [
@@ -300,7 +321,8 @@ def save(which: str, message: str) -> None:
         if (ROOT / n).exists() or any((t + "/").startswith(n + "/") for t in tracked)
     ]
     for _ in range(20):
-        added = git("add", "-A", "--", *names)
+        # -f, because the user's own ignore rules may name a file in evidence/.
+        added = git("add", "-A", "-f", "--", *names, ":(exclude,glob)**/.DS_Store")
         done = (
             added if added.returncode else git("commit", "-qm", message, "--", *names)
         )
@@ -322,7 +344,10 @@ def backup_remote() -> str:
             r"^- Backup of this folder: *(\S+)", settings.read_text(), re.MULTILINE
         )
         if match and match[1] != "none":
-            return match[1]
+            # Only a remote that was added by hand, never an address from the file.
+            if match[1] in git("remote").stdout.split():
+                return match[1]
+            print(f"the backup {match[1]} is no remote of .workflow/: tell the user")
     return ""
 
 
@@ -331,10 +356,10 @@ def close(number: str) -> None:
     file = main_file(folder)
     if file is None or field(file, "Status") not in {"closed", "dropped"}:
         fail(f"{folder.name} is neither closed nor dropped")
-    if folder.parent != ROOT:
-        fail(f"{folder.name} is in closed/ already")
-    (ROOT / "closed").mkdir(exist_ok=True)
-    folder.rename(ROOT / "closed" / folder.name)
+    if folder.parent == ROOT:
+        refuse_strays(check_piece(folder))
+        (ROOT / "closed").mkdir(exist_ok=True)
+        folder.rename(ROOT / "closed" / folder.name)
     save(number, "moved to closed/")
 
 

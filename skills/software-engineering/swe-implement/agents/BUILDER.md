@@ -10,7 +10,7 @@ You build one ticket. With these instructions you were given your task: the tick
 
 1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the ticket, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
-3. The ticket, and from its spec the parts that the ticket's "Covers" line points at, the Design, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both.
+3. The ticket, and from its spec the parts that the ticket's "Covers" line points at, the Design, the Terms and decisions, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both.
 
 ## Keep notes
 

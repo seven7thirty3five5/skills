@@ -51,7 +51,7 @@ Read the build notes, what waited for the user and what they answered, the amend
 
 Write down for each ticket: reviews, findings that were fixed, declined or wrong, notes that reviewers left, builders, and whether it waited for the user and why. For the build: fix tickets, how often it waited for the user, amendments, final checks, what the user asked to change, and the time from launch to merge.
 
-With a session history, add how long each agent worked and the tokens it used. A build's agents ran at or under `~/worktrees/REPOSITORY/NUMBER`, and its main agent in the project's main folder between the launch and the merge. The tool's own help says how to list sessions by folder and time, and how to search one and show it. Read into a session only to settle what the record leaves open, such as why a builder failed or what the user typed to an agent: one session can be longer than everything else you read here.
+With a session history, add how long each agent worked and the tokens it used. `sessions.md` in the spec's folder names every session, from the exploration to the merge, with its ID. If a row has none, find it by its folder and its time. The tool's own help says how to list sessions, search one and show it. Read into a session only to settle what the record leaves open, such as why a builder failed or what the user typed to an agent: one session can be longer than everything else you read here.
 
 These numbers go in the retro record. The workflow's limits are first guesses. Tune them from these numbers once twenty or thirty tickets have built up, never from one build.
 

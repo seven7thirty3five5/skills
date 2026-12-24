@@ -40,6 +40,8 @@ Make each file with `record.py`, as the tracker notes say, and fill in what its 
 
 Copy the helpers' reports and reproductions that the exploration kept into its `evidence/`, and name each where the text relies on it.
 
+Copy `sessions.md` from its template too, and give it its first rows, as the tracker notes say.
+
 **A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it as the end of this step says, and go to step 2. Anything bigger is a spec with tickets:
 
 **The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
@@ -48,7 +50,7 @@ Copy the helpers' reports and reproductions that the exploration kept into its `
 
 **Real checks first.** If `.workflow/settings.md` calls the check command provisional, the first ticket, or the single issue, also brings the real checks and extends that command to run them.
 
-**Terms and decisions.** The spec stays private, so what everybody who works on the code has to know goes into two files that are committed. The spec holds their text word for word and names the ticket that commits it, so that the user sees it now and again in the pull request. A single issue has it in its "Done when". Most work needs neither: say "none".
+**Terms and decisions.** The spec stays private, so what everybody who works on the code has to know goes into two files that are committed. The spec holds their text word for word and names the ticket that commits it, whose scope names the file, so that the user sees it now and again in the pull request. A single issue has it in its "Done when". Most work needs neither: say "none".
 
 - `GLOSSARY.md` holds the words this project uses for its own things: a term, what it means here in a line or two, and which other words not to use for it. Nothing in it is about how something is built, and a word that means what it means everywhere stays out. The first term makes the file.
 - `docs/adr/` holds one short file for a decision that is all three of these: hard to undo, surprising to someone who wasn't there, and taken over a real alternative. It says what was decided, why, what was turned down and what follows from it, in under a page. Its name is `YYYY-MM-DD-SLUG.md`, unless the project names them another way already. A decision that no longer holds gets a new file, and the old one a line that names it.
@@ -61,7 +63,7 @@ Done when: the spec and its tickets, or the single issue, are written in the sta
 
 ## Step 2: Approve
 
-Show one page: the outcome, the criteria, the tickets in order with what each delivers, its estimated size and which need the user's OK, what the build will need from the user, and where to read the spec. For a single issue, show the issue itself. Then wait for the user.
+Show one page: the outcome, the criteria, the text of every term and decision that will be committed, the tickets in order with what each delivers, its estimated size and which need the user's OK, what the build will need from the user, and where to read the spec. For a single issue, show the issue itself. Then wait for the user.
 
 Done when: the user said "launch".
 

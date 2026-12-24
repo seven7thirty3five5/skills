@@ -10,7 +10,7 @@ Every ticket of a spec has been merged into the spec's branch. Before the mainta
 
 1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the spec, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
-3. The spec: its acceptance criteria, design, what is out of scope, risks, approval and amendments.
+3. The spec: its acceptance criteria, design, terms and decisions, what is out of scope, risks, approval and amendments.
 4. The whole change against the default branch.
 
 ## Check

@@ -119,6 +119,7 @@ In `.workflow/`, a folder in the project's main folder that git ignores there. I
 │   ├── from-issue-123.md     the issue on the git host it came from, if any
 │   ├── evidence/             reports, reproductions, screenshots: all that isn't one of these files
 │   ├── build-notes.md
+│   ├── sessions.md           every agent session that worked on it, by its ID
 │   ├── tickets/
 │   │   └── 01-export-button/
 │   │       ├── ticket.md
@@ -137,6 +138,7 @@ In `.workflow/`, a folder in the project's main folder that git ignores there. I
 - **`record.py list` says what is open.** Nothing is marked as the current spec: several can be under way, each command takes a number, and a mark would be wrong after the first crash.
 - **A number is given out once.** Taking the highest number and adding one is not enough: when thirty sessions did that at the same moment, they got two different numbers. The script takes a number by making a folder with that name, which only one of them can do, and the same test then gave thirty.
 - **A name is the outcome in two to four words,** `45-csv-export`, and the branch has the same. A finished piece moves to `closed/` and is never deleted: the next retro reads it, and its number is never used again.
+- **A piece of work names its sessions.** `sessions.md` lists each with its ID, from the exploration to the merge, so that the retro can look up times and tokens and open the one that matters. The worktree alone finds a builder's, but all of Pi's run in the main folder, and a build that was wiped and launched again uses the same worktrees twice.
 - **One agent writes each file,** and no review is written over. A `Status:` line at the top of a spec, an issue or a ticket says where it stands.
 - **Across worktrees.** A worktree doesn't have this folder, since git ignores it, so there is one record and never several versions of it. The orchestrator copies the files an agent needs into a `.workflow/` in that agent's worktree, and brings back what it wrote when its turn has ended. A link to the one folder would be simpler, but agents ask questions or are refused when they reach outside their worktree.
 - **It has a history.** `.workflow/` is a small git repository of its own, which the project's git doesn't see. It keeps every earlier text and the timeline of each piece of work, and `git clean -fdx` in the project leaves it alone. The folder is on one machine only, unless I give it a private repository as a remote: then every command pushes there.
@@ -158,7 +160,7 @@ Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from 
 
 Because the specs are private, what everybody who works on the code has to know goes into the project itself, through the same pull request as the change it belongs to:
 
-- **`AGENTS.md`:** the check command, the form of commit titles, and a pointer to the two below. Nothing of this workflow is in it, since other people may work another way.
+- **`AGENTS.md`:** the check command, a Git section with the form of commit messages, and a pointer to the two below. Nothing of this workflow is in it, since other people may work another way.
 - **`GLOSSARY.md`:** the words the project uses for its own things, a line or two each, and nothing about how anything is built. The first term that is settled makes the file.
 - **`docs/adr/`:** one short file for a decision that is hard to undo, surprising to someone who wasn't there, and taken over a real alternative.
 
@@ -264,9 +266,9 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Tests are the builder's, and the reviewer checks that they could fail.** No separate agent writes the tests. Matt Pocock's `tdd` names writing all the tests first as a mistake, because such tests test what was imagined, and the evidence favours one writer per ticket who writes the tests too. Test-first as a fixed ritual measured no gain: gstack scored it 1.5 points lower over 183 fixes, and removed it. What is kept is the proof, a test seen to fail without the change, and from `tdd` what makes a test count: it goes through what callers use, its expected values come from the spec and not from the code, and a stand-in behaves as the real dependency does. An instruction alone doesn't hold: in one measurement an agent followed test-first steps in 46 of 60 runs. So the reviewer checks the tests too, and a test that could not fail is a finding where it is the only proof.
 
-**Words before commands.** A skill says what has to be true and names the trap, and leaves the command to the agent, which knows `git` and `gh`. A command is written out only where a slip does harm that nobody sees at once: the line that starts an agent, the lines I paste onto my own default branch, and the push as the agent account. The first GitHub setup had twenty commands and two rule sets in JSON that had never been applied. They are now a list of what the rule must contain, which is read back from GitHub afterwards. What an agent gets wrong when GitHub is tested goes back in as a command.
+**Words before commands.** A skill says what has to be true and names the trap, and leaves the command to the agent, which knows `git` and `gh`. A command is written out only where a slip does harm that nobody sees at once: the line that starts an agent and the push as the agent account. The first GitHub setup had twenty commands and two rule sets in JSON that had never been applied. They are now a list of what the rule must contain, which is read back from GitHub afterwards. What an agent gets wrong when GitHub is tested goes back in as a command.
 
-**One merge per spec.** My attention is the scarce thing in a build. Merging every ticket would interrupt me once per ticket and leave tickets queueing behind me, which is what stacking exists to work around. Merging reviewed tickets into the spec's branch removes both the queue and the stacking. The cost is one larger pull request at the end, which is why it arrives as one commit per ticket with the final check's summary on top, and why risky tickets can be set to wait for my OK first.
+**One merge per spec.** My attention is the scarce thing in a build. Merging every ticket would interrupt me once per ticket and leave tickets queueing behind me, which is what stacking exists to work around. Merging reviewed tickets into the spec's branch removes both the queue and the stacking. The cost is one larger pull request at the end, which is why it arrives as one commit per ticket with a text that says what was checked and what nobody could verify, and why risky tickets can be set to wait for my OK first.
 
 **The spec holds decisions, not code.** superpowers went back from full code in plans to decisions only. A study of spec files found 77.6% carried implementation detail, which decays as code changes (arXiv 2608.25202).
 
@@ -406,7 +408,7 @@ Things that went wrong, on purpose or not:
 Not tried yet:
 
 - **The `.workflow/` folder in a build.** Its git commands were tried in a throwaway repository, and a fresh agent walked through it on paper. The trials ran with an earlier layout of the same files.
-- **`record.py` in a build.** It passes tests in thirty situations, forty sessions at once among them.
+- **`record.py` in a build.** It passes its tests, forty sessions at once among them.
 - **The git host.** No piece of work has started from an issue there or been handed over there. The rules come from the docs and from the cold reads, none has been applied to a live repository, and nothing has been pushed as the agent account. The page for GitLab and other hosts comes from the documentation alone.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** Herdr reports the tab of a Pi that is out of usage as stopped by an error. Of the five loops that Pi wrote in the second round, three typed nothing into such a tab, and one of them was watched for eleven minutes. The script that replaced them covers that state in its tests, and no run has lasted until a reset. A build did start again by itself when a reviewer's vendor came back.

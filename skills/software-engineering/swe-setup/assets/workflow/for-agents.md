@@ -10,7 +10,7 @@ An orchestrator started you in this worktree. Everything you need besides the co
 | An answer to a review | `answer-N.md`, written by the builder, with the number of the review it answers |
 | A final check's summary | `final-check-N.md`, numbered the same way |
 | A note about a rebase | `rebase.md`. With it there is no `ticket.md` and no `notes.md`: it stands for both |
-| Anything else worth keeping, such as a log, a screenshot or a reproduction | `evidence/`, under a name that says what it is, and named in your notes, your review or your summary. Add no other file to this folder |
+| Anything else worth keeping, such as a log, a screenshot or a reproduction | `evidence/`, under a name that starts with your ticket's number and your job and says what it is, such as `02-reviewer-screen.png`, and named in your notes, your review or your summary. Add no other file to this folder |
 | The change under review | `git diff BASE...HEAD`, with three dots |
 | The checks pass | the check command passes in your worktree at your head commit |
 

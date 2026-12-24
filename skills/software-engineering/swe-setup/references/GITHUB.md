@@ -23,7 +23,7 @@ Nobody can approve their own pull request on GitHub. If agents opened pull reque
 4. In their own terminal, add the account to `gh` with that token, which `gh` can read from standard input so that it appears in no command. Adding an account makes it the active one, so they then switch `gh` back to themselves.
 5. Give this account access to nothing else: a classic token reaches every repository that its account does. Note the day the token expires, for the settings file.
 
-Then check all of this, and go on only when all of it holds:
+With an agent account, check all of this, and go on only when all of it holds:
 
 - `gh` lists both accounts, with the user's active.
 - The token answers as the agent account. Pass it from `gh`'s own store straight into that one call, so that it is never shown.
@@ -37,14 +37,21 @@ The email that links a commit to the agent account is its no-reply address, `ID+
 Open one pull request as the user with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md`. Leave it open until part 4.
 
 - **CI.** If the project has CI, keep it, and ask the user which of its jobs a change has to pass. Then a job named `check` waits for those, runs whatever became of them (`if: always()`), and fails unless every one of them succeeded: without that, GitHub skips it when one of them fails, and lets the merge through. Otherwise write a workflow with one job named `check`, which prepares the checkout and runs the check command, with read access to the repository and no secrets. No other condition and no path filter may skip `check`: GitHub counts a skipped job as passed. It runs on every pull request into the default branch.
-- **`CODEOWNERS`,** at `.github/CODEOWNERS`: one line naming the user for everything. If the project has one, change it only as the user says. Never the agent account, which could then approve for them. GitHub skips a line it can't parse without saying so, so ask GitHub for the file's errors on the pull request's branch: the default branch doesn't have the file yet.
+- **`CODEOWNERS`,** at `.github/CODEOWNERS`: one line naming the user for everything. If the project has one, change it only as the user says, and look who it names for each path: anybody it names besides the user can give the approval there. Say so, and put it in the final table. Never the agent account, which could then approve for them. GitHub skips a line it can't parse without saying so, so ask GitHub for the file's errors on the pull request's branch: the default branch doesn't have the file yet.
 - **`AGENTS.md`.** These lines, for any agent that works in the repository, whoever runs it. They say nothing about this workflow or about the user's accounts and machine, because other people work here another way. If the file says the same already, leave it alone.
 
-      ## Changes
+      ## Checks
       - `<command>` runs everything CI runs. A change isn't done until it passes.
-      - Commits that reach the default branch have Conventional Commit titles.
+
+      ## Git
+      - Commit messages are Conventional Commits, such as `feat(export): add a button`.
+      - One logical change per commit. The body says why, when that isn't obvious.
+
+      ## Words and decisions
       - `GLOSSARY.md`, where there is one, has the words this project uses for its own things. Use them in code, tests and texts.
       - `docs/adr/`, where there is one, has the decisions behind the design. Don't undo one in passing.
+
+  Look at the history first. If its commit messages follow another form, or a contributing guide gives one, write that form under `## Git` in place of the first line: a project keeps its own style. The user's personal habits don't go here. They belong in the instructions file that each of their agents reads for every project.
 
   Create neither of those two now: the first change that settles a term or such a decision brings the file.
 
@@ -77,11 +84,11 @@ Add the `check` requirement only once a `check` job has run on a pull request: b
 
 The user merges the pull request from part 2 once its `check` run is green. Then bring the main folder to the default branch as it now is on GitHub, with a fast-forward. If it holds changes that aren't committed, say so and let the user do it.
 
-Read both rulesets back from GitHub, as the user, and compare them with the lists in part 3, line by line: both are active, the first has an empty bypass list, and the second's holds the admin role alone, through a pull request. The rules that GitHub lists for a branch leave the bypass list out, so they are not enough. Say which line GitHub doesn't show, and ask the user to look once at each ruleset's page, where the bypass list is in words.
+Where the rulesets were made, read both back from GitHub, as the user, and compare them with the lists in part 3, line by line: both are active, the first has an empty bypass list, and the second's holds the admin role alone, through a pull request. The rules that GitHub lists for a branch leave the bypass list out, so they are not enough. Say which line GitHub doesn't show, and ask the user to look once at each ruleset's page, where the bypass list is in words.
 
 ## Part 5: One trial of the agent account
 
-The settings file needs these lines, with the names filled in. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
+The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last two. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
 
 - As the agent account:
 
@@ -97,7 +104,7 @@ With an agent account, try the first two once now, on the user's yes. In a throw
 
 ## What to report
 
-The table for step 6 of the skill, filled in for this repository:
+The table for step 6 of the skill, filled in for this repository. Where a rule or the account was left out, the row says "agents' instructions only":
 
 | Promise | Held by |
 | --- | --- |
