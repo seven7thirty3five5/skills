@@ -132,7 +132,7 @@ An agent you start carries none of your conversation. The Agents table in `.work
 
    No agent types into your tab: it ends its turn, and the wake-up loop tells you.
 
-2. Open a new tab named for the last three parts of the worktree's path in lower case, such as `REPOSITORY-45-export-button`, with that worktree as its folder. The wake-up loop finds the tabs by how their names start, so if the multiplexer refuses a long name, shorten the slice, or the repository's name in every tab of the build. Write the start line from the tracker notes to a file beside the prompt file, and run that file in the tab with `sh`, whatever the user's own shell is: quotes and `$PWD` in a start command have to reach `sh` unchanged.
+2. Open a new tab named for the last three parts of the worktree's path in lower case, such as `REPOSITORY-45-export-button`, with that worktree as its folder. The wake-up loop finds the tabs by how their names start, so give no tab of your own such a name, and if the multiplexer refuses a long name, shorten the slice, or the repository's name in every tab of the build. Write the start line from the tracker notes to a file beside the prompt file, and run that file in the tab with `sh`, whatever the user's own shell is: quotes and `$PWD` in a start command have to reach `sh` unchanged.
 
 3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: a first question takes time to appear, and one answer often brings the next. Then remove both files.
 
