@@ -95,14 +95,16 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Where a skill says to hand `/NAME TEXT` over:
 
 1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
-2. Use the `handoff` skill. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". Once it is sent, see on its screen that the skill runs, as below. The new session opens beside your own pane, runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
+2. Use the `handoff` skill. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". Once it is sent, see on its screen that the skill runs. The new session opens beside your own pane, runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
 3. On a no, or without that skill or what it needs, give the user the command, to type into a new session of the main agent in that folder. If the work has a number, tell them that `/swe` finds it again at any time. If it has none, it is written down nowhere yet: offer to keep it as a draft.
 
 **Whatever you open goes where your own pane is.** Name the place in the command that opens it: your own pane for a split, and for a tab, an agent's too, the space or the session that your tab is in. With no place named it goes wherever the user is looking, which may be another project.
 
-**Where a skill has you open the main agent on a command** in a tab of its own, the start line is the main agent's start command from `settings.md`, and as its last argument the command, in the form under "How a command is typed" there. Read both there again when you write it. Then see on the new tab's screen that the skill runs. An agent at work without it took the command for plain text, and may already be changing code: stop it, undo what it changed in the main folder, and start again with the right form.
-
 **When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and hand `/swe-implement NUMBER` over for the first piece that is `ready-for-agent` and that no build has taken. If there is none, look the same way in the project where the workflow's skills are developed, when `settings.md` names it. If nothing is ready there either, say so, give each draft that waits for the user a line, and tell them that `/swe` takes whatever they want next.
+
+## Open the main agent
+
+A launch, a fresh session for a build and a retro each start the main agent on a command in a tab of its own. Ask nothing first, and leave the `handoff` skill out of it: the user's yes came earlier, and they may be away. The start line is the main agent's start command from `settings.md`, and as its last argument the command, in the form under "How a command is typed" there. Read both there again when you write it. Then see on the new tab's screen that the skill runs. An agent at work without it took the command for plain text, and may already be changing code: stop it, undo what it changed in the main folder, and start again with the right form.
 
 ## The history
 
