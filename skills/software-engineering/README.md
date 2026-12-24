@@ -2,7 +2,7 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty-five live builds in two rounds, in local files only.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. A third round, on the layout before that one, ran from the setup to four built tickets and was stopped before the last merge. No live build has run on the new layout yet, and nothing has been handed over to a git host. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-24: tried on about thirty live builds, none of them on a real git host.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. On that layout five builds went from a request to the merge, with Claude Code as the main agent and a plain repository on the same machine in the place of the host, and about 190 small tests tried each command on its own. Pi hasn't run the new layout yet, and nothing has gone to GitHub or GitLab. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
@@ -334,7 +334,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes and, at the time, local files that stood for pull requests, was written that evening and has not run in a build yet. Neither has anything else written then: `swe`, the three states, the researcher and the debugger, the builder's test rules, the tracker notes in words, and the 28 fixes from the design review, apart from the wake-up script, which was tried by itself.
+Everything here ran on 2026-12-23 and in the night after it, with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
@@ -384,7 +384,14 @@ Two more fresh agents, from two vendors, then read the 28 fixes. They found that
 
 A third round began on 23 December with a small booking tool, on the version before `.workflow/`. It ran from the setup through an exploration with a researcher and a spec to four built tickets, and was stopped before the last merge because I wanted its sessions closed. The wake-up script did its work there: the orchestrator's turn began 11 to 17 seconds after an agent stopped, and it waited while I had text unsent. A fresh orchestrator took the build over in 76 seconds. What went wrong was the final check described under "A finding has to matter", an exploring session that repeated its researcher's reading, and a line typed for a tab that was no agent's.
 
-The layout in `.workflow/` came after that build began, so no live build has used it. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 44 tests. The list of sessions, the Git section for `AGENTS.md` and everything on GitLab have been tried by nobody.
+The layout in `.workflow/` came after that build began. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 44 tests.
+
+That night the new layout ran for the first time, without OpenAI's models: Claude Code was the main agent and the builder, and Antigravity reviewed and did the final checks. Five builds went from a request to the merge, two of them specs that began as an idea and ended with a retro, and two more were thrown away half-way on purpose. Most ran two at a time in one project.
+
+- **`swe where were we?` after a crash** is what I most wanted to see. The main agent was ended with its wake-up loop three times: with its builder at work, in the second its reviewer finished, and during the final check. Each time a new session said within about half a minute what had stopped and what was left, and after one yes the build went on. No work was lost and no finished check was run twice. A pause, a build thrown away with uncommitted files, changes asked for after the hand-over and a merge that git refused all ended as they should.
+- **One build closed a tab of the other,** by an ID from an old list. Tabs are now looked up by name just before they are closed, and in the next five builds it didn't happen again.
+- **About 190 small tests** gave a fresh agent one command in a small project prepared for it: 100 for `swe`, the rest for the others. Nothing was started, paused or wiped without a yes. The reviewer found all six faults that had been planted and passed all four clean changes. The retro found what had been planted, and proposed nothing where nothing had gone wrong. All of these agents were Claude, one of them played me, and most cases ran once.
+- **About thirty sentences changed because of it.** The last few, from the end of the night, have been read by a fresh agent and tried by none.
 
 The wake-up script was tested in 43 made-up situations, and then with real Pi sessions in Herdr and Rex: it held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
 
@@ -411,8 +418,8 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **The `.workflow/` folder in a build.** Its git commands were tried in a throwaway repository, and fresh agents walked through it on paper and by hand. The trials ran with an earlier layout of the same files.
-- **`record.py` in a build.** It passes its tests, forty sessions at once among them.
+- **Pi as the main agent on the `.workflow/` layout.** It ran every build of the first two rounds, on the layout before.
+- **A review that asks for changes, live on that layout.** Every live review that night passed at once. The planted faults were found by agents tried one at a time.
 - **The git host.** No piece of work has started from an issue there or been handed over there. The rules come from the docs and from the cold reads, none has been applied to a live repository, and nothing has been pushed as the agent account. The page for GitLab and other hosts comes from the documentation alone.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** Herdr reports the tab of a Pi that is out of usage as stopped by an error. Of the five loops that Pi wrote in the second round, three typed nothing into such a tab, and one of them was watched for eleven minutes. The script that replaced them covers that state in its tests, and no run has lasted until a reset. A build did start again by itself when a reviewer's vendor came back.
