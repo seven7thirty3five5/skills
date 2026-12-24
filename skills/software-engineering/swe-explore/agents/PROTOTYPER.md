@@ -12,4 +12,4 @@ You are building a throwaway prototype to answer one question. With these instru
 
 Stop every process you started and close every tab you opened, then report as you were told, and stay open.
 
-**Limits.** Stay inside the worktree, push nothing, leave GitHub alone, and start no other agent.
+**Limits.** Stay inside the worktree, push nothing, publish nothing, and start no other agent.

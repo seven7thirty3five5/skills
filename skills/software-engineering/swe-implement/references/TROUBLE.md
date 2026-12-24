@@ -2,7 +2,7 @@
 
 For the orchestrator. Find the case, do what it says, and write one line in the build notes.
 
-**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record, and in local files what it wrote in its worktree, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, leave it. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn ended without a report, read the record, and what it wrote in its worktree if the tracker notes have it write there, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
 **The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
 
@@ -32,7 +32,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch that was squash-merged, or merged on GitHub with the rebase method, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.
 
 ## Things seen when starting and following agents
 

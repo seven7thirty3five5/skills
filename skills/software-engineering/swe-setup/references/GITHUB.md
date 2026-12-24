@@ -63,7 +63,7 @@ Every one of those checks has to pass: `gh` lists both accounts with the user's 
 
 ## Part 2: Files, in one pull request
 
-Open one pull request as the user with a CI workflow, `CODEOWNERS` and a short block in `AGENTS.md`. Leave it open until part 4.
+Open one pull request as the user with a CI workflow, `CODEOWNERS`, the two notes files and two blocks in `AGENTS.md`. Leave it open until part 4.
 
 **CI.** A workflow that runs the check command in a job named `check`, on every pull request whatever branch it targets and on every push to a `spec/` branch. That way a ticket is checked before it is merged into its spec's branch, and the spec's branch after.
 
@@ -88,7 +88,9 @@ GitHub skips a line it can't parse without saying so. Check the pull request's b
 
     gh api "repos/{owner}/{repo}/codeowners/errors?ref=<branch>"
 
-**`AGENTS.md`.** This block, for any agent that works in the repository. Keep it to what an agent can't work out from the repository, because it is read on every run.
+**The tracker notes.** `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` and the `## Agent skills` block in `AGENTS.md`, written as step 6 of the skill says.
+
+**`AGENTS.md`.** This block too, for any agent that works in the repository. Keep it to what an agent can't work out from the repository, because it is read on every run.
 
     ## Workflow
     - Check: `<command>` runs everything CI runs. A change isn't done until it passes.
@@ -165,8 +167,11 @@ The cost is that every merge then asks the maintainer to confirm they are bypass
 
 **Labels.**
 
-    gh label create spec --description "A spec: problem, solution and tickets" --force
-    gh label create needs-human --description "Waiting on a decision from a person" --force
+Create `spec`, and each of the five state labels, by its name in the middle column of `docs/agents/triage-labels.md`. Create only those the repository lacks, and leave the ones it has as they are:
+
+    gh label list --limit 1000 --json name --jq '.[].name'
+    gh label create spec --description "A spec: problem, solution and tickets"
+    gh label create <label> --description "<what it means, in a few words>"
 
 ## Part 4: Merge, and read back
 
@@ -185,7 +190,7 @@ The table for step 7 of the skill, filled in for this repository:
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request the user has approved, unless the stricter ruleset is added |
 | Agents can't change CI | The agent token's missing `workflow` scope |
 | A change that makes the checks require less gets seen | The reviewer's `STOP:` line and the user's own review |
-| A build starts only on a spec or issue the user approved | The approval line, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The `ready-for-agent` label. Only accounts with write access can set a label, and the agent account is one of them |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 
 Be direct about the last row. An agent in a tab on the user's machine can reach the user's own `gh` login. The agent account stops accidents and makes the merge rule real for an agent that follows its instructions. Only a container or a separate operating-system user stops one that doesn't.

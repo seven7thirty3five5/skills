@@ -1,7 +1,7 @@
 ---
 name: swe-retro
 description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /swe-retro."
-compatibility: "Requires git and a project set up by /swe-setup. With specs and tickets on GitHub, also the gh CLI signed in to GitHub."
+compatibility: "Requires git and a project set up by /swe-setup, with whatever its issue tracker needs."
 disable-model-invocation: true
 ---
 
@@ -11,14 +11,11 @@ A build has finished. Make the next one need less of the user's time and less re
 
 The text that came with the invocation is the number of a merged spec, or a bug that escaped. With none, ask which spec. Given a bug, trace it to the spec and the change that let it through, and run the retro on that spec.
 
-Read `.scratch/workflow.md` in the project's main folder first. It says where the record of the build is:
-
-- **On GitHub:** the spec's issue, its sub-issues, their pull requests and the spec's pull request. Count only what the user's account and the agent account wrote. The retro record is one comment on the spec that starts `## Retro`, edited in place.
-- **In local files:** the spec's folder under `.scratch/`, with its tickets, build notes and final check, and the commits that the spec's branch brought into the default branch. The retro record is `retro.md` in that folder.
+Read `.scratch/workflow.md` in the project's main folder first, then `docs/agents/issue-tracker.md`, the tracker notes. Their section "The retro's record" says where the record of the build is and where the retro record goes, and "Whose writing counts" says what to count in it.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/swe-setup`.
+- A prepared project: `.scratch/workflow.md` and `docs/agents/issue-tracker.md` exist. Without them, tell the user to run `/swe-setup`.
 - A merged spec: the work of its branch, `spec/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork.
 
@@ -87,7 +84,7 @@ Done when: the retro record shows the user's answer to every proposal.
 
 Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
 
-An issue says what done means and carries the diff, with a Conventional Commit as its title. It ends with `## Approval` and the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
+Publish each as a single issue, as the tracker notes of the project it belongs to say, in the state `ready-for-agent`. It says what done means and carries the diff, with a Conventional Commit as its title. It ends with `## Approval` and the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. Where that project's `.scratch/workflow.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
 
 Then give the user one line for each: the project, and `/swe-implement NUMBER`, written the way that project's `.scratch/workflow.md` says a command is typed. Changes to `.scratch/workflow.md` need no issue: the user edits that file, or says so and you do.
 

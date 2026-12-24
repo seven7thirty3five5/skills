@@ -6,10 +6,10 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
-| `swe-setup` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
+| `swe-setup` | Once per project | Tracker notes, committed to the project, which say where specs, tickets and pull requests are kept, with `AGENTS.md` pointing to them, and a settings file with the check command and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and the notes |
 | `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
-| `swe-implement` | A spec or an issue is ready, which means it carries my approval, or I type one change in a sentence | One reviewed branch for me to merge |
+| `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence | One reviewed branch for me to merge |
 | `swe-retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
 
 It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
@@ -29,8 +29,10 @@ I choose by the command I run. Nothing chooses for me.
 | Spec | What will be built, and how I will know it works |
 | Ticket | One slice of a spec, built by one agent and small enough for one reviewer to read whole |
 | Single issue | One piece of work that needs no spec |
-| The record | Where specs, tickets, notes and reviews are kept: GitHub, or files in the project |
-| Ready | A spec or single issue that carries my approval line. `swe-implement` starts on nothing else |
+| The record | Where specs, tickets, pull requests, notes and reviews are kept: GitHub, or files in the project |
+| Tracker notes | `docs/agents/issue-tracker.md` in the project. It says where each part of the record is kept there, and gives the commands |
+| State | Whose move a spec, a ticket or a single issue is: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix` |
+| Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
 | Main agent | The agent I talk to, which is Pi |
 | Orchestrator | The main agent while it runs `swe-implement`. It starts and follows the other agents and writes no code |
 | Builder, reviewer, final checker | The three jobs other agents do |
@@ -96,21 +98,23 @@ When a job's agent is out of usage or can't start, the stand-in takes the job. W
 
 ## Where specs and tickets are kept
 
-`swe-setup` asks, once per project. Local means no GitHub at all.
+`swe-setup` asks, once per project, and writes the answer into the project as its tracker notes, `docs/agents/issue-tracker.md`. The label for each state is in `docs/agents/triage-labels.md`, and `AGENTS.md` points to both. The other skills read those files and never say themselves where anything is. Local means no GitHub at all.
 
 | | On GitHub | Local |
 | --- | --- | --- |
 | A spec | An issue labelled `spec` | `.scratch/<number>-<name>/spec.md` |
 | A ticket | A sub-issue of the spec | `.scratch/<number>-<name>/tickets/<nn>-<slice>.md` |
 | A single issue | An ordinary issue | `.scratch/<number>-<name>/issue.md` |
-| A ticket's work | A pull request into the spec's branch | Commits on the ticket's branch |
-| A review | A comment on the pull request | A section in the ticket's file |
+| A state | A label | The `Status:` line at the top of the file, which says `closed` when the work is done |
+| A ticket's work | A pull request into the spec's branch | Commits on the ticket's branch, and a file that stands for the pull request: `.scratch/<number>-<name>/pull-requests/<nn>-<slice>.md` |
+| A builder's notes | A comment on the ticket | A section in the pull request's file |
+| A review | A comment on the pull request | A section in the pull request's file |
 | The checks | CI | The check command, run by the builder, the reviewer and the orchestrator |
 | Agents act as | A second GitHub account of mine | Me |
 | I merge | The spec's pull request | The spec's branch, with `git merge --ff-only`. A single issue's branch, with `git merge --squash` |
 | What keeps agents off the default branch | A rule on GitHub that needs my approval | Only their instructions |
 
-Local is for trying the workflow, for a project with no GitHub remote, and for keeping planning tickets out of a public repository. `.scratch/` is kept out of git through `.git/info/exclude`, so nothing in the repository changes. Only the orchestrator writes there. Each other agent gets copies in its own worktree and writes its result there, because agents ask questions or are refused when they reach outside their folder.
+Local is for trying the workflow, for a project with no GitHub remote, and for keeping planning tickets out of a public repository. The tracker notes, the labels and the block in `AGENTS.md` are committed, and nothing else in the repository changes: `.scratch/` is kept out of git through `.git/info/exclude`. Only the main agent and I write there. Each other agent gets copies in its own worktree and writes its result there, because agents ask questions or are refused when they reach outside their folder.
 
 Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from the project. Spec 45 with a ticket that adds an export button gives `45/export-button` for its builder, `45/export-button-review` for its reviewer, and `45/final` for the spec's branch and the final check. A ticket's branch is named for its slice alone, `export-button`. The spec's branch is `spec/45-csv-export`. A single issue uses branch `issue/52-<slug>` and worktrees `52/build` and `52/review`. A prototype has no number yet, so it uses `proto-<slug>/1`.
 
@@ -129,6 +133,8 @@ A single issue is built the same way without steps 4, 5 and 7: one builder, one 
 The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing, and one that runs out of usage carries on when the usage comes back. On a long build it hands the build to a fresh session after every third merged ticket, at a moment when no agent is open, so that its conversation stays small.
 
 ### What waits for me
+
+Each of these puts the ticket, or the spec, into the state `ready-for-human`, and my answer sets it back to `ready-for-agent`. The finished branch waits for my merge in the same state.
 
 - A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone or makes the checks require less.
 - The builder still declines a finding after the second review.
@@ -153,7 +159,7 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | Decision | Where | What holds it |
 | --- | --- | --- |
 | Answers while exploring | The `swe-explore` session | |
-| The spec and its tickets: launch or edit | The `swe-spec` session | The approval line, which is a record and not a lock |
+| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". On GitHub it is a label that only accounts with write access can set, the agent account among them. Locally it is a record and not a lock. The approval line keeps my word beside it |
 | Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `swe-implement` there |
 | The merge | GitHub, or my own terminal | On GitHub, a rule that needs my approval. Locally, only the agents' instructions |
 | Which retro changes get built | The `swe-retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
@@ -183,6 +189,10 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 **No short path inside the workflow.** Randal Olson's benchmark found that adding the superpowers process to GPT-6.2 Sol cut its solve rate from 65.5% to 54.8% at about 2.9 times the cost (December 2026, 42 issues). gstack's own tests found its full workflow matched plain prompting on easy tasks at 7 to 11 times the cost. So small work stays outside, and no router skill decides: Addy Osmani demoted his after it showed no routing gain for about 3,500 tokens a session.
 
 **State in a record, never in a session.** No multiplexer can tell a restarted session what was finished or approved. So everything a build knows is written down: on GitHub, or in files under `.scratch/`. The losses people report are uncommitted code and deleted worktrees, which is why builders commit in small steps and nothing is force-removed.
+
+**No skill knows where the work is tracked.** `swe-implement` first carried one file for GitHub and one for local files, and the other skills and the agents' instructions each had a branch for both. That knowledge now lives in the project, as in Matt Pocock's skills: setup writes it once, and `AGENTS.md` points to it. So a new tracker is a new template in `swe-setup`, and no other skill changes. The notes are committed because every worktree an agent works in has to hold them.
+
+**States are Matt Pocock's five triage roles.** They have the same names, so that his `triage` skill and this workflow can share one set of labels. `ready-for-agent` is the only state a build starts on. `ready-for-human` here means that the next step is mine: a question, an OK or a merge. There is no label for "being built", because the build notes show that.
 
 **One merge per spec.** My attention is the scarce thing in a build. Merging every ticket would interrupt me once per ticket and leave tickets queueing behind me, which is what stacking exists to work around. Merging reviewed tickets into the spec's branch removes both the queue and the stacking. The cost is one larger pull request at the end, which is why it arrives as one commit per ticket with the final check's summary on top, and why risky tickets can be set to wait for my OK first.
 
@@ -240,7 +250,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`.
+Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes, states and local pull request files, was written on 2026-12-24 and has not run in a build yet.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
@@ -325,7 +335,11 @@ The closest existing system is Andon, which runs a similar shape on Herdr. After
 ```
 software-engineering/
 ├── swe-setup/
-│   ├── SKILL.md                       asks GitHub or local, writes the settings file
+│   ├── SKILL.md                       asks GitHub or local, writes the tracker notes and the settings file
+│   ├── assets/
+│   │   ├── ISSUE-TRACKER-GITHUB.md    the tracker notes for a project on GitHub
+│   │   ├── ISSUE-TRACKER-LOCAL.md     the same for local files
+│   │   └── TRIAGE-LABELS.md           the label for each state
 │   └── references/GITHUB.md           the agent account, the merge rule, the exact commands
 ├── swe-explore/
 │   ├── SKILL.md
@@ -339,8 +353,6 @@ software-engineering/
 │   │   ├── REVIEWER.md                instructions for a reviewer
 │   │   └── FINAL-CHECKER.md           instructions for the final checker
 │   └── references/
-│       ├── GITHUB.md                  where everything is, and the commands, on GitHub
-│       ├── LOCAL.md                   the same for local files
 │       ├── SINGLE-ISSUE.md            building one issue that has no spec
 │       └── TROUBLE.md                 quiet or failed agents, conflicts, a vendor running out
 ├── swe-retro/
