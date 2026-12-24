@@ -11,19 +11,19 @@ You are the orchestrator of one build. You do none of the work yourself: you sta
 
 The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed one change in their own words instead of a number, write it up as a single issue first, as `references/SINGLE-ISSUE.md` says, and build that. With nothing, ask which spec or issue.
 
-Read `.scratch/workflow.md` in the project's main folder first: the check command, and which agent does which job. Then read `docs/agents/issue-tracker.md`, the tracker notes, and keep to it in every step: it says where each part of the record is in this project and whose writing counts, and gives the commands. `docs/agents/triage-labels.md` gives the label for each state. The steps name the parts and states in the same words. A spec is built by the steps below. For a single issue, read `references/SINGLE-ISSUE.md` now, and follow it in place of steps 2 to 5.
+Read `.scratch/workflow.md` in the project's main folder first: the check command, and which agent does which job. Then read `docs/agents/issue-tracker.md`, the tracker notes, and keep to it in every step: it says where each part of the record is in this project, whose writing counts, and what each state means. The steps name the parts and states in the same words. A spec is built by the steps below. For a single issue, read `references/SINGLE-ISSUE.md` now, and follow it in place of steps 2 to 5.
 
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: `.scratch/workflow.md` exists, and `docs/agents/issue-tracker.md` is in the default branch's last commit. Without them, tell the user to run `/swe-setup`.
-- Something ready to build. If nothing in the record has that number, say so and stop. A spec or a single issue is ready in the state `ready-for-agent`, or in `ready-for-human` when its build notes show it waiting for the user. In any other, start nothing, say which, and tell the user to run `/swe-spec` with its number. A ticket of a spec is built only through its spec.
+- Something to build. If nothing in the record has that number, say so and stop. A build starts on a spec or a single issue in the state `ready` and on no other, and carries on in `building` or `needs-user`. In `draft`, start nothing and tell the user to run `/swe-spec` with its number. In anything else, say what it is and stop. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.
 
 **Progress.** The build notes start with one line that names this skill and says to read it again in full when a session no longer has its text. Then comes this list, worked out from the record on every run. Tick an item only when it holds:
 
-- [ ] Prerequisites met: a prepared project, something ready, a multiplexer
+- [ ] Prerequisites met: a prepared project, something to build, a multiplexer
 - [ ] 1. Take the build: the build notes name your tab
 - [ ] 2. Build the tickets: every ticket is merged into the spec's branch
 - [ ] 3. Final check: it passed at the head of the spec's branch
@@ -49,7 +49,7 @@ These hold in every step.
 1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it, say so in the notes, restart the wake-up loop, and type to each surviving agent that has a report command where to report now.
 2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. Builds share only the default branch: the user merges them one at a time, and a later one is rebased first if it has to be.
 
-Done when: the build notes name your tab and no other.
+Done when: the build notes name your tab and no other, and what you took in `ready` is now `building`.
 
 ## Step 2: Build the tickets
 
@@ -67,7 +67,7 @@ On every run, work out where each ticket stands from the record: which tickets b
 | To fix | the latest verdict says `changes`, and no `ANSWER:` follows it yet | tell its builder the review is in, once |
 | To merge | its checks pass, and a `pass` verdict names the head commit | merge it into the spec's branch |
 | Merged | its commit is in the spec's branch | nothing |
-| Waiting for the user | its state is `ready-for-human` | nothing until the user answers |
+| Waiting for the user | the build notes say so, and no answer follows | nothing until the user answers |
 
 A ticket needs the user's OK if the spec's approval lists it, or a verdict on it carries a `STOP:` line. Such a ticket is never merged without the user's answer: when it would otherwise be merged, it waits for them.
 
@@ -95,7 +95,7 @@ Done when: a `FINAL CHECK: pass` summary that shows no failure names the head of
 
 ## Step 4: Hand over
 
-Hand the spec's branch to the user as the tracker notes say, with the choices that builders made where a ticket left one open, what they noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, set the spec back to `ready-for-agent`: each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
+Hand the spec's branch to the user as the tracker notes say, with the choices that builders made where a ticket left one open, what they noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. Nothing polls for the user: they tell you when they have reviewed or merged. If they ask for changes, set the spec back to `building`: each becomes a fix ticket, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, rebase, check again, and repeat the final check only if the rebase conflicted.
 
 Done when: the user has merged the spec's branch.
 
@@ -115,7 +115,7 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Set the ticket, or the spec when no one ticket is concerned, to `ready-for-human` and tell the user, as the tracker notes say: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `ready-for-agent`. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: give them what it does that needs the OK, the command that shows the change, and its builder's choices. With a yes it is merged at that head. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Set the spec to `needs-user` and tell the user, as the tracker notes say: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `building` once nothing else waits for them. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: give them what it does that needs the OK, the command that shows the change, and its builder's choices. With a yes it is merged at that head. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 

@@ -45,10 +45,10 @@ Most work enters at `swe-explore`, which settles the decisions with the user. `s
 | --- | --- |
 | Nothing, the number of a spec, an issue or a pull request, work to resume or recover, or where things stand | `references/RESUME.md` says |
 | A question about how the workflow works | Nowhere: answer it here, from the commands' own files |
-| Something to keep for later, not to start now | Nowhere: publish it as an issue in `needs-triage`, as the tracker notes say, with the user's words in it, and tell them its number |
+| Something to keep for later, not to start now | Nowhere: publish it as an issue in `draft`, as the tracker notes say, with the user's words in it, and tell them its number |
 | A new project, or a change to how this one is set up: the check command, which agent does which job, where the record is kept | `swe-setup`, with the step named. A folder that is no repository needs `git init` first, on the user's yes |
-| An idea, a problem or a raw issue with decisions still open: what to build, which of several ways, what done means | `swe-explore` |
-| One change whose result can be checked and should be reviewed: a bug with its symptom, a small feature, undoing work that is merged | `swe-implement`, with the change in words. It writes the issue from them |
+| An idea, a problem or a raw issue with decisions still open: what to build, which of several ways, what done means. Also a bug or a slowdown whose cause isn't known | `swe-explore` |
+| One change whose result can be checked and should be reviewed: a bug whose cause is plain, a small feature, undoing work that is merged | `swe-implement`, with the change in words. It writes the issue from them |
 | How a build went, or a bug that a merged build let through | `swe-retro`. Fixing the bug is a request of its own |
 | A small change, a question about the code, or a review of a pull request that this workflow didn't build | No command: a plain prompt |
 
@@ -63,7 +63,7 @@ Look at four things before you look at the request. A folder that is no reposito
 - **The record,** in a prepared project: every spec and single issue with its state, listed as the tracker notes say, `docs/agents/issue-tracker.md` in the project.
 - **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say.
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
-- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*` and `proto/*`, the folders under `~/worktrees/REPOSITORY/`, and the multiplexer's tabs whose names start with the repository's name.
+- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*` and `explore/*`, the folders under `~/worktrees/REPOSITORY/`, and the multiplexer's tabs whose names start with the repository's name.
 
 Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request waits for the user's review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, and an approved piece that was never started, are not in the middle: they wait to be started.
 

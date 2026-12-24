@@ -7,36 +7,36 @@ disable-model-invocation: true
 
 # To spec
 
-Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready-for-agent`, and a new tab in which the build is working.
+Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready`, and a new tab in which the build is working.
 
 The text that came with the invocation is the number of a spec or a single issue to continue, or nothing. With nothing, write from the decisions in this conversation. If it is a number that is neither, say so and stop.
 
-Read `docs/agents/issue-tracker.md` in the project first, the tracker notes: it says how specs, tickets and single issues are published, read and changed in this project. `docs/agents/triage-labels.md` gives the label for each state.
+Read `docs/agents/issue-tracker.md` in the project first, the tracker notes: it says how specs, tickets and single issues are published, read and changed in this project, and what each state means.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/swe-explore` first.
 - A prepared project: `.scratch/workflow.md` exists in its main folder, and so does `docs/agents/issue-tracker.md`. Without them, tell the user to run `/swe-setup`.
 
-**Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
+**Done.** The spec or the single issue carries an approval line and is `ready`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
 - [ ] Prerequisites met: decisions, a prepared project
 - [ ] 1. Write: the spec and its tickets, or the single issue, are published and pass the check
 - [ ] 2. Approve: the user said "launch"
-- [ ] 3. Launch: the approval line is written and the state is `ready-for-agent`, and the build is working and this tab closed, or the user has its command
+- [ ] 3. Launch: the approval line is written and the state is `ready`, and the build is working and this tab closed, or the user has its command
 
 ## Rules
 
 1. **The spec holds decisions, not code.** Keep the headings of "Formats" below as they are, because the build finds things by them.
 2. **The user's "launch" starts the build, and nothing else does.** Edits they ask for are made in the spec and tickets and shown again.
-3. **Start from what is there.** Read the spec and its tickets at the start of each step. A spec that already has tickets is continued from what is missing, and one that is already `ready-for-agent` goes straight to step 3.
+3. **Start from what is there.** Read the spec and its tickets at the start of each step. A spec that already has tickets is continued from what is missing, and one that is already `ready` goes straight to step 3. One in `building` or `needs-user` belongs to its build: say so, and stop.
 4. **One change is a single issue, not a spec.** A spec costs a branch of its own, a final check and a retro. A bug fix, or a change that one builder makes and one reviewer reads whole, doesn't need them.
 
 ## Step 1: Write
 
-Publish what you write here as the tracker notes say, in the state `needs-triage`.
+Publish what you write here as the tracker notes say, in the state `draft`.
 
 **A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it against "Formats", and go to step 2. Anything bigger is a spec with tickets:
 
@@ -48,7 +48,7 @@ Publish what you write here as the tracker notes say, in the state `needs-triage
 
 Then check your work against "Formats": every heading is present, every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again.
 
-Done when: the spec and its tickets, or the single issue, are published in the state `needs-triage`, and that check passes.
+Done when: the spec and its tickets, or the single issue, are published in the state `draft`, and that check passes.
 
 ## Step 2: Approve
 
@@ -58,14 +58,14 @@ Done when: the user said "launch".
 
 ## Step 3: Launch
 
-1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue. In the same step, set the spec and all its open tickets, or the single issue, to `ready-for-agent`.
+1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue. In the same step, set the spec, or the single issue, to `ready`.
 2. Finish or stop anything still running in your tab.
 3. Open the main agent on the `swe-implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
 4. Once it is working, close your own tab, as the last thing you do: the user goes on in the build's tab, so no report follows the launch. If it doesn't start, keep your tab and say why.
 
 Opening a tab needs this session to run in a tab of a terminal multiplexer and to know how to open one there, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none. If it can't, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/swe-implement NUMBER`.
 
-Done when: the spec or the single issue has its approval line, it and any tickets are `ready-for-agent`, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
+Done when: the spec or the single issue has its approval line, it is `ready`, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
 
 ## Formats
 

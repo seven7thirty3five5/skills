@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A run produces what every other command of this workflow reads:
 
-- the tracker notes, `docs/agents/issue-tracker.md`, which say where specs, tickets, pull requests and reviews are kept in this project and give the commands, with the label for each state in `docs/agents/triage-labels.md`. `AGENTS.md` points to both, and all three are committed, because every worktree that an agent works in has to hold them;
+- the tracker notes, `docs/agents/issue-tracker.md`, which say where specs, tickets, pull requests and reviews are kept in this project, whose writing counts, and what each state means. `AGENTS.md` points to them, and both are committed, because every worktree that an agent works in has to hold them;
 - the settings file, `.scratch/workflow.md` in the project's main folder, which holds what belongs to this machine: the one command that checks a change, and which agent does which job. It stays out of git.
 
 With specs and tickets on GitHub, a run also sets up an account for the agents and a rule that only the user merges. It ends with a report of what holds each promise. Run it as the user.
@@ -21,7 +21,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 - You are in the main folder of a git repository, not in a worktree of it.
 - To keep specs and tickets on GitHub: the repository's remote is on GitHub, and `gh` is signed in as the user with admin rights on it.
 
-**Done.** The tracker notes, the labels and the block in `AGENTS.md` are in the default branch, `.scratch/workflow.md` is written, and the user has the report from step 7. With specs and tickets on GitHub, the pull request from step 5 is merged too.
+**Done.** The tracker notes and the block in `AGENTS.md` are in the default branch, `.scratch/workflow.md` is written, and the user has the report from step 7. With specs and tickets on GitHub, the pull request from step 5 is merged too.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
@@ -31,18 +31,18 @@ The text that came with the invocation names a step to redo, gives the user's an
 - [ ] 3. Check command: one command agreed, and it passes in a fresh worktree
 - [ ] 4. Agents: the list agreed, and every program in it is installed
 - [ ] 5. GitHub setup: done and read back, or skipped because everything is local
-- [ ] 6. Tracker notes and settings file: the notes, the labels and the block in `AGENTS.md` are committed, and the settings file is written and kept out of git
+- [ ] 6. Tracker notes and settings file: the notes and the block in `AGENTS.md` are committed, and the settings file is written and kept out of git
 - [ ] 7. Report: the user has the table, and the list of what to do before the first build
 
 ## Rules
 
 1. **Show each change before you make it, and wait for a yes.** Settings outlast this session.
 2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
-3. **Nothing of the workflow is committed here without the user's say.** The settings file and every local spec live under `.scratch/`, which git is told to ignore. The tracker notes, the labels and the block in `AGENTS.md` are committed on the user's yes. With specs and tickets on GitHub, they go with a CI workflow and `CODEOWNERS` into step 5's one pull request, which the user merges.
+3. **Nothing of the workflow is committed here without the user's say.** The settings file and every local spec live under `.scratch/`, which git is told to ignore. The tracker notes and the block in `AGENTS.md` are committed on the user's yes. With specs and tickets on GitHub, they go with a CI workflow and `CODEOWNERS` into step 5's one pull request, which the user merges.
 
 ## Step 1: Look
 
-Report before proposing anything: the default branch, whether there is a remote and whether it is on GitHub, an existing `.scratch/workflow.md` and what it says, the commands the project already has for formatting, lint, types and tests, whether `AGENTS.md` exists, whether `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` or an `## Agent skills` block in `AGENTS.md` or `CLAUDE.md` is already there, and whether a tool that keeps every agent's sessions in one place is set up on this machine. The template's notes name one and how to tell.
+Report before proposing anything: the default branch, whether there is a remote and whether it is on GitHub, an existing `.scratch/workflow.md` and what it says, the commands the project already has for formatting, lint, types and tests, whether `AGENTS.md` exists, whether `docs/agents/issue-tracker.md` or an `## Agent skills` block in `AGENTS.md` or `CLAUDE.md` is already there, and whether a tool that keeps every agent's sessions in one place is set up on this machine. The template's notes name one and how to tell.
 
 Done when: the user has that report.
 
@@ -85,11 +85,10 @@ Done when: every step in that file is done and read back from GitHub or skipped 
 
 ## Step 6: The tracker notes and the settings file
 
-**The tracker notes, the labels and the block.** With specs and tickets on GitHub, step 5's pull request carried what this list says: check that it is in the default branch, and go on to the settings file. With local files, write it now:
+**The tracker notes and the block.** With specs and tickets on GitHub, step 5's pull request carried what this list says: check that it is in the default branch, and go on to the settings file. With local files, write it now:
 
-1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins. Leave every other word in capitals as it is: whoever runs a command fills it in then.
-2. `docs/agents/triage-labels.md`, from `assets/TRIAGE-LABELS.md`.
-3. This block in `AGENTS.md`, with its line in capitals filled in. Create the file if the project has none. If it has a block with the same heading, replace that one instead of adding a second, and keep anything in it about other subjects.
+1. `docs/agents/issue-tracker.md`, from `assets/ISSUE-TRACKER-LOCAL.md` or `assets/ISSUE-TRACKER-GITHUB.md`, whichever matches step 2. In the GitHub one, fill in `@MAINTAINER` and `@AGENT` with the two logins, and in its "States" table any label that step 5 agreed in place of a state's own name. Leave every other word in capitals as it is: whoever acts on that line fills it in then.
+2. This block in `AGENTS.md`, with its line in capitals filled in. Create the file if the project has none. If it has a block with the same heading, replace that one instead of adding a second, and keep anything in it about other subjects.
 
        ## Agent skills
 
@@ -97,19 +96,11 @@ Done when: every step in that file is done and read back from GitHub or skipped 
 
        ONE LINE SAYING WHERE SPECS, TICKETS AND PULL REQUESTS ARE KEPT. See `docs/agents/issue-tracker.md`.
 
-       ### Triage labels
+If a file at that path was written by something else, show it to the user and replace it only on their yes.
 
-       Five states say whose move an issue is. See `docs/agents/triage-labels.md`.
+With local files, show the user both, and on their yes commit them, and nothing else, to the default branch in one commit titled `docs: say how this project tracks its work`.
 
-If a file at either path was written by something else, show it to the user and replace it only on their yes. Keep the label names that an existing `triage-labels.md` maps.
-
-With local files, show the user all three, and on their yes commit them, and nothing else, to the default branch in one commit titled `docs: say how this project tracks its work`.
-
-**The settings file.** Tell git to ignore the folder without changing any file in the repository:
-
-    f="$(git rev-parse --git-common-dir)/info/exclude"; grep -qxF '.scratch/' "$f" || echo '.scratch/' >> "$f"
-
-Then write `.scratch/workflow.md` from this template, filled in. This template is the one place in the workflow that names an agent, its command or its model.
+**The settings file.** Tell git to ignore `.scratch/` without changing any file in the repository: add the line `.scratch/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place. Then write `.scratch/workflow.md` from this template, filled in. This template is the one place in the workflow that names an agent, its command or its model.
 
 ```markdown
 # Workflow settings
@@ -137,7 +128,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Codex runs with `--no-daemon`, so that the commands it runs stay inside its own tab.
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
-- A prototype is built by the builder's agent.
+- A helper that an exploration starts, which is a researcher, a debugger or a prototyper, is the builder's agent. To give one of the three to another agent, add a row for it to the table.
 - Session history is a command that lists and shows every agent's sessions in one place, or `none`. The retro takes each agent's time and tokens from it. atuin is one: when `atuin threads list --limit 1` answers with a session, the line reads `atuin threads`.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
@@ -151,7 +142,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 The session history line names the tool that step 1 found, or `none`. With specs and tickets on GitHub, the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it goes a line `- Maintainer: LOGIN`, with the user's own login.
 
-Done when: the tracker notes, the labels and the block are in the default branch's last commit, the settings file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
+Done when: the tracker notes and the block are in the default branch's last commit, the settings file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
 
 ## Step 7: Report
 
@@ -161,7 +152,7 @@ End with a table of what holds each promise, filled in for this repository. With
 | --- | --- |
 | Nothing reaches the default branch unless the user merged it | Agents' instructions only. They never commit to, merge into or push the default branch, but nothing on this machine stops one that ignores them |
 | The checks passed | The orchestrator, which runs the check command on the spec's branch after every ticket and before handing over. Nothing forces it |
-| A build starts only on a spec or issue the user approved | The state `ready-for-agent`, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The state `ready`, which is a record and not a lock |
 | Agents can't act as the user | Nothing. Agents run on the user's machine as the user |
 
 Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.

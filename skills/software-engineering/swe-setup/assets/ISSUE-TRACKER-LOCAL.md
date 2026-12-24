@@ -2,7 +2,7 @@
 
 Specs, tickets and pull requests for this project are files under `.scratch/` in the project's main folder, which git ignores. Nothing here touches a hosting service: no issue, no pull request, no push, no agent account. `/swe-setup` wrote this file, and `AGENTS.md` points to it.
 
-The workflow's skills and agents speak of a spec, a ticket, a state, a pull request, a review and a hand-over, and never say where any of them is kept. This file says where each one is in this project, and gives the commands.
+The workflow's skills and agents speak of a spec, a ticket, a state, a pull request, a review and a hand-over, and never say where any of them is kept. This file says where each one is in this project. It writes a command out only where a wrong one does harm.
 
 ## Whose writing counts
 
@@ -15,20 +15,31 @@ The record is the files under `.scratch/` in the main folder. Two write there: t
     .scratch/NUMBER-NAME/issue.md               a single issue, with no spec.md and no tickets/ beside it
 
 - **Publish:** write the file. `NUMBER` is one more than the highest number a folder under `.scratch/` starts with, or 1, and it is the number the user gives a command. `NAME` is a short slug of the outcome. `NN` counts a spec's tickets in build order from 01, and `SLICE` is a short slug of what the ticket delivers, which also names its branch. A fix ticket is a new file in `tickets/` with the next number.
-- **How a file starts:** its title as a `#` heading, then a `Status:` line with its state. A ticket has one line before that and one after:
+- **How a file starts:** its title as a `#` heading, then a `Status:` line. A spec's or a single issue's holds its state. A ticket's says `open`, `closed` or `dropped`, and has one line before it and one after:
 
       Part of spec NUMBER.
-      Status: needs-triage
+      Status: open
       Blocked by: 01, 02
 
   `Blocked by:` says `none` for a ticket that nothing blocks. A ticket can start when every ticket it names is closed.
 - **Read:** the file.
-- **List:** every spec and single issue with its state, the closed ones too:
-
-      find .scratch -maxdepth 2 \( -name spec.md -o -name issue.md \) -exec grep -H -m1 '^Status:' {} +
-- **State:** the `Status:` line holds one role from `triage-labels.md`. Change it in place.
+- **List:** the `Status:` line of every `spec.md` and `issue.md` under `.scratch/`, the closed ones too.
 - **Comment:** add a section at the end of the file, headed `### WHAT, by WHO, DATE and TIME`.
-- **Close:** set the line to `Status: closed`. Something that will not be done is set to `wontfix`, and counts as closed.
+- **Close:** set the line to `Status: closed`. Something dropped is set to `Status: dropped`, and counts as closed.
+
+## States
+
+A spec or a single issue is in one state at a time, on its `Status:` line. A ticket has no state: it is open or closed, and everything else about it is in the build notes.
+
+| State | Means |
+| --- | --- |
+| `draft` | Written, and not approved |
+| `ready` | The user approved it. A build starts on this state and on no other |
+| `building` | A build has taken it |
+| `needs-user` | The next step on something in it is the user's: a question to answer, an OK to give, or the finished branch to review and merge |
+
+- `closed` means merged, and `dropped` means that it will not be done.
+- Only the user's word makes something `ready`: their "launch" of it, a change they asked for in their own words, a change they picked in a retro, or the line set by their own hand.
 
 ## Pull requests
 
@@ -43,11 +54,7 @@ No hosting service holds a pull request here, so a file stands for each one. The
 - **The checks pass** when the builder's notes say `in review` and their `Head:` line names the branch's head commit. On the spec's branch they pass when the check command passes in its worktree, run by the orchestrator.
 - **Merged:** the line reads `State: merged as COMMIT`, with the commit the work became in the branch it went into.
 - **The user's review:** the user reads the branch with the commands of the hand-over and answers the orchestrator in its tab. They can also write a section of their own at the end of the pull request's file, which is read when they next type the build's command.
-- **List:** every pull request file with its state:
-
-      find .scratch -path '*/pull-requests/*.md' -exec grep -H -m1 '^State:' {} +
-
-  One that waits for the user is `spec.md` or `issue.md` with `State: open`, once its spec or issue is `ready-for-human` after the hand-over. A ticket's is the orchestrator's to merge.
+- **List:** the `State:` line of every file in a `pull-requests/` folder under `.scratch/`. One that waits for the user is `spec.md` or `issue.md` with `State: open`, once its spec or issue is `needs-user` after the hand-over. A ticket's is the orchestrator's to merge.
 
 ## For an agent in a worktree
 
@@ -58,7 +65,7 @@ An orchestrator started you in a worktree. What you read and write is in `.scrat
 | The ticket and its spec | `.scratch/ticket.md` and `.scratch/spec.md`. A single issue is `ticket.md` alone. A final checker gets every ticket, in `.scratch/tickets/`, and every pull request file with its builder's notes, in `.scratch/pull-requests/` |
 | A builder's notes | `.scratch/notes.md`, kept by the builder |
 | The pull request | the commits on your branch. The builder's notes are its description, and there is nothing to open |
-| The change under review | `git diff BASE...HEAD` in your worktree |
+| The change under review | `git diff BASE...HEAD` in your worktree, with three dots |
 | The checks pass | the check command passes in your worktree at your head commit |
 | A review | `.scratch/review.md`, written by the reviewer in place of any earlier one |
 | An answer to a review | `.scratch/answer.md`, written by the builder in place of any earlier one |
@@ -68,11 +75,8 @@ An orchestrator started you in a worktree. What you read and write is in `.scrat
 ## For the orchestrator of a build
 
 - **The build notes** are `.scratch/NUMBER-NAME/build-notes.md`.
-- **Waiting for the user** is the state `ready-for-human` on the ticket, or on the spec or the issue when no one ticket is concerned, with a line in the build notes saying what for. Tell the user in your tab, and they answer there. Add their answer as a comment on the ticket, or to the build notes when no one ticket is concerned, and set the state back to `ready-for-agent`.
-- **The spec's branch.** Make it at the start, in the worktree that the final check uses too. Tickets are merged there and the check command runs there:
-
-      git worktree add -b spec/NUMBER-SLUG ~/worktrees/REPOSITORY/NUMBER/final DEFAULT_BRANCH
-
+- **Waiting for the user** is the state `needs-user` on the spec or the issue, with a line in the build notes saying which ticket waits and what for. Tell the user in your tab, and they answer there. Add their answer as a comment on the ticket, or to the build notes when no one ticket is concerned, and set the state back to `building` when nothing else waits for them.
+- **The spec's branch.** Make it at the start, from the default branch, in a worktree of its own at `~/worktrees/REPOSITORY/NUMBER/final`, which the final check uses too. Tickets are merged there and the check command runs there, so the main folder stays as it is.
 - **Carry the files.** Before you start an agent or type to one, copy what it needs into `.scratch/` in its worktree. After it reports or its turn ends, read what it wrote there and add it to the record as a new section, unless the same text is already there.
 
   | Agent | Give it | Take from it |
@@ -91,33 +95,25 @@ An orchestrator started you in a worktree. What you read and write is in `.scrat
 
       exec START "$(cat PROMPT_FILE)"
 
-- **Merge a ticket.** In the worktree of the spec's branch, and only while the ticket's branch still ends at the commit you found fit, `SHA`:
-
-      [ "$(git rev-parse BRANCH)" = "SHA" ] && git -C ~/worktrees/REPOSITORY/NUMBER/final merge --squash BRANCH && git -C ~/worktrees/REPOSITORY/NUMBER/final commit -m "TITLE"
-
-  `TITLE` is the ticket's title. If the merge conflicts, undo it there with `git reset --merge`, and type to the builder to rebase onto the spec's branch. After the commit, write the pull request's `State:` line, close the ticket, and run the check command in that worktree yourself: that is the check of the spec's branch. The ticket's branch was squashed, so git doesn't see it as merged: delete it with `git branch -D` once its commit is in the spec's branch.
-- **Hand over.** Set the spec's state to `ready-for-human`. Tell the user in your tab that the branch is ready and that the final check's summary is in the spec's pull request file. Give them these commands, to run in the project's main folder on the default branch:
+- **Merge a ticket** in the worktree of the spec's branch, as one squashed commit that has the ticket's title, and only while the ticket's branch still ends at the commit you found fit: compare the two just before you merge. If the merge conflicts, undo it there with `git reset --merge`, because a squash leaves nothing for `git merge --abort` to abort, and type to the builder to rebase onto the spec's branch. After the commit, write the pull request's `State:` line, close the ticket, and run the check command in that worktree yourself: that is the check of the spec's branch. Git never sees a squashed branch as merged, so delete the ticket's branch by force once its commit is in the spec's branch.
+- **Hand over.** Set the spec's state to `needs-user`. Tell the user in your tab that the branch is ready and that the final check's summary is in the spec's pull request file. Give them these commands, to run in the project's main folder on the default branch. They are written out because the user pastes them onto their own branch:
 
       git log --oneline DEFAULT_BRANCH..spec/NUMBER-SLUG
       git diff DEFAULT_BRANCH...spec/NUMBER-SLUG
       git merge --ff-only spec/NUMBER-SLUG
 
-  The last one keeps one commit per ticket. Never run it yourself: the default branch is the user's. When they say they have merged, confirm it with the next command, then write the pull request's `State:` line and close the spec:
-
-      git merge-base --is-ancestor spec/NUMBER-SLUG DEFAULT_BRANCH
-
-- **A single issue.** Each agent gets `issue.md` as its `ticket.md`, with no `spec.md`, and the pull request file is `pull-requests/issue.md`. To hand over, set the issue's state to `ready-for-human` and give the user these commands, to run in the project's main folder on the default branch:
+  The last one keeps one commit per ticket. Never run it yourself: the default branch is the user's. When they say they have merged, see for yourself that the spec's branch is now part of the default branch, then write the pull request's `State:` line and close the spec.
+- **A single issue.** Each agent gets `issue.md` as its `ticket.md`, with no `spec.md`, and the pull request file is `pull-requests/issue.md`. To hand over, set the issue's state to `needs-user` and give the user these commands, to run in the project's main folder on the default branch:
 
       git diff DEFAULT_BRANCH...issue/NUMBER-SLUG
       git merge --squash issue/NUMBER-SLUG && git commit -m "TITLE"
 
   When they say they have merged, write the pull request's `State:` line and close the issue.
-
 - **After the merge.** Leave `.scratch/NUMBER-NAME/` where it is: the retro reads it.
 
 ## A wiped build
 
-When the user has a build wiped, the record goes back to before its launch. In `.scratch/NUMBER-NAME/`, move `build-notes.md` and `pull-requests/` into a new folder `wiped-YYYY-MM-DD-HHMM/`. Under `## Approval`, add a line saying that the launch was taken back by a wipe, and when. Set to `wontfix` every ticket that the build opened itself, which its notes name. Set the spec and its other tickets, or the single issue, to `needs-triage`.
+When the user has a build wiped, the record goes back to before its launch. In `.scratch/NUMBER-NAME/`, move `build-notes.md` and `pull-requests/` into a new folder `wiped-YYYY-MM-DD-HHMM/`. Under `## Approval`, add a line saying that the launch was taken back by a wipe, and when. Set to `dropped` every ticket that the build opened itself, which its notes name. Set the spec's other tickets back to `open`, and the spec, or the single issue, to `draft`.
 
 ## The retro's record
 
