@@ -1,0 +1,25 @@
+# TITLE
+Status: draft
+From: ORIGIN
+
+## Problem
+<What is wrong or missing, and the evidence. For a bug, the reproduction and its stack trace.>
+
+## Done when
+- [ ] <something a reviewer can check>
+
+Verify: `<one command that shows it working>`
+
+## Scope
+May touch: <paths or areas, with the documentation the change makes untrue>
+Do not touch: <paths>
+Out of scope: <the tempting extras>
+
+## Review focus
+<Up to three ways this could be wrong that "Done when" doesn't spell out.>
+
+## Access
+<Credentials and services by name, scope and host, or "none". Never values.>
+
+## Approval
+<Stays as it is until the user says "launch". Then one line: "Approved by NAME on YYYY-MM-DD.">

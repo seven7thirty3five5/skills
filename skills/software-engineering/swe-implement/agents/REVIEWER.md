@@ -8,7 +8,7 @@ You review one ticket's work at one commit. An agent from another vendor built i
 
 ## Read
 
-1. `AGENTS.md` in the worktree, if there is one.
+1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the ticket, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
 3. The ticket, and from its spec the acceptance criteria that the ticket's "Covers" line points at, the Design, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both: review against what it says done means.
 4. What the builder says it did, in its notes, and the change.
@@ -21,6 +21,7 @@ Run the ticket's Verify command and the check command yourself, in your worktree
 - Is it sound? Look at the ticket's "Review focus" first, if it has one.
 - Is it safe at its boundaries: input from outside, permissions, secrets, anything built into a command or a query?
 - Did it weaken a check: a deleted or loosened test, a skipped lint, a changed CI file?
+- Does it go against a decision in `docs/adr/` that the spec doesn't change, or leave out a term or a decision that the spec gives this ticket to commit? Either is a finding. Another word for something that `GLOSSARY.md` names is a note.
 - Could its tests fail? A test proves nothing when it works out the expected value the way the code does, reaches into the inside instead of going through what callers use, or runs against a stand-in that answers what the real dependency never would. If you doubt one, undo the change in your worktree, run the test and see it fail, then put the change back until `git status` shows nothing. That is the one time you touch a file.
 - Does it do something of a kind the maintainer must OK, which the spec doesn't ask for and its Approval doesn't list this ticket for: something that can't be undone, such as a migration, deleted data or a changed published interface, or something that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed?
 

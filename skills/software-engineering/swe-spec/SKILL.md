@@ -29,16 +29,18 @@ Read `.workflow/tracker.md` in the project's main folder first, the tracker note
 
 ## Rules
 
-1. **The spec holds decisions, not code.** Keep the headings of "Formats" below as they are, because the build finds things by them.
+1. **The spec holds decisions, not code.** Keep the headings of the templates as they are, because the build finds things by them.
 2. **The user's "launch" starts the build, and nothing else does.** Edits they ask for are made in the spec and tickets and shown again.
 3. **Start from what is there.** Read the spec and its tickets at the start of each step. A spec that already has tickets is continued from what is missing, and one that is already `ready-for-agent` goes straight to step 3. One that has build notes, or is in `needs-a-human`, belongs to its build: say so, and stop.
 4. **One change is a single issue, not a spec.** A spec costs a branch of its own, a final check and a retro. A bug fix, or a change that one builder makes and one reviewer reads whole, doesn't need them.
 
 ## Step 1: Write
 
-Write it as the tracker notes say, in the state `draft`. If the decisions started from an issue that is already in `draft` there, write over that one instead of beside it, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. If they started from an issue on GitHub, name it as the tracker notes say, and leave it as it is.
+Make each file with `record.py`, as the tracker notes say, and fill in what its template asks for. It starts in the state `draft`. If the decisions started from an issue that is already in `draft` there, write over that one instead of beside it, and keep the user's own words in its problem: it keeps its number, as the single issue or as the spec. If they started from an issue on the git host, name it as the tracker notes say, and leave it as it is.
 
-**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it against "Formats", and go to step 2. Anything bigger is a spec with tickets:
+Copy the helpers' reports and reproductions that the exploration kept into its `evidence/`, and name each where the text relies on it.
+
+**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else in this step, check it as the end of this step says, and go to step 2. Anything bigger is a spec with tickets:
 
 **The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
 
@@ -46,9 +48,14 @@ Write it as the tracker notes say, in the state `draft`. If the decisions starte
 
 **Real checks first.** If `.workflow/settings.md` calls the check command provisional, the first ticket, or the single issue, also brings the real checks and extends that command to run them.
 
+**Terms and decisions.** The spec stays private, so what everybody who works on the code has to know goes into two files that are committed. The spec holds their text word for word and names the ticket that commits it, so that the user sees it now and again in the pull request. A single issue has it in its "Done when". Most work needs neither: say "none".
+
+- `GLOSSARY.md` holds the words this project uses for its own things: a term, what it means here in a line or two, and which other words not to use for it. Nothing in it is about how something is built, and a word that means what it means everywhere stays out. The first term makes the file.
+- `docs/adr/` holds one short file for a decision that is all three of these: hard to undo, surprising to someone who wasn't there, and taken over a real alternative. It says what was decided, why, what was turned down and what follows from it, in under a page. Its name is `YYYY-MM-DD-SLUG.md`, unless the project names them another way already. A decision that no longer holds gets a new file, and the old one a line that names it.
+
 **Tickets that need the user's OK.** Propose which tickets must wait for the user's OK before they are merged: anything that can't be undone, such as a migration, deleted data or a published interface, and anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow. Adding a dependency, a script or an entry point to a file that also holds check settings doesn't count. Each such ticket stops the build until the user answers, so propose only the ones that need it.
 
-Then check your work against "Formats": every heading is present, every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again.
+Then check your work. Run `record.py check` on it. No text of a template is left, apart from the Approval's. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again.
 
 Done when: the spec and its tickets, or the single issue, are written in the state `draft`, and that check passes.
 
@@ -69,102 +76,6 @@ Opening a tab needs this session to run in a tab of a terminal multiplexer and t
 
 Done when: the spec or the single issue has its approval line, it is `ready-for-agent`, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
 
-## Formats
+## Titles
 
-### Spec
-
-The title names the outcome in plain words.
-
-```markdown
-## Problem
-What is wrong or missing, for whom, and the evidence. For a bug, the reproduction and its stack trace.
-
-## Outcome
-What will be true when this is done, in the user's terms.
-
-## Acceptance criteria
-- [ ] AC1: <behaviour someone can observe>. Verify: `<command>`, or by hand: <steps an agent can carry out itself>
-
-## Out of scope
-What a reader might expect this to do that it won't.
-
-## Design
-How the affected part works today. The change: interfaces, data shapes, exact values, the contracts between tickets, where tests attach. Each decision in a line, with the alternative that was turned down.
-
-## Risks
-What can't be undone. Changes to what the checks require. The three least certain decisions.
-
-## Access
-Credentials and services by name, scope and host, or "none". Never values.
-
-## Approval
-Empty until the user says "launch". Then two lines:
-Approved by <the user> on <YYYY-MM-DD>: this spec and tickets <a>, <b>, <c>.
-Needs the user's OK before it is merged: <b>, or "none".
-
-## Amendments
-Dated entries, added at the end and never edited: what changed, why, and where the user's agreement is recorded.
-```
-
-### Ticket
-
-Write the title as the Conventional Commit its work will be merged as, for example `feat(auth): rotate refresh tokens`.
-
-```markdown
-## Goal
-One or two sentences: the slice of behaviour this delivers.
-
-## Covers
-AC2, AC3
-
-## Done when
-- [ ] <something a reviewer can check>
-
-Verify: `<one command that shows the whole ticket working>`
-
-## Interfaces
-Consumes: <what it relies on from earlier tickets or existing code>
-Produces: <what later tickets rely on: signature, schema, exact value>
-
-## Scope
-May touch: <paths or areas, with the documentation the change makes untrue>
-Do not touch: <paths>
-Out of scope: <the tempting extras>
-
-## Review focus
-Up to five ways this could be wrong that "Done when" doesn't spell out, each with the test that would catch it.
-
-## Access
-The names it needs from the spec's list, or "none".
-```
-
-A fix ticket opened during a build uses the same format, and says in its Goal which failure it fixes.
-
-### Single issue
-
-Write the title as the Conventional Commit its work will be merged as, for example `fix(export): keep the header row`.
-
-```markdown
-## Problem
-What is wrong or missing, and the evidence. For a bug, the reproduction and its stack trace.
-
-## Done when
-- [ ] <something a reviewer can check>
-
-Verify: `<one command that shows it working>`
-
-## Scope
-May touch: <paths or areas, with the documentation the change makes untrue>
-Do not touch: <paths>
-Out of scope: <the tempting extras>
-
-## Review focus
-Up to three ways this could be wrong that "Done when" doesn't spell out.
-
-## Access
-Credentials and services by name, scope and host, or "none". Never values.
-
-## Approval
-Empty until the user says "launch". Then one line:
-Approved by <the user> on <YYYY-MM-DD>.
-```
+The title of a spec names the outcome in plain words. The title of a ticket or a single issue is the Conventional Commit its work will be merged as, such as `feat(auth): rotate refresh tokens`. A slug is two to four words of it.

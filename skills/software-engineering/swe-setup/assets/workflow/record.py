@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Keep the pieces of work in this folder in order.
+
+  record.py new spec SLUG --title TITLE [--from WHO]    a new spec, with the next number
+  record.py new issue SLUG --title TITLE [--from WHO]   a new single issue, the same way
+  record.py new ticket SLUG --in NUMBER --title TITLE   the next ticket of a spec
+  record.py list [--all]                                what is open, or everything
+  record.py check [NUMBER]                              what doesn't belong or is missing
+  record.py save NUMBER MESSAGE                         check a piece, and commit it alone
+  record.py save setup MESSAGE                          the same for the files at the top
+  record.py close NUMBER                                move a closed or dropped piece to closed/
+
+SLUG is two to four words in lower case, joined by hyphens, that name the
+outcome. `new` prints the file it made, for you to fill in. A number is taken
+by making a folder with that name in .numbers/, which only one caller can do,
+and no number is ever given out twice.
+
+Needs Python 3.9, git, and nothing else.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TOP = {"settings.md", "tracker.md", "for-agents.md", "record.py"}
+TOP_FOLDERS = {"templates", "closed"}
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
+PIECE = re.compile(r"(\d+)-(.+)")
+STATES = {"draft", "ready-for-agent", "needs-a-human", "closed", "dropped"}
+TICKET_STATES = {"open", "merged", "dropped"}
+# What may lie in each kind of folder.
+WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
+PIECE_FILES = r"from-issue-\d+\.md|build-notes\.md|pull-request\.md"
+SPEC_FILES = PIECE_FILES + r"|spec\.md|retro\.md|(unfinished-)?final-check-\d+\.md"
+ISSUE_FILES = PIECE_FILES + r"|issue\.md|" + WORK
+TICKET_FILES = r"ticket\.md|" + WORK
+REBASE_FILES = r"rebase\.md|" + WORK.replace(r"notes\.md|", "")
+FIRST_LINE = {
+    r"review-\d+\.md": r"VERDICT: (pass|changes|unverified), at [0-9a-f]{40}\b",
+    r"answer-\d+\.md": r"ANSWER: at [0-9a-f]{40}\b",
+    r"final-check-\d+\.md": r"FINAL CHECK: (pass|fail), at [0-9a-f]{40}\b",
+    r"rebase\.md": r"REBASE:",
+}
+
+
+def fail(text: str) -> None:
+    sys.exit(f"record.py: {text}")
+
+
+def git(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+
+def pieces(closed: bool = True) -> list[tuple[int, Path]]:
+    """Every piece of work as (number, folder), by number."""
+    found = []
+    for parent in (ROOT, ROOT / "closed") if closed else (ROOT,):
+        if parent.is_dir():
+            for folder in parent.iterdir():
+                match = PIECE.fullmatch(folder.name)
+                if match and folder.is_dir():
+                    found.append((int(match[1]), folder))
+    return sorted(found)
+
+
+def find(number: str) -> Path:
+    if not number.isdigit():
+        fail(f"{number!r} is not the number of a piece of work")
+    folders = [folder for n, folder in pieces() if n == int(number)]
+    if len(folders) != 1:
+        fail(f"{len(folders)} folders have the number {number}")
+    return folders[0]
+
+
+def main_file(folder: Path) -> Path | None:
+    for name in ("spec.md", "issue.md"):
+        if (folder / name).is_file():
+            return folder / name
+    return None
+
+
+def field(file: Path, name: str) -> str:
+    """A line such as `Status: draft` from the top of a file."""
+    for line in file.read_text().split("\n## ")[0].splitlines():
+        if line.startswith(name + ":"):
+            return line[len(name) + 1 :].strip()
+    return ""
+
+
+def title(file: Path) -> str:
+    return file.read_text().partition("\n")[0].lstrip("# ").strip()
+
+
+def take_number() -> int:
+    numbers = ROOT / ".numbers"
+    numbers.mkdir(exist_ok=True)
+    used = [int(p.name) for p in numbers.iterdir() if p.name.isdigit()]
+    number = max(used + [n for n, _ in pieces()], default=0) + 1
+    while True:
+        try:
+            (numbers / str(number)).mkdir()
+            return number
+        except FileExistsError:
+            number += 1
+
+
+def new(kind: str, slug: str, heading: str, origin: str, inside: str) -> None:
+    if not SLUG.fullmatch(slug):
+        fail(f"{slug!r}: a slug is two to four words such as csv-export")
+    template = ROOT / "templates" / f"{kind}.md"
+    if not template.is_file():
+        fail(f"{template} is missing: run /swe-setup")
+    if kind == "ticket":
+        if not inside:
+            fail("a ticket needs --in NUMBER, its spec's number")
+        spec = find(inside)
+        if not (spec / "spec.md").is_file():
+            fail(f"{spec.name} is no spec")
+        tickets = spec / "tickets"
+        tickets.mkdir(exist_ok=True)
+        taken = [int(t.name[:2]) for t in tickets.iterdir() if t.name[:2].isdigit()]
+        folder = tickets / f"{max(taken, default=0) + 1:02d}-{slug}"
+        origin = f"spec {inside}"
+    else:
+        folder = ROOT / f"{take_number()}-{slug}"
+    folder.mkdir()
+    text = template.read_text().replace("TITLE", heading, 1)
+    file = folder / f"{kind}.md"
+    file.write_text(text.replace("ORIGIN", origin, 1))
+    print(file)
+
+
+def show(everything: bool) -> None:
+    rows = []
+    for number, folder in pieces(closed=everything):
+        file = main_file(folder)
+        if file is None:
+            rows.append(
+                f"{number:>4}  {'?':<16} {folder.name}: no spec.md, no issue.md"
+            )
+            continue
+        state = field(file, "Status")
+        notes = []
+        tickets = sorted(folder.glob("tickets/*/ticket.md"))
+        if tickets:
+            merged = sum(field(t, "Status") == "merged" for t in tickets)
+            notes.append(f"{merged} of {len(tickets)} tickets merged")
+        if state in {"ready-for-agent", "needs-a-human"}:
+            started = (folder / "build-notes.md").is_file()
+            notes.append("build started" if started else "not started")
+        if state == "closed" and file.name == "spec.md" and folder.parent == ROOT:
+            notes.append("retro not finished")
+        for name in ("From", "Pull request"):
+            if field(file, name):
+                notes.append(f"{name.lower()} {field(file, name)}")
+        kind = file.stem
+        rows.append(f"{number:>4}  {state:<16} {kind:<6} {title(file)}")
+        rows.append(f"{'':>6}{folder.relative_to(ROOT)}; {'; '.join(notes)}")
+    print("\n".join(rows) or "nothing is open")
+
+
+def headings(text: str) -> list[str]:
+    return [line for line in text.splitlines() if line.startswith("## ")]
+
+
+def check_text(file: Path, template: str, strict: bool) -> list[str]:
+    """Headings that are missing and, once approved, text of the template."""
+    text = file.read_text()
+    pattern = (ROOT / "templates" / template).read_text()
+    problems = [
+        f"no heading `{h}`" for h in headings(pattern) if h not in headings(text)
+    ]
+    if strict:
+        left = {line for line in pattern.splitlines() if re.search(r"<[^`]+>", line)}
+        for line in text.splitlines():
+            if line in left:
+                problems.append(f"still has the template's text: {line[:60]}")
+    return [f"{file.relative_to(ROOT)}: {p}" for p in problems]
+
+
+def check_folder(folder: Path, files: str, folders: str = "") -> list[str]:
+    problems = []
+    for entry in sorted(folder.iterdir()):
+        name = entry.name
+        if name == ".DS_Store":
+            continue
+        allowed = folders if entry.is_dir() else files
+        if not re.fullmatch(allowed or r"(?!)", name):
+            problems.append(f"{entry.relative_to(ROOT)}: doesn't belong here")
+        elif entry.is_file():
+            for pattern, start in FIRST_LINE.items():
+                first = entry.read_text().partition("\n")[0]
+                if re.fullmatch(pattern, name) and not re.match(start, first):
+                    where = entry.relative_to(ROOT)
+                    problems.append(f"{where}: its first line is not the one it needs")
+    return problems
+
+
+def check_piece(folder: Path) -> list[str]:
+    file = main_file(folder)
+    if file is None:
+        return [f"{folder.name}: has no spec.md and no issue.md"]
+    kind = file.stem
+    folders = r"evidence|rebase-\d+|tickets" if kind == "spec" else "evidence"
+    problems = check_folder(
+        folder, SPEC_FILES if kind == "spec" else ISSUE_FILES, folders
+    )
+    state = field(file, "Status")
+    if state not in STATES:
+        problems.append(f"{file.relative_to(ROOT)}: `Status: {state}` is no state")
+    live = state not in {"draft", "dropped"}
+    problems += check_text(file, file.name, live)
+    if live and not re.search(
+        r"^## Approval\n+(Approved|Asked for|Accepted) by ",
+        file.read_text(),
+        re.MULTILINE,
+    ):
+        problems.append(f"{file.relative_to(ROOT)}: {state}, and no approval line")
+    for name in ("build-notes.md", "retro.md"):
+        if (folder / name).is_file():
+            problems += check_text(folder / name, name, False)
+    for rebase in sorted(folder.glob("rebase-*")):
+        problems += check_folder(rebase, REBASE_FILES)
+    tickets = sorted(p for p in folder.glob("tickets/*") if p.name != ".DS_Store")
+    numbers = [t.name[:2] for t in tickets]
+    for ticket in tickets:
+        where = ticket.relative_to(ROOT)
+        text = ticket / "ticket.md"
+        if not re.fullmatch(r"\d\d-.+", ticket.name) or not text.is_file():
+            problems.append(f"{where}: is no ticket's folder with a ticket.md")
+            continue
+        if numbers.count(ticket.name[:2]) > 1:
+            problems.append(f"{where}: its number is used twice")
+        problems += check_folder(ticket, TICKET_FILES)
+        problems += check_text(text, "ticket.md", live)
+        if field(text, "Status") not in TICKET_STATES:
+            problems.append(f"{where}: `Status: {field(text, 'Status')}` is no state")
+        for blocker in re.findall(r"\d+", field(text, "Blocked by")):
+            if blocker not in numbers or blocker == ticket.name[:2]:
+                problems.append(
+                    f"{where}: blocked by {blocker}, which is no other ticket"
+                )
+    if (folder / "evidence").is_dir():
+        written = "".join(
+            p.read_text() for p in folder.rglob("*.md") if p.parent.name != "evidence"
+        )
+        for entry in sorted((folder / "evidence").iterdir()):
+            if entry.name != ".DS_Store" and f"evidence/{entry.name}" not in written:
+                where = entry.relative_to(ROOT)
+                problems.append(f"{where}: no file here says what it is for")
+    return problems
+
+
+def check_top() -> list[str]:
+    problems = []
+    for entry in sorted(ROOT.iterdir()):
+        known = TOP_FOLDERS if entry.is_dir() else TOP
+        if entry.name.startswith(".") or entry.name in known:
+            continue
+        if not (entry.is_dir() and PIECE.fullmatch(entry.name)):
+            problems.append(f"{entry.name}: doesn't belong here")
+    numbers = [n for n, _ in pieces()]
+    for number in sorted({n for n in numbers if numbers.count(n) > 1}):
+        problems.append(f"the number {number} is used twice")
+    return problems
+
+
+def save(which: str, message: str) -> None:
+    top = git("rev-parse", "--show-toplevel").stdout.strip()
+    if not top or Path(top).resolve() != ROOT:
+        fail(f"{ROOT} is no longer a git repository of its own: tell the user")
+    if which == "setup":
+        problems = check_top()
+        names = sorted(TOP) + ["templates"]
+        message = f"setup: {message}"
+    else:
+        problems = check_piece(find(which))
+        # Both places, so that a move to closed/ is one commit.
+        name = find(which).name
+        names = [name, f"closed/{name}"]
+        message = f"{which}: {message}"
+    print("\n".join(problems) or "check: nothing wrong")
+    tracked = git("ls-files", "--", *names).stdout.splitlines()
+    names = [
+        n
+        for n in names
+        if (ROOT / n).exists() or any((t + "/").startswith(n + "/") for t in tracked)
+    ]
+    for _ in range(20):
+        added = git("add", "-A", "--", *names)
+        done = (
+            added if added.returncode else git("commit", "-qm", message, "--", *names)
+        )
+        if "lock" not in done.stderr:
+            break
+        time.sleep(0.25)  # another session is committing
+    if done.returncode and "nothing " not in done.stdout + done.stderr:
+        fail(f"not saved: {(done.stderr or done.stdout).strip()}")
+    print("saved" if done.returncode == 0 else "nothing had changed")
+    backup = backup_remote()
+    if backup and git("push", "-q", backup, "HEAD").returncode:
+        print(f"the backup {backup} could not be reached: tell the user once")
+
+
+def backup_remote() -> str:
+    settings = ROOT / "settings.md"
+    if settings.is_file():
+        match = re.search(
+            r"^- Backup of this folder: *(\S+)", settings.read_text(), re.MULTILINE
+        )
+        if match and match[1] != "none":
+            return match[1]
+    return ""
+
+
+def close(number: str) -> None:
+    folder = find(number)
+    file = main_file(folder)
+    if file is None or field(file, "Status") not in {"closed", "dropped"}:
+        fail(f"{folder.name} is neither closed nor dropped")
+    if folder.parent != ROOT:
+        fail(f"{folder.name} is in closed/ already")
+    (ROOT / "closed").mkdir(exist_ok=True)
+    folder.rename(ROOT / "closed" / folder.name)
+    save(number, "moved to closed/")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    make = commands.add_parser("new")
+    make.add_argument("kind", choices=["spec", "issue", "ticket"])
+    make.add_argument("slug")
+    make.add_argument("--title", required=True)
+    make.add_argument("--from", dest="origin", default="the user")
+    make.add_argument("--in", dest="inside", default="")
+    commands.add_parser("list").add_argument("--all", action="store_true")
+    commands.add_parser("check").add_argument("number", nargs="?")
+    keep = commands.add_parser("save")
+    keep.add_argument("which")
+    keep.add_argument("message")
+    commands.add_parser("close").add_argument("number")
+    args = parser.parse_args()
+    if args.command == "new":
+        today = datetime.date.today().isoformat()
+        new(args.kind, args.slug, args.title, f"{args.origin}, {today}", args.inside)
+    elif args.command == "list":
+        show(args.all)
+    elif args.command == "save":
+        save(args.which, args.message)
+    elif args.command == "close":
+        close(args.number)
+    else:
+        folders = [find(args.number)] if args.number else [f for _, f in pieces()]
+        problems = [] if args.number else check_top()
+        for folder in folders:
+            problems += check_piece(folder)
+        print("\n".join(problems) or "nothing wrong")
+        sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    main()

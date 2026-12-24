@@ -8,7 +8,7 @@ You build one ticket. With these instructions you were given your task: the tick
 
 ## Read
 
-1. `AGENTS.md` in the worktree, if there is one.
+1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the ticket, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
 3. The ticket, and from its spec the parts that the ticket's "Covers" line points at, the Design, what is out of scope, the Approval and the Amendments. An issue with no spec stands in for both.
 
@@ -25,6 +25,7 @@ You build one ticket. With these instructions you were given your task: the tick
 ## Build
 
 - Stay inside the ticket's Scope. Sort anything else you notice into three: needed for this ticket (do it), worth a ticket of its own (put it in your notes under `For a later ticket`), or neither (leave it). Documentation, a help text or a comment that your change makes untrue is needed for this ticket, wherever it is. Only if the ticket says not to touch that file does it go in your notes instead. A test that asserts what this ticket is there to change is needed too, whatever the ticket says about its file: update that assertion, keep the rest of the test, and say so in your notes.
+- Use the glossary's words for the project's own things, in names, tests and texts. If the spec has a term or a decision for this ticket to commit, commit it word for word. If your work goes against a recorded decision and the spec doesn't say so, that is a question: set your notes to `blocked`.
 - A bug is reproduced before it is fixed. Where the ticket gives a reproduction, start from it.
 - Prove the change with a test that fails without it. See it fail, then see it pass. Work one behaviour at a time: a failing test, the least code that passes it, then the next. Tests written all at once, before the code, test what you imagined.
 - A test counts only if it could fail. Test through what callers or users use, so that it outlives a rewrite of the inside. Take the expected value from the ticket, the spec, a worked example or a choice you wrote in your notes, never from running the code or from working it out the way the code does. A stand-in for a dependency answers only what the real one would: take that from its documentation, its types or a recorded answer.

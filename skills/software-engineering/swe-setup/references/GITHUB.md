@@ -1,6 +1,6 @@
 # Setting up GitHub
 
-Read this when finished work is handed over as a pull request on GitHub. It is step 5 of the skill: do its parts in order, then come back for the settings file.
+Read this when the project's git host is GitHub. It is step 4 of the skill: do its parts in order, then go on to the folder.
 
 Specs, tickets and reviews never go there. One pull request does for each finished piece of work, and the workflow makes one hard promise about it: nothing reaches the default branch unless the user approved the change. These parts make that true on GitHub where it can be, and the table at the end says where it can't.
 
@@ -38,14 +38,15 @@ Open one pull request as the user with a CI workflow, `CODEOWNERS` and a block i
 
 - **CI.** If the project has CI, keep it, and ask the user which of its jobs a change has to pass. Then a job named `check` waits for those, runs whatever became of them (`if: always()`), and fails unless every one of them succeeded: without that, GitHub skips it when one of them fails, and lets the merge through. Otherwise write a workflow with one job named `check`, which prepares the checkout and runs the check command, with read access to the repository and no secrets. No other condition and no path filter may skip `check`: GitHub counts a skipped job as passed. It runs on every pull request into the default branch.
 - **`CODEOWNERS`,** at `.github/CODEOWNERS`: one line naming the user for everything. If the project has one, change it only as the user says. Never the agent account, which could then approve for them. GitHub skips a line it can't parse without saying so, so ask GitHub for the file's errors on the pull request's branch: the default branch doesn't have the file yet.
-- **`AGENTS.md`.** This block, for any agent that works in the repository. Keep it to what an agent can't work out from the repository, because it is read on every run.
+- **`AGENTS.md`.** These lines, for any agent that works in the repository, whoever runs it. They say nothing about this workflow or about the user's accounts and machine, because other people work here another way. If the file says the same already, leave it alone.
 
-      ## Workflow
-      - Check: `<command>` runs everything CI runs. A change isn't done until it passes.
-      - Maintainer: @<maintainer>. Only they approve and merge into the default branch.
-      - Never run `gh auth switch`: it changes the account for the whole machine.
-      - Check-defining files: `.github/`, `AGENTS.md`, <the check command's own files>. Change them only when a ticket says to.
+      ## Changes
+      - `<command>` runs everything CI runs. A change isn't done until it passes.
       - Commits that reach the default branch have Conventional Commit titles.
+      - `GLOSSARY.md`, where there is one, has the words this project uses for its own things. Use them in code, tests and texts.
+      - `docs/adr/`, where there is one, has the decisions behind the design. Don't undo one in passing.
+
+  Create neither of those two now: the first change that settles a term or such a decision brings the file.
 
 ## Part 3: The merge rules
 
@@ -80,11 +81,23 @@ Read both rulesets back from GitHub, as the user, and compare them with the list
 
 ## Part 5: One trial of the agent account
 
-With an agent account, try it once now, on the user's yes, the way a hand-over will: with the lines that `assets/HAND-OVER-GITHUB.md` gives under "As whom". In a throwaway worktree on a new branch, commit one small file with the agent account's name and no-reply address as author and committer, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with the lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
+The settings file needs these lines, with the names filled in. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
+
+- As the agent account:
+
+      ( GH_TOKEN="$(gh auth token --user LOGIN)" && [ -n "$GH_TOKEN" ] && export GH_TOKEN && COMMAND )
+
+- Push, which is a `COMMAND` for the line above. It names the address, because over SSH a push would go out under the user's own key:
+
+      git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/OWNER/REPO.git COMMIT:refs/heads/BRANCH
+
+- Agents get: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails instead of using the user's login.
+
+With an agent account, try the first two once now, on the user's yes. In a throwaway worktree on a new branch, commit one small file with the agent account's name and no-reply address as author and committer, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with a lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
 
 ## What to report
 
-The table for step 7 of the skill, filled in for this repository:
+The table for step 6 of the skill, filled in for this repository:
 
 | Promise | Held by |
 | --- | --- |

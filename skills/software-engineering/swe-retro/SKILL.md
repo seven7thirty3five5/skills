@@ -79,7 +79,7 @@ Five proposals at most. For each cause, pick the strongest form that fits, in th
 4. A CI check.
 5. A script that does the step for the agent.
 6. A line in one of these skills or their instruction files.
-7. A line in `AGENTS.md`, or in `.workflow/settings.md`.
+7. A line in `AGENTS.md`, when it helps everybody who works in the repository, whatever they work with. Otherwise one in `.workflow/settings.md`. A word that agents mixed up goes into `GLOSSARY.md`.
 
 Each proposal is a diff, with its evidence, what should be different next time and how the next retro would see it, and what it might break. Check each one against that sentence before you show it, and fix what is missing. Under the proposals, list what you looked at and dropped, each with its reason in a line, so that the user can bring one back.
 
@@ -87,7 +87,7 @@ Done when: every proposal passes that check, or you have told the user that noth
 
 ## Step 4: The user picks
 
-The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write the retro record now, before any issue is opened, and keep it current from here on, so that a session that dies can be picked up from it: the progress list, the scores, the numbers, each proposal with its status, its issue and the signal the next retro should look for, and what you dropped with its reason.
+The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write the retro record now, before any issue is opened, from its template, and keep it current from here on, so that a session that dies can be picked up from it.
 
 Done when: the retro record shows the user's answer to every proposal.
 
@@ -95,8 +95,10 @@ Done when: the retro record shows the user's answer to every proposal.
 
 Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
 
-Write each as a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It has the headings `Problem`, `Done when` with a `Verify:` command, and `Scope`, and carries the diff, with a Conventional Commit as its title. It ends with `## Approval` and the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. Where that project's `.workflow/settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
+Make each a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It carries the diff, and its title is a Conventional Commit. Under `## Approval` goes the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. Where that project's `.workflow/settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
 
 Then give the user one line for each: the project, and `/swe-implement NUMBER`, written the way that project's `.workflow/settings.md` says a command is typed. Changes to `.workflow/settings.md` need no issue: the user edits that file, or says so and you do.
 
-Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, and the user has the commands.
+Then `close` the spec, as the tracker notes say.
+
+Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, the spec is in `closed/`, and the user has the commands.

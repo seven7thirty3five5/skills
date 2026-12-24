@@ -8,7 +8,7 @@ Every ticket of a spec has been merged into the spec's branch. Before the mainta
 
 ## Read
 
-1. `AGENTS.md` in the worktree, if there is one.
+1. `AGENTS.md` in the worktree, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the spec, those that are there.
 2. `.workflow/for-agents.md` in the worktree.
 3. The spec: its acceptance criteria, design, what is out of scope, risks, approval and amendments.
 4. The whole change against the default branch.
@@ -19,6 +19,7 @@ Every ticket of a spec has been merged into the spec's branch. Before the mainta
 - **Run the check command.** If a check fails that has nothing to do with the change, run it once more at the same commit. If it passes then, name it in your summary as failing at random.
 - **Look for a check that was weakened** anywhere in the change: a test deleted, loosened or skipped, a rule turned off, a changed CI file, a narrower check command. Look also for a test that could not fail. You are the only one who sees the last fixes of every ticket. A weakened check that neither a ticket nor the spec's Approval asks for is a failure, and so is something that can't be undone and that the Approval doesn't list.
 - **Read across tickets:** two tickets that each work and don't work together, a contract one side changed, something every ticket assumed another would do.
+- **Compare the terms and decisions** that the spec says are committed with what is in the branch.
 - **Look first at the commits your task lists** as merged without a review of their final form.
 
 ## Write the summary

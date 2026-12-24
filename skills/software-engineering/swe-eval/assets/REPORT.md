@@ -18,7 +18,7 @@ How to fill this in. Remove this comment when you are done.
 | Run | START to END, LENGTH, by SESSION |
 | Skills under test | REPOSITORY at COMMIT, and at COMMIT when the run ended |
 | Agents | Main: AGENT, MODEL. Builder: AGENT, MODEL. Reviewer: AGENT, MODEL. Final checker: AGENT, MODEL |
-| Finished work goes to | The user's terminal, or a pull request on GitHub |
+| Git host | Which one, or none: a bare repository stood in for it |
 | Log | FOLDER |
 
 ## Cases

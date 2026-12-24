@@ -20,7 +20,7 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
 | Dropped, a merged single issue, or a merged spec with a finished retro | Nothing to carry on | Say so |
 
-Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on GitHub, such as `#123`, or a pull request there stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, an issue is raw, and goes to `swe-explore` with the number in its prompt.
+Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on the git host, such as `#123`, or a pull request there stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, an issue is raw, and goes to `swe-explore` with the number in its prompt.
 
 ## 2. Whether a build still has its session
 
@@ -39,7 +39,7 @@ A worktree, a branch or a tab from step 1 that no row of item 1 accounts for was
 
 If the user says an exploring session or a spec in the making was lost, the record has nothing of it. Look for a `draft` first: a spec that was partly written is continued with `swe-spec NUMBER`. Where `.workflow/settings.md` names a session history, find the session there: the tool's own help says how to list sessions by folder and time, and how to show one. Take the last list of decisions it showed, and what was still open. Hand over `swe-explore` with the user's request, then that list, marked as taken from an earlier session's last reply and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts again from what they remember.
 
-If `swe-setup` stopped part-way, so that one of `settings.md`, `tracker.md` and `for-agents.md` is missing from `.workflow/`, tell the user to run it again: it reports what is there before it does anything.
+If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of `.workflow/` is missing, tell the user to run it again: it reports what is there before it does anything.
 
 ## 5. Ask the user, and carry on
 

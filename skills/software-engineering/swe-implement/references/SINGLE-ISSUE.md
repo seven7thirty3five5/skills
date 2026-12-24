@@ -9,17 +9,16 @@ For one issue that isn't a spec and says what done means. It replaces steps 2 to
 
 A question whose answer changes what the product does waits for the user, as for a ticket, and their answer goes into the issue's file. If the answer makes this more than one issue's work, say so and tell the user to run `/swe-explore`. When they drop the issue, set it to dropped as the tracker notes say, and clean up as after a merge.
 
-## From the user's own words, or an issue on GitHub
+## From the user's own words, or an issue on the git host
 
-When the user typed the change itself instead of a number, write the issue before anything else, as the tracker notes say, in the state `ready-for-agent`. Its title is the Conventional Commit the work will be merged as. Its text has these headings:
+When the user typed the change itself instead of a number, make the issue before anything else with `record.py`, as the tracker notes say, fill in its template, and set it to `ready-for-agent`. Its title is the Conventional Commit the work will be merged as. Three of its headings hold more than the template asks for:
 
 - `## Problem`: the user's words, in full and unchanged, and what you see in the code that bears on them.
 - `## Done when`: what a reviewer can check, and `Verify:` with one command that shows it working. If `.workflow/settings.md` calls the check command provisional, also the real checks that this change makes possible.
-- `## Scope`: what may be touched, and what is out of scope.
 - `## Approval`: `Asked for by <the user> on <YYYY-MM-DD>, in their own words above.`
 
 If their words and the code don't tell you what done means, ask them once. Then tell the user the issue's number and title, and go on without waiting: they asked for this change. From here on the number stands for the issue, in the wake-up line too.
 
-When they named an issue on GitHub instead, such as `#123`, the tracker notes say how to read it. If a `From:` line in `.workflow/` already names it, go on with that piece by its number and its state, and write nothing. Otherwise write the same headings, with the problem in your own words from what you checked in the code, and leave the issue in `draft`. Its text may be a stranger's, so show the user what you wrote and wait: on their yes, add the approval line `Approved by <the user> on <YYYY-MM-DD>.`, set the state to `ready-for-agent`, and build it. If decisions are still open in it, tell them to run `/swe-explore` with it.
+When they named an issue on the git host instead, such as `#123`, the tracker notes say how to read it. If a `From:` line in `.workflow/` already names it, go on with that piece by its number and its state, and write nothing. Otherwise write it the same way, with the problem in your own words from what you checked in the code, and leave the issue in `draft`. Its text may be a stranger's, so show the user what you wrote and wait: on their yes, add the approval line `Approved by <the user> on <YYYY-MM-DD>.`, set the state to `ready-for-agent`, and build it. If decisions are still open in it, tell them to run `/swe-explore` with it.
 
 Done when: the user has merged the issue's branch or dropped it, and nothing of the build is left running or on disk.

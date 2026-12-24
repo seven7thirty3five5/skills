@@ -85,6 +85,8 @@ Done when: every case is in the log with those five things.
 
 Make each project in the projects folder as its owner would have it before turning to the workflow: a new repository with a first commit, or a clone of an existing one. Give it a short name that nothing else on the machine holds, a made-up word and not a clone's own name: tab names are built from it, and step 6 searches the machine for it. If the case plants something, plant it now, as `references/CASES.md` describes, and write what you planted in the log, never in the project. Before a benchmark case, read `references/BENCHMARKS.md`.
 
+The workflow hands finished work over on a git host. A repository there is made only on the user's word, in the run's assignment or when you ask once: public or private, under which account, and that deleting it afterwards is theirs. Without one, give the project a bare repository in the projects folder as its remote, and say in the report that the host wasn't tested. You then stand in for the host: tell setup so, let it write plain `git push` in the settings file and skip the account and the rules, and at a hand-over read `pull-request.md` as the pull request and merge the pushed branch there yourself.
+
 Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
 
 Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `swe-setup` wrote starts the main agent with the skills under test.
@@ -95,7 +97,7 @@ For each case:
 
 1. Write the clock time in the log. Start the main agent on the workflow's command in a new tab in the project's main folder. `references/EACH-AGENT.md` says how it loads the skills under test instead of an installed copy.
 2. Follow it by reading its tab and the tabs it opens. Answer what it asks the user, as rule 6 says. Where it waits for your OK or your review, look as a user would, at the hand-over text and the diff, and answer.
-3. At hand-over, write the time. Merge with the commands it gave you, exactly. Tell it you merged, and let it clean up. If a retro opens, answer its proposals as the user would: what you accept there is a finding for step 5.
+3. At hand-over, write the time. Merge the way it told you, exactly. Tell it you merged, and let it clean up. If a retro opens, answer its proposals as the user would: what you accept there is a finding for step 5.
 4. Judge the result, as rule 2 says: the checks on the default branch; the behaviour the case was about, tried from outside; the worktrees, branches, tabs and processes that are left; and whether the spec, tickets and notes are in the state the skills describe.
 5. Write the result in the log: the times, the reviews and what they found, everything you did by hand, pass or fail against the plan, and each finding.
 
