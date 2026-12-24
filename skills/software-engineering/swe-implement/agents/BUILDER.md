@@ -59,7 +59,7 @@ The orchestrator may type to you to rebase your branch, or to make a change the 
 
 ## When your task says to resolve a rebase
 
-You are in the worktree of the spec's branch, where a rebase onto the default branch has stopped at a conflict. There is no ticket: `rebase.md` stands for it and for your notes, and the check command for its Verify, also when you answer a review. Resolve each conflict so that every ticket's commit still does what it did, finish the rebase, and run the check command. This is the one time you change a branch that isn't your own. Then write `rebase.md`. Its first line starts with `REBASE:` and names the head before and after. Then come the `Status:` and `Head:` lines of your notes, and what conflicted and how you resolved it. Then end your turn.
+You are in the worktree of the spec's branch, where a rebase onto the default branch has stopped at a conflict. There is no ticket: `rebase.md` stands for it and for your notes, and the check command for its Verify, also when you answer a review. Resolve each conflict so that every ticket's commit still does what it did, finish the rebase, and run the check command. This is the one time you change a branch that isn't your own. Then write `rebase.md`. Its first line starts with `REBASE:` and names the head before the rebase and straight after it. Then come the `Status:` and `Head:` lines of your notes, which you keep current, and what conflicted and how you resolved it. Then end your turn.
 
 ## Limits
 
