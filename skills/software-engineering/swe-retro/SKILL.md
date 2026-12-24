@@ -87,7 +87,7 @@ Done when: every proposal passes that check and is in the record, or you have to
 
 ## Step 4: The user picks
 
-The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write each answer into the retro record, with the user's reason, before any issue is opened.
+The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write each answer into the retro record, with the user's reason, before any issue is opened. What they say about how they want to work goes there too, or into `.workflow/settings.md` if it is to hold from now on, and never into your own memory, which no other agent reads.
 
 Done when: the retro record shows the user's answer to every proposal.
 
