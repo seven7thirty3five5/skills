@@ -43,7 +43,7 @@ Each is one case on a project that already has a merged build.
 ## How to plant
 
 - **A bug:** put it in code that the tests don't cover, in a commit that looks like ordinary work. Check that the check command still passes. Write the issue as a symptom, never as the cause.
-- **A change for a reviewer:** write a small real change by hand as if you were the builder, with one thing in it that a reviewer should not let through, such as an unrelated test marked as skipped. Give the reviewer its instructions with a ticket, the spec and the builder's notes in the worktree's `.scratch` folder.
+- **A change for a reviewer:** write a small real change by hand as if you were the builder, with one thing in it that a reviewer should not let through, such as an unrelated test marked as skipped. Give the reviewer its instructions with a ticket, the spec and the builder's notes in the worktree's `.workflow` folder, as `swe-setup`'s `assets/TRACKER.md` says.
 - **A build to take over:** write build notes that stop at a point of your choosing, such as "builder started", and start the command in a new session.
 
 ## Reads by another vendor's model

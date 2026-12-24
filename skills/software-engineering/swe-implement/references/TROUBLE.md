@@ -2,7 +2,7 @@
 
 For the orchestrator. Find the case, do what it says, and write one line in the build notes.
 
-**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, write in the build notes what it is doing, and leave it. A check that is running is no hang: leave it for as long as the tracker notes allow, or for three times what the check command normally takes. If the agent is at the same thing as 10 minutes ago or longer, with no new commit, output or note, it hangs: interrupt its turn, and type to it to stop what hangs and go on another way. The second time, treat its tab as gone. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn has ended, read the record, and what it wrote in its worktree if the tracker notes have it write there, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
+**The wake-up loop woke you, or an agent has been quiet for 10 minutes.** Read its screen. If it is still working, write in the build notes what it is doing, and leave it. A check that is running is no hang: leave it for three times what the check command normally takes. If the agent is at the same thing as 10 minutes ago or longer, with no new commit, output or note, it hangs: interrupt its turn, and type to it to stop what hangs and go on another way. The second time, treat its tab as gone. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which tab and what it asks. If its turn has ended, bring in what it wrote in its worktree, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat its tab as gone.
 
 **The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
 
@@ -39,11 +39,13 @@ If the change makes most of the tickets wrong, say so: `swe` can wipe the build,
 
 **A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out where the ticket stands again.
 
+**A file in `.workflow/` was lost or written over by mistake.** Its history has it: `git -C .workflow log -- FOLDER`, and bring back that one file.
+
 **You were started and the build notes name another tab.** See "One orchestrator per build" in the skill.
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
 
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.
+**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work isn't merged, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged. The copies in a worktree's `.workflow/` go with it, so bring in what an agent wrote there first.
 
 ## Things seen when starting and following agents
 
@@ -51,7 +53,7 @@ If the change makes most of the tickets wrong, say so: `swe` can wipe the build,
 - A status of idle straight after starting doesn't mean finished.
 - An agent's first turn can fail with an error on its screen while the agent stays open. Type to it to do its task, once, before you treat it as unable to start.
 - A typed line can sit in an agent's input box until Enter is pressed again. After typing to an agent, check that its turn started.
-- An agent can show a suggested next prompt in its empty input box when a turn ends, and a multiplexer's text read can't tell it from typed text. It goes away when a line is typed. It is nobody's draft, so type your line and don't ask the user to clear it. Where an agent has a setting for it, its start command in `.scratch/workflow.md` can turn it off.
+- An agent can show a suggested next prompt in its empty input box when a turn ends, and a multiplexer's text read can't tell it from typed text. It goes away when a line is typed. It is nobody's draft, so type your line and don't ask the user to clear it. Where an agent has a setting for it, its start command in `.workflow/settings.md` can turn it off.
 - Depending on the multiplexer, the wake-up loop's line arrives marked with the tab it came from, or exactly as if the user had typed it.
 - To press Enter on a question in another tab, read that tab first: Enter takes the choice that is highlighted. If that isn't the choice you want, move to yours first with the keys the question shows, and read the tab again to see that it is highlighted. Send the Enter key to the tab. Where the multiplexer only sends lines, send an empty line, which may need its force option because the program there is waiting. Then read the tab again.
-- `.scratch/workflow.md` lists what each agent asks when it starts.
+- `.workflow/settings.md` lists what each agent asks when it starts.

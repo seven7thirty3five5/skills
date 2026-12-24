@@ -2,7 +2,7 @@
 
 For step 1 of `SKILL.md` when something is in the middle, and for a request that names a spec, an issue or a pull request by its number, asks to resume or recover work, or asks where things stand.
 
-A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same. An exploration, and a spec that isn't published yet, keep their decisions in their conversation alone.
+A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same. An exploration, and a spec that isn't written down yet, keep their decisions in their conversation alone.
 
 ## 1. Where each piece stands
 
@@ -20,7 +20,7 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
 | Dropped, a merged single issue, or a merged spec with a finished retro | Nothing to carry on | Say so |
 
-Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. A pull request's number or link stands for the spec or the issue that its text names. An issue that carries no state is somebody's, and not a piece of this workflow's work. If the request names one, go back to step 2 of `SKILL.md` with the request whole: read the issue as material, and route what the user asks like any other request. With nothing asked beyond the number, it is raw, and goes to `swe-explore` with the number in its prompt.
+Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on GitHub, such as `#123`, or a pull request there stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, an issue is raw, and goes to `swe-explore` with the number in its prompt.
 
 ## 2. Whether a build still has its session
 
@@ -37,9 +37,9 @@ A worktree, a branch or a tab from step 1 that no row of item 1 accounts for was
 
 ## 4. What the record doesn't hold
 
-If the user says an exploring session or a spec in the making was lost, the record has nothing of it. A spec that waited to be published may still lie in `.scratch/drafts/`: look there first, and if it does, hand over `swe-spec` with that file named. Where `.scratch/workflow.md` names a session history, find the session there: the tool's own help says how to list sessions by folder and time, and how to show one. Take the last list of decisions it showed, and what was still open. Hand over `swe-explore` with the user's request, then that list, marked as taken from an earlier session's last reply and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts again from what they remember.
+If the user says an exploring session or a spec in the making was lost, the record has nothing of it. Look for a `draft` first: a spec that was partly written is continued with `swe-spec NUMBER`. Where `.workflow/settings.md` names a session history, find the session there: the tool's own help says how to list sessions by folder and time, and how to show one. Take the last list of decisions it showed, and what was still open. Hand over `swe-explore` with the user's request, then that list, marked as taken from an earlier session's last reply and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts again from what they remember.
 
-If `swe-setup` stopped part-way, so that the project has its settings file without the tracker notes or the notes without the file, tell the user to run it again: it reports what is there before it does anything.
+If `swe-setup` stopped part-way, so that one of `settings.md`, `tracker.md` and `for-agents.md` is missing from `.workflow/`, tell the user to run it again: it reports what is there before it does anything.
 
 ## 5. Ask the user, and carry on
 
@@ -57,7 +57,7 @@ If nothing is in the middle and they asked where things stand, the lines are the
 
 A wipe takes a build back to a draft. Everything the build made is removed, and the spec or the issue waits for the user's launch again. It is done only on the user's word.
 
-1. **List what will go,** from the build notes and from step 1: each tab, which are the build's main agent, its wake-up loop, any `wake-REPOSITORY-NUMBER` tab that waits for a time, and its agents; each worktree under `~/worktrees/REPOSITORY/NUMBER/`; each branch, which are the spec's or the issue's and each ticket's; and what the tracker notes name under "A wiped build". Run `git -C WORKTREE status --short` in each worktree, and count each branch's commits that are in no other branch.
+1. **List what will go,** from the build notes and from step 1: each tab, which are the build's main agent, its wake-up loop, any `wake-REPOSITORY-NUMBER` tab that waits for a time, and its agents; each worktree under `~/worktrees/REPOSITORY/NUMBER/`; each branch, which are the spec's or the issue's and each ticket's; its pull request, if it has one; and what the tracker notes name under "A wiped build". Run `git -C WORKTREE status --short` in each worktree, and count each branch's commits that are in no other branch.
 2. **Show the user the list,** and say what can't be brought back: changes that aren't committed go with their worktree, and a deleted branch's commits stay in git only until it tidies up. Ask for a yes that names the build. A worktree with changes that aren't committed needs a yes that names it too.
 3. **On their yes,** close the tabs, the main agent's and the wake-up loop's first, so that nothing starts an agent again. Remove each worktree with `git worktree remove`, and by force only one the user named. Write each branch's name and its last commit into a comment on the spec or the issue, then delete the branch. Then take the record back as the tracker notes say under "A wiped build".
 4. **Check:** `git worktree list`, the branches and the multiplexer show nothing of the build, and its state is `draft`. Tell the user that it is a draft again: `swe-spec NUMBER` launches it anew, or on their word it is dropped.

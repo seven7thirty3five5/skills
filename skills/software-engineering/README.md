@@ -2,12 +2,12 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty-five live builds in two rounds, in local files only.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. No build has run under any of this since. GitHub tracking has never run. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty-five live builds in two rounds, in local files only.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and no build has run under that yet. Nothing has been handed over through GitHub yet either. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `swe` | I start a piece of work, or come back to one that stopped | A new session working on it: in the command that fits, or for a small change with a plain prompt and no workflow. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. A new request is restated for the agent there |
-| `swe-setup` | Once per project | Tracker notes, committed to the project, which say where specs, tickets and pull requests are kept, with `AGENTS.md` pointing to them, and a settings file with the check command and which agent does which job. On GitHub it also sets up the agent account, the merge rules and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and the notes |
+| `swe-setup` | Once per project | A `.workflow/` folder that git ignores, with the settings file, which holds the check command and which agent does which job, and the notes that say how the folder works. If I want finished work as a pull request, it also sets up the agent account and the merge rules on GitHub, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
 | `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence | One reviewed branch for me to merge |
@@ -30,8 +30,8 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 | Spec | What will be built, and how I will know it works |
 | Ticket | One slice of a spec, built by one agent and small enough for one reviewer to read whole |
 | Single issue | One piece of work that needs no spec |
-| The record | Where specs, tickets, pull requests, notes and reviews are kept: GitHub, or files in the project |
-| Tracker notes | `docs/agents/issue-tracker.md` in the project. It says where each part of the record is kept there, whose writing counts and what each state means |
+| The record | The specs, tickets, notes and reviews of this workflow: files in `.workflow/`, in the project's main folder |
+| Tracker notes | `.workflow/tracker.md`. It says where each part of the record is, what each state means, what an agent in a worktree gets, and how finished work is handed over |
 | State | Whose move a spec or a single issue is: `draft` until I approve it, `ready-for-agent` while the next step is an agent's, `needs-a-human` while it is mine. After that it is closed or dropped. A ticket has no state |
 | Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
 | In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request that waits for my review or merge, or a worktree, branch or tab that a session left behind. `swe` asks about these before anything new starts |
@@ -51,7 +51,7 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 
 ```mermaid
 flowchart TD
-    setup["swe-setup, once per project: GitHub or local, the check command, the agents"] --> idea
+    setup["swe-setup, once per project: the check command, the agents, how finished work reaches me"] --> idea
     idea(["A request, or work that stopped"]) --> pick{"swe: sees that nothing is in the middle, says how it read the request and where it goes, and I confirm"}
     pick -- "a small change: a plain prompt, no skill" --> plain(["A small change, no workflow"])
     pick -- "decisions still open" --> explore["swe-explore: Pi questions me, and starts a researcher, a debugger or a prototyper when a question needs one"]
@@ -84,7 +84,7 @@ flowchart TD
 
 ## Who does what
 
-`swe-setup` writes one settings file in the project, `.scratch/workflow.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. These are the defaults:
+`swe-setup` writes one settings file in the project, `.workflow/settings.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. These are the defaults:
 
 | Job | Agent | Vendor |
 | --- | --- | --- |
@@ -105,23 +105,42 @@ When a job's agent is out of usage or can't start, the stand-in takes the job. W
 
 ## Where specs and tickets are kept
 
-`swe-setup` asks, once per project, and writes the answer into the project as its tracker notes, `docs/agents/issue-tracker.md`. The notes also say what each state means, and `AGENTS.md` points to them. The other skills read them and never say themselves where anything is. Local means no GitHub at all.
+In `.workflow/`, a folder in the project's main folder that git ignores there. It is the same for every project, on GitHub or not:
 
-| | On GitHub | Local |
+```
+.workflow/
+├── settings.md               who does which job, and the check command
+├── tracker.md                how this folder works
+├── for-agents.md             the part of that which an agent in a worktree reads
+├── 45-csv-export/            a spec
+│   ├── spec.md
+│   ├── github-123.md         the GitHub issue it came from, if it came from one
+│   ├── build-notes.md
+│   ├── tickets/
+│   │   └── 01-export-button/
+│   │       ├── ticket.md
+│   │       ├── notes.md      the builder's
+│   │       ├── review-1.md   the reviewer's
+│   │       ├── answer-1.md   the builder's, to that review
+│   │       └── review-2.md
+│   ├── final-check-1.md
+│   └── retro.md
+└── 52-keep-header-row/       a single issue: one folder with the files of a ticket
+```
+
+- **One agent writes each file,** and no review is written over. A `Status:` line at the top of a spec, an issue or a ticket says where it stands.
+- **Across worktrees.** A worktree doesn't have this folder, since git ignores it, so there is one record and never several versions of it. The orchestrator copies the files an agent needs into a `.workflow/` in that agent's worktree, and brings back what it wrote when its turn has ended. A link to the one folder would be simpler, but agents ask questions or are refused when they reach outside their worktree.
+- **It has a history.** `.workflow/` is a small git repository of its own, which the project's git doesn't see. It keeps every earlier text and the timeline of each piece of work, and `git clean -fdx` in the project leaves it alone. The folder is on one machine only, unless I give it a private repository as a remote: then every command pushes there.
+- **Nothing in the project shows it.** Ignoring it takes a line in `.git/info/exclude`, which is never committed. Code, commits and pull requests name none of it.
+
+**GitHub does two things and no more.** Work can start from an issue there: I name `#123`, its text and its comments are copied in as evidence, and the pull request closes it. And a finished piece of work is handed over there as one pull request, if I chose that in `swe-setup`. The workflow never writes an issue, a label or a comment of its own there. A plain number is always a spec or an issue in `.workflow/`, and `#123` is always GitHub's.
+
+| | Finished work as a pull request | Finished work in my terminal |
 | --- | --- | --- |
-| A spec | An issue labelled `spec` | `.scratch/<number>-<name>/spec.md` |
-| A ticket | A sub-issue of the spec | `.scratch/<number>-<name>/tickets/<nn>-<slice>.md` |
-| A single issue | An ordinary issue | `.scratch/<number>-<name>/issue.md` |
-| A state | A label | The `Status:` line at the top of the file, which says `closed` when the work is done |
-| A ticket's work | A pull request into the spec's branch | Commits on the ticket's branch, and a file that stands for the pull request: `.scratch/<number>-<name>/pull-requests/<nn>-<slice>.md` |
-| A builder's notes | A comment on the ticket | A section in the pull request's file |
-| A review | A comment on the pull request | A section in the pull request's file |
-| The checks | CI | The check command, run by the builder, the reviewer and the orchestrator |
-| Agents act as | A second GitHub account of mine | Me |
-| I merge | The spec's pull request | The spec's branch, with `git merge --ff-only`. A single issue's branch, with `git merge --squash` |
+| I get | One pull request, which I read, comment on and merge, from the phone too | The commands that show the branch and merge it |
+| CI | Runs once, on the finished branch. A failure there becomes a fix ticket | Doesn't run |
+| Agents act on GitHub as | A second account of mine, which only pushes that branch and opens the pull request | Not at all |
 | What keeps agents off the default branch | A rule on GitHub that needs my approval | Only their instructions |
-
-Local is for trying the workflow, for a project with no GitHub remote, and for keeping planning tickets out of a public repository. The tracker notes, the labels and the block in `AGENTS.md` are committed, and nothing else in the repository changes: `.scratch/` is kept out of git through `.git/info/exclude`. Only the main agent and I write there. Each other agent gets copies in its own worktree and writes its result there, because agents ask questions or are refused when they reach outside their folder.
 
 Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from the project. Spec 45 with a ticket that adds an export button gives `45/export-button` for its builder, `45/export-button-review` for its reviewer, and `45/final` for the spec's branch and the final check. A ticket's branch is named for its slice alone, `export-button`. The spec's branch is `spec/45-csv-export`. A single issue uses branch `issue/52-<slug>` and worktrees `52/build` and `52/review`. An exploration's helper has no number yet, so it uses `explore-<slug>/1`.
 
@@ -170,14 +189,14 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | Decision | Where | What holds it |
 | --- | --- | --- |
 | Answers while exploring | The `swe-explore` session | |
-| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". On GitHub it is a label that only accounts with write access can set, the agent account among them. Locally it is a record and not a lock. The approval line keeps my word beside it |
-| Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `swe-implement` there |
+| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". It is a record and not a lock. The approval line keeps my word beside it |
+| Anything on the list above | The orchestrator's tab | The build notes say what waits, and my answer goes into the ticket's file |
 | The merge | GitHub, or my own terminal | On GitHub, a rule that needs my approval. Locally, only the agents' instructions |
 | Which retro changes get built | The `swe-retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
 
-On GitHub the merge is enforced. Agents act as a second GitHub account that I create. Nobody can approve their own pull request, so one rule on the default branch can require my approval, and a new push throws the approval away. I can pass that rule on my own pull requests. A second rule, the checks, has no way round it, for me either. Three things limit it, and `swe-setup` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
+On GitHub the merge is enforced. The finished branch is pushed, and its pull request opened, by a second GitHub account that I create. Nobody can approve their own pull request, so one rule on the default branch can require my approval, and a new push throws the approval away. I can pass that rule on my own pull requests. A second rule, the checks, has no way round it, for me either. Three things limit it, and `swe-setup` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
 
-Locally nothing is enforced. Agents are told never to touch the default branch, and I read the branch before I merge it.
+In my own terminal nothing is enforced. Agents are told never to touch the default branch, and I read the branch before I merge it.
 
 ## Limits
 
@@ -205,21 +224,23 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **What other workflows' routers showed.** A router that is loaded into every session did badly twice. Addy Osmani's cost about 3,500 tokens a session for no gain. superpowers routes by text injected at the start of a session, which has open bug reports on four harnesses and was removed for Codex. The routers that remain are typed commands. pstack's `/poteto-mode` matches a task to one of 22 playbooks and has no light path, and one simple question took it close to an hour. get-shit-done's `progress` is the closest to `swe`: one command that says where things stand and sends the request on. From its routing table come two cases here: something to keep for later becomes an issue, and undoing merged work is a change of its own. gstack, BMAD and the Kiro manual route on risk and clarity, not on size, so a change to sign-in, permissions, payments or personal data is never small here. The resume protocols that work read what is written down and compare it with git and the open pull requests before they continue anything, and none needs the old session. That is `swe`'s first step, and it is why a pull request that waits for my review or merge counts as work in the middle. Multiplexers and agents bring sessions back by themselves after a restart, so a build's tab is looked for before its command goes to a new session. This comes from the research of 2026-12-22, and from get-shit-done's commands as its repository stood on 2026-12-23, last changed in May 2026. An exploration that died can be brought back only where a session history is set up, because its decisions were in the conversation alone. Starting there costs one more session and one more yes for each request, which is why any command can still be typed by itself.
 
-**State in a record, never in a session.** No multiplexer can tell a restarted session what was finished or approved. So everything a build knows is written down: on GitHub, or in files under `.scratch/`. The losses people report are uncommitted code and deleted worktrees, which is why builders commit in small steps and nothing is force-removed.
+**State in a record, never in a session.** No multiplexer can tell a restarted session what was finished or approved. So everything a build knows is written down in `.workflow/`. The losses people report are uncommitted code and deleted worktrees, which is why builders commit in small steps and nothing is force-removed.
 
-**No skill knows where the work is tracked.** `swe-implement` first carried one file for GitHub and one for local files, and the other skills and the agents' instructions each had a branch for both. That knowledge now lives in the project, as in Matt Pocock's skills: setup writes it once, and `AGENTS.md` points to it. So a new tracker is a new template in `swe-setup`, and no other skill changes. The notes are committed because every worktree an agent works in has to hold them.
+**One way to track the work, in files.** The first version offered two: GitHub issues with sub-issues, labels, comments and a pull request for every ticket, or local files. The GitHub half was never run, and it was the longer one. It needed a second account for every agent, a label for every state, and on a public repository it filled the issue list with planning tickets that nobody else asked for. Files are read and copied in no time, work for every agent, and need no login. Three things are lost, and I accept them: I answer a build's questions in the terminal and not on GitHub, CI runs only at the end, and nobody else can follow the work. How the folder works is written in the folder itself, so the other skills only point to it.
+
+**A git repository inside the project, and not files in its branches.** Committed to the project, a spec would have a different state on every branch, every merge would touch it, and it would be public. Merely ignored, one `git clean -fdx` would delete it. I tried both kinds of folder: the ignored one was deleted, and the one that is a repository of its own was kept. Only `git clean -ffdx`, with the second `f`, deletes that too.
 
 **Three states, and each says whose move it is.** A spec or a single issue is a `draft` until I approve it, `ready-for-agent` while the next step is an agent's, and `needs-a-human` while it is mine. Then it is closed or dropped. The first version took Matt Pocock's five triage roles. Those are for issues that other people file: his own notes say that triage is for incoming issues and that the tickets of his spec flow skip it. Here an issue is a spec, or a brief for one agent in one worktree.
 
-**No state for being built.** Such a label stops two people from taking the same issue. Here one orchestrator takes a build and writes its tab into the build notes, and a second session reads those before it starts anything. The label would also be wrong exactly when I need it, after a crash: it would say that something is being built while nothing is running. The price is that `ready-for-agent` in GitHub's issue list covers both what waits to start and what is under way. `swe` tells the two apart, and so does the spec's draft pull request.
+**No state for being built.** Such a state stops two people from taking the same issue. Here one orchestrator takes a build and writes its tab into the build notes, and a second session reads those before it starts anything. It would also be wrong exactly when I need it, after a crash: it would say that something is being built while nothing is running. The price is that `ready-for-agent` covers both what waits to start and what is under way. `swe` tells the two apart by the build notes.
 
-**A ticket has no state.** Only its spec's build starts it, and the build works out where it stands. An issue that somebody else filed carries no state and is left alone until I bring it in, so triage labels can sit beside these on a public repository.
+**A ticket has no state.** Only its spec's build starts it, and the build works out where it stands. An issue that somebody files on GitHub is not part of any of this until I name it.
 
 **Helpers in an exploration.** Pi first explored alone, with a prototype agent as its one helper, because splitting coding work across agents mostly costs more than it gains: in one study every multi-agent setup scored below a single agent on SWE-bench. Research is the exception in the same evidence, where Anthropic reports about 90% better results on research tasks, at several times the tokens. Two things here point the same way. `swe-spec` writes the spec from the exploring conversation, so long reading should stay out of it. And finding a bug's cause means adding logs and harnesses, which belong in a throwaway worktree and not in my main folder. So an exploration can start a researcher, a debugger or a prototyper, each for one question, and each leaves a report. The debugger follows Matt Pocock's `diagnosing-bugs` as far as the cause and stops there: the fix goes through a build, so that another vendor reviews it.
 
 **Tests are the builder's, and the reviewer checks that they could fail.** No separate agent writes the tests. Matt Pocock's `tdd` names writing all the tests first as a mistake, because such tests test what was imagined, and the evidence favours one writer per ticket who writes the tests too. Test-first as a fixed ritual measured no gain: gstack scored it 1.5 points lower over 183 fixes, and removed it. What is kept is the proof, a test seen to fail without the change, and from `tdd` what makes a test count: it goes through what callers use, its expected values come from the spec and not from the code, and a stand-in behaves as the real dependency does. An instruction alone doesn't hold: in one measurement an agent followed test-first steps in 46 of 60 runs. So the reviewer checks the tests too, and a test that could not fail is a finding where it is the only proof.
 
-**Words before commands.** A skill says what has to be true and names the trap, and leaves the command to the agent, which knows `git` and `gh`. A command is written out only where a slip does harm that nobody sees at once: the line that starts an agent under the agents' account, the lines I paste onto my own default branch, the force-push, and one search that returns an empty list when it is asked the usual way. The first GitHub setup had twenty commands and two rule sets in JSON that had never been applied. They are now a list of what the rule must contain, which is read back from GitHub afterwards. What an agent gets wrong when GitHub is tested goes back in as a command.
+**Words before commands.** A skill says what has to be true and names the trap, and leaves the command to the agent, which knows `git` and `gh`. A command is written out only where a slip does harm that nobody sees at once: the line that starts an agent, the lines I paste onto my own default branch, and the push as the agent account. The first GitHub setup had twenty commands and two rule sets in JSON that had never been applied. They are now a list of what the rule must contain, which is read back from GitHub afterwards. What an agent gets wrong when GitHub is tested goes back in as a command.
 
 **One merge per spec.** My attention is the scarce thing in a build. Merging every ticket would interrupt me once per ticket and leave tickets queueing behind me, which is what stacking exists to work around. Merging reviewed tickets into the spec's branch removes both the queue and the stacking. The cost is one larger pull request at the end, which is why it arrives as one commit per ticket with the final check's summary on top, and why risky tickets can be set to wait for my OK first.
 
@@ -237,7 +258,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **What wasn't run is said, not passed.** A reviewer that couldn't run a check could still write `pass`, and a single issue has no final checker behind it.
 
-**Reviewers don't use GitHub.** Antigravity's shell has no network and can't read `gh`'s login, so a reviewer there would have stopped at a question on its first review. Reviewers and the final checker read files that the orchestrator puts into their worktree, and it posts what they write. They also get a token that GitHub refuses, because `gh` without one would answer as me.
+**Agents don't use GitHub.** Antigravity's shell has no network and can't read `gh`'s login, so a reviewer there would have stopped at a question on its first review. Every agent but the orchestrator reads and writes files in its own worktree. They also get a token that GitHub refuses, because `gh` without one would answer as me.
 
 **Nothing of mine goes public unseen.** On a public repository, an issue is readable the moment it is made. So I see the exact text of a spec, an issue or a retro first. A security fault is not published at all before its fix is out.
 
@@ -265,7 +286,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **A final check over the whole spec.** Ticket reviews each see one slice. Something has to run the acceptance criteria against the finished whole and read across tickets, and it should not be me finding out at merge time.
 
-**On GitHub, agents act as their own account.** If agents open pull requests as me, I can't be required to approve them. "Cannot merge" is not a permission a token can lack. Only a ruleset makes it so. The account's token can't push workflow files, so a CI change is always mine to make.
+**The pull request comes from an account of its own.** If it were opened as me, I couldn't be required to approve it. "Cannot merge" is not a permission a token can lack. Only a ruleset makes it so. The account's token can't push workflow files, so a branch that changes CI is pushed by me.
 
 **Agents run on my machine in each one's automatic mode.** This is an accepted risk. An agent in a tab can reach my own `gh` login, so the agent account stops accidents and binds agents that follow their instructions. It does not stop one that goes looking. A container or a separate operating-system user would.
 
@@ -360,8 +381,8 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **The 28 fixes in a build.** The wake-up script has not yet run through one.
-- **Specs and tickets on GitHub.** The rules come from the docs and from the cold reads. No rule here has been applied to a live repository, and no agent has pushed as the agent account.
+- **The `.workflow/` folder in a build.** Its git commands were tried in a throwaway repository, and a fresh agent walked through it on paper. The trials ran with an earlier layout of the same files.
+- **GitHub.** No piece of work has started from an issue there or been handed over there. The rules come from the docs and from the cold reads, none has been applied to a live repository, and nothing has been pushed as the agent account.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** Herdr reports the tab of a Pi that is out of usage as stopped by an error. Of the five loops that Pi wrote in the second round, three typed nothing into such a tab, and one of them was watched for eleven minutes. The script that replaced them covers that state in its tests, and no run has lasted until a reset. A build did start again by itself when a reviewer's vendor came back.
 - **The size of a ticket.** `swe-spec` wrote three tickets in a chain for a change that one agent built in five and a half minutes. Under the present wording it wrote one single issue from the same decisions. That issue was not built.
@@ -379,11 +400,13 @@ The closest existing system is Andon, which runs a similar shape on Herdr. After
 ```
 software-engineering/
 ├── swe-setup/
-│   ├── SKILL.md                       asks GitHub or local, writes the tracker notes and the settings file
+│   ├── SKILL.md                       makes `.workflow/` and holds the template of the settings file
 │   ├── assets/
-│   │   ├── ISSUE-TRACKER-GITHUB.md    the tracker notes for a project on GitHub, with the states
-│   │   └── ISSUE-TRACKER-LOCAL.md     the same for local files, with the states
-│   └── references/GITHUB.md           the agent account, the labels and the merge rules, set up once
+│   │   ├── TRACKER.md                 how `.workflow/` works, the states, what agents get and give back
+│   │   ├── HAND-OVER-GITHUB.md        its last part, for work that ends as a pull request
+│   │   ├── HAND-OVER-LOCAL.md         its last part, for work that I merge in my terminal
+│   │   └── FOR-AGENTS.md              what an agent in a worktree reads
+│   └── references/GITHUB.md           the agent account, CI and the merge rules, set up once
 ├── swe/
 │   ├── SKILL.md                       where work starts: the check that nothing is in the middle, the map, the restating
 │   └── references/RESUME.md           work in the middle: where it stands, carrying it on, wiping it
