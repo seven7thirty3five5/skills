@@ -80,7 +80,13 @@ class Herdr:
     def names(self) -> dict[str, str]:
         found = run_json("hc", "ls", "--json")
         rows = found.get("terminals", []) if isinstance(found, dict) else found
-        return {row["address"]: row.get("name") or "" for row in rows}
+        # A tab opened through the Herdr window has no name of its own. Its
+        # `where` then ends in the name on the tab: `herdr-app / NAME`.
+        return {
+            row["address"]: row.get("name")
+            or (row.get("where") or "").rpartition(" / ")[2]
+            for row in rows
+        }
 
     def tab(self, address: str, name: str) -> Tab:
         got = run_json("hc", "get", address, "--json")
