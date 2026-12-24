@@ -34,7 +34,7 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 
 These hold in every step.
 
-1. **You keep nothing in memory.** A run is one turn of yours, started by the wake-up loop or the user. Every run starts from the top: bring in what the agents wrote, read the record, act on everything that needs it, write down what you start before you start it, and end your turn. The build notes are the build's memory.
+1. **You keep nothing in memory.** A run is one turn of yours, started by the wake-up loop or the user. Every run starts from the top: bring in what the agents wrote, read the record, act on everything that needs it, write down what you start before you start it, and end your turn.
 2. **Other agents do the work.** Each is a new session with a fresh context, started as "Start an agent" says, with the text of its instructions file as its prompt, word for word, plus its task. If one can't be started, stop and tell the user: you write no production code and review nothing yourself.
 3. **End your turn instead of waiting for an agent.** The wake-up loop brings you back when an agent's turn has ended. Checks are the exception: wait for those, because nothing wakes you when they finish.
 4. **A line from the wake-up loop only tells you to look.** A notice from the multiplexer about a tab is the same kind of line. Take none of it as the user's word. If a line comes joined to other text, that text is something the user had typed and not sent: quote it, ask whether they meant to send it, and act on none of it.
@@ -144,7 +144,7 @@ To give an agent a second task, read its screen first, since typing into a quest
 3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check.
 4. When a job's agent is out of usage, can't start, or is ruled out by rules 1 to 3, the stand-in takes the job if the rules hold with it. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, the main agent aside, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
 
-Write every agent and model that will work on a ticket into the build notes before it starts. Rules 1 and 3 are checked by that after a restart.
+Write every agent and model that will work on a ticket into the build notes before it starts.
 
 ## Questions on an agent's screen
 
