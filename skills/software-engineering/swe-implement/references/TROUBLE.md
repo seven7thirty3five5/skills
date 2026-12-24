@@ -6,7 +6,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **The multiplexer itself tells you that a tab is blocked or has ended.** Treat it as the wake-up loop's line. For a tab you closed yourself, do nothing and end your turn.
 
-**A builder's tab is gone, or its agent has exited.** What it committed is on its branch. If its notes say `in review` and name the branch's head, nothing is owed yet: leave it so until something is asked of the builder. Otherwise, or then, start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. One that went before it had handed in its work counts as a failed builder.
+**A builder's tab is gone, or its agent has exited.** What it committed is on its branch. If its notes say `in review` and name the branch's head, nothing is owed yet: leave it so until something is asked of the builder. Otherwise, or then, start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. One that went before it had handed in its work counts as a failed builder, unless the build notes say that the user paused the build while it was working.
 
 **A reviewer's tab, or the final checker's, is gone.** If it wrote its verdict or summary, carry on from that. If not, start another for the same job. It doesn't count as a review.
 
