@@ -37,7 +37,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 ## Rules
 
-1. **Show each change before you make it, and wait for a yes.** Settings outlast this session.
+1. **Show each change before you make it, and wait for a yes.** Settings outlast this session. When the user asked for the update itself, a file from `assets/workflow/` that nobody has edited, by the history of `.workflow/`, needs no second yes: replace it, and say what changed in it.
 2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
 3. **Nothing of the workflow goes into the project.** All of it lives in `.workflow/`, which git is told to ignore. The project gets only what serves everyone who works on it: a CI workflow, the file that names who approves changes, and a few lines in `AGENTS.md` that name nothing of this workflow, because others may work here another way. They go in by step 4's one pull request, which the user merges.
 
