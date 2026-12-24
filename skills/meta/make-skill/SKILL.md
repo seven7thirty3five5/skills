@@ -60,11 +60,7 @@ For a change to a skill the owner already has, finished or draft, first read `re
    | Otherwise | A new skill |
 
 5. **Judge whether it is one skill or several.** One per workflow or capability is the default, with the request as its argument. Split only when a part needs its own session, has different side effects or permissions, or is wanted outside this workflow. A variant is a branch inside one skill. If it is several, the owner picks the one this run writes; name the others for later runs.
-6. **Choose the type**, by who starts the skill, and read its file:
-   - A **workflow skill**: the owner starts it, by hand. Read `references/WORKFLOW-SKILL.md`.
-   - An **ability skill**: the model loads it when a task, or another skill, calls for it. Read `references/ABILITY-SKILL.md`.
-
-   Then say whether it fixes a procedure: steps that run the same way every time. A workflow skill always does; an ability skill that is knowledge to apply inside a task does not. For a procedure, also read `references/PROCEDURE.md`.
+6. **Say who starts it:** the owner, by hand, or the model, when a task or another skill calls for it. Then say whether it fixes a procedure, steps that run the same way every time: for one, read `references/PROCEDURE.md`.
 
 Done when: you have put the idea back to the owner, with the examples and your answers to 4, 5 and 6, and they confirmed it. Or: you recommended something other than a skill, they agreed, and the run has stopped.
 
@@ -72,7 +68,7 @@ Done when: you have put the idea back to the owner, with the examples and your a
 
 Find the existing skills that resemble the proposed one, so that the owner decides knowing what the others do. Only reputable sources count, as `agents/RESEARCHER.md` defines them. Within those, be exhaustive: a skill found after the draft is written costs more than a wide search now.
 
-1. **List the angles.** Each is one way to find such skills:
+1. **List the angles:**
    - the capability in other words, and the job it is part of;
    - the skill that the tool's own vendor publishes, if a tool is involved;
    - public skill collections, registries and directories;
@@ -119,7 +115,7 @@ Every skill is built on the same questions, so that all of the owner's skills sh
 | 16 | What happens when something fails? | When to retry, when to stop and ask |
 | 17 | What is it not for? | |
 
-Then the questions under "Design" in the files read in item 6 of step 1.
+For a procedure, then the questions under "Design" in `references/PROCEDURE.md`.
 
 How to ask, here and at every stop:
 
@@ -131,7 +127,7 @@ Done when: every question has an answer the owner gave or confirmed, you have sh
 
 ## Step 4: Draft
 
-Write the skill in the folder the owner gave in question 7. Three things govern it: the standard's pages; "House rules" below; and "Write it" in the files read in item 6 of step 1. Write the least that carries the design: a line earns its place by a failure seen in an example, the research or a test.
+Write the skill in the folder the owner gave in question 7. Three things govern it: the standard's pages; "House rules" below; and, for a procedure, "Write it" in `references/PROCEDURE.md`. Write the least that carries the design: a line earns its place by a failure seen in an example, the research or a test.
 
 A skill that starts from an existing one begins as a copy of it. Tell the owner what stays word for word and what its licence asks for: whether the skill carries a notice is theirs to decide.
 
@@ -143,7 +139,7 @@ Show, listen, change and show again, for as many rounds as the owner wants.
 
 1. **Show the draft**: where it is, and how each design answer shows up in it.
 2. **Have a fresh agent use it.** Spawn a subagent with a fresh context, with the text of `agents/EVALUATOR.md` as its prompt, word for word, plus the skill's folder, one example from step 1 and, where a real test needs them, facts about the test machine. Give it nothing else, so that it knows neither the design nor the result you expect. Fix each place where it went wrong, and each guess that could change the result; leave a guess where any choice would do. If you cannot spawn one, walk the example through yourself, following that file, and tell the owner that no fresh agent has tested the skill. Either way, tell them what the test could not exercise.
-3. **Test what loads.** For an ability skill, the trigger, as its type file describes. For a skill that needs another, that a fresh session loads the other. Beyond these, a full evaluation is a separate job.
+3. **Test what loads.** For a skill the model loads, its description, lightly, as the standard's page on descriptions says, in sessions where nothing can be changed. For a skill that needs another, that a fresh session loads the other. Beyond these, a full evaluation is a separate job.
 4. **Change it, subtracting first**: replace, narrow or delete a line before adding one. What the evaluator would have done without being told is cut first; cutting what the owner approved in step 3 is put to them. Prefer a narrow correction to a new general rule, and do not turn one example into a requirement for every case.
 5. **Tell the owner** what you removed, replaced and added. If two rounds bring no progress, say so and ask how to proceed.
 
@@ -155,8 +151,9 @@ The owner's skills follow the Agent Skills standard and nothing else: no harness
 
 - The specification: https://agentskills.io/specification.md
 - Best practices for writing a skill: https://agentskills.io/skill-creation/best-practices.md
+- Writing and testing a description, for a skill the model loads: https://agentskills.io/skill-creation/optimizing-descriptions.md
 - The index of the site's pages: https://agentskills.io/llms.txt. Fetch from it, when a step needs it, any other page that bears on the new skill, such as the page on scripts before bundling one. If a link above has moved, the index says where to.
-- The same two pages in the standard's repository, if the site does not return them: https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx and https://raw.githubusercontent.com/agentskills/agentskills/main/docs/skill-creation/best-practices.mdx
+- The first two in the standard's repository, if the site fails: https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx and https://raw.githubusercontent.com/agentskills/agentskills/main/docs/skill-creation/best-practices.mdx
 
 Where the standard and the house rules disagree, the house rules win only on the points they name; say so to the owner when it happens.
 
@@ -166,7 +163,7 @@ These are the owner's own, on top of the standard.
 
 - **The two exceptions to the standard.** Neither is in the specification. A skill the owner starts by hand carries `disable-model-invocation: true` in its frontmatter, a key most harnesses honour. A skill that uses subagents keeps their briefs in an `agents/` folder: a brief is written for the subagent, not for the agent running the skill, so it is always its own file, whether or not every run uses it.
 - **Frontmatter.** The name first, then the description in double quotes on one line: an unquoted description that gains a ": " is no longer valid YAML.
-- **Description.** Never "I" or "you", and no angle brackets, which some validators reject. Never a summary of the steps: a model that reads a summary follows it and skips the body. What else it holds depends on the type, and is in the type file.
+- **Description.** Never "I" or "you", and no angle brackets, which some validators reject. Never a summary of the steps: a model that reads a summary follows it and skips the body. For a skill the owner starts: one line on what it produces, ending "Use for /<skill-name>." For a skill the model loads: the trigger, written as the standard's page on descriptions says.
 - **Prerequisites and Done.** Every skill states both, even when the prerequisites are none. A prerequisite is a gate on what the skill cannot go ahead without: "needs the issue number". It is not a starting state: the skill never says how the owner must have got there and assumes nothing about the rest of the workspace, so not "start by cloning the repository". What the agent can find for itself, such as a file in the workspace, is not a prerequisite: the skill says where to look. When a prerequisite is missing, or done cannot be reached, the skill has the agent stop and say what is missing, never carry on as if it were met.
 - **Gotchas.** Whatever the owner had to put right goes into the skill: from the conversation it came from, and from every correction after. A correction to a step or rule changes that step or rule, with no note left beside it. Any other goes in a gotchas section, written the way the standard's best practices page describes, which appears with the first one.
 - **Small.** Aim well inside the standard's limits for SKILL.md, not at them. Most important first.
@@ -189,4 +186,4 @@ Go through this before showing a draft and after every change.
 4. **Facts.** Every command, option, path and link in the skill was run or looked up in this run, not written from memory. Tell the owner which could not be.
 5. **Private details and hidden text.** No placeholder is left, and no secret, email address or path inside one person's home folder. No invisible or bidirectional Unicode character either: search for them with a command, not by eye.
 6. **The design.** Go through the answers the owner approved at the end of step 3, one by one: each holds in the skill. One that the agent would get right without being told needs no line.
-7. **The house rules, and "Write it" in the files read in item 6 of step 1**, one by one. For a bundled script, also "Check" in `references/WRITING-SCRIPTS.md`.
+7. **The house rules and, for a procedure, "Write it" in `references/PROCEDURE.md`**, one by one. For a bundled script, also "Check" in `references/WRITING-SCRIPTS.md`.

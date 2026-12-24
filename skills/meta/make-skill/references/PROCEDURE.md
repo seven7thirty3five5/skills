@@ -1,6 +1,6 @@
 # Procedures
 
-A skill of either type may fix a procedure: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. A workflow skill always does. An ability skill does when a plain request or another skill calls on it to get a job done.
+A skill may fix a procedure: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. A skill the owner starts always does. One the model loads does when a plain request or another skill calls on it to get a job done.
 
 ## Design
 
@@ -23,7 +23,7 @@ Ask these after the questions in SKILL.md, wherever the owner has not already an
 - **It validates its own work** before moving on, written the way the standard's best practices page describes that pattern. Where the answer to P7 is yes, that document is what the work is validated against.
 - **A short procedure** states done once, and its steps carry no more than what to do.
 - **A long procedure** can lose its place: one that stops for the owner more than once, or that may outlast a session. It also keeps a progress checklist after its prerequisites, written the way the standard's best practices page describes, and every step ends with "Done when:" and a state that can be checked. Where that does not hold, the agent stays in the step or stops and says so.
-- **Started by the model.** A procedure in an ability skill runs without the owner having chosen to start it. Before anything that cannot be undone, it says what it is about to do and waits for their yes.
+- **Started by the model.** A procedure in a skill the model loads runs without the owner having chosen to start it. Before anything that cannot be undone, it says what it is about to do and waits for their yes.
 - **Subagents.** Each kind of subagent has a brief, its own file in `agents/` as the house rules in SKILL.md say, and the skill says in as many words to spawn a subagent with a fresh context, so that it carries none of the conversation, with that file's text as its prompt, plus the task. The brief therefore stands alone: what the subagent was given, what to do, what to report, and what it must not do. It is plain instructions with no frontmatter: a prompt the skill hands over, not an agent definition for a harness to load. The skill also says what the agent does where it cannot spawn subagents: the work itself, following the brief, or stop and say so.
 - **An orchestrator** says plainly that the agent running it does not do the work itself, and how it follows its subagents: what each reports, what to do when one fails or stalls, and when the job is done. An orchestrator does not start another orchestrator.
 - **Hand-off.** Where a run can outlast a session, the skill names its state file, says to re-read it at the start of each step, and says how a fresh session picks the run up.
