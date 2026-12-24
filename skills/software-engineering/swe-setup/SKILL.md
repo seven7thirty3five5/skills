@@ -37,7 +37,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 ## Step 1: Look
 
-Report before proposing anything: the default branch, whether there is a remote and whether it is on GitHub, an existing `.scratch/workflow.md` and what it says, the commands the project already has for formatting, lint, types and tests, and whether `AGENTS.md` exists.
+Report before proposing anything: the default branch, whether there is a remote and whether it is on GitHub, an existing `.scratch/workflow.md` and what it says, the commands the project already has for formatting, lint, types and tests, whether `AGENTS.md` exists, and whether a tool that keeps every agent's sessions in one place is set up on this machine. The template's notes name one and how to tell.
 
 Done when: the user has that report.
 
@@ -95,6 +95,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Default branch: main
 - Check command: `COMMAND`
 - Agent account: none
+- Session history: none
 
 ## Agents
 
@@ -113,6 +114,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - A command of this workflow is typed to the main agent as `/skill:NAME TEXT`. The skills write `/NAME TEXT`: give the user the form on this line.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
 - A prototype is built by the builder's agent.
+- Session history is a command that lists and shows every agent's sessions in one place, or `none`. The retro takes each agent's time and tokens from it. atuin is one: when `atuin threads list --limit 1` answers with a session, the line reads `atuin threads`.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
 ## What each agent asks when it starts
@@ -123,7 +125,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Pi: nothing, unless the repository has its own `.pi` folder.
 ```
 
-With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it goes a line `- Maintainer: LOGIN`, with the user's own login.
+The session history line names the tool that step 1 found, or `none`. With specs and tickets on GitHub, the first line says `github`, and the agent account line reads `LOGIN, commits as NAME <EMAIL>`, with the values from step 5. Under it goes a line `- Maintainer: LOGIN`, with the user's own login.
 
 Done when: the file is written, its text is in your reply to the user, and `git status` doesn't show `.scratch/`.
 

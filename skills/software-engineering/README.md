@@ -231,6 +231,8 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **The retro runs once per spec, prefers checks to prose, and I pick.** Agents editing their own setup predicted 51% of an edit's fixes and 11% of its regressions (AHE). Skills written by models and never tested scored 8 to 11.5 points below having none (SkillsBench). Removing a bad skill later won back only 17% of the loss (arXiv 2608.05810), so I choose before anything is built.
 
+**The retro reads the record, and the sessions where one tool keeps them all.** The retro was first told to leave transcripts alone, because each agent keeps its own in its own format and they expire. atuin, which I already run, records every agent's sessions as they happen, in one shape: on 2026-12-23 it held 480 sessions from Claude Code, Pi, Codex and Antigravity, and one command listed every agent of a build with its time and tokens. So the settings file may name a session history, and the retro then adds what each agent cost and looks into a session where the record leaves a question open. No retro has run this way yet.
+
 **Agents are named in one place.** I want to swap a model, a command or a whole vendor without reading the skills. So only the settings file that `swe-setup` writes names them, and the skills speak of jobs: builder, reviewer, final checker. Pi is the one fixed choice: the main agent has to be a harness I control, not a vendor's.
 
 **A neutral main agent.** A strong model in a neutral harness does fine: Opus 5.5 scored 63.6% in Pi against 58.6% in Claude Code (Vals AI, December 2026). Every other job runs a vendor's model in that vendor's own agent, which is the pairing each vendor tunes for.
