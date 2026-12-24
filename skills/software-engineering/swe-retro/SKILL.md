@@ -28,7 +28,7 @@ Read `.workflow/settings.md` in the project's main folder first, then `.workflow
 - [ ] 2. Gather: the numbers for this build are written down
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
 - [ ] 4. Pick: the user answered each, and the retro record shows it
-- [ ] 5. Issues: every accepted change has an issue, the spec is closed, and the next command is offered
+- [ ] 5. Issues: every accepted change has an issue, the spec is closed, and the user has said yes or no to the next command
 
 ## Rules
 
@@ -99,6 +99,6 @@ Make each a single issue in the project it belongs to, as the tracker notes ther
 
 Changes to `.workflow/settings.md` need no issue: the user edits that file, or says so and you do.
 
-Give the user one line for each issue: the project, its number and its title. Then `close` the spec, as the tracker notes say. With that this piece of work is finished: go on as they say under "The next command", which offers the first of these issues, and the others one by one as each is finished.
+Give the user one line for each issue: the project, its number and its title. Then `close` the spec, as the tracker notes say. With that this piece of work is finished, also when nothing was accepted. Read "The next command" in the tracker notes again and go on as it says. The piece you offer is the first of these issues, even when an older piece is ready, so that the next build has the change already. Without any, it is the one that the notes name.
 
 Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, the spec is in `closed/`, and the user has said yes or no to the next command, or knows that nothing waits.

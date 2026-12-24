@@ -33,7 +33,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 - [ ] 3. Agents: the list agreed, and every program in it is installed
 - [ ] 4. Git host: the account, the files and the rules are done and read back, and the pull request is merged
 - [ ] 5. The folder: its files are written and committed in its own repository
-- [ ] 6. Report: the user has the table and the list of what to do before the first build, and the next command is offered
+- [ ] 6. Report: the user has the table and the list of what to do before the first build, and has said yes or no to the next command
 
 ## Rules
 

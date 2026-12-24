@@ -21,4 +21,4 @@
 <The branch's name on the host, the full commit pushed last, each comment of the user's with its ID and what settles it, and after the merge the first and the last commit in the default branch.>
 
 ## Log
-<One line for each thing done, starting with the date and time. The first is the launch, the last the user's merge.>
+<One line for each thing done, starting with the date and the time that `date` gives. The first is the launch, the last the user's merge.>

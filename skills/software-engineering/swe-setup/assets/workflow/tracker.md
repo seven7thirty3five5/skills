@@ -92,11 +92,11 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 
 ## The next command
 
-The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Where a skill says to hand `/NAME TEXT` over:
+The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Telling them what to type is no offer. Where a skill says to hand `/NAME TEXT` over, read these three again and do them in order:
 
 1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
-2. Use the `handoff` skill. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". Once it is sent, see on its screen that the skill runs. The new session opens beside your own pane, runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
-3. On a no, or without that skill or what it needs, give the user the command, to type into a new session of the main agent in that folder. If the work has a number, tell them that `/swe` finds it again at any time. If it has none, it is written down nowhere yet: offer to keep it as a draft.
+2. Load the `handoff` skill and hand over with it. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". Once it is sent, see on its screen that the skill runs. The new session opens beside your own pane, runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it.
+3. Only on a no, or without that skill or what it needs, give the user the command, in that same form, to type into a new session of the main agent in that folder. If the work has a number, tell them that `/swe` finds it again at any time. If it has none, it is written down nowhere yet: offer to keep it as a draft.
 
 **Whatever you open goes where your own pane is.** Name the place in the command that opens it: your own pane for a split, and for a tab, an agent's too, the space or the session that your tab is in. With no place named it goes wherever the user is looking, which may be another project.
 
