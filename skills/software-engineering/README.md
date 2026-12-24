@@ -2,7 +2,7 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
 
-> **Status, 2026-12-23: tried on about twenty-five live builds in two rounds, in local files only.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. No build has run under the first yet, and nothing has been handed over the second way. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-23: tried on about twenty-five live builds in two rounds, in local files only.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. A third round, on the layout before that one, ran from the setup to four built tickets and was stopped before the last merge. No live build has run on the new layout yet, and nothing has been handed over to a git host. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
@@ -411,13 +411,13 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **The `.workflow/` folder in a build.** Its git commands were tried in a throwaway repository, and a fresh agent walked through it on paper. The trials ran with an earlier layout of the same files.
+- **The `.workflow/` folder in a build.** Its git commands were tried in a throwaway repository, and fresh agents walked through it on paper and by hand. The trials ran with an earlier layout of the same files.
 - **`record.py` in a build.** It passes its tests, forty sessions at once among them.
 - **The git host.** No piece of work has started from an issue there or been handed over there. The rules come from the docs and from the cold reads, none has been applied to a live repository, and nothing has been pushed as the agent account. The page for GitLab and other hosts comes from the documentation alone.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
 - **A build that starts again by itself when the main agent's usage comes back.** Herdr reports the tab of a Pi that is out of usage as stopped by an error. Of the five loops that Pi wrote in the second round, three typed nothing into such a tab, and one of them was watched for eleven minutes. The script that replaced them covers that state in its tests, and no run has lasted until a reset. A build did start again by itself when a reviewer's vendor came back.
 - **The size of a ticket.** `swe-spec` wrote three tickets in a chain for a change that one agent built in five and a half minutes. Under the present wording it wrote one single issue from the same decisions. That issue was not built.
-- **The bar for findings.** Its present wording was set at the end of the second round of trials, and no review has run under it. The wording before it was tried on one commit reviewed three times by the same model: a broken acceptance criterion was a finding, and an encoding corner that no criterion covers was a note.
+- **The bar for findings.** Four reviews and a final check ran under the wording from the end of the second round. The reviews raised no false alarm, and the final check failed a build over cases too rare to matter. The wording was changed after that, and no review has run under the present one. The wording before it was tried on one commit reviewed three times by the same model: a broken acceptance criterion was a finding, and an encoding corner that no criterion covers was a note.
 - **Every limit is a first guess.** About thirty tickets are too few to tune them from.
 
 ## Where it came from
