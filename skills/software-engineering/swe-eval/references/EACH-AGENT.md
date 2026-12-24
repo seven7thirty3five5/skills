@@ -16,11 +16,11 @@ It records the sessions of all four agents below as they run, in one shape. It i
 - **To read one session:** `atuin threads show ID --style json`.
 - **It keeps the run's sessions,** and has no command that removes one. Count them for the starting record with `atuin threads list --style ndjson | wc -l`, and report how many the run added.
 
-## Pi 1.10.0, the main agent
+## Pi 1.11.0, the main agent
 
 - **Loading the skills under test:** `pi -e FOLDER` loads them for one run from the repository that holds them, ahead of an installed copy. Add the model and thinking options from the settings template in `swe-setup`, and the command as the first prompt: `/skill:NAME TEXT`. Type the same line into a running Pi to give it a command. The settings file that `swe-setup` writes holds Pi's start command without `-e FOLDER`: add it there, because `swe-spec` and `swe-implement` open their tabs from that line, the retro's among them.
 - **Asks at start:** nothing.
-- **Records:** `~/.pi/agent/sessions`, one folder for each folder it ran in, named from that path. It can leave an empty `~/.pi/agent/web-search-cache`, or files in it after a web search. It writes long command output to `pi-bash-ID.log` files in the system's temporary folder, which name no session and can only be told by when they were made.
+- **Records:** `~/.pi/agent/sessions`, one folder for each folder it ran in, named from that path. `crashes.json` beside it lists the sessions whose terminal was closed under them, five at most, and the first start after an update changes `lastChangelogVersion` in `settings.json`. It can leave an empty `~/.pi/agent/web-search-cache`, or files in it after a web search. It writes long command output to `pi-bash-ID.log` files in the system's temporary folder, which name no session and can only be told by when they were made.
 
 ## Claude Code 2.1
 

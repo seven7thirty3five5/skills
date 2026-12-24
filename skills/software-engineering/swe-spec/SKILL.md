@@ -72,7 +72,7 @@ Done when: the user said "launch".
 3. Open the main agent on `/swe-implement NUMBER`, with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. The tracker notes say how, under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more.
 4. Once you have seen that the skill runs there, as they say, close your own pane, and no other in that tab, as the last thing you do: the user goes on in the build's tab, so no report follows the launch. If it doesn't start, keep your tab and say why.
 
-Opening a tab needs this session to run in a tab of a terminal multiplexer. Load the `multiplex` skill for it: it says how to tell which one, and how to open a tab there. Without that skill, use the multiplexer's own. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to run in a new session of the main agent in the project's main folder: `/swe-implement NUMBER`.
+Opening a tab needs this session to run in a tab of a terminal multiplexer. Load the `multiplex` skill for it: it says how to tell which one, and how to open a tab there. Without that skill, use the multiplexer's own. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-implement NUMBER`, in the form that `.workflow/settings.md` gives.
 
 Done when: the spec or the single issue has its approval line, it is `ready-for-agent`, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
 

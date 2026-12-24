@@ -98,13 +98,13 @@ Check first that this session runs in a tab of a terminal multiplexer. Load the 
 
 1. Make a throwaway worktree at `~/worktrees/REPOSITORY/explore-SLUG/1` on a branch `explore/SLUG`, cut from the default branch or from the commit the question is about. A second helper on the same question gets `2` in place of `1` here and in its tab's name, the branch `explore/SLUG-2`, and the start command of another vendor's agent. Name the helper on the question's `Open` line, and save.
 2. Write the helper's prompt to a file outside the repository: the text of its instructions file, word for word, then the one question, what is already known that bears on it, and the worktree. The helper reports by ending its turn.
-3. Where `.workflow/settings.md` gives a command that prepares a worktree, run it there. Open a new tab, in the space or session of yours, named `REPOSITORY-explore-SLUG-1` in lower case, with that worktree as its folder. Write the start line that the tracker notes give to a file beside the prompt file, and run that file in the tab with `sh`. Its `START` is the start command that `.workflow/settings.md` gives for this helper, or the builder's where it names none, character for character.
+3. Where `.workflow/settings.md` gives a command that prepares a worktree, run it there. Open a new tab in your own space or session, named `REPOSITORY-explore-SLUG-1` in lower case, with that worktree as its folder. Write the start line that the tracker notes give to a file beside the prompt file, and run that file in the tab with `sh`. Its `START` is the start command that `.workflow/settings.md` gives for this helper, or the builder's where it names none, character for character.
 4. Read its screen until it is working, then remove both files. A question on its screen is the user's to answer: tell them which tab.
 5. Have it watched, so that you hear when it stops. The script is `swe-implement`'s, beside this skill's folder, and runs in a tab named after the helper's with `-wake` in place of the number:
 
        python3 PATH/swe-implement/scripts/wake.py --main YOUR_TAB_ID --watch REPOSITORY-explore-SLUG- --line 'swe-explore SLUG wake'
 
-   It never types while the user has unsent text in your input box. Run it by hand with `--check` added first: it has to show your tab, the helper's and the input box. Then start it, and see `watching` in its tab. If it can't, tell the user to say when the helper's tab has stopped.
+   It never types while the user has unsent text in your input box. Run it by hand with `--check` added first: it has to show your tab, the helper's and the input box. Then start it, and see `watching` in its tab. If either fails, tell the user to say when the helper's tab has stopped.
 
 Then end your turn, or go on with a decision that doesn't hang on the answer. Leave the helper's question to it: reading for it yourself fills the conversation that the spec is written from.
 
