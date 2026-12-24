@@ -130,7 +130,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 - Claude Code: whether to trust the repository, once. Its worktrees are covered. Its `--settings` hold for that one session and turn off the next prompt it suggests in its empty input box, which an orchestrator reading the screen took for a line somebody had typed.
 - Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
-- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. Its commands run in a sandbox with no network and no access outside the worktree, so it can't use `gh`, and a check command that reaches outside makes it ask.
+- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. Its commands start in a sandbox with no network and no access outside the worktree. One that fails there it may run again outside, and with `--mode auto` it asks nobody, so the sandbox doesn't hold it in.
 - Pi: nothing, unless the repository has its own `.pi` folder.
 ```
 

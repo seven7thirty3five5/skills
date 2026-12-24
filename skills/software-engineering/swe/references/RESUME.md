@@ -14,7 +14,7 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | `draft`, and it doesn't | Raw: decisions are still open | `swe-explore`, with the number in its prompt |
 | `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-implement NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
-| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
+| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
 | Merged, and the working space still holds something of its build | In the middle: merged, and not cleaned up | `swe-implement NUMBER`, which cleans up and opens a spec's retro |
 | A merged spec whose retro record is unfinished | In the middle: the retro stopped part-way | `swe-retro NUMBER` |
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
