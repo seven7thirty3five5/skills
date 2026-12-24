@@ -111,7 +111,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
     /skill:NAME TEXT
 
-This is the main agent's own form, such as `/skill:swe-implement 7`, with a space after the name. The skills write `/NAME TEXT`. Pi doesn't run that, nor a command that a line break follows: it takes both for plain text, and the agent does whatever it reads into them.
+This is the main agent's own form, such as `/skill:swe-implement 7`, with a space after the name. The skills write `/NAME TEXT`. Pi doesn't run that, nor a command that a line break follows: it takes both for plain text, and the agent does whatever it reads into them. If another agent becomes the main agent below, write its form here.
 
 ## Agents
 

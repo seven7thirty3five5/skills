@@ -32,8 +32,6 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 
 ## Rules
 
-These hold in every step.
-
 1. **You keep nothing in memory.** A run is one turn of yours, started by the wake-up loop or the user. Every run starts from the top: bring in what the agents wrote, read the record, act on everything that needs it, write down what you start before you start it, and end your turn.
 2. **Other agents do the work.** Each is a new session with a fresh context, started as "Start an agent" says, with the text of its instructions file as its prompt, word for word, plus its task. If one can't be started, stop and tell the user: you write no production code and review nothing yourself.
 3. **End your turn instead of waiting for an agent.** The wake-up loop brings you back when an agent's turn has ended. Checks are the exception: wait for those, because nothing wakes you when they finish.
@@ -46,7 +44,7 @@ These hold in every step.
 
 ## Step 1: Take the build
 
-1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it and its wake-up loop, say so in the notes, and start the loop on your own tab, with any wait for a time that was running. If they name your own tab, see that the loop's tab is still there, and start it again if not.
+1. **One orchestrator per build.** The build notes name the orchestrator's tab. Without any, the build is new: copy them from their template. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it and its wake-up loop, say so in the notes, and start the loop on your own tab, with any wait for a time that was running. If they name your own tab, see that the loop's tab is still there, and start it again if not.
 2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. Where `.workflow/settings.md` says that worktrees share something, the build taken first goes on, a paused or stopped one counting from when it was resumed, and the other starts no agent and no check until that one is merged, dropped or paused: ask the user to type here then.
 
 Done when: the build notes name your tab and no other.
@@ -159,7 +157,7 @@ Press Enter on the choice that answers this one question, then read the screen a
 
 ## Build notes, the wake-up loop and limits
 
-- **Build notes:** `build-notes.md` in the spec's folder, copied from its template and edited in place. For every ticket they name each agent and model that worked on it, its tab and its worktree. The log starts each line with the date and time from `date '+%F %H:%M'`.
+- **Build notes:** `build-notes.md` in the spec's folder, edited in place. For every ticket they name each agent and model that worked on it, its tab and its worktree. The log starts each line with the date and time from `date '+%F %H:%M'`.
 - **The wake-up loop** is `scripts/wake.py`, for Herdr and Rex. It runs in a tab of its own, named after yours with `-wake` added:
 
       python3 PATH/scripts/wake.py --main YOUR_TAB_ID --watch REPOSITORY-NUMBER- --line 'swe-implement NUMBER wake'
