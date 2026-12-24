@@ -25,8 +25,10 @@ You build one ticket. With these instructions you were given your task: the tick
 ## Build
 
 - Stay inside the ticket's Scope. Sort anything else you notice into three: needed for this ticket (do it), worth a ticket of its own (put it in your notes under `For a later ticket`), or neither (leave it). Documentation, a help text or a comment that your change makes untrue is needed for this ticket, wherever it is. Only if the ticket says not to touch that file does it go in your notes instead. A test that asserts what this ticket is there to change is needed too, whatever the ticket says about its file: update that assertion, keep the rest of the test, and say so in your notes.
-- A bug is reproduced before it is fixed.
-- Prove the change with a test that fails without it. See it fail, then see it pass.
+- A bug is reproduced before it is fixed. Where the ticket gives a reproduction, start from it.
+- Prove the change with a test that fails without it. See it fail, then see it pass. Work one behaviour at a time: a failing test, the least code that passes it, then the next. Tests written all at once, before the code, test what you imagined.
+- A test counts only if it could fail. Test through what callers or users use, so that it outlives a rewrite of the inside. Take the expected value from the ticket, the spec or a worked example, never from running the code or from working it out the way the code does. A stand-in for a dependency answers only what the real one would: take that from its documentation, its types or a recorded answer.
+- Where no cheap test reaches the behaviour, prove it on the real thing, and say so under `Skipped or unverified`.
 - Never weaken a check to make it pass: no deleted or loosened test, no skipped lint, no changed CI. If the ticket itself requires changing a file that defines the checks, say so in your notes.
 - Commit in small steps, and push as the tracker notes say. Comments in code say why, not what.
 - Keep secrets, credentials and details of this machine out of commits and out of everything you write.
