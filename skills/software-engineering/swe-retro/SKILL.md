@@ -87,7 +87,7 @@ Done when: the retro record shows the user's answer to every proposal.
 
 Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If it has none, or you can't tell where it is, write the issue's text into the retro record and tell the user.
 
-An issue says what done means and carries the diff, with a Conventional Commit as its title. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
+An issue says what done means and carries the diff, with a Conventional Commit as its title. It ends with `## Approval` and the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of spec NUMBER.`: their pick here is the approval a build asks for. On GitHub it is an ordinary issue, with no `spec` label. In local files it is `.scratch/NUMBER-NAME/issue.md`, where `NUMBER` is one more than the highest number a folder there starts with. A change to a CI workflow is the user's to make on GitHub, because the agent account can't push one: write it out for them instead of opening an issue.
 
 Then give the user one line for each: the project, and `/swe-implement NUMBER`, written the way that project's `.scratch/workflow.md` says a command is typed. Changes to `.scratch/workflow.md` need no issue: the user edits that file, or says so and you do.
 

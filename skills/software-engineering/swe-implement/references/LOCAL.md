@@ -8,7 +8,7 @@ For the orchestrator. Nothing here touches GitHub: no issue, no pull request, no
 | --- | --- |
 | The spec | `.scratch/NUMBER-NAME/spec.md`. A folder that holds `issue.md` instead is a single issue |
 | Its tickets | `.scratch/NUMBER-NAME/tickets/NN-SLICE.md`, each with a `Blocked by:` line |
-| The approval line | under `## Approval` in the spec |
+| The approval line | under `## Approval` in the spec or the single issue |
 | The build notes | `.scratch/NUMBER-NAME/build-notes.md` |
 | A ticket's state | the `Status:` line at the top of its file, which you write: one of the states in the skill's table |
 | A builder's notes, a verdict, an answer, the user's answer | sections you add at the end of the ticket's file, each headed `### WHAT, by WHO, DATE and TIME` |

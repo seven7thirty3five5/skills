@@ -10,7 +10,7 @@ For the orchestrator. Where each part of the record is, and the commands.
 | --- | --- |
 | The spec | the issue with that number, labelled `spec`. An issue that is neither a spec nor a spec's sub-issue is a single issue |
 | Its tickets | its sub-issues, with their blocked-by links |
-| The approval line | under `## Approval` in the spec |
+| The approval line | under `## Approval` in the spec or the single issue |
 | The build notes | one comment on the spec, edited in place, starting `## Build notes` |
 | A builder's notes | one comment on the ticket, starting `## Builder's notes` |
 | A ticket's work | a pull request from the ticket's branch into the spec's branch |

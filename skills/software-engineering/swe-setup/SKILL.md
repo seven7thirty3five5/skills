@@ -137,7 +137,7 @@ End with a table of what holds each promise, filled in for this repository. With
 | --- | --- |
 | Nothing reaches the default branch unless the user merged it | Agents' instructions only. They never commit to, merge into or push the default branch, but nothing on this machine stops one that ignores them |
 | The checks passed | The orchestrator, which runs the check command on the spec's branch after every ticket and before handing over. Nothing forces it |
-| A build starts only on an approved spec | The approval line in the spec's file, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The approval line in its file, which is a record and not a lock |
 | Agents can't act as the user | Nothing. Agents run on the user's machine as the user |
 
 Be direct about what "only instructions" means: local tracking is for trying the workflow and for work the user will read before merging. A rule that a machine enforces needs GitHub.

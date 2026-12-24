@@ -185,7 +185,7 @@ The table for step 7 of the skill, filled in for this repository:
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request the user has approved, unless the stricter ruleset is added |
 | Agents can't change CI | The agent token's missing `workflow` scope |
 | A change that makes the checks require less gets seen | The reviewer's `STOP:` line and the user's own review |
-| A build starts only on an approved spec | The approval line, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The approval line, which is a record and not a lock |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 
 Be direct about the last row. An agent in a tab on the user's machine can reach the user's own `gh` login. The agent account stops accidents and makes the merge rule real for an agent that follows its instructions. Only a container or a separate operating-system user stops one that doesn't.

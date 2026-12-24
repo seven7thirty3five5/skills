@@ -1,6 +1,6 @@
 ---
 name: swe-implement
-description: "Produces one reviewed branch for an approved spec, or for a single issue that says what done means, built and checked by agents from more than one vendor and ready for the user to merge. Use for /swe-implement."
+description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by agents from more than one vendor, for the user to merge. Use for /swe-implement."
 compatibility: "Requires git, a terminal multiplexer whose tabs agents can open, and a project set up by /swe-setup. With specs and tickets on GitHub, also the gh CLI signed in as the user and as an agent account."
 disable-model-invocation: true
 ---
@@ -21,14 +21,14 @@ That file says where each part of the record is, and gives the commands. The ste
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: `.scratch/workflow.md` exists. Without it, tell the user to run `/swe-setup`.
-- Something approved to build. If nothing in the record has that number, say so and stop. A spec carries an approval line: without one, tell the user to run `/swe-spec`. A single issue says what done means: without that, tell them to run `/swe-explore`. A ticket of a spec is built only through its spec.
+- Something ready to build. If nothing in the record has that number, say so and stop. A spec or a single issue is ready when it carries an approval line: without one, start nothing, and tell the user to run `/swe-spec` with its number. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer and knows how to open a tab there, type into one and read one, from the multiplexer's own skill or its command's help. Which multiplexer it is, is not for guessing: this session has a skill for each one it can use, and each says how a program finds out that it runs inside it. Check each of them before you say there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.
 
 **Progress.** The build notes start with one line that names this skill and says to read it again in full when a session no longer has its text. Then comes this list, worked out from the record on every run. Tick an item only when it holds:
 
-- [ ] Prerequisites met: a prepared project, something approved, a multiplexer
+- [ ] Prerequisites met: a prepared project, something ready, a multiplexer
 - [ ] 1. Take the build: the build notes name your tab
 - [ ] 2. Build the tickets: every ticket is merged into the spec's branch
 - [ ] 3. Final check: it passed at the head of the spec's branch

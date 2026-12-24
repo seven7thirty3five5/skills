@@ -9,7 +9,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | `swe-setup` | Once per project | A settings file: where specs and tickets are kept, the check command, and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md` |
 | `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
-| `swe-implement` | A spec is launched, an issue says what done means, or I type one change in a sentence | One reviewed branch for me to merge |
+| `swe-implement` | A spec or an issue is ready, which means it carries my approval, or I type one change in a sentence | One reviewed branch for me to merge |
 | `swe-retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
 
 It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
@@ -30,6 +30,7 @@ I choose by the command I run. Nothing chooses for me.
 | Ticket | One slice of a spec, built by one agent and small enough for one reviewer to read whole |
 | Single issue | One piece of work that needs no spec |
 | The record | Where specs, tickets, notes and reviews are kept: GitHub, or files in the project |
+| Ready | A spec or single issue that carries my approval line. `swe-implement` starts on nothing else |
 | Main agent | The agent I talk to, which is Pi |
 | Orchestrator | The main agent while it runs `swe-implement`. It starts and follows the other agents and writes no code |
 | Builder, reviewer, final checker | The three jobs other agents do |
