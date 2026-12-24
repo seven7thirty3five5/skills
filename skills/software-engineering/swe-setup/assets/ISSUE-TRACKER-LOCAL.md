@@ -43,6 +43,11 @@ No hosting service holds a pull request here, so a file stands for each one. The
 - **The checks pass** when the builder's notes say `in review` and their `Head:` line names the branch's head commit. On the spec's branch they pass when the check command passes in its worktree, run by the orchestrator.
 - **Merged:** the line reads `State: merged as COMMIT`, with the commit the work became in the branch it went into.
 - **The user's review:** the user reads the branch with the commands of the hand-over and answers the orchestrator in its tab. They can also write a section of their own at the end of the pull request's file, which is read when they next type the build's command.
+- **List:** every pull request file with its state:
+
+      find .scratch -path '*/pull-requests/*.md' -exec grep -H -m1 '^State:' {} +
+
+  One that waits for the user is `spec.md` or `issue.md` with `State: open`, once its spec or issue is `ready-for-human` after the hand-over. A ticket's is the orchestrator's to merge.
 
 ## For an agent in a worktree
 

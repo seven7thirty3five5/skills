@@ -39,6 +39,11 @@ Only two accounts: the maintainer, @MAINTAINER, and the agent account, @AGENT. R
 - **Push** after every commit. After a rebase, fetch first, rebase onto the base as it is on `origin`, and force-push with `--force-with-lease`. Force-push only your own branch, or the spec's branch when your task is to resolve its rebase.
 - **Merged:** `gh pr view PULL_REQUEST --json state` says `MERGED`. A squash gives the work a new commit, so a ticket's own commit is never in the spec's branch.
 - **The user's review** is their review of the pull request on GitHub.
+- **List:** the open pull requests into the default branch:
+
+      gh pr list --state open --base DEFAULT_BRANCH --json number,title,author,isDraft,reviewDecision,headRefName,statusCheckRollup
+
+  One that is not a draft waits for the user: to review, or to merge once it is approved. A draft is a build's own until its hand-over. One that neither of the two accounts opened is somebody's contribution, and whether to review it is the user's call.
 
 ## For an agent in a worktree
 
