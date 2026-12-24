@@ -17,7 +17,7 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 
 - A prepared project: both files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. With anything else, say so and stop. A ticket of a spec is built only through its spec.
-- This session runs in a tab of a terminal multiplexer. Load the `multiplex` skill now: it says how to tell which one, and how to open, read and type into a tab there. Without that skill, use the multiplexer's own. Never say there is none from a guess.
+- This session runs in a tab of a terminal multiplexer. Load the `multiplex` skill now: it says how to tell which, and how to open, read and type into a tab. Without that skill, use the multiplexer's own. Don't guess that there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.
 
@@ -131,7 +131,7 @@ The Agents table in `.workflow/settings.md` gives each job's agent, its vendor a
 
 2. Open a new tab named for the last three parts of the worktree's path in lower case, such as `REPOSITORY-45-export-button`, with that worktree as its folder. The wake-up loop finds the tabs by how their names start, so give no tab of your own such a name, and if a name is too long, shorten the slice, or the repository's name in every tab of the build. Write the start line from the tracker notes to a file beside the prompt file, and run that file in the tab with `sh`, whatever the user's shell: quotes and `$PWD` have to reach it unchanged. Before you close a tab, look it up again by its name, and never go by an ID from an earlier list: other builds' tabs are in it too.
 
-3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: questions take time to appear, and often come one after another. Then remove both files.
+3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: questions take time to appear, often one after another. Then remove both files.
 
 To give an agent a second task, read its screen first, since typing into a question answers it. Text waiting in its input box is no reason to stop: the agent suggested it, or a line of yours wasn't sent. Then type the task in and check that its turn started.
 
@@ -162,5 +162,5 @@ Press Enter on the choice that answers this one question, then read the screen a
 
       python3 PATH/scripts/wake.py --main YOUR_TAB_ID --watch REPOSITORY-NUMBER- --line 'swe-implement NUMBER wake'
 
-  It types that line into your tab when an agent's turn has ended, when an agent stops at a question or an error, and when its tab has gone. It types it every 10 minutes too, while an agent works or your own usage is out. It waits while a question is open on your tab or text stands unsent in your input box. Tell the user that once. When the first agent works, run it by hand with `--check` added: it has to show your tab's state, the agent's tab and the input box. Then start it, and keep it until the build ends. If it can't work in this multiplexer, write a loop that does what the head of the script says, and check it the same way.
+  It types that line into your tab when an agent's turn has ended, when an agent stops at a question or an error, and when its tab has gone. It types it every 10 minutes too, while an agent works or your own usage is out. It waits while a question is open on your tab or text stands unsent in your input box. Tell the user that once. When the first agent works, run it by hand with `--check` added: it has to show your tab's state, the agent's tab and the input box. Then start it, see `watching` in its tab, and keep it until the build ends. If it can't work in this multiplexer, write a loop that does what the head of the script says, and check it the same way.
 - **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 attempts at one failing check, by one builder or as fix tickets on the spec's branch; 2 final checks; 10 minutes without a new commit or a change in its notes before you read an agent's screen.

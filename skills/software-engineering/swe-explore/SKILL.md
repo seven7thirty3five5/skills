@@ -104,7 +104,7 @@ Check first that this session runs in a tab of a terminal multiplexer. Load the 
 
        python3 PATH/swe-implement/scripts/wake.py --main YOUR_TAB_ID --watch REPOSITORY-explore-SLUG- --line 'swe-explore SLUG wake'
 
-   It never types while the user has unsent text in your input box. Run it by hand with `--check` added first: it has to show your tab, the helper's and the input box. If it can't, tell the user to say when the helper's tab has stopped.
+   It never types while the user has unsent text in your input box. Run it by hand with `--check` added first: it has to show your tab, the helper's and the input box. Then start it, and see `watching` in its tab. If it can't, tell the user to say when the helper's tab has stopped.
 
 Then end your turn, or go on with a decision that doesn't hang on the answer. Leave the helper's question to it: reading for it yourself fills the conversation that the spec is written from.
 
