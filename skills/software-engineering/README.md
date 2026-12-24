@@ -7,6 +7,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `swe-setup` | Once per project | Tracker notes, committed to the project, which say where specs, tickets and pull requests are kept, with `AGENTS.md` pointing to them, and a settings file with the check command and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and the notes |
+| `swe-router` | I have a request and want it sent to the right place | A new session working on it, with my request restated for the agent there: in the command that fits, or for a small change with a plain prompt and no workflow |
 | `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence | One reviewed branch for me to merge |
@@ -20,7 +21,7 @@ It assumes one thing: my agents run in a terminal multiplexer, so one agent can 
 - **A single issue.** One change that one agent builds and one agent from another vendor reviews: a bug fix, a small feature. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so and sends me to `swe-explore`.
 - **No workflow.** A typo, a docs fix, a dependency bump. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
-I choose by the command I run. Nothing chooses for me.
+I choose by the command I run. When I'd rather not choose, I give the request to `swe-router`. It tells me how it read the request and where it is sending it, and nothing starts until I say yes.
 
 ## Words used here
 
@@ -47,7 +48,7 @@ I choose by the command I run. Nothing chooses for me.
 ```mermaid
 flowchart TD
     setup["swe-setup, once per project: GitHub or local, the check command, the agents"] --> idea
-    idea(["An idea, a bug or an issue"]) --> pick{"Which command I run"}
+    idea(["An idea, a bug or an issue"]) --> pick{"Which command I run, or swe-router picks and I confirm"}
     pick -- "none: I just ask an agent" --> plain(["A small change, no workflow"])
     pick -- "swe-explore" --> explore["swe-explore: Pi questions me, researches, prototypes"]
     pick -- "swe-implement, on an issue or with one change in a sentence" --> build
@@ -186,7 +187,9 @@ Starting numbers, kept in `swe-implement` and changed only through a retro.
 
 The research behind these was gathered by research agents on 2026-12-22 from papers, vendor posts and source code. Much of it is first-party or read from abstracts, and none was reproduced here.
 
-**No short path inside the workflow.** Randal Olson's benchmark found that adding the superpowers process to GPT-6.2 Sol cut its solve rate from 65.5% to 54.8% at about 2.9 times the cost (December 2026, 42 issues). gstack's own tests found its full workflow matched plain prompting on easy tasks at 7 to 11 times the cost. So small work stays outside, and no router skill decides: Addy Osmani demoted his after it showed no routing gain for about 3,500 tokens a session.
+**No short path inside the workflow.** Randal Olson's benchmark found that adding the superpowers process to GPT-6.2 Sol cut its solve rate from 65.5% to 54.8% at about 2.9 times the cost (December 2026, 42 issues). gstack's own tests found its full workflow matched plain prompting on easy tasks at 7 to 11 times the cost. So small work stays outside, and `swe-router` keeps it there: for a small change it hands over a plain prompt with no skill. Addy Osmani demoted his router after it showed no routing gain for about 3,500 tokens in every session. This one is a command I type when I want it, so it costs nothing when I already know where a request goes.
+
+**The router restates, and my words go along unchanged.** `swe-router` tells me in its own words what I am asking for, picks where it goes, and writes the prompt for the agent there: what to start from, what would show that the result is right, what an expert would check, which choices are the agent's to try and which are mine. Those questions come from three prompts in Lauren Tan's pstack: `in-your-own-words`, `sharpen` and `reframe`. The map of where a request enters is modelled on Matt Pocock's `ask-matt`. A rewritten request can drift from what I asked, and the commands take my own words as my approval. So the prompt quotes my request unchanged, marks the rest as the router's reading, and I see it before it is sent. From `reframe` only two things are kept: telling apart the problems a request could mean, and calling things by their proper names. Its list of terms with sources teaches me, and the receiving agent doesn't need it. Opening the new session is the `handoff` skill's work, which is kept outside this folder.
 
 **State in a record, never in a session.** No multiplexer can tell a restarted session what was finished or approved. So everything a build knows is written down: on GitHub, or in files under `.scratch/`. The losses people report are uncommitted code and deleted worktrees, which is why builders commit in small steps and nothing is force-removed.
 
@@ -250,7 +253,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes, states and local pull request files, was written on 2026-12-24 and has not run in a build yet.
+Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes, states and local pull request files, was written on 2026-12-24 and has not run in a build yet. `swe-router` was written the same day and has not run either.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
@@ -326,7 +329,7 @@ Not tried yet:
 
 ## Where it came from
 
-The base is Matt Pocock's skills: wayfinder, to-spec, to-tickets, implement-spec and retro. It also takes from obra's superpowers, Addy Osmani's agent-skills and factory, Lauren Tan's pstack, gstack, ponytail, Compound Engineering, HumanLayer's research-plan-implement, and OpenAI's Symphony.
+The base is Matt Pocock's skills: wayfinder, to-spec, to-tickets, implement-spec and retro. `swe-router` is modelled on his `ask-matt`. From Lauren Tan's pstack come the router's restating (`in-your-own-words`, `sharpen`, `reframe`) and, in the retro, what to look for and what to keep (`reflect`). It also takes from obra's superpowers, Addy Osmani's agent-skills and factory, gstack, ponytail, Compound Engineering, HumanLayer's research-plan-implement, and OpenAI's Symphony.
 
 The closest existing system is Andon, which runs a similar shape on Herdr. After seven weeks its worker skill alone was 78 KB. The first kind of fix the retro here reaches for is removing something.
 
@@ -341,6 +344,8 @@ software-engineering/
 │   │   ├── ISSUE-TRACKER-LOCAL.md     the same for local files
 │   │   └── TRIAGE-LABELS.md           the label for each state
 │   └── references/GITHUB.md           the agent account, the merge rule, the exact commands
+├── swe-router/
+│   └── SKILL.md                       the map of where a request enters, and how it is restated
 ├── swe-explore/
 │   ├── SKILL.md
 │   └── agents/PROTOTYPER.md           instructions for a prototype agent
@@ -368,6 +373,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All five are commands I start myself. None loads another of the five. A sixth skill, `swe-eval`, is how the workflow is tested: it uses the five on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
+All six are commands I start myself. None loads another of the six: `swe-router` hands a request to one of them in a new session. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. `swe-router` hands over with the `handoff` skill, which is kept outside this folder too. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.
