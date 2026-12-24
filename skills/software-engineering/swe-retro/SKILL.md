@@ -58,7 +58,17 @@ Done when: those numbers are written down for every ticket and for the build.
 
 ## Step 3: Propose
 
-Look for the same kind of trouble twice, in this build or across earlier retros: a mistake the user caught in two reviews, a question two builders asked, a check that failed the same way twice. A single incident is an anecdote, unless it was costly. Look hardest at what the user had to do by hand. A reviewer's note, or a risk from the final check, that turned out to be a bug is evidence that the reviewers' rule lets too little count as a finding. A review finding that turned out wrong is evidence too: it cost a builder a round.
+Look for the same kind of trouble twice, in this build or across earlier retros: a mistake the user caught in two reviews, a question two builders asked, a check that failed the same way twice. A single incident is an anecdote, unless it was costly. Look hardest at what the user had to do by hand, and for these:
+
+- a correction the user gave;
+- a command or a quirk that an agent had to find out for itself;
+- something the user told an agent that it could have looked up;
+- a check that was skipped, or that never ran on the real thing;
+- an instruction or a skill that should have come into play and didn't. Saying it again changes nothing: change how it is found.
+
+A reviewer's note, or a risk from the final check, that turned out to be a bug is evidence that the reviewers' rule lets too little count as a finding. A review finding that turned out wrong is evidence too: it cost a builder a round.
+
+Keep a cause only if it will still hold in six months and would change what the next agent does. Read the file a change would go into first, and drop what that file already says clearly. Leave out what drifts: commit IDs, versions, counts.
 
 Five proposals at most. For each cause, pick the strongest form that fits, in this order:
 
@@ -70,13 +80,13 @@ Five proposals at most. For each cause, pick the strongest form that fits, in th
 6. A line in one of these skills or their instruction files.
 7. A line in `AGENTS.md`, or in `.scratch/workflow.md`.
 
-Each proposal is a diff, with its evidence, what should be different next time and how the next retro would see it, and what it might break. Check each one against that sentence before you show it, and fix what is missing.
+Each proposal is a diff, with its evidence, what should be different next time and how the next retro would see it, and what it might break. Check each one against that sentence before you show it, and fix what is missing. Under the proposals, list what you looked at and dropped, each with its reason in a line, so that the user can bring one back.
 
 Done when: every proposal passes that check, or you have told the user that nothing is worth changing.
 
 ## Step 4: The user picks
 
-The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write the retro record now, before any issue is opened, and keep it current from here on, so that a session that dies can be picked up from it: the progress list, the scores, the numbers, and each proposal with its status, its issue and the signal the next retro should look for.
+The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write the retro record now, before any issue is opened, and keep it current from here on, so that a session that dies can be picked up from it: the progress list, the scores, the numbers, each proposal with its status, its issue and the signal the next retro should look for, and what you dropped with its reason.
 
 Done when: the retro record shows the user's answer to every proposal.
 
