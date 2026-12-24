@@ -66,7 +66,7 @@ Done when: the check command, what prepares a worktree and what worktrees share 
 
 Show the user the list in step 5's template: which agent does which job, and the command that starts each. Its last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. They keep the list or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
 
-The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's.
+The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's. With only two vendors, the reviewer is the final checker too and nobody can stand in: write `none` for the stand-in, and tell the user that a build waits when either one is out of usage.
 
 Some agents ask once per repository whether to trust it, as the template's notes say. A build's orchestrator may not answer that: it may trust only the one worktree it starts an agent in. So the first build would stop there and wait. Offer to open each such agent once now, in a tab in the project's main folder, for the user to answer there, and close the tab after. If this session can't open a tab, tell them to start each one there themselves.
 
@@ -83,7 +83,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 1. Tell git to ignore `.workflow/` without changing any file in the repository: add the line `.workflow/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place.
 2. Make `.workflow/` in the project's main folder, and a git repository in it. Its history is what brings back a file that was overwritten, and `git clean -fdx` in the project spares a folder that is a repository. Turn commit signing off in that repository, because a question for a passphrase would stop a build, and give it the project's `user.name` and `user.email`.
 3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then.
-4. Write `settings.md` from the template below, filled in. An existing one keeps what the user changed in it: show them what would be different. This template is the one place in the workflow that names an agent, its command or its model.
+4. Write `settings.md` from the template below, filled in. Show the user the lines above the table and the table, and only say that the notes below it are the template's. An existing one keeps what the user changed in it: show them what would be different. This template is the one place in the workflow that names an agent, its command or its model.
 5. Commit it all with `python3 .workflow/record.py save setup "written by /swe-setup"`.
 
 ```markdown
@@ -136,7 +136,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. The session history line names the tool that step 1 found, or `none`.
 
-Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the text of `settings.md` is in your reply to the user, and `git status` in the project doesn't show `.workflow/`.
+Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen those parts of `settings.md`, and `git status` in the project doesn't show `.workflow/`.
 
 ## Step 6: Report
 

@@ -15,7 +15,7 @@ Read `.workflow/tracker.md` in the project's main folder first, the tracker note
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/swe-explore` first.
+- Decisions to write from: in this conversation, or in the spec or issue named. With neither, tell the user to run `/swe-explore` first. If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation.
 - A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, tell the user to run `/swe-setup`.
 
 **Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
