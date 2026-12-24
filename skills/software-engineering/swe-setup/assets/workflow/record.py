@@ -38,6 +38,8 @@ SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
 PIECE = re.compile(r"(\d+)-(.+)")
 STATES = {"draft", "ready-for-agent", "needs-a-human", "closed", "dropped"}
 TICKET_STATES = {"open", "merged", "dropped"}
+# The title of whatever becomes one commit, a ticket or a single issue.
+COMMIT_TITLE = r"[a-z]+(\([^()]+\))?!?: \S.*"
 # The heading under which an exploration keeps its list in a draft.
 DECISIONS = "\n## Decisions\n"
 # What may lie in each kind of folder.
@@ -231,6 +233,14 @@ def check_folder(folder: Path, files: str, folders: str = "") -> list[str]:
     return problems
 
 
+def check_title(file: Path) -> list[str]:
+    if re.fullmatch(COMMIT_TITLE, title(file)):
+        return []
+    rule = "becomes a commit's title, so it needs the form of one"
+    example = "`feat(auth): rotate refresh tokens`"
+    return [f"{file.relative_to(ROOT)}: its title {rule}, such as {example}"]
+
+
 def check_piece(folder: Path) -> list[str]:
     file = main_file(folder)
     if file is None:
@@ -254,6 +264,8 @@ def check_piece(folder: Path) -> list[str]:
         re.MULTILINE,
     ):
         problems.append(f"{file.relative_to(ROOT)}: {state}, and no approval line")
+    if live and file.name == "issue.md":
+        problems += check_title(file)
     if live and DECISIONS in read(file):
         problems.append(
             f"{file.relative_to(ROOT)}: still has the exploration's `## Decisions`"
@@ -278,6 +290,8 @@ def check_piece(folder: Path) -> list[str]:
             problems.append(f"{where}: its number is used twice")
         problems += check_folder(ticket, TICKET_FILES)
         problems += check_text(text, "ticket.md", live)
+        if state == "draft" or live:
+            problems += check_title(text)
         if state == "closed" and field(text, "Status") == "open":
             problems.append(f"{where}: is open, and its spec is closed")
         if field(text, "Status") not in TICKET_STATES:
