@@ -20,7 +20,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A check fails that passed before, or that has nothing to do with the change.** Run it once more at the same commit. If it passes, it fails at random: go on, open no fix ticket and count nothing as a failure. Name it in the build notes and in the hand-over. If it fails again, it is a failure like any other: on a ticket whose builder had handed it in, type the failure to that builder. Never run it a third time to get a pass. Stop a check of your own that takes three times as long as it normally does: that is a failure too.
 
-**The user wants the build paused or thrown away.** `references/RESUME.md` of the `swe` skill says how, under "Pausing" and "Wiping". When they ask for a pause in your own tab, that is the yes for it, and your tab stays open.
+**The user wants the build paused or thrown away.** `references/RESUME.md` of the `swe` skill says how, under "Pausing" and "Wiping". When they ask in your own tab, it stays open and you do the rest from it. For a pause, asking is the yes, and you start nothing until they say to carry on.
 
 **The user wants something else built than the spec says.** A small correction to one ticket is an answer like any other. Otherwise:
 

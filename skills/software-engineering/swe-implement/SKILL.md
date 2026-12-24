@@ -47,7 +47,7 @@ These hold in every step.
 ## Step 1: Take the build
 
 1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it and its wake-up loop, say so in the notes, and start the loop on your own tab, with any wait for a time that was running. If they name your own tab, see that the loop's tab is still there, and start it again if not.
-2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. The user merges builds one at a time, and a later one is rebased first if it has to be. Where `.workflow/settings.md` says that worktrees share something, the build taken first goes on, and the other starts no agent and no check until that one is merged, dropped or paused: ask the user to type here then.
+2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. Where `.workflow/settings.md` says that worktrees share something, the build taken first goes on, a paused or stopped one counting from when it was resumed, and the other starts no agent and no check until that one is merged, dropped or paused: ask the user to type here then.
 
 Done when: the build notes name your tab and no other.
 
@@ -67,7 +67,7 @@ On every run, work out where each ticket stands from the record: which tickets b
 | To fix | the latest verdict says `changes`, and no `ANSWER:` follows it yet | tell its builder the review is in, once |
 | Not verified | the latest verdict says `unverified`, or lists under `Not verified` something that nobody has run since | first what it says to fix. Then it waits for the user, whatever reviews are left: they give what is missing, and the same review is finished, or they say to merge without it |
 | To merge | its checks pass, and a `pass` verdict, or the user's word to merge without one, names the head commit | merge it into the spec's branch |
-| Merged | its line says `merged`, or a commit with its title is in the spec's branch | nothing, once the build notes say that the checks passed after it. Until then, check them first |
+| Merged | its line says `merged`, or a commit with its title is in the spec's branch | nothing, once the build notes say how the checks went after it. Until then, run them first |
 | Waiting for the user | the build notes say so, and no answer follows | nothing until the user answers |
 
 A ticket needs the user's OK if the spec's approval lists it, or a verdict on it carries a `STOP:` line. Such a ticket is never merged without the user's answer: when it would otherwise be merged, it waits for them.
@@ -86,7 +86,7 @@ Done when: every ticket is merged or dropped, and the checks pass at the head of
 
 ## Step 3: Final check
 
-When every ticket is merged or dropped and the spec's branch passes its checks, work in the worktree of the spec's branch at `~/worktrees/REPOSITORY/NUMBER/final`. If the default branch has moved, rebase onto it there and check again. A final check from before a rebase no longer counts, conflict or not. If the rebase conflicts, leave it stopped there, start a builder to resolve it and then a reviewer to check the resolution, and say so in each task: their instructions have a section for it. Treat the pair as a ticket's: `changes` goes back to that builder, a `STOP:` line waits for the user, two reviews at most, and when a ticket in its place would be merged, close both and go on to the final check.
+When every ticket is merged or dropped and the spec's branch passes its checks, work in the worktree of the spec's branch at `~/worktrees/REPOSITORY/NUMBER/final`. If the default branch has moved, rebase onto it there and check again. A final check from before a rebase no longer counts, conflict or not. If the rebase conflicts, leave it stopped there, start a builder to resolve it and then a reviewer to check the resolution, and say so in each task: their instructions have a section for it. Treat the pair as a ticket's: `changes` goes back to that builder, a `STOP:` line waits for the user, two reviews at most, and when a ticket in its place would be merged, close both and go on.
 
 Then start the final checker there with `agents/FINAL-CHECKER.md`, and name in its task the commits that were merged without a review of their final form. Read the whole summary: one that shows a criterion failing or not run, or a finding it says must change, is a failure, whatever its first line says. A criterion it couldn't run for want of access waits for the user. Its other failures together become one fix ticket through the same steps, or more than one only where they can be built side by side, and then the final check runs again. Each final check is done by a fresh agent: close the last one and bring the worktree to the head of the spec's branch first. After a second failure, start nothing more, and hand the branch over with the failures shown. A final check repeated only because of a rebase doesn't count toward the two.
 
@@ -100,7 +100,7 @@ Done when: the user has merged the spec's branch.
 
 ## Step 5: After the merge
 
-Remove every worktree, branch and tab of this build, its folder `~/worktrees/REPOSITORY/NUMBER`, and the wake-up loop. Then open the main agent on the `swe-retro` command with the spec's number, in a new tab in the project's main folder, and close your own tab once that one is working.
+Remove every worktree, branch and tab of this build, its folder `~/worktrees/REPOSITORY/NUMBER`, and the wake-up loop. Then open the main agent on the `swe-retro` command with the spec's number, in a new tab in the project's main folder, and close your own pane alone once that one is working.
 
 Done when: `git worktree list` and the multiplexer show nothing of this build, and the retro's tab shows the main agent working.
 
@@ -117,7 +117,7 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Set the spec to `needs-a-human` and tell the user in your tab: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `ready-for-agent` once nothing else waits for them. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: tell them, short enough for a phone, what changes for whom, before and after, the command that shows it, the builder's choices that bear on it, and the question with no branch or commit in it. With a yes it is merged at that head, and with a yes that asks for a change, once that change and no other was made and reviewed. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Set the spec to `needs-a-human` and tell the user in your tab: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `ready-for-agent` once nothing else waits for them. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: tell them, short enough for a phone, what changes for whom, before and after, the command that shows it, the builder's choices that bear on it, and the question with no branch or commit in it. With a yes it is merged at that head, and with a yes that asks for a change, once only that change was made, and reviewed if a review is left. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 
