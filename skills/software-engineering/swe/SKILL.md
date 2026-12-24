@@ -18,7 +18,7 @@ The text that came with the invocation is the request: something new, or work to
 
 **Done.** The new session is working on the prompt and this one is closed, as the `handoff` skill says. Otherwise the user has the prompt and knows where to give it, or knows where their work stands and that nothing is to be handed over.
 
-**Progress.** Keep this list in your replies, and tick an item only when it holds:
+**Progress.** Work down this list, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
 - [ ] Prerequisites met: the main folder, and the `handoff` skill or the user knows they will get a prompt to paste
 - [ ] 1. Nothing in the middle: the working space is clean, or the user has said what happens to each unfinished piece
@@ -53,7 +53,7 @@ Most work enters at `swe-explore`, which settles the decisions with the user. `s
 | How a build went, or a bug that a merged build let through | `swe-retro`. Fixing the bug is a request of its own |
 | A small change, a question about the code, or a review of a pull request that this workflow didn't build | No command: a plain prompt |
 
-**A small change** is one the user will read whole when it comes back: a typo, a docs fix, a rename inside the code, a minor update of a dependency. A new major version is not small, nor is a new name for something others already use, such as a command, an option or a field in a file. It decides nothing about what the product does, and reverting it undoes it. Risk counts for more than size: a change to sign-in, permissions, payments or personal data is never small, however short. When you can't tell one from a change for `swe-implement`, ask whether a second agent should read the change before the user does. If so, it is not small.
+**A small change** is one the user will read whole when it comes back: a typo, a docs fix, a rename that only the code sees, a minor update of a dependency. A new major version is not small. It decides nothing about what the product does, and reverting it undoes it. Risk counts for more than size: a change to sign-in, permissions, payments or personal data, or to a name that people type or other programs use, is never small, however short. When you can't tell one from a change for `swe-implement`, ask whether a second agent should read the change before the user does. If so, it is not small.
 
 **Where a command needs a prepared project and there is none,** hand nothing over yet. Tell the user to run `swe-setup` in a session of their own, and go on when they say it is done.
 

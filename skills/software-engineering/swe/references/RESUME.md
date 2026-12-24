@@ -14,7 +14,7 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | `draft`, and it doesn't | Raw: decisions are still open | `swe-explore`, with the number in its prompt |
 | `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-implement NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
-| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked. Then item 2 |
+| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
 | Merged, and the working space still holds something of its build | In the middle: merged, and not cleaned up | `swe-implement NUMBER`, which cleans up and opens a spec's retro |
 | A merged spec whose retro record is unfinished | In the middle: the retro stopped part-way | `swe-retro NUMBER` |
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
@@ -45,7 +45,7 @@ If `swe-setup` stopped part-way, so that `settings.md` or another of the files a
 
 Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits to be started. For each piece in the middle, ask what happens to it, and say which you would choose:
 
-- **Carry it on.** Go to step 5 of `SKILL.md` with its command, and the number alone after it. The new session knows only the record. So on the user's yes, before you hand over, write into the build notes under "Waits for the user" what it would otherwise miss, dated, and save: the user's answer to an open question, in their words, and anything you saw that the record doesn't say or gets wrong, such as a ticket whose code lacks what its "Done when" asks, marked as seen by `swe` and to be checked. For a retro, write it into the retro record. If the user also brought a new request, tell them to bring it back afterwards.
+- **Carry it on.** Go to step 5 of `SKILL.md` with its command, and the number alone after it. The new session knows only the record. So show the prompt with this question, and one yes covers the note and the handover. On it, before you hand over, write into the build notes under "Waits for the user" what it would otherwise miss, dated, and save: the user's answer to an open question, in their words, and anything you saw that the record doesn't say or gets wrong, such as a ticket whose code lacks what its "Done when" asks, marked as seen by `swe` and to be checked. For a retro, write it into the retro record. If the user also brought a new request, tell them to bring it back afterwards.
 - **Pause it.** Item 8. Then go on with their request, from step 2 of `SKILL.md`.
 - **Wipe it.** Item 6. Then go on with their request, from step 2 of `SKILL.md`.
 - **Leave it as it is.** Go on with their request, from step 2. A build that is running in its own session, or that the user paused, is left without asking: say which, and where it runs or since when it is paused.
