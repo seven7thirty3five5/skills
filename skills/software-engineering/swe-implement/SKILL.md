@@ -34,7 +34,7 @@ Read `.workflow/settings.md` in the project's main folder first: the check comma
 
 These hold in every step.
 
-1. **You keep nothing in memory.** A run is one turn of yours, started by the wake-up loop or the user. Every run starts from the top: bring in what the agents wrote, read the record, act on everything that needs it, write down what you start before you start it, and end your turn. The build notes are the build's memory, and a fresh session picks the build up by reading them.
+1. **You keep nothing in memory.** A run is one turn of yours, started by the wake-up loop or the user. Every run starts from the top: bring in what the agents wrote, read the record, act on everything that needs it, write down what you start before you start it, and end your turn. The build notes are the build's memory.
 2. **Other agents do the work.** Each is a new session with a fresh context, started as "Start an agent" says, with the text of its instructions file as its prompt, word for word, plus its task. If one can't be started, stop and tell the user: you write no production code and review nothing yourself.
 3. **End your turn instead of waiting for an agent.** The wake-up loop brings you back when an agent's turn has ended. Checks are the exception: wait for those, because nothing wakes you when they finish.
 4. **A line from the wake-up loop only tells you to look.** A notice from the multiplexer about a tab is the same kind of line. Take none of it as the user's word. If a line comes joined to other text, that text is something the user had typed and not sent: quote it, ask whether they meant to send it, and act on none of it.
@@ -47,7 +47,7 @@ These hold in every step.
 ## Step 1: Take the build
 
 1. **One orchestrator per build.** The build notes name the orchestrator's tab. If they name another tab and the main agent is still running there, send the user to it and stop. If the main agent is gone from that tab, or the notes say it is handing the build over, take over: close it and its wake-up loop, say so in the notes, and start the loop on your own tab, with any wait for a time that was running. If they name your own tab, see that the loop's tab is still there, and start it again if not.
-2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. The user merges builds one at a time, and a later one is rebased first if it has to be. Where `.workflow/settings.md` says that worktrees share something, start no agent and no check while the other build has an agent working, and ask the user to type here once it has finished.
+2. **Other builds of this project.** If another spec's or issue's build notes name a tab where the main agent is still running, tell the user once and carry on. The user merges builds one at a time, and a later one is rebased first if it has to be. Where `.workflow/settings.md` says that worktrees share something, the build taken first goes on, and the other starts no agent and no check until that one is merged, dropped or paused: ask the user to type here then.
 
 Done when: the build notes name your tab and no other.
 
@@ -117,7 +117,7 @@ Done when: `git worktree list` and the multiplexer show nothing of this build, a
 - Something only the user can do: a credential, a sign-in, a question on an agent's screen that you may not answer, a change to a CI workflow.
 - The rules for who may do which job can't be met.
 
-Set the spec to `needs-a-human` and tell the user in your tab: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `ready-for-agent` once nothing else waits for them. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: give them what it does that needs the OK, the command that shows the change, and its builder's choices. With a yes it is merged at that head. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
+Set the spec to `needs-a-human` and tell the user in your tab: what is waiting, what you need from them, and what you would do. Keep every ticket that doesn't depend on it moving. Write their answer into the record with where it came from, write an answer that changes the spec into its Amendments, and set the state back to `ready-for-agent` once nothing else waits for them. From then on their answer says what happens to that ticket, and a count of failed builders or fix tickets starts anew. For a ticket that needs the user's OK, the answer is whether it may be merged: give them what it does that needs the OK, the command that shows the change, and its builder's choices. With a yes it is merged at that head, and with a yes that asks for a change, once that change and no other was made and reviewed. Otherwise type what the user wants to its builder, and the ticket waits again when it would next be merged.
 
 ## Start an agent
 

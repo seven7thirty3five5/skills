@@ -139,4 +139,3 @@ Done when: the user said yes and the new session is working on the prompt, or th
 - Don't start on the work to save a step. A request that looks quick is a plain prompt, and a plain prompt is still handed over.
 - `swe-spec` takes a number or the decisions of its own conversation, never a request in words. A request whose decisions all seem made, and that is more than one change, still enters at `swe-explore`, which confirms them and goes on.
 - The user's "launch" is theirs to say to `swe-spec`. A request to build a draft goes there with its number, and never to `swe-implement`.
-- A build that looks stopped may only be waiting for one of its agents. Look for its tab before you call it stopped.
