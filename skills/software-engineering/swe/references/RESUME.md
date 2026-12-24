@@ -26,10 +26,12 @@ Find whose move it is and what carries it on, and stop there. Where each ticket 
 
 Two sessions must never run one build. The build notes name the tab of the build's main agent. See with the skill this session has for its multiplexer whether that tab is there, and what state the agent in it is in. After the machine or the multiplexer restarts, an agent may have been brought back by itself: a tab with the main agent in it counts, however it got there.
 
-- **The main agent is still in that tab.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that tab. If it is working, or waiting for one of its agents, it is running: say so, and leave it. If it isn't moving, offer to wake it. Read the tab first: a question on it is the user's to answer, and text left unsent in its input box is theirs to send or clear. On their yes, read the box once more, and if it is empty type the plain words `swe-implement NUMBER wake` into it and press Enter, and see that its turn starts. That line only makes it read the record again, so it does no harm when nothing was wrong.
+- **The main agent is still in that tab.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that tab. If it is working, or waiting for one of its agents while its wake-up loop's tab is there, it is running: say so, and leave it. If it isn't moving, or that tab is gone, offer to wake it. Read the tab first: a question on it is the user's to answer, and text left unsent in its input box is theirs to send or clear. On their yes, read the box once more, and if it is empty type the plain words `swe-implement NUMBER wake` into it and press Enter, and see that its turn starts. That line only makes it read the record again, so it does no harm when nothing was wrong.
 - **The tab is gone, or the main agent has left it.** The build has stopped. Carrying it on is handing over `swe-implement NUMBER`: the new session takes the build over itself, closes what is left of the old one, and starts the wake-up loop on its own tab.
 
 After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own tab or in a new session.
+
+An exploration and a retro have a session too, and no file names its tab. Before you say that one stopped, or that its worktree was left behind, look for a tab whose agent is at it, and if you can't tell, ask the user whether they still have it open.
 
 ## 3. What belongs to no piece of work
 

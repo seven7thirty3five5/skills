@@ -10,7 +10,7 @@
 <For each ticket: reviews, findings fixed, declined or wrong, notes, builders, waits for the user and why. For the build: fix tickets, waits, amendments, final checks, what the user asked to change, the time from launch to merge.>
 
 ## Proposals
-<Each with its evidence, its diff, the user's answer, its issue's number, and the signal the next retro should look for.>
+<Each with its evidence, its diff, the user's answer with their reason, or "not answered yet", its issue's number, and the signal the next retro should look for.>
 
 ## Dropped
 <What was looked at and left out, each with its reason in a line.>

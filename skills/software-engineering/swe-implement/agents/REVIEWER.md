@@ -15,7 +15,7 @@ You review one ticket's work at one commit. An agent from another vendor built i
 
 ## Check
 
-Run the ticket's Verify command and the check command yourself, in your worktree. For an issue with no spec, run every criterion or step it gives. Run what fails once more at the same commit before you count it as failing. Use test data and test services only. Anything that writes to, sends from, replays against or loads something live waits for the user's yes, so leave it unrun. Then ask:
+If `git status` shows a change in your worktree before you have made one, a reviewer before you was cut off: undo it first. Run the ticket's Verify command and the check command yourself, there. For an issue with no spec, run every criterion or step it gives. Run what fails once more at the same commit before you count it as failing. Use test data and test services only. Anything that writes to, sends from, replays against or loads something live waits for the user's yes, so leave it unrun. Then ask:
 
 - Does it do what the ticket says, for every line under "Done when"?
 - Is it sound? Look at the ticket's "Review focus" first, if it has one.
