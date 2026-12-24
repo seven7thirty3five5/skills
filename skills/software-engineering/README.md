@@ -10,7 +10,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | `swe-setup` | Once per project | Tracker notes, committed to the project, which say where specs, tickets and pull requests are kept, with `AGENTS.md` pointing to them, and a settings file with the check command and which agent does which job. On GitHub it also sets up the agent account, the merge rule and the merge settings, and opens a pull request for me with a CI workflow, `CODEOWNERS` and the notes |
 | `swe-explore` | I have an idea, a bug or an issue that still needs deciding | Decisions made in conversation, ready to write down |
 | `swe-spec` | The exploring is done | A spec with its tickets, or one single issue when it all comes to one change, and my word to launch |
-| `swe-implement` | A spec or an issue is `ready`, or I type one change in a sentence | One reviewed branch for me to merge |
+| `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence | One reviewed branch for me to merge |
 | `swe-retro` | I have merged it | Proposed changes to checks, instructions and skills, which I pick from |
 
 It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
@@ -32,8 +32,8 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 | Single issue | One piece of work that needs no spec |
 | The record | Where specs, tickets, pull requests, notes and reviews are kept: GitHub, or files in the project |
 | Tracker notes | `docs/agents/issue-tracker.md` in the project. It says where each part of the record is kept there, whose writing counts and what each state means |
-| State | Where a spec or a single issue is in its life: `draft`, `ready`, `building` or `needs-user`, and then closed or dropped. A ticket has no state |
-| Ready | In the state `ready`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
+| State | Whose move a spec or a single issue is: `draft` until I approve it, `ready-for-agent` while the next step is an agent's, `needs-a-human` while it is mine. After that it is closed or dropped. A ticket has no state |
+| Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
 | In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request that waits for my review or merge, or a worktree, branch or tab that a session left behind. `swe` asks about these before anything new starts |
 | Wipe | Take a build back to a draft: its tabs, worktrees and branches are removed, and the spec waits for my launch again |
 | Pause | Stop a build and keep everything it made: its tabs are closed, and its worktrees, its branches and the record stay, so that it can be carried on later |
@@ -141,7 +141,7 @@ The orchestrator keeps nothing in memory. Each time something wakes it, it reads
 
 ### What waits for me
 
-Each of these puts the spec into the state `needs-user`, with a line in the build notes saying which ticket waits and what for, and my answer sets it back to `building`. The finished branch waits for my merge in the same state.
+Each of these puts the spec into the state `needs-a-human`, with a line in the build notes saying which ticket waits and what for, and my answer sets it back to `ready-for-agent`. The finished branch waits for my merge in the same state.
 
 - A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone or makes the checks require less.
 - The builder still declines a finding after the second review.
@@ -166,7 +166,7 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | Decision | Where | What holds it |
 | --- | --- | --- |
 | Answers while exploring | The `swe-explore` session | |
-| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready`, set on my "launch". On GitHub it is a label that only accounts with write access can set, the agent account among them. Locally it is a record and not a lock. The approval line keeps my word beside it |
+| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". On GitHub it is a label that only accounts with write access can set, the agent account among them. Locally it is a record and not a lock. The approval line keeps my word beside it |
 | Anything on the list above | GitHub, or the orchestrator's tab | An answer on GitHub is read only when I next run `swe-implement` there |
 | The merge | GitHub, or my own terminal | On GitHub, a rule that needs my approval. Locally, only the agents' instructions |
 | Which retro changes get built | The `swe-retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
@@ -205,7 +205,11 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **No skill knows where the work is tracked.** `swe-implement` first carried one file for GitHub and one for local files, and the other skills and the agents' instructions each had a branch for both. That knowledge now lives in the project, as in Matt Pocock's skills: setup writes it once, and `AGENTS.md` points to it. So a new tracker is a new template in `swe-setup`, and no other skill changes. The notes are committed because every worktree an agent works in has to hold them.
 
-**States follow a build's life.** The first version took Matt Pocock's five triage roles, so that his `triage` skill and this workflow could share labels. His states are for issues that other people file: his own notes say that triage is for incoming issues and that the tickets of his spec flow skip it. Here an issue is a spec, or a brief for one agent in one worktree. So a spec or a single issue goes `draft`, `ready`, `building`, `needs-user`, and is then closed or dropped. `building` is a state so that `swe` reads what is in the middle from the record instead of working it out from the build notes. A ticket has no state: only its spec's build starts it, and the build notes hold the rest. An issue that somebody else filed carries no state and is left alone, so triage labels can sit beside these on a public repository.
+**Three states, and each says whose move it is.** A spec or a single issue is a `draft` until I approve it, `ready-for-agent` while the next step is an agent's, and `needs-a-human` while it is mine. Then it is closed or dropped. The first version took Matt Pocock's five triage roles. Those are for issues that other people file: his own notes say that triage is for incoming issues and that the tickets of his spec flow skip it. Here an issue is a spec, or a brief for one agent in one worktree.
+
+**No state for being built.** Such a label stops two people from taking the same issue. Here one orchestrator takes a build and writes its tab into the build notes, and a second session reads those before it starts anything. The label would also be wrong exactly when I need it, after a crash: it would say that something is being built while nothing is running. The price is that `ready-for-agent` in GitHub's issue list covers both what waits to start and what is under way. `swe` tells the two apart, and so does the spec's draft pull request.
+
+**A ticket has no state.** Only its spec's build starts it, and the build works out where it stands. An issue that somebody else filed carries no state and is left alone until I bring it in, so triage labels can sit beside these on a public repository.
 
 **Helpers in an exploration.** Pi first explored alone, with a prototype agent as its one helper, because splitting coding work across agents mostly costs more than it gains: in one study every multi-agent setup scored below a single agent on SWE-bench. Research is the exception in the same evidence, where Anthropic reports about 90% better results on research tasks, at several times the tokens. Two things here point the same way. `swe-spec` writes the spec from the exploring conversation, so long reading should stay out of it. And finding a bug's cause means adding logs and harnesses, which belong in a throwaway worktree and not in my main folder. So an exploration can start a researcher, a debugger or a prototyper, each for one question, and each leaves a report. The debugger follows Matt Pocock's `diagnosing-bugs` as far as the cause and stops there: the fix goes through a build, so that another vendor reviews it.
 
@@ -269,7 +273,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes and local pull request files, was written on 2026-12-24 and has not run in a build yet. Neither has anything else written that day: `swe`, the four states, the researcher and the debugger, the builder's test rules, and the tracker notes in words.
+Everything here ran on 2026-12-23 with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`. The present structure, with tracker notes and local pull request files, was written on 2026-12-24 and has not run in a build yet. Neither has anything else written that day: `swe`, the three states, the researcher and the debugger, the builder's test rules, and the tracker notes in words.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
