@@ -1,0 +1,62 @@
+# Work that is in the middle, or picked up again
+
+For step 1 of `SKILL.md` when something is in the middle, and for a request that names a spec or an issue by its number, asks to resume or recover work, or asks where things stand.
+
+A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same. An exploration, and a spec that isn't published yet, keep their decisions in their conversation alone.
+
+## 1. Where each piece stands
+
+Take the specs and issues from step 1, or only the one the request names, and read each as the tracker notes say. Of the merged ones, look only at the last, unless the request names another.
+
+| What the record shows | Where it stands | What carries it on |
+| --- | --- | --- |
+| `needs-triage`, and it says what done means | A draft that waits for the user's launch | `swe-spec NUMBER` |
+| `needs-triage`, and it doesn't | Raw: decisions are still open | `swe-explore`, with the number in its prompt |
+| `ready-for-agent`, with no build notes | Approved and never started | `swe-implement NUMBER` |
+| `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the notes says how far, and their lines say whether a ticket waits for the user | Item 2 decides |
+| `ready-for-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked. Then item 2 |
+| Merged, and its retro record is unfinished | In the middle: the retro stopped part-way | `swe-retro NUMBER` |
+| Merged, with no retro record | The retro never ran | `swe-retro NUMBER` |
+| `needs-info`, `wontfix`, or merged with a finished retro | Nothing to carry on | Say so |
+
+Find whose move it is and what carries it on, and stop there. Which ticket is in which state is for `swe-implement` to work out when it starts.
+
+## 2. Whether a build still has its session
+
+Two sessions must never run one build. The build notes name the tab of the build's main agent. See with the skill this session has for its multiplexer whether that tab is there, and what state the agent in it is in.
+
+- **The main agent is still in that tab.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that tab. If it is working, or waiting for one of its agents, it is running: say so, and leave it. If it isn't moving, offer to wake it. Read the tab first, because a question on it is the user's to answer. On their yes, type the plain words `swe-implement NUMBER wake` into it and press Enter, and see that its turn starts. That line only makes it read the record again, so it does no harm when nothing was wrong.
+- **The tab is gone, or the main agent has left it.** The build has stopped. Carrying it on is handing over `swe-implement NUMBER`: the new session takes the build over itself, closes what is left of the old one, starts the wake-up loop again, and tells the agents that are still open where to report.
+
+After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own tab or in a new session.
+
+## 3. What belongs to no piece of work
+
+A worktree, a branch or a tab from step 1 that no open spec or issue accounts for was left by a session that ended early: a prototype, or a build whose spec is closed. Name each to the user, with what it seems to belong to. It is in the middle too, and the user says whether it is wiped or left.
+
+## 4. What the record doesn't hold
+
+If the user says an exploring session or a spec in the making was lost, the record has nothing of it. Where `.scratch/workflow.md` names a session history, find the session there: the tool's own help says how to list sessions by folder and time, and how to show one. Take the last list of decisions it showed, and what was still open. Hand over `swe-explore` with the user's request, then that list, marked as taken from an earlier session's last reply and to be confirmed with the user before anything is built on it. With no session history, say that it can't be brought back, and that `swe-explore` starts again from what they remember.
+
+If `swe-setup` stopped part-way, so that the project has its settings file without the tracker notes or the notes without the file, tell the user to run it again: it reports what is there before it does anything.
+
+## 5. Ask the user, and carry on
+
+Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits to be started. For each piece in the middle, ask what happens to it, and say which you would choose:
+
+- **Carry it on.** Go to step 5 of `SKILL.md` with its command, and the number alone after it. If the user also brought a new request, tell them to bring it back afterwards.
+- **Wipe it.** Item 6. Then go on with their request, from step 2 of `SKILL.md`.
+- **Leave it as it is.** Go on with their request, from step 2. A build that is running in its own session is left without asking: say that it is running, and where.
+
+If nothing is in the middle and they asked where things stand, the lines are the answer. If they named a piece that waits to be started, go to step 5 with its command.
+
+## 6. Wiping
+
+A wipe takes a build back to a draft. Everything the build made is removed, and the spec or the issue waits for the user's launch again. It is done only on the user's word.
+
+1. **List what will go,** from the build notes and from step 1: each tab, which are the build's main agent, its wake-up loop and its agents; each worktree under `~/worktrees/REPOSITORY/NUMBER/`; each branch, which are the spec's or the issue's and each ticket's; and what the tracker notes name under "A wiped build". Run `git -C WORKTREE status --short` in each worktree, and count each branch's commits that are in no other branch.
+2. **Show the user the list,** and say what can't be brought back: changes that aren't committed go with their worktree, and a deleted branch's commits stay in git only until it tidies up. Ask for a yes that names the build. A worktree with changes that aren't committed needs a yes that names it too.
+3. **On their yes,** close the tabs, the main agent's and the wake-up loop's first, so that nothing starts an agent again. Remove each worktree with `git worktree remove`, and by force only one the user named. Write each branch's name and its last commit into a comment on the spec or the issue, then delete the branch. Then take the record back as the tracker notes say under "A wiped build".
+4. **Check:** `git worktree list`, the branches and the multiplexer show nothing of the build, and its state is `needs-triage`. Tell the user that it is a draft again: `swe-spec NUMBER` launches it anew, or on their word it is dropped, which sets it to `wontfix`.
+
+What belongs to no piece of work is wiped the same way, and has no record to take back.

@@ -58,7 +58,7 @@ Done when: the user said "launch".
 
 ## Step 3: Launch
 
-1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue. In the same step, set the spec and all its tickets, or the single issue, to `ready-for-agent`.
+1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue. In the same step, set the spec and all its open tickets, or the single issue, to `ready-for-agent`.
 2. Finish or stop anything still running in your tab.
 3. Open the main agent on the `swe-implement` command with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. `.scratch/workflow.md` gives the main agent's start command and how a command is typed to it. The command is the start command's last argument.
 4. Once it is working, close your own tab, as the last thing you do: the user goes on in the build's tab, so no report follows the launch. If it doesn't start, keep your tab and say why.

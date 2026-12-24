@@ -100,6 +100,14 @@ Your task names the maintainer, the agent account you act as, and the pull reque
 - **A single issue.** The builder's pull request is the one that is handed over: mark it ready, ask for the user's review, and set the issue's state to `ready-for-human`. They merge it with the squash method.
 - **After the merge.** The merge closes what the pull request's body names. Close any ticket that is still open.
 
+## A wiped build
+
+When the user has a build wiped, the record goes back to before its launch. Close each open pull request of the build without merging it, which deletes its branch too:
+
+    gh pr close NUMBER --delete-branch --comment "Wiped on the user's word."
+
+Delete the spec's or the issue's branch on GitHub if it is still there: `git push origin --delete BRANCH`. Change the first line of the build notes comment to `## Wiped build notes, YYYY-MM-DD`, so that the next build starts its own. Under `## Approval` in the spec's or the issue's text, add a line saying that the launch was taken back by a wipe, and when. Close with `wontfix` every ticket that the build opened itself, which its notes name. Reopen the spec's other tickets that the build closed, with `gh issue reopen`, and set them and the spec, or the single issue, to `needs-triage`.
+
 ## The retro's record
 
 A build's record is the spec's issue, its sub-issues, their pull requests and the spec's pull request, counting only what the two accounts wrote. The retro's own record is one comment on the spec that starts `## Retro`, edited in place.

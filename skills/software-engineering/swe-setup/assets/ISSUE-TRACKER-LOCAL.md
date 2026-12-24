@@ -110,6 +110,10 @@ An orchestrator started you in a worktree. What you read and write is in `.scrat
 
 - **After the merge.** Leave `.scratch/NUMBER-NAME/` where it is: the retro reads it.
 
+## A wiped build
+
+When the user has a build wiped, the record goes back to before its launch. In `.scratch/NUMBER-NAME/`, move `build-notes.md` and `pull-requests/` into a new folder `wiped-YYYY-MM-DD-HHMM/`. Under `## Approval`, add a line saying that the launch was taken back by a wipe, and when. Set to `wontfix` every ticket that the build opened itself, which its notes name. Set the spec and its other tickets, or the single issue, to `needs-triage`.
+
 ## The retro's record
 
 A build's record is the spec's folder under `.scratch/`, with its tickets, its pull request files and its build notes, and the commits that the spec's branch brought into the default branch. The retro's own record is `retro.md` in that folder.
