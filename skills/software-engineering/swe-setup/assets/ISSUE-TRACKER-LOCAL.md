@@ -23,6 +23,9 @@ The record is the files under `.scratch/` in the main folder. Two write there: t
 
   `Blocked by:` says `none` for a ticket that nothing blocks. A ticket can start when every ticket it names is closed.
 - **Read:** the file.
+- **List:** every spec and single issue with its state, the closed ones too:
+
+      find .scratch -maxdepth 2 \( -name spec.md -o -name issue.md \) -exec grep -H -m1 '^Status:' {} +
 - **State:** the `Status:` line holds one role from `triage-labels.md`. Change it in place.
 - **Comment:** add a section at the end of the file, headed `### WHAT, by WHO, DATE and TIME`.
 - **Close:** set the line to `Status: closed`. Something that will not be done is set to `wontfix`, and counts as closed.

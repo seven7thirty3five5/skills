@@ -17,6 +17,10 @@ Only two accounts: the maintainer, @MAINTAINER, and the agent account, @AGENT. R
 
   A fix ticket is a new sub-issue of the spec, which the orchestrator opens.
 - **Read:** `gh issue view NUMBER --json number,title,body,labels,author,comments`.
+- **List:** every open spec and single issue with its labels and its author, leaving out tickets, and then the specs that were closed last:
+
+      gh issue list --state open --limit 200 --json number,title,labels,author,body --jq '.[] | select(.body | startswith("Part of #") | not) | "\(.number)\t\([.labels[].name] | join(","))\t\(.author.login)\t\(.title)"'
+      gh issue list --state closed --label spec --limit 5 --json number,title,closedAt
 - **State:** one label from `triage-labels.md` at a time: `gh issue edit NUMBER --add-label NEW --remove-label OLD`.
 - **Comment:** `gh issue comment NUMBER --body-file FILE`.
 - **A comment that is edited in place.** `gh issue comment --edit-last` edits whichever comment the account wrote last, which may be another one. Find the comment by its first line and write to it by its ID:
