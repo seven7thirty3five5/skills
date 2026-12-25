@@ -64,9 +64,9 @@ Look at four things before you look at the request. A folder that is no reposito
 - **The record,** in a prepared project: every open spec and single issue with its state: `python3 .workflow/record.py list` in the project's main folder. The tracker notes, `.workflow/tracker.md`, say what the states mean.
 - **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say. Only the workflow's own can be in the middle. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
-- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*` and `explore/*`, the folders under `~/worktrees/REPOSITORY/`, and the multiplexer's tabs whose names start with the repository's name.
+- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `explore/*` and `small/*`, the folders under `~/worktrees/REPOSITORY/`, and the multiplexer's tabs whose names start with the repository's name.
 
-Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being explored, and an approved piece that was never started are not in the middle: they wait.
+Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being explored, and an approved piece that was never started are not in the middle: they wait.
 
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
@@ -114,9 +114,9 @@ Write the prompt for the agent that will receive it. That agent knows nothing of
 
 - **Use the right names.** Where step 2 found the name for something the user called by another word, use the name and keep their word beside it, so that the agent searches for the right thing.
 - **Write for the destination.** `swe-explore` wants the idea and the decisions that are open. `swe-implement` wants one change and what shows it done. `swe-retro` wants the number, or the bug and where it showed. A plain prompt stands alone: what to change or find out, where, how to check it, and what to leave alone.
-- **A plain prompt that changes something ends with these lines,** the check command filled in from `.workflow/settings.md`, or else the one the project's own documentation names. If there is none, the second sentence says instead what to check, and to say what couldn't be checked:
+- **A plain prompt that changes something ends with these lines.** SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from `.workflow/settings.md`, or else the one the project's own documentation names. If there is none, the second sentence says instead what to check, and to say what couldn't be checked:
 
-      Work on a new branch, never on the default branch. Before you finish, run COMMAND and see it pass. Then show me the diff. Merging and pushing are mine.
+      Work on a new branch `small/SLUG`, never on the default branch. Before you finish, run COMMAND, see it pass, and commit there. Then show me the diff. Merging and pushing are mine.
 
 - **A plain prompt for a review of somebody else's pull request ends with these:**
 
