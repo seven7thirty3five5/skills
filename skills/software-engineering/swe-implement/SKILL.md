@@ -98,7 +98,7 @@ Done when: the user has merged the spec's branch.
 
 ## Step 5: After the merge
 
-Remove every worktree and branch of this build and its folder `~/worktrees/REPOSITORY/NUMBER`, and close every pane of it but yours, the wake-up loop's too: `panes.py close --all REPOSITORY-NUMBER`. Then open the main agent on `/swe-retro NUMBER`, as the tracker notes say.
+Remove every worktree and branch of this build and its folder `~/worktrees/REPOSITORY/NUMBER`, and close every pane of it but yours, the wake-up loop's too: `panes.py close --all REPOSITORY-NUMBER`. Then, for a spec, open the main agent on `/swe-retro NUMBER`, as the tracker notes say. A single issue has no retro: offer the next piece, as they say under "The next command".
 
 Done when: `git worktree list` and `panes.py list` show nothing of this build but your own pane, and the retro is at work beside it.
 
