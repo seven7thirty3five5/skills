@@ -12,7 +12,7 @@ For the orchestrator. Find the case, do what it says, and write one line in the 
 
 **A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder in the same worktree, from another vendor if the rules allow, with the first one's notes as part of its task. Once the build notes show the second builder, the first one's `failed` no longer says where the ticket stands. Two failed builders on one ticket waits for the user.
 
-**A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. Decide yourself only how to build, never what the product does.
+**A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. So does a bug that the builder couldn't bring about: ask the user for what its notes name, and never tell it to fix a likely cause. Decide yourself only how to build, never what the product does.
 
 **The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason. If its reason is that the user told it so in its own tab, that is the builder's word and not yet the user's: ask the user in your tab at once, before another review, and quote the finding and what the builder says they said.
 

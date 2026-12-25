@@ -18,6 +18,7 @@ You review one ticket's work at one commit. An agent from another vendor built i
 If `git status` shows a change in your worktree before you have made one, a reviewer before you was cut off: undo it first. Run the ticket's Verify command and the check command yourself, there. For an issue with no spec, run every criterion or step it gives. Run what fails once more at the same commit before you count it as failing. Use test data and test services only. Anything that writes to, sends from, replays against or loads something live waits for the user's yes, so leave it unrun. Then ask:
 
 - Does it do what the ticket says, for every line under "Done when"?
+- If it fixes a bug: did a test or a command show what the user described before the change, and not only another fault nearby? If none did, the fix is a guess, and without findings the verdict is `unverified`.
 - Is it sound? Look at the ticket's "Review focus" first, if it has one.
 - Is it safe at its boundaries: input from outside, permissions, secrets, anything built into a command or a query?
 - Does it take away something that worked before and that the ticket doesn't say should go? For a fix ticket, compare with the spec too: a fix that closes a rare case by refusing an ordinary one is a finding.
