@@ -40,7 +40,7 @@ The text that came with the invocation is the request: something new, or work to
 
 ## The map
 
-Most work enters at `swe-explore`, which settles the decisions with the user. `swe-spec` writes them down as a spec with tickets, or as one issue, and on the user's "launch" opens `swe-implement`. That builds it with other agents and hands the user one branch to merge. `swe-retro` then looks at how the build went. Each command starts the next one on the user's yes, so you choose only where a request enters, or where stopped work carries on. `swe-setup` comes before all of them, once per project.
+Most work enters at `swe-explore`, which settles the decisions with the user, writes them up as a spec with tickets, or as one issue, and on the user's "launch" opens `swe-implement`. That builds it with other agents and hands the user one branch to merge. `swe-retro` then looks at how the build went. Each command starts the next one on the user's yes, so you choose only where a request enters, or where stopped work carries on. `swe-setup` comes before all of them, once per project.
 
 | The request | Goes to |
 | --- | --- |
@@ -125,7 +125,7 @@ Write the prompt for the agent that will receive it. That agent knows nothing of
 
 - **A route into the workflow starts with its command,** written the way the `handoff` skill gives for the new agent, and the prompt follows on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing.
 - **An issue on the git host or in another tracker,** such as `#123` or its link, goes along as the user wrote it, inside their request. A plain number always means a spec or an issue in `.workflow/`: when the user could mean either, ask.
-- **A plain number goes alone,** as the command and the number. The record already says what is wanted, and `swe-spec` and `swe-implement` read nothing after a number as a request. Only `swe-explore` also takes what the user said about it.
+- **A plain number goes alone,** as the command and the number. The record already says what is wanted, and `swe-implement` reads nothing after a number as a request. Only `swe-explore` also takes what the user said about it.
 
 Done when: the prompt is in your reply, the request is in it unchanged, and nothing in it decides what the user left open.
 
@@ -138,5 +138,5 @@ Done when: the user said yes and the new session is working on the prompt, or th
 ## Gotchas
 
 - Don't start on the work to save a step. A request that looks quick is a plain prompt, and a plain prompt is still handed over.
-- `swe-spec` takes a number or the decisions of its own conversation, never a request in words. A request whose decisions all seem made, and that is more than one change, still enters at `swe-explore`, which confirms them and goes on.
-- The user's "launch" is theirs to say to `swe-spec`. A request to build a draft goes where `references/RESUME.md` sends it, and never to `swe-implement`.
+- A request whose decisions all seem made, and that is more than one change, still enters at `swe-explore`, which confirms them and goes on.
+- The user's "launch" of what was explored is theirs to say to `swe-explore`. A request to build a draft goes where `references/RESUME.md` sends it.

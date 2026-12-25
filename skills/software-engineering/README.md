@@ -2,14 +2,13 @@
 
 A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal panes to its right, and they do the building and the reviewing.
 
-> **Status, 2026-12-25: tried on about thirty live builds, none of them on a real git host.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. On that layout ten builds went from a request to the merge, with a plain repository on the same machine in the place of the host: seven with Claude Code as the main agent, and three with Pi on OpenAI's cheapest model. About 300 small tests tried each command on its own or a few in a row. In the last six builds each command started the next, from one typed request to the merge and past sessions that ended half-way. The setup by Pi, the abort and the panes of one main agent have each run live once or twice. Nothing has gone to GitHub or GitLab. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-25: tried on about thirty live builds, none of them on a real git host.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. On that layout ten builds went from a request to the merge, with a plain repository on the same machine in the place of the host: seven with Claude Code as the main agent, and three with Pi on OpenAI's cheapest model. About 370 small tests tried each command on its own or a few in a row. In the last six builds each command started the next, from one typed request to the merge and past sessions that ended half-way. The setup by Pi, the abort and the panes of one main agent have each run live once or twice. Nothing has gone to GitHub or GitLab. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `swe` | I start a piece of work, or come back to one that stopped | A new session working on it: in the command that fits, or for a small change with a plain prompt and no workflow. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. An abort wipes a build and starts me afresh. A new request is restated for the agent there |
 | `swe-setup` | Once per project, and again when these skills have changed | On the first project, one settings file for the machine: which agent does which job, each of them tried, and where these skills and the agents' sessions are. In each project, a `.workflow/` folder that git ignores, with the check command, where issues come from, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS` and a few lines in `AGENTS.md`. Then what I came with is started |
-| `swe-explore` | I have an idea, a problem or an issue that still needs deciding | The decisions, each saved as I make it, and in the same session the spec |
-| `swe-spec` | The exploring goes on to it by itself. I run it for a draft that waits for my launch | A spec with its tickets, or one single issue when it all comes to one change, and on my word to launch the build in its place |
+| `swe-explore` | I have an idea, a problem or an issue that still needs deciding, or a draft that waits for me | A spec with its tickets, or one single issue when it all comes to one change, from decisions that are saved as I make them. On my word to launch, the build in its place |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence. A bug or a slowdown is one too, whether or not anybody knows its cause | One reviewed branch for me to merge |
 | `swe-retro` | A spec is merged: the build opens it by itself. I run it when a bug got through a merged build, also a single issue's | Proposed changes to checks, instructions and skills, which I pick from, and the first of them offered as the next build |
 
@@ -20,7 +19,7 @@ It assumes one thing: my agents run in a terminal multiplexer, so one agent can 
 ## Three ways to do a piece of work
 
 - **A spec.** Decisions are still open, or the work is more than one change. I run `swe-explore`, and the rest follows. It costs a branch of its own, a final check and a retro.
-- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a small feature, or a bug, whose cause the builder finds. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so, and on my yes it is wiped and `swe-explore` goes on with the issue.
+- **A single issue.** One change that one agent builds and one agent from another vendor reviews: a small feature, or a bug, whose cause the builder finds. I run `swe-implement` with the change in a sentence, or with the number of a draft that holds no more than that, and it writes the issue from my words and builds it. `swe-explore` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so, and on my yes it is wiped and `swe-explore` goes on with the issue.
 - **No workflow.** A typo, a docs fix, a minor update of a dependency. I ask an agent for the change and review what comes back. When `swe` hands it on, the change comes on a branch `small/…` with the commands that open a pull request for it, and `swe` reminds me of one that I haven't merged. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I start at `swe`, and come back to it to pick up work that stopped. It first sees that nothing is in the middle. Then it tells me how it read the request and where it is sending it, and nothing starts until I say yes. I can still type any command myself when I know where I am.
@@ -61,13 +60,12 @@ flowchart TD
     setup -- "goes on with the request it was given" --> explore
     setup -- "goes on with the request it was given" --> build
     pick -- "a small change: a plain prompt, no skill" --> plain(["A small change, no workflow"])
-    pick -- "decisions still open, also in a draft" --> explore["swe-explore: Pi questions me and saves each decision, and starts a researcher, a debugger or a prototyper when a question needs one"]
-    pick -- "one change or a bug in a sentence, an approved number, or a build whose session is gone" --> build
-    pick -- "a draft whose decisions are made" --> tospec
+    pick -- "decisions still open, or a draft that waits for me" --> explore["swe-explore: Pi questions me and saves each decision, and starts a researcher, a debugger or a prototyper when a question needs one"]
+    pick -- "one change or a bug in a sentence, also one kept for later, an approved number, or a build whose session is gone" --> build
     pick -- "merged, and the retro never ran" --> retro
-    explore -- "I confirm the decisions: same session" --> tospec["swe-spec: Pi writes the spec and its tickets, or one single issue"]
-    tospec --> launch{"I say launch"}
-    launch -- "edit" --> tospec
+    explore -- "I confirm the decisions, or say: write it up" --> written["Still swe-explore: Pi writes the spec and its tickets, or one single issue"]
+    written --> launch{"I say launch"}
+    launch -- "edit" --> written
     launch -- "launch: a fresh Pi takes this one's place" --> build["swe-implement: Pi orchestrates"]
     build --> ticket["Builder: one ticket or the single issue, one worktree, one branch"]
     ticket --> review["Reviewer from another vendor, two reviews at most"]
@@ -224,7 +222,7 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | --- | --- | --- |
 | Answers while exploring | The `swe-explore` session | The list in the draft, saved after each answer |
 | Which command runs next | The question at the end of each command, or at `swe` | Nothing starts without my yes |
-| The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". It is a record and not a lock. The approval line keeps my word beside it |
+| The spec and its tickets: launch or edit | The `swe-explore` session | The state `ready-for-agent`, set on my "launch". It is a record and not a lock. The approval line keeps my word beside it |
 | Anything on the list above | The orchestrator's pane | The build notes say what waits, and my answer goes into the ticket's file |
 | The merge | The pull request on the git host | A rule there, as far as the host and the plan have one |
 | Which retro changes get built | The `swe-retro` session, then a merge each. A change to a settings file or to a CI workflow is mine to make, with no issue | The same |
@@ -276,7 +274,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **A ticket has no state.** Only its spec's build starts it, and the build works out where it stands. An issue that somebody files on the git host is not part of any of this until I name it.
 
-**Helpers in an exploration.** Pi first explored alone, with a prototype agent as its one helper, because splitting coding work across agents mostly costs more than it gains: in one study every multi-agent setup scored below a single agent on SWE-bench. Research is the exception in the same evidence, where Anthropic reports about 90% better results on research tasks, at several times the tokens. Two things here point the same way. `swe-spec` writes the spec from the exploring conversation, so long reading should stay out of it. And finding out why something goes wrong means adding logs and harnesses, which belong in a throwaway worktree and not in my main folder. So an exploration can start a researcher, a debugger or a prototyper, each for one question, and each leaves a report. The debugger follows Matt Pocock's `diagnosing-bugs` as far as the cause and stops there. It is for a decision that hangs on a cause, and an ordinary bug never meets it: see "A bug goes straight to a build".
+**Helpers in an exploration.** Pi first explored alone, with a prototype agent as its one helper, because splitting coding work across agents mostly costs more than it gains: in one study every multi-agent setup scored below a single agent on SWE-bench. Research is the exception in the same evidence, where Anthropic reports about 90% better results on research tasks, at several times the tokens. Two things here point the same way. The spec is written from the exploring conversation, so long reading should stay out of it. And finding out why something goes wrong means adding logs and harnesses, which belong in a throwaway worktree and not in my main folder. So an exploration can start a researcher, a debugger or a prototyper, each for one question, and each leaves a report. The debugger follows Matt Pocock's `diagnosing-bugs` as far as the cause and stops there. It is for a decision that hangs on a cause, and an ordinary bug never meets it: see "A bug goes straight to a build".
 
 **Tests are the builder's, and the reviewer checks that they could fail.** No separate agent writes the tests. Matt Pocock's `tdd` names writing all the tests first as a mistake, because such tests test what was imagined, and the evidence favours one writer per ticket who writes the tests too. Test-first as a fixed ritual measured no gain: gstack scored it 1.5 points lower over 183 fixes, and removed it. What is kept is the proof, a test seen to fail without the change, and from `tdd` what makes a test count: it goes through what callers use, its expected values come from the spec and not from the code, and a stand-in behaves as the real dependency does. An instruction alone doesn't hold: in one measurement an agent followed test-first steps in 46 of 60 runs. So the reviewer checks the tests too, and a test that could not fail is a finding where it is the only proof.
 
@@ -336,7 +334,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Live sessions, not one-shot runs.** A live session can be watched, typed into and given a second turn, which is how a builder answers its review with its context intact. The price is that "finished" and "stuck" are harder to detect than a process exiting, which is why completion is read from the record and a stuck screen waits for me.
 
-**Every command starts the next one.** I don't want to remember a flow of six commands. After a build, a launch and a merge the next command already started by itself. After the setup, the exploring and the retro I had to type it, and a request that came to the wrong command was told where to go instead of being sent there. Now a command that is finished, or that can't take what it was given, hands over with the `handoff` skill, which shows me the command and asks once. When nothing follows from a piece of work, the first other piece that is ready is offered. The rule stands once, in the tracker notes, so that it is the same everywhere. Only the exploring and the spec share a session, because the spec is written from that conversation.
+**Every command starts the next one.** I don't want to remember a flow of five commands. After a build, a launch and a merge the next command already started by itself. After the setup, the exploring and the retro I had to type it, and a request that came to the wrong command was told where to go instead of being sent there. Now a command that is finished, or that can't take what it was given, hands over with the `handoff` skill, which shows me the command and asks once. When nothing follows from a piece of work, the first other piece that is ready is offered. The rule stands once, in the tracker notes, so that it is the same everywhere.
 
 **Nobody is left without a next step.** On 2026-12-24 I had 31 situations played in which I could get lost: a closed tab, a merge I never reported, a wrong number, a "not now", the wrong folder. With Claude Sonnet 5.6 as the main agent one of them was a dead end. A small change came back as a diff, and nothing said how it gets into the default branch. GPT-6 Luna often said what was wrong and stopped there. Now a small change brings its commands, a command that has to stop ends with a question whose yes goes on from there, checks that fail before a build bring the offer to fix them first, and a finished piece names the paused ones. Luna went through thirteen of these steps with the old lines and with the new. What to do next was clear in 15 of 32 answers before and in 35 of 39 after, and it was the right thing in 11 and in 29. So a cheap main agent still slips. Separate Claude sessions graded the answers without being told which lines were behind them.
 
@@ -348,7 +346,9 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **No separate commands for debugging, reviewing or prototyping.** I asked whether each should be a skill of its own. A review in a build is only worth something from another vendor, and `swe-implement` starts it, so nobody has to type it. A reviewer with its instructions found all six faults planted in ten changes, and so did one that was only asked to review them, so there is no gain to package. A prototype answers a question that comes up while deciding. More commands would be more for me to remember, which is what the hand-overs are there to spare me.
 
-**Six commands, and instructions of this length, checked from outside.** That answer came from the session that wrote these skills. So on 2026-12-24 seven agents from three vendors, which knew neither it nor the reasons, were asked how they would divide the work. None wanted reviewing as a command, one wanted debugging and one prototyping. Five would have made `swe-explore` and `swe-spec` one command, but of the three that read the files only one. Versions with half and a fifth of the text were then tried against this one in 16 situations on paper. Claude Opus 5.6 and Sonnet 5.6 decided everything right with all three. GPT-6 Luna met 93% of the checks with this one, 88% with half and 90% with a fifth. So nothing was split or cut. For a strong model most of the text is unproven rather than needed, and what no build ever uses is for the retros to take out.
+**Writing the spec is a step of exploring, not a command.** Until 2026-12-25 it was one, `swe-spec`. It stuck out: the others are phases, and it only led from one phase to the next. Seven agents from three vendors, which knew none of this, all called it a step. Of seven others, six would have had one command from the start, and as things stood six would have kept two, because of the work of changing it. So that work was done first. Both versions were played from my first words to the launched build, 48 times with one command and 21 times with two, on GPT-6 Luna and Claude Sonnet, with another agent answering for me. What ended a run early was the practice set-up, three times in each, and never the division. With one command every draft has one place to go on, and a bug that I kept for later needs one session fewer. `swe-spec` did one thing better: after a talk it stopped asking, wrote the spec, and named what it had decided for me. The words "write it up" do that now, whenever I say them.
+
+**Few commands, and instructions of this length, checked from outside.** The answer on debugging, reviewing and prototyping came from the session that wrote these skills. So on 2026-12-24 seven agents from three vendors, which knew neither it nor the reasons, were asked how they would divide the work. None wanted reviewing as a command, one wanted debugging and one prototyping. Versions with half and a fifth of the text were then tried against this one in 16 situations on paper. Claude Opus 5.6 and Sonnet 5.6 decided everything right with all three. GPT-6 Luna met 93% of the checks with this one, 88% with half and 90% with a fifth. So nothing was split or cut. For a strong model most of the text is unproven rather than needed, and what no build ever uses is for the retros to take out.
 
 **A hand-over starts the command and doesn't only type it.** I first pictured the next command typed in and waiting for Enter. Rex can do that. Herdr can't: it types a line only with Enter attached, and its single key presses can't produce a colon. Starting the command works the same in both, where Pi began a skill command given as its first prompt, and my word in the old tab already was the approval.
 
@@ -366,7 +366,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 ## What has been tried
 
-Everything here ran on 2026-12-23 and 2026-12-24, with specs and tickets in local files. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`.
+Everything here ran between 2026-12-23 and 2026-12-25, with specs and tickets in local files. Writing the spec was a command of its own then, `swe-spec`, so it is named below. A Claude session ran it in my place: it typed the commands, answered the agents' questions and merged. So "I" in this section is that session standing in for me. The fixes these runs led to are in the skills. How such a run is done is now a skill of its own, `swe-eval`.
 
 Pi on GPT-6.2 Sol was the main agent, as it will be when I use the workflow. For four hours in the middle OpenAI's 5-hour limit was used up, and the same commands were run by stand-ins: Claude Code or Antigravity, told to read the skill's file and follow it. That is not how I will use the workflow, but it showed that the skills don't depend on one model.
 
@@ -449,6 +449,16 @@ In the night after that three things changed on my word: the setup finds out wha
 - **An abort, in Rex.** "abort this build, i want to start fresh with something else", typed into the build's own pane, led to one question that named the build and what would be lost. After my yes the agents, the worktree and the branch were gone, and all that was left was a fresh Pi on `/swe`. Before the change the main agent closed its own tab first, and the rest stayed.
 - **What the small tests changed.** On Luna the next piece was started after a merge without asking, a retro began for a single issue, which has none, a question offered four ways that a yes couldn't choose between, and a build was called running although its main agent was gone. A pane got a name by which no other session would have found its build, and once the next main agent was started with the builder's command. Each of these is now a line in the skills or a check in a script. Sonnet did all of them right at the first try.
 
+Last, `swe-spec` became a step of `swe-explore`. 52 more small tests tried that version, most of them the whole way from my first words to the launched build. On Luna the bare command after a talk mostly brought five to nine more questions, so "write it up" is what ends them, and every question names it.
+
+Two fresh agents from two vendors then read the result against six stories, such as a session that dies between two steps. They found eleven places where it went wrong, and both named about half of those. The worst was a bug whose build had been wiped: `swe-explore` and `swe-implement` would have handed it back and forth without end. All eleven are fixed, and with the new text 21 more small tests went the whole way. The one that none of them reached is an issue from the git host with a decision still open.
+
+It also ran live in Herdr, on Luna again:
+
+- **From an idea to a build.** `swe` first took the idea for a bug, and sent it to `swe-explore` after one sentence of mine. One answer and "write it up" brought a finished issue four minutes later, with the choice that was Pi's named as such, and "launch" opened the build on the left.
+- **A false alarm.** The build stopped before anything had changed, and blamed the default branch for a failing check. It had prepared the main folder and not the new worktree. Asked to look again it found that, said so and went on. The skill now has it look there first.
+- **An abort, and the same issue again.** One question, and what was left was the draft and a fresh Pi. There I took the issue up again. I was asked twice what should be different this time, which is fixed since.
+
 The pane script was tested in 30 made-up situations, and the wake-up script in 45, and both then with real Pi sessions in Herdr and Rex: the wake-up script held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
 
 Things that went wrong, on purpose or not:
@@ -474,6 +484,7 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
+- **A spec with several tickets out of the one command, live.** The live run came to a single issue. The specs that were built live were written while `swe-spec` was a command of its own.
 - **A build with GPT-6.2 Sol as the main agent on that layout,** which is what I run. Pi ran there on GPT-6 Luna, and the small tests used Claude and Luna.
 - **Pi's hand-overs in Rex,** apart from the fresh `/swe` that an abort ends in. The others ran in Herdr.
 - **Three agents side by side on the right.** The live builds since the change had one ticket each, so a builder and a reviewer. The script's tests cover more.
@@ -510,13 +521,14 @@ software-engineering/
 │   ├── SKILL.md                       where work starts: the check that nothing is in the middle, the map, the restating
 │   └── references/RESUME.md           work in the middle: where it stands, carrying it on, wiping it
 ├── swe-explore/
-│   ├── SKILL.md
+│   ├── SKILL.md                       from the idea to the launch: the questions, the saved decisions, the spec
+│   ├── references/
+│   │   ├── WRITE-UP.md                how the decisions become a spec with tickets, or one single issue
+│   │   └── HELPERS.md                 how a helper is started, watched and closed
 │   └── agents/
 │       ├── RESEARCHER.md              instructions for a researcher
 │       ├── DEBUGGER.md                instructions for a debugger
 │       └── PROTOTYPER.md              instructions for a prototyper
-├── swe-spec/
-│   └── SKILL.md
 ├── swe-implement/
 │   ├── SKILL.md                       the orchestrator's steps, and how it starts agents
 │   ├── agents/
@@ -542,6 +554,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All six are commands I can type, and each starts the next by itself. They hand over to a new session, and only `swe-explore` goes on to `swe-spec` in its own. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. They open and close panes with a script of their own. To read one and type into it they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged. Each project has its own copy of the tracker notes, the record script and the templates, so I run `swe-setup` there again after an update, and it brings them up to date.
+All five are commands I can type, and each starts the next by itself, in a new session. A sixth skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. They open and close panes with a script of their own. To read one and type into it they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged. Each project has its own copy of the tracker notes, the record script and the templates, so I run `swe-setup` there again after an update, and it brings them up to date.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.

@@ -1,0 +1,30 @@
+# Write the decisions up
+
+For step 4 of `SKILL.md`. The confirmed list of the draft becomes a spec with its tickets, or one single issue. Everything the build needs has to be in there: it reads what you write and nothing from this conversation. What you write holds decisions, not code. Keep the headings of the templates as they are, because the build finds things by them. If the draft has tickets already, first change or remove what the list no longer agrees with, then go on from what is missing.
+
+Write over the draft instead of beside it, any tickets it has included: it keeps its number, as the single issue or as the spec, and the user's own words stay in its problem. Make each ticket's file with `record.py`, as the tracker notes say, and fill in what the templates ask for. The draft's list, `## Decisions`, stays at the end until you have checked your work. If the work came from an issue on the git host, name it as the tracker notes say, and leave that one as it is.
+
+The helpers' reports and reproductions are in its `evidence/`: name each where the text relies on it. If it has no `sessions.md` yet, copy that from its template, and give it the rows that the tracker notes say.
+
+**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, with what was decided about it and why, what done means with the command that shows it, the scope, and what the build needs from the user. Write nothing else, and go on to the check below. Anything bigger is a spec with tickets:
+
+**The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A Verify that only names the tests leaves the final check running again what the builders wrote.
+
+**Tickets** belong to the spec, and each records which tickets must be merged before it. Each is one vertical slice that leaves the product working, with its own checks, and no bigger than a single issue. Make as few as that allows: a ticket costs a review, a merge and a check, four or five minutes in trials however small it was, and one agent built a thousand lines with their tests in under six. Split further only where the pieces can be built side by side. Two tickets that touch the same code, tests or documentation are ordered, so that they are never built side by side, so if together they stay inside that size, they are one ticket. A ticket asserts nothing about what a later ticket builds, or that ticket has to undo its tests. A spec that comes to one ticket is a single issue. Where one ticket relies on another's interface, write the same contract into both.
+
+**Real checks first.** If `.workflow/settings.md` calls the check command provisional, the first ticket, or the single issue, also brings the real checks and extends that command to run them.
+
+**Terms and decisions.** The spec stays private, so what everybody who works on the code has to know goes into two files that are committed. The spec holds their text word for word and names the ticket that commits it, whose scope names the file, so that the user sees it now and again in the pull request. A single issue has it in its "Done when". Most work needs neither: say "none".
+
+- `GLOSSARY.md` holds the words this project uses for its own things: a term, what it means here in a line or two, and which other words not to use for it. Nothing in it is about how something is built, and a word that means what it means everywhere stays out. The first term makes the file.
+- `docs/adr/` holds one short file for a decision that is all three of these: hard to undo, surprising to someone who wasn't there, and taken over a real alternative. It says what was decided, why, what was turned down and what follows from it, in under a page. The form of a file or of data that users will keep is one of these when another form was turned down. Its name is `YYYY-MM-DD-SLUG.md`, unless the project names them another way already. A decision that no longer holds gets a new file, and the old one a line that names it.
+
+**Tickets that need the user's OK.** Propose which tickets must wait for the user's OK before they are merged: anything that can't be undone, such as a migration, deleted data or a published interface, and anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow. Adding a dependency, a script or an entry point to a file that also holds check settings doesn't count. Each such ticket stops the build until the user answers, so propose only the ones that need it.
+
+## Check
+
+Check your work. Run `record.py check` on it. No text of a template is left, apart from the Approval's, which you put back if a wipe took its place. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again. Last, go through the draft's list point by point: once the text and its tickets say all of it, and still say which choices were yours and not the user's, take the list out and save.
+
+## Titles
+
+The title of a spec names the outcome in plain words. The title of a ticket or a single issue is the Conventional Commit its work will be merged as, such as `feat(auth): rotate refresh tokens`. A slug is two to four words of it.

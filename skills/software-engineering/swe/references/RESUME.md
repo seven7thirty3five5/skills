@@ -10,10 +10,8 @@ Take the specs and issues from step 1, or only the one the request names, and re
 
 | What the record shows | Where it stands | What carries it on |
 | --- | --- | --- |
-| `draft`, and `list` says that it is being explored | Decisions are still open | `swe-explore NUMBER` |
-| `draft`, and `list` says that its decisions are confirmed | Decided, and not written up yet, or only in part | `swe-spec NUMBER` |
-| `draft`, and `list` says that it is written up | It waits for the user's launch | `swe-spec NUMBER` |
-| `draft`, and `list` says that it is kept in the words it came with | Kept for later | `swe-spec NUMBER` for a bug or one clear change, which it writes up for the launch, and otherwise `swe-explore NUMBER` |
+| `draft` that holds nothing but the user's words for a bug or for one clear change | Kept for later | `swe-implement NUMBER`, which builds it as if they had typed those words now. So ask first whether to |
+| Any other `draft` | It waits for the user: for a decision, or for their launch. `list` says how far it is | `swe-explore NUMBER` |
 | `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-implement NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
 | `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave, to read the change and to merge it, and ask them to say here when they have. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
@@ -34,7 +32,7 @@ Two sessions must never run one build. A main agent names its pane `REPOSITORY-N
 
 After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own pane or in a new session.
 
-An exploration, a spec in the making and a retro have a session too, in a pane of that same name. One that is still open goes on there, and nothing is handed over. If no pane has the name, ask the user in the same message whether they still have it open, by what it was about and not by an ID, and say what carries it on if they don't.
+An exploration and a retro have a session too, in a pane of that same name. One that is still open goes on there, and nothing is handed over. If no pane has the name, ask the user in the same message whether they still have it open, by what it was about and not by an ID, and say what carries it on if they don't.
 
 ## 3. What belongs to no piece of work
 
@@ -42,7 +40,7 @@ A worktree, a branch or a pane from step 1 that no row of item 1 accounts for wa
 
 ## 4. What the record doesn't hold
 
-An exploration and a spec in the making are in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-explore` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-explore` starts from what they remember.
+An exploration is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-explore` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-explore` starts from what they remember.
 
 If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of `.workflow/` is missing, or the machine's settings are, hand `swe-setup` over again, with the user's request behind it as the map says. It reports what is there before it does anything.
 
@@ -61,7 +59,7 @@ For each other piece in the middle, propose the one of these that you would choo
 - **Leave it as it is.** Say that `/swe` finds it again, and go on with their request, from step 2. A build that the user paused is left without asking: say which, and since when it is paused.
 - **A pull request or a small change that waits for them** is theirs to review and merge first, or to leave: item 7.
 
-If nothing is in the middle, or only builds that run or are paused, the lines are the answer to where things stand. While one runs, end there. Otherwise ask what they want done, open nothing before they answer, and name the one piece that a plain yes would go on with: the exploration or the spec in the making that was saved last and has no session any more, or else the first piece that is approved, or else a merged spec whose retro never ran, or else a draft, one that is written up before one that is only kept, and never one whose build was wiped. On that yes, or when they named a piece that waits, go to step 5 with its command: the yes covers the handover too. A piece that waits is dropped on their word, as the tracker notes say. Then ask the same of what is left.
+If nothing is in the middle, or only builds that run or are paused, the lines are the answer to where things stand. While one runs, end there. Otherwise ask what they want done, open nothing before they answer, and name the one piece that a plain yes would go on with: the exploration that was saved last and has no session any more, or else the first piece that is approved, or else a merged spec whose retro never ran, or else a draft, one that is written up before one that is only kept, and never one whose build was wiped. On that yes, or when they named a piece that waits, go to step 5 with its command: the yes covers the handover too. A piece that waits is dropped on their word, as the tracker notes say. Then ask the same of what is left.
 
 ## 6. Wiping
 

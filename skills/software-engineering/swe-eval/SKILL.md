@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Use the software-engineering workflow on real projects the way its user would, and find where it stops, loses time or gets a wrong result. In a run you play the user: you type the commands, answer the agents, approve and merge. A run produces a log of each case, a list of findings with what was changed in the skills for each, and a machine with no trace of the projects.
 
-The skills under test are the folders beside this one: `swe`, `swe-setup`, `swe-explore`, `swe-spec`, `swe-implement` and `swe-retro`. The `README.md` beside them describes the workflow and lists what earlier runs tried.
+The skills under test are the folders beside this one: `swe`, `swe-setup`, `swe-explore`, `swe-implement` and `swe-retro`. The `README.md` beside them describes the workflow and lists what earlier runs tried.
 
 The text that came with the invocation is the assignment. It may name the cases to run, the projects that are yours, where the log goes, who edits the skills, and other sessions that run this at the same time. What it leaves open, the steps decide. If it names other sessions, read `references/SEVERAL-AT-ONCE.md` now: it changes how every step is done.
 

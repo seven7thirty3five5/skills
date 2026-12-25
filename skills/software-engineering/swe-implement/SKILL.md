@@ -16,7 +16,7 @@ Read `.workflow/settings.md` in the project's main folder first, for the check c
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: all three files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
+- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` that holds nothing but the user's words for a bug or for one clear change counts as typed with this command: write it up as `references/SINGLE-ISSUE.md` says. Any other `draft` waits for a decision or their launch: hand `/swe-explore` over with its number. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
 - This session runs in a pane of a terminal multiplexer: `python3 PATH/scripts/panes.py check` says which. Load the `multiplex` skill now for how to read a pane and type into it, or without it the multiplexer's own. Don't guess there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is at work in your place. A build that ends waiting for the user says at which step, and what it needs from them.
@@ -121,13 +121,11 @@ Set the spec to `needs-a-human` and tell the user in your pane: what is waiting,
 
 The Agents table in the machine's settings gives each job's agent, its vendor and its start command.
 
-1. Copy what it needs of the record into its worktree, as the tracker notes say. Write its prompt to a file outside the repository: its instructions file, copied by a command and never retyped, then these lines, filled in.
+1. Copy what it needs of the record into its worktree, as the tracker notes say. Write its prompt to a file outside the repository: its instructions file, copied by a command and never retyped, then only these lines, filled in.
 
        Your task: you are the JOB for TICKET in REPOSITORY. Work in WORKTREE on BRANCH (base: BASE).
        Check command: COMMAND
        What you read and write is in .workflow/ in your worktree: start with for-agents.md there. Push and fetch nothing.
-
-   No agent types into your pane: it ends its turn, and the wake-up loop tells you.
 
 2. Write the start line from the tracker notes to a file beside the prompt file, and open the agent with `panes.py open WORKTREE --run FILE`. It names the pane for the last three parts of the worktree's path, such as `REPOSITORY-45-export-button`. By that name the wake-up loop watches it, and you close it.
 

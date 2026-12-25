@@ -64,7 +64,7 @@ One agent writes each file, and a review, an answer or a final check is never wr
 - **Numbers.** `7` is always a piece of work here. `#123` is always an issue or a pull request on the git host. `01` counts a spec's tickets. A fix ticket is one more ticket.
 - **The lines under a title.** `Status:`, and for a spec or an issue `From:`, which names who asked, or `#123, by LOGIN`. The build adds a `Branch:` line when it makes the branch. A ticket's `Blocked by:` names tickets by their numbers, such as `01, 02`, or says `none`. A ticket can start when every ticket it names is merged. If one of them was dropped, it waits for the user, who says whether it still stands.
 - **Something to keep for later** is an issue in `draft` with the user's words under `## Problem`, and the rest of its template as it came. What it takes is settled when its turn comes, and by the untouched template `list` tells it from one that is written up.
-- **A draft that is being explored** has one more heading at its end, `## Decisions`: what is decided, what is open, and whether the user has confirmed the list. `/swe-explore` keeps it there from the start, and `/swe-spec` takes it out once the spec or the issue says all of it.
+- **A draft that is being explored** has one more heading at its end, `## Decisions`: what is decided, what is open, and whether the user has confirmed the list. `/swe-explore` keeps it there from the start, and takes it out once the spec or the issue says all of it.
 - **A draft issue that turns out to be a spec** keeps its folder and number: rename its `issue.md` to `spec.md` and write it over from `templates/spec.md`.
 - **Comment,** such as the user's answer to a question: a section at the end of the file it is about, headed `### WHAT, by WHO, DATE and TIME`.
 
@@ -104,14 +104,14 @@ The user never has to know which command comes next: each one offers it when it 
 **When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and offer the first of these that there is, by the steps above. The user has to say yes to it, also when it is approved already. Name the others in a line each:
 
 1. `/swe-implement NUMBER` for the first piece that is `ready-for-agent` and that no build has taken.
-2. `/swe NUMBER` for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on.
+2. The next command for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on. It is `/swe-implement NUMBER` for one that holds nothing but their words for a bug or one clear change, and `/swe-explore NUMBER` for any other.
 3. `/swe-implement NUMBER` for one that is ready in the project where the workflow's skills are developed, when the machine's settings name it.
 
 If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and tell them that `/swe` carries any of them on, or takes something new.
 
 ## Panes
 
-**A project has one main agent at a time,** the one the user talks to. It has the left side of its tab. The agents it starts have the right side, or tabs of their own when there is no room. `scripts/panes.py` of the `swe-implement` skill, beside the folder of the skill you are following, opens, names, lists and closes all of them in Herdr and in Rex, and `--help` says how. Use it for all four: it finds a pane by its name at that moment, leaves the keyboard with the user, and never closes the pane it is run in, except with `--own`. In another multiplexer, do the same with its own commands.
+**A project has one main agent at a time,** the one the user talks to. It has the left side of its tab. The agents it starts have the right side, or tabs of their own when there is no room. `scripts/panes.py` of the `swe-implement` skill, beside the folder of the skill you are following, opens, names, lists and closes all of them in Herdr and in Rex, and `--help` says how. Use it for all four: it finds a pane by its name at that moment, leaves the keyboard with the user, and never closes the pane it is run in, except with `--own`. For what is on a pane's screen, load the `multiplex` skill, or without it the multiplexer's own. In another multiplexer, do the same with its own commands.
 
 - **Your own pane** is named `REPOSITORY-NUMBER`, in lower case, for the piece you are at work on. Give it that name with `panes.py name` as soon as you know the number. By it another session finds you, and sees that somebody is at work on this piece.
 - **When the user brings something new** while you are at work, such as an idea, a bug or a small change, write it down as something to keep for later. Tell them its number, and that you come back to it when this piece is through, and go on. If it can't wait, they say so: then what is going on is paused first, as `references/RESUME.md` of the `swe` skill says. If it is only a question, answer it.
@@ -133,7 +133,7 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 
 `sessions.md` ties a piece of work to every agent session that worked on it, so that the retro can look up how long each took and what happened in it. It gets one row for each session, added below the rows that are there: its job, the agent and model, its ID, the folder it ran in, and when it started. No one else reads it, and it stays when a build is wiped.
 
-- `/swe-explore` starts it, with its own session and each helper's, and `/swe-spec` adds its own if that is another one. For a piece that began without it, the next command does.
+- `/swe-explore` starts it, with its own session and each helper's, and a later session that goes on with the draft adds its own. For a piece that began without it, the next command does.
 - The orchestrator adds itself when it takes the build, and each agent when that agent's first turn has ended, which is when its session is sure to be on record.
 - **The ID** comes from where the machine's settings say that sessions are found, which goes by the folder a session ran in: a worktree finds its agent's. The main agent's sessions all share the main folder, so take the one that started when yours did and holds this conversation. If you can't find one, write `unknown`. Don't stop anything for it.
 
@@ -163,7 +163,7 @@ When the user has a build wiped, the record goes back to before its launch.
 1. Before any worktree goes, bring back what each agent wrote there and save, so that the history keeps everything.
 2. Close its pull request, if there is one.
 3. Of a spec, keep `spec.md`, `from-issue-N.md`, `sessions.md`, each ticket's `ticket.md`, and of `evidence/` what one of these names, and remove everything else, with every ticket that the build opened itself, which its notes name. Set the tickets back to `open`, except one that the user dropped. Of a single issue, keep `issue.md`, `from-issue-N.md`, `sessions.md` and of `evidence/` what these name, and remove everything else.
-4. Take out every `Branch:` and `Pull request:` line, the spec's or the issue's too, and every OK of the user's to merge something: it was for work that is gone. As the first line under `## Approval`, write `Taken back by a wipe on DATE.` A new approval goes above it: `check` and `list` count only the first line. Set the state to `draft`, and save.
+4. Take out every `Branch:` and `Pull request:` line, the spec's or the issue's too, and every OK of the user's to merge something: it was for work that is gone. In place of all that stands under `## Approval`, write `Taken back by a wipe on DATE.`, which the next approval replaces in turn. Set the state to `draft`, and save.
 
 ## The retro's record
 
