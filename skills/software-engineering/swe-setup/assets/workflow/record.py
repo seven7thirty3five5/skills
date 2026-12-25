@@ -44,8 +44,10 @@ COMMIT_TITLE = r"[a-z]+(\([^()]+\))?!?: \S.*"
 DECISIONS = "\n## Decisions\n"
 # What may lie in each kind of folder.
 WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
-PIECE_FILES = r"from-issue-\d+\.md|build-notes\.md|sessions\.md|pull-request\.md"
-SPEC_FILES = PIECE_FILES + r"|spec\.md|retro\.md|(unfinished-)?final-check-\d+\.md"
+PIECE_FILES = (
+    r"from-issue-\d+\.md|build-notes\.md|sessions\.md|pull-request\.md|retro\.md"
+)
+SPEC_FILES = PIECE_FILES + r"|spec\.md|(unfinished-)?final-check-\d+\.md"
 ISSUE_FILES = PIECE_FILES + r"|issue\.md|" + WORK
 TICKET_FILES = r"ticket\.md|" + WORK
 REBASE_FILES = r"rebase\.md|" + WORK.replace(r"notes\.md|", "")
@@ -74,10 +76,10 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def pieces(closed: bool = True) -> list[tuple[int, Path]]:
+def pieces() -> list[tuple[int, Path]]:
     """Every piece of work as (number, folder), by number."""
     found = []
-    for parent in (ROOT, ROOT / "closed") if closed else (ROOT,):
+    for parent in (ROOT, ROOT / "closed"):
         if parent.is_dir():
             for folder in parent.iterdir():
                 match = PIECE.fullmatch(folder.name)
@@ -112,6 +114,13 @@ def field(file: Path, name: str) -> str:
 
 def title(file: Path) -> str:
     return read(file).partition("\n")[0].removeprefix("# ").strip()
+
+
+def retro_stopped(folder: Path) -> bool:
+    """Whether a retro was begun here and has a step that isn't ticked."""
+    file = folder / "retro.md"
+    step = r"^- \[ \] (Prerequisites|[1-5]\. )"
+    return file.is_file() and bool(re.search(step, read(file), re.MULTILINE))
 
 
 def take_number(used: list[int], prefix: str = "") -> int:
@@ -159,7 +168,10 @@ def new(kind: str, slug: str, heading: str, origin: str, inside: str) -> None:
 
 def show(everything: bool) -> None:
     rows = []
-    for number, folder in pieces(closed=everything):
+    for number, folder in pieces():
+        is_open = folder.parent == ROOT or retro_stopped(folder)
+        if not (everything or is_open):
+            continue
         file = main_file(folder)
         if file is None:
             rows.append(
@@ -185,8 +197,11 @@ def show(everything: bool) -> None:
         if state in {"ready-for-agent", "needs-a-human"}:
             started = (folder / "build-notes.md").is_file()
             notes.append("build started" if started else "not started")
-        if state == "closed" and file.name == "spec.md" and folder.parent == ROOT:
-            notes.append("retro not finished")
+        if state == "closed" and is_open:
+            if (folder / "retro.md").is_file():
+                notes.append("retro begun, not finished")
+            elif file.name == "spec.md":
+                notes.append("retro not begun")
         for name in ("From", "Pull request"):
             if field(file, name):
                 notes.append(f"{name.lower()} {field(file, name)}")

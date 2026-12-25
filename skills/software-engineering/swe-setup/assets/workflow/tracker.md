@@ -35,7 +35,7 @@ Two write in `.workflow/`: the user, and the main agent they are talking to, whi
     │   └── retro.md
     ├── 8-keep-header-row/     a single issue: one folder, with the files of a ticket
     │   ├── issue.md           in place of ticket.md
-    │   ├── build-notes.md, sessions.md, evidence/, pull-request.md
+    │   ├── build-notes.md, sessions.md, evidence/, pull-request.md, retro.md if one is asked for
     │   └── notes.md, review-1.md and so on
     └── closed/                pieces that are done or dropped, with the same folders
 
@@ -53,7 +53,7 @@ One agent writes each file, and a review, an answer or a final check is never wr
     python3 .workflow/record.py close 7
 
 - **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. `save` puts the number in front of your message, so leave it out. Keep titles and messages in single quotes, because in double quotes the shell runs what stands between backticks. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
-- **`list`** shows every open piece with its state and how far it is, and with `--all` the closed ones too. Nothing says which one is "the current" one: several can be under way, and each has its own number.
+- **`list`** shows every open piece with its state and how far it is, a closed one too while its retro isn't finished, and with `--all` everything. Nothing says which one is "the current" one: several can be under way, and each has its own number.
 - **`check`** names what doesn't belong, headings that are missing, two tickets with one title, an approval that isn't there, and a review without its verdict. Put right what it names.
 - **`save`** checks a piece and commits it alone. It saves nothing while a file lies there that doesn't belong, because such a file may hold a secret, and history keeps what it gets. Save once per turn in which you wrote here. For the files at the top it is `save setup`.
 - **`close`** moves a closed or dropped piece to `closed/` and saves it. Nothing is ever deleted: the next retro reads the last ones, and a number is never used again.
@@ -148,7 +148,7 @@ When the user has a build wiped, the record goes back to before its launch.
 
 ## The retro's record
 
-A build's record is the spec's folder, its history, and the commits that it brought into the default branch, which the build notes name after the user's merge. The retro's own record is `retro.md` in that folder. When it is finished, `close` the spec.
+A build's record is the folder of its spec or single issue, its history, and the commits that it brought into the default branch, which the build notes name after the user's merge. The retro's own record is `retro.md` in that folder, also when the folder is in `closed/` already. When it is finished, `close` the spec.
 
 ## Hand over
 
