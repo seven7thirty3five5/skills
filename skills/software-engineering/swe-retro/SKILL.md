@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A build has finished. Make the next one need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, an issue for each change the user picked, and the first of those on its way to a build. Not every build teaches something, and "change nothing" is a valid result.
 
-The text that came with the invocation is the number of a merged spec or single issue, or a bug that escaped. With none, ask which. Given a bug, trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. A single issue stands in here for both the spec and its one ticket.
+The text that came with the invocation is the number of a merged spec or single issue, or a bug that escaped. With none, take the last merged build that has no finished retro, and ask whether it is that one. If nothing has been built here yet, say so, and hand `/swe` over. Given a bug, trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. A single issue stands in here for both the spec and its one ticket.
 
 Read `.workflow/settings.md` in the project's main folder first, then `.workflow/tracker.md`, the tracker notes. Their section "The retro's record" says where the record of the build is and where the retro record goes.
 
@@ -93,7 +93,7 @@ Done when: the retro record shows the user's answer to every proposal.
 
 ## Step 5: An issue for each accepted change
 
-Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If `.workflow/settings.md` doesn't say where that is, ask the user once, and write their answer there, so that no later retro asks. If they don't know, or it isn't set up, write the issue's text into the retro record and tell them.
+Each accepted change gets its own issue, in the project it belongs to: this project for its checks and `AGENTS.md`, and for these skills the repository they are developed in, not a copy an agent installed. That repository needs `/swe-setup` like any other. If `.workflow/settings.md` doesn't say where that is, ask the user once, and write their answer there, so that no later retro asks. If they don't know, or it isn't set up, make it a `draft` in this project that says where it belongs, so that `/swe` finds it again, and tell them what it waits for.
 
 Make each a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It carries the diff, and its title is a Conventional Commit. Under `## Approval` goes the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of NUMBER.`: their pick here is the approval a build asks for. Where that project's `.workflow/settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
 

@@ -21,7 +21,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. In a new repository, offer to make a first commit with a README, on the user's yes.
-- The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, tell the user to make the repository on their host and push to it.
+- The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, give the user the whole command that makes the repository on their host, private unless they want it public, and pushes to it, and go on when they say that it is there.
 
 **Done.** `.workflow/` holds these files and is committed in its own repository, `python3 .workflow/record.py check` finds nothing wrong, `git status` in the project doesn't show the folder, the pull request from step 4 is merged, the user has the report from step 6, and the next command is started or in their hands.
 

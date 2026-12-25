@@ -92,7 +92,7 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 
 ## The next command
 
-The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Telling them what to type is no offer. Where a skill says to hand `/NAME TEXT` over, read these three again and do them in order:
+The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Telling them what to type is no offer. A command that has to stop early leaves nobody stuck either: it says what is missing, and ends with the question whose yes goes on from there. Where nothing else fits, that is handing `/swe` over. Where a skill says to hand `/NAME TEXT` over, read these three again and do them in order:
 
 1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
 2. Load the `handoff` skill and hand over with it. The command and its text are the prompt, in the form that `settings.md` gives under "How a command is typed". The new session runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from the `settings.md` there, character for character. It opens beside your own pane: the command that opens it names that pane, or the space or session it is in. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it. Once it is sent, see on its screen that the skill runs.
@@ -100,7 +100,7 @@ The user never has to know which command comes next: each one offers it when it 
 
 **Whatever you open goes where your own pane is.** Name the place in the command that opens it: your own pane for a split, and for a tab, an agent's too, the space or the session that your tab is in. With no place named it goes wherever the user is looking, which may be another project.
 
-**When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and hand `/swe-implement NUMBER` over for the first piece that is `ready-for-agent` and that no build has taken. If there is none, look the same way in the project where the workflow's skills are developed, when `settings.md` names it. If nothing is ready there either, say so, give each draft that waits for the user a line, and tell them that `/swe` takes whatever they want next.
+**When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and hand `/swe-implement NUMBER` over for the first piece that is `ready-for-agent` and that no build has taken. If there is none, look the same way in the project where the workflow's skills are developed, when `settings.md` names it. If nothing is ready there either, say so, give each piece that is still open a line, a paused or stopped build first, and tell them that `/swe` carries any of them on, or takes something new.
 
 ## Open the main agent
 

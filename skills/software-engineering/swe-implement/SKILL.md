@@ -9,14 +9,14 @@ disable-model-invocation: true
 
 You are the orchestrator of one build. You do none of the work: you start other agents, follow them, and decide what happens next.
 
-The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed one change in their own words instead, or named an issue on the git host, write it up as a single issue first, as `references/SINGLE-ISSUE.md` says, and build that. With nothing, list what is open, and if one fits, ask whether it is that.
+The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed one change in their own words instead, or named an issue on the git host, write it up as a single issue first, as `references/SINGLE-ISSUE.md` says, and build that. With nothing, or a number that isn't open, say so, list what is, and if one fits, ask whether it is that.
 
 Read `.workflow/settings.md` in the project's main folder first: the check command, and which agent does which job. Then read `.workflow/tracker.md`, the tracker notes, and keep to it in every step: it says where each part of the record is, what each state means, and what goes to an agent and comes back. A spec is built by the steps below. For a single issue, read `references/SINGLE-ISSUE.md` now, and follow it in place of steps 2 to 5.
 
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: both files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. With anything else, say so and stop. A ticket of a spec is built only through its spec.
+- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. In `draft`, hand `/swe-spec` over with its number, whose launch starts the build, or `/swe-explore` if `list` says that it is being explored. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
 - This session runs in a tab of a terminal multiplexer. Load the `multiplex` skill now: it says how to tell which, and how to open, read and type into a tab. Without that skill, use the multiplexer's own. Don't guess there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is open in its own tab. A build that ends waiting for the user says at which step, and what it needs from them.
@@ -51,7 +51,7 @@ Done when: the build notes name your tab and no other.
 
 ## Step 2: Build the tickets
 
-Make the spec's branch, `spec/NUMBER-SLUG`, from the default branch. What isn't committed there isn't in the build: if the main folder shows uncommitted changes, tell the user once. Before the first builder starts, make sure the checks pass on the spec's branch as it is. If they fail, and the spec isn't there to fix that failure, start nothing and tell the user what failed.
+Make the spec's branch, `spec/NUMBER-SLUG`, from the default branch. What isn't committed there isn't in the build: if the main folder shows uncommitted changes, tell the user once. Before the first builder starts, make sure the checks pass on the spec's branch as it is. If they fail, and the spec isn't there to fix that failure, start nothing and see `TROUBLE.md`.
 
 On every run, work out where each ticket stands from the record: which tickets block which, the branches, the builders' notes, the verdicts and answers, and the build notes. The build notes say what you have already started and whom you have already told, so that no run does the same thing twice.
 

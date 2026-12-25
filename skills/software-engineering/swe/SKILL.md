@@ -44,7 +44,7 @@ Most work enters at `swe-explore`, which settles the decisions with the user. `s
 | The request | Goes to |
 | --- | --- |
 | Nothing, the number of a spec or an issue, a pull request of this workflow, work to resume or recover, or where things stand | `references/RESUME.md` says |
-| A question about how the workflow works | Nowhere: answer it here, from the commands' own files |
+| A question about how the workflow works | Nowhere: answer it here in a few plain sentences, from the commands' own files. Say that `/swe` is all they have to remember, and end with the offer of what comes next for them |
 | Something to keep for later, not to start now | Nowhere: write it down as an issue in `draft`, as the tracker notes say, with the user's words in it, and tell them its number |
 | A new project, or a change to how this one is set up: the check command, which agent does which job, the git host | `swe-setup`, with the step named. A folder that is no repository needs `git init` and a first commit, on the user's yes: agents work in worktrees, and those are made from a commit |
 | An idea, a problem or a raw issue with decisions still open: what to build, which of several ways, what done means | `swe-explore` |
@@ -71,7 +71,7 @@ Work is in the middle when a build was started and its work is neither merged no
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
 - **Something is in the middle,** or the request names a number, asks to resume or recover work, or asks where things stand: read `references/RESUME.md` and follow it. Nothing new starts until the user has said what happens to each unfinished piece: carry it on, pause it, wipe it, or leave it as it is.
-- **Nothing is in the middle:** say so in a line, name what waits in a line each, and go on. With no request, `references/RESUME.md` says what to offer.
+- **Nothing is in the middle:** say so in a line, name what waits in a line each, and go on. With no request, offer the setup in a project that has none. Otherwise `references/RESUME.md` says what to offer.
 
 Done when: the working space is clean, or the user has said what happens to each piece that is in the middle.
 
@@ -114,9 +114,9 @@ Write the prompt for the agent that will receive it. That agent knows nothing of
 
 - **Use the right names.** Where step 2 found the name for something the user called by another word, use the name and keep their word beside it, so that the agent searches for the right thing.
 - **Write for the destination.** `swe-explore` wants the idea and the decisions that are open. `swe-implement` wants one change and what shows it done. `swe-retro` wants the number, or the bug and where it showed. A plain prompt stands alone: what to change or find out, where, how to check it, and what to leave alone.
-- **A plain prompt that changes something ends with these lines.** SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from `.workflow/settings.md`, or else the one the project's own documentation names. If there is none, the second sentence says instead what to check, and to say what couldn't be checked:
+- **A plain prompt that changes something ends with these lines.** SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from `.workflow/settings.md`, or else the one the project's own documentation names. If there is none, the second sentence says instead what to check, and to say what couldn't be checked. Where changes don't arrive by pull request, ask for the commands that merge it and push instead:
 
-      Work on a new branch `small/SLUG`, never on the default branch. Before you finish, run COMMAND, see it pass, and commit there. Then show me the diff. Merging and pushing are mine.
+      Work on a new branch `small/SLUG`, never on the default branch. Before you finish, run COMMAND, see it pass, and commit there. Then show me the diff, and the commands that push the branch and open a pull request for it. Running them and merging are mine.
 
 - **A plain prompt for a review of somebody else's pull request ends with these:**
 
