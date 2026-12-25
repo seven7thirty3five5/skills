@@ -77,7 +77,7 @@ Done when: `start` holds the script's record and those three files, and the log 
 
 A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the workflow's paths, and over the things that happen to a project after its first merge.
 
-Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
+Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included: there the main agent runs on the cheaper model that `references/EACH-AGENT.md` names, and in a case that runs alone on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
 Done when: every case is in the log with those five things.
 
@@ -87,9 +87,9 @@ Make each project in the projects folder as its owner would have it before turni
 
 The workflow hands finished work over on a git host. A repository there is made only on the user's word, in the run's assignment or when you ask once: public or private, under which account, and that deleting it afterwards is theirs. Without one, give the project a bare repository in the projects folder as its remote, and say in the report which steps that leaves untested: the account, the rules, the draft, the host's checks and the merge there. You then stand in for the host: tell setup so, let it write plain `git push` in the settings file and skip the account and the rules, and at a hand-over read `pull-request.md` as the pull request and merge the pushed branch there yourself.
 
-Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, add to the main agent's start command there whatever loads the skills under test, as `references/EACH-AGENT.md` says. The workflow opens its later tabs from that line, and without it they get an installed copy of the skills or none.
+Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. Once it has written the settings file, change the main agent's start command there as `references/EACH-AGENT.md` says, so that it loads the skills under test and names the model of this case. The workflow opens its later tabs from that line. Unchanged, it gives them the template's model and an installed copy of the skills, or none.
 
-Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `swe-setup` wrote starts the main agent with the skills under test.
+Done when: each project has nothing uncommitted, its check command passes on the default branch, and the settings file that `swe-setup` wrote starts the main agent with the skills under test, on the model of its case.
 
 ## Step 4: Run and judge the cases
 

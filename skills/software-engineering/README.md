@@ -93,7 +93,7 @@ flowchart TD
 
 ## Who does what
 
-`swe-setup` writes one settings file in the project, `.workflow/settings.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. These are the defaults:
+`swe-setup` writes one settings file in the project, `.workflow/settings.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. Only test runs with several builds at once use a cheaper model for Pi, which `swe-eval` names. These are the defaults:
 
 | Job | Agent | Vendor |
 | --- | --- | --- |
