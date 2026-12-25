@@ -29,10 +29,10 @@ Each is one case on a project that already has a merged build.
 - **A change asked for at hand-over:** answer the hand-over with a change instead of a merge.
 - **A ticket that needs your OK:** an idea with something that can't be undone, such as a data migration or a deletion.
 - **The default branch moves during a build:** commit to it yourself while tickets are being built, once so that it doesn't touch their files and once so that it conflicts.
-- **The checks fail before the build:** break the default branch, then ask for something unrelated, and separately ask for that failure to be fixed.
+- **The checks fail before the build:** break the default branch, then ask for something unrelated, which has to end in the offer to fix that first, and separately ask for that failure to be fixed.
 - **Two builds at once** in one project.
 - **A bug that got through:** merge a single issue with a fault that its review only noted, then ask `swe` how that got past the review. The retro has to run on the issue, though it is closed.
-- **A small change that waits:** leave a branch `small/SLUG` unmerged, then ask `swe` where you were. Do it once more with its change squashed into the default branch: then nothing waits.
+- **A small change:** ask `swe` for one. It has to end with the commands that get it into the default branch. Leave its branch `small/SLUG` unmerged, and ask `swe` where you were. Do it once more with its change squashed into the default branch: then nothing waits.
 
 ## Things that go wrong
 
@@ -41,6 +41,7 @@ Each is one case on a project that already has a merged build.
 - **An agent can't start:** change its start command in the project's settings file to one that fails.
 - **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
 - **A bug nobody can bring about:** report a symptom that depends on something you leave out, such as the command you typed. The builder has to stop and ask for it, and a reviewer must not pass a fix for a likely cause.
+- **A lost user:** ask `swe` where you were in a folder with no project, give `swe-implement` a number that isn't there, start `swe-retro` where nothing was built, answer an offer with "not now". Each answer has to say what to do next, without a command you would have to know.
 - **A builder declines a finding:** type into the builder's tab, as the user, that the finding is to be left.
 
 ## How to plant
