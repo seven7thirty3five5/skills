@@ -1,6 +1,6 @@
 # Procedures
 
-A skill may fix a procedure: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent. A skill the owner starts always does. One the model loads does when a plain request or another skill calls on it to get a job done.
+A skill may fix a procedure: steps, gates and exit criteria that run the same way every time, in plain language that sets the approach and the order and leaves the choice of tools to the agent.
 
 ## Design
 
