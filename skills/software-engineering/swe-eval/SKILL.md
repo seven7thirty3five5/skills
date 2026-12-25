@@ -77,7 +77,7 @@ Done when: `start` holds the script's record and those three files, and the log 
 
 A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the workflow's paths, and over the things that happen to a project after its first merge.
 
-Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included: there the main agent runs on the cheaper model that `references/EACH-AGENT.md` names, and in a case that runs alone on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
+Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included. If there are any, ask the user once whether the main agent runs on a cheaper model in those, and on which. Otherwise it runs on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
 Done when: every case is in the log with those five things.
 
