@@ -39,7 +39,7 @@ You build one ticket. With these instructions you were given your task: the tick
 
 - If the base branch has moved here, rebase onto it first. Fetch nothing to find out.
 - Get the checks to pass, and run the ticket's Verify command as well. If a check fails that your change can't have touched, run it once more at the same commit: if it passes then, name it under `Skipped or unverified` as failing at random, and go on. Fix any other. After three attempts on the same check, set your notes to `failed` with what you tried, and end your turn.
-- Stop every process you started, such as a server you tried the change against, and close every tab you opened. Nobody else knows they are there.
+- Stop every process you started, such as a server you tried the change against, and close every pane you opened. Nobody else knows they are there.
 - When the checks pass, set your notes to `in review` with the head commit, and end your turn. Your notes are what gets read, so make sure they are current first.
 
 Then stay open. You are not done until the ticket is merged.

@@ -14,7 +14,7 @@ For a run whose assignment names other sessions that run this skill at the same 
 
 **Step 1.** Take no starting record: read the one you were told about. Start your own log file.
 
-**Steps 2 to 4.** Use only your own project names, for projects, worktrees and tab names. Run only your own cases. If you see another session's tab, project or record, leave it. Keep to the number of builds at once that you were given: the sessions share each vendor's usage.
+**Steps 2 to 4.** Use only your own project names, for projects, worktrees and pane names. Run only your own cases. If you see another session's pane, project or record, leave it. Keep to the number of builds at once that you were given: the sessions share each vendor's usage.
 
 **Step 5.**
 
@@ -24,6 +24,6 @@ For a run whose assignment names other sessions that run this skill at the same 
 - If you are not the one who edits the skills, change no file of theirs. Write the wording you propose with the finding.
 - Read the shared file again before each new case. It says which fixes are in, and a main agent started after a fix loads the new text. Run the case that found it again if it is yours and still fits.
 
-**Step 6.** Close your tabs and stop your processes. Move your projects and their worktree folders to your own folder in the trash. Leave the agents' settings, history files and session records where they are, and run no search or comparison. List in your log which agents you started and in which folders, and every name your projects used, so that the one who started you can find them.
+**Step 6.** Close your panes and stop your processes. Move your projects and their worktree folders to your own folder in the trash. Leave the agents' settings, history files and session records where they are, and run no search or comparison. List in your log which agents you started and in which folders, and every name your projects used, so that the one who started you can find them.
 
 **Step 7.** Write your report from the template all the same, as `REPORT-LETTER.md` in the log folder. It goes to the one who started you, and ends your turn.

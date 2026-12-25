@@ -1,31 +1,31 @@
 ---
 name: swe-spec
 description: "Produces a spec and its tickets, or one single issue for one change, from decisions already made, approved by the user and handed to the build. Use for /swe-spec."
-compatibility: "Requires git, a terminal multiplexer whose tabs agents can open, and a project set up by /swe-setup."
+compatibility: "Requires git, a terminal multiplexer whose panes agents can open, and a project set up by /swe-setup."
 disable-model-invocation: true
 ---
 
 # To spec
 
-Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready-for-agent`, and a new tab in which the build is working.
+Write down what was decided as one spec with its tickets, or as a single issue when it all comes to one change, and on the user's word open the build. A run produces the spec and its tickets, or the issue, approved and in the state `ready-for-agent`, and a build at work in this session's place.
 
 The text that came with the invocation is the number of a spec or a single issue to write or to continue, or nothing. An exploration comes here in its own session with the number of its draft, whose list, `## Decisions`, holds what was decided. With nothing, write from the decisions in this conversation, and if there are none, ask which of the drafts that `record.py list` shows is meant. If it is a number that is neither, say so and stop.
 
-Read `.workflow/tracker.md` in the project's main folder first, the tracker notes: it says how specs, tickets and single issues are written, read and changed, and what each state means.
+Read `.workflow/tracker.md` in the project's main folder first, the tracker notes: it says how specs, tickets and single issues are written, read and changed, what each state means, and how the next session is opened.
 
 **Prerequisites.** Check these first:
 
-- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, ask the user to run `/swe-setup` in another tab and to say when it is done. Hand nothing over: the decisions are in this conversation alone.
+- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist in its main folder. Without them, ask the user to run `/swe-setup` in another pane and to say when it is done. Hand nothing over: the decisions are in this conversation alone.
 - Decisions to write from: in this conversation, or in the spec or issue named. If there are none, or that draft's list still has an open one that changes what gets built, hand `/swe-explore` over with the number, or with what the user said, as the tracker notes say under "The next command". If all that is open is a few small questions about one small change, ask them here instead, each with your recommendation. The cause of a bug is no open decision: its builder finds it.
 
-**Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is working in its own tab, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
+**Done.** The spec or the single issue carries an approval line and is `ready-for-agent`, and the build is at work in your place, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
 - [ ] Prerequisites met: decisions, a prepared project
 - [ ] 1. Write: the spec and its tickets, or the single issue, are written and pass the check
 - [ ] 2. Approve: the user said "launch"
-- [ ] 3. Launch: the approval line is written and the state is `ready-for-agent`, and the build is working and this tab closed, or the user has its command
+- [ ] 3. Launch: the approval line is written and the state is `ready-for-agent`, and the build is working and this pane closed, or the user has its command
 
 ## Rules
 
@@ -69,12 +69,11 @@ Done when: the user said "launch".
 
 1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue. In the same step, set the spec, or the single issue, to `ready-for-agent`.
 2. Finish or stop anything you started that is still running.
-3. Open the main agent on `/swe-implement NUMBER`, with the spec's or the issue's number, in a new tab named `REPOSITORY-NUMBER` in lower case, with the project's main folder as its folder. The tracker notes say how, under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more.
-4. Once you have seen that the skill runs there, as they say, close your own pane, and no other in that tab, as the last thing you do: the user goes on in the build's tab, so no report follows the launch. If it doesn't start, keep your tab and say why.
+3. Open the main agent on `/swe-implement NUMBER`, with the spec's or the issue's number, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
 
-Opening a tab needs this session to run in a tab of a terminal multiplexer. Load the `multiplex` skill for it: it says how to tell which one, and how to open a tab there. Without that skill, use the multiplexer's own. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-implement NUMBER`, in the form that `.workflow/settings.md` gives.
+That needs this session to run in a pane of a terminal multiplexer, which `panes.py check` tells. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-implement NUMBER`, in the form that the machine's settings give.
 
-Done when: the spec or the single issue has its approval line, it is `ready-for-agent`, and either the new tab shows the main agent working and closing your own tab is all that is left, or the user has that command.
+Done when: the spec or the single issue has its approval line, it is `ready-for-agent`, and either the build is at work and closing your own pane is all that is left, or the user has that command.
 
 ## Titles
 

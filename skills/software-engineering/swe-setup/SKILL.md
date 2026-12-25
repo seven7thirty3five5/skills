@@ -1,15 +1,19 @@
 ---
 name: swe-setup
-description: "Produces a project set up for the software-engineering workflow: a .workflow folder that git ignores, which holds its settings, specs and tickets, the merge rules on its git host, and a report of what is enforced there and what is not. Use for /swe-setup."
-compatibility: "Requires git and python3, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository. Going on to the next command also needs the handoff skill."
+description: "Produces a project set up for the software-engineering workflow: a .workflow folder that git ignores, which holds its settings, specs and tickets, the merge rules on its git host, one settings file for this machine's agents, each of them tried, and a report of what is enforced and what is not. Use for /swe-setup."
+compatibility: "Requires git and python3, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
 disable-model-invocation: true
 ---
 
 # Prepare a repository
 
-A run produces the folder that every other command of this workflow reads, `.workflow/` in the project's main folder. Git ignores it in the project, and it is a small git repository of its own. It holds:
+A run produces the two things that every other command of this workflow reads.
 
-- `settings.md`, the settings file: the one command that checks a change, which agent does which job, and the git host;
+**The machine's settings** are one file for every project here, `~/.config/swe/settings.md`: which agent does which job and how each is started, where their sessions are found, and where this workflow's skills come from. The first setup on a machine writes it. A later one reads it back, so a change of agent or model is one edit.
+
+**`.workflow/`** is in the project's main folder. Git ignores it in the project, and it is a small git repository of its own. It holds:
+
+- `settings.md`, the settings file: the one command that checks a change, where issues come from, and the git host;
 - `tracker.md`, the tracker notes: where each spec, ticket, review and note is kept, what each state means, and how finished work is handed over;
 - `for-agents.md`, the part of that which an agent in a worktree reads;
 - `record.py` and `templates/`, which make each piece of work with its own number and the same files, and find what doesn't belong.
@@ -20,7 +24,9 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. In a new repository, offer to make a first commit with a README, on the user's yes.
+- You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. If the repository or its first commit is missing, offer to make it, the commit with a README, on the user's yes.
+- This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. `python3 PATH/swe-implement/scripts/panes.py check` says which it is, and `PATH` is the folder that this skill's own folder is in. Never say there is none from a guess.
+- You have the `handoff` and `multiplex` skills, with which each step opens the next one and reads what an agent shows. They come from where this skill does.
 - The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, give the user the whole command that makes the repository on their host, private unless they want it public, and pushes to it, and go on when they say that it is there.
 
 **Done.** `.workflow/` holds these files and is committed in its own repository, `python3 .workflow/record.py check` finds nothing wrong, `git status` in the project doesn't show the folder, the pull request from step 4 is merged, the user has the report from step 6, and the next command is started or in their hands.
@@ -28,9 +34,9 @@ The text that came with the invocation names a step to redo, gives the user's an
 **Progress.** Keep this list in your replies, and tick an item only when it holds:
 
 - [ ] Prerequisites met
-- [ ] 1. Look: the user has the report of what is there
+- [ ] 1. Look: the user has the report of what is there and what you propose, and has answered
 - [ ] 2. Check command: agreed, with what prepares a worktree, and it passes in a fresh one
-- [ ] 3. Agents: the list agreed, and every program in it is installed
+- [ ] 3. Agents: the machine's settings agreed and written, and every agent in them has answered here
 - [ ] 4. Git host: the account, the files and the rules are done and read back, and the pull request is merged
 - [ ] 5. The folder: its files are written and committed in its own repository
 - [ ] 6. Report: the user has the table and the list of what to do before the first build, and has said yes or no to the next command
@@ -41,17 +47,26 @@ The text that came with the invocation names a step to redo, gives the user's an
 2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
 3. **Nothing of the workflow goes into the project.** All of it lives in `.workflow/`, which git is told to ignore. The project gets only what serves everyone who works on it: a CI workflow, the file that names who approves changes, and a few lines in `AGENTS.md` that name nothing of this workflow, because others may work here another way. They go in by step 4's one pull request, which the user merges.
 
-## Step 1: Look
+## Step 1: Look, then ask once
 
-Report before proposing anything: the default branch, the remote and its git host, an existing `.workflow/` and what is in it, the commands the project already has for formatting, lint, types and tests, whether `AGENTS.md`, `GLOSSARY.md` and `docs/adr/` exist, and whether a tool that keeps every agent's sessions in one place is set up on this machine. The template's notes name one and how to tell. If there is a `.workflow/` that this skill didn't write, stop and ask: another tool may use that name.
+Find all of this out yourself. Ask the user nothing that a command can tell you.
 
-Done when: the user has that report.
+- **The project:** the default branch, the remote and its git host, an existing `.workflow/` and what is in it, the commands the project already has for formatting, lint, types and tests, and whether `AGENTS.md`, `GLOSSARY.md` and `docs/adr/` exist. If there is a `.workflow/` that this skill didn't write, stop and ask: another tool may use that name.
+- **The machine:** the multiplexer, and the machine's settings, or another file that the user named for them. If the file is there, see that what it names still is. If it isn't, find out what belongs in it. `assets/machine/settings.md` is its template, and the one place in the workflow that names an agent, its command or its model. Which coding agents are installed, the template's and any other? Does one tool keep every agent's sessions, as the template's last section says? Where did the main agent install this workflow's skills from, may the user push there, and where on this machine is a clone of it?
+
+Then read steps 2, 3 and 5, and give the user one message with what you found and what you propose from it: the check command, what prepares a worktree and what worktrees share, the Agents table, and the line for the repository's exclude file. Under it ask what only they can say, each question with the answer you would give:
+
+- Is what you found right, and may you go on with what you propose? Their yes to this is the yes that those three steps need. Ask again there only for what turns out otherwise.
+- Where do this project's issues come from? Specs and tickets stay in `.workflow/`: this is where an issue is read that somebody else wrote. It is the git host, unless they name another tracker, such as Linear or Jira. Then find the tool that reads it here, and read one issue with it.
+- On a new machine: does the retro take the agents' sessions from that one tool, or from each agent's own files? And are the workflow's skills theirs to change, or somebody else's?
+
+Done when: the user has the report with what you propose, and has answered.
 
 ## Step 2: One check command
 
-Agree the one command that runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one. In a project with no code yet, that may only check that the files are there: say so, and write `(provisional: the first ticket brings the real checks)` after it in the settings file. If the command is more than one the project already has, make it a script that is committed, such as `scripts/check`, so that agents, people and CI all call the same thing and a ticket can extend it.
+One command runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one. In a project with no code yet, that may only check that the files are there: say so, and write `(provisional: the first ticket brings the real checks)` after it in the settings file. If the command is more than one the project already has, make it a script that is committed, such as `scripts/check`, so that agents, people and CI all call the same thing and a ticket can extend it.
 
-Agents run it in worktrees: fresh checkouts that hold only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there and no way to read outside its worktree. So agree two more things:
+Agents run it in worktrees: fresh checkouts that hold only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there and no way to read outside its worktree. So two more things belong to it:
 
 - **What prepares a new worktree:** one command, which the orchestrator runs in each one before anything else and again when its commit changes, such as an install, or a copy of a file with test values. The check command then needs nothing from outside the worktree. Never put real secrets in what it copies. `none` if a fresh checkout is enough.
 - **What worktrees would share:** a database, a port, a service with one account. Give each worktree its own where the project allows it, such as a name taken from the folder. What is left is written down, and builds then let one agent work at a time.
@@ -64,13 +79,18 @@ Done when: the check command, what prepares a worktree and what worktrees share 
 
 ## Step 3: The agents
 
-Show the user the list in step 5's template: which agent does which job, and the command that starts each. Its last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. They keep the list or change it. Then check that the program each start command names is installed, with `command -v`, and say which are missing.
+The Agents table comes from the machine's settings, or on a new machine from the template: which agent does which job, and the command that starts each. The last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. Show them the whole table: they keep it or change it. For a job whose agent isn't installed here, propose one that is. Its own help gives the start command: one that names the model, stays open as a live session, and lets it work in its worktree without asking for each step.
 
-The list has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's. With only two vendors, the reviewer is the final checker too and nobody can stand in: write `none` for the stand-in, and tell the user that a build waits when either one is out of usage.
+The table has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's. With only two vendors, the reviewer is the final checker too and nobody can stand in: write `none` for the stand-in, and tell the user that a build waits when either one is out of usage.
 
-Some agents ask once per repository whether to trust it, as the template's notes say. A build's orchestrator may not answer that: it may trust only the one worktree it starts an agent in. So the first build would stop there and wait. Offer to open each such agent once now, in a tab in the project's main folder, for the user to answer there, and close the tab after. If this session can't open a tab, tell them to start each one there themselves.
+Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Open each different start command of the table, all at the same time, with `panes.py open MAIN_FOLDER --tab REPOSITORY-setup-JOB --run FILE`, where FILE holds the line `exec START 'What is 17 + 25? Reply with the number alone.'`. Read each until it shows 42, then close it with `panes.py close`. What can come instead:
 
-Done when: the user has agreed the list, every program in it is installed, and each agent that asks once per repository has been answered by the user, or they said to leave it.
+- **A question,** such as whether to trust this repository, which some agents ask once for each. No orchestrator may answer it, so the first build would stop there. Tell the user which tab it is in, and wait until they have answered it.
+- **An error,** such as a sign-in, a model that the plan doesn't have, or usage that has run out. Tell the user what it says. They put it right, or the job goes to another agent.
+
+On a yes, write the machine's settings from the template, filled in, unless they are there and nothing changed.
+
+Done when: the user has agreed the table, each agent in it has answered in this project or they said to leave that one, and the machine's settings hold what was agreed.
 
 ## Step 4: The git host
 
@@ -83,7 +103,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 1. Tell git to ignore `.workflow/` without changing any file in the repository: add the line `.workflow/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place.
 2. Make `.workflow/` in the project's main folder, and a git repository in it. Its history is what brings back a file that was overwritten, and `git clean -fdx` in the project spares a folder that is a repository. Turn commit signing off in that repository, because a question for a passphrase would stop a build, and give it the project's `user.name` and `user.email`.
 3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then.
-4. Write `settings.md` from the template below, filled in. Show the user the lines above the table and the table, and only say that the notes below it are the template's. An existing one keeps what the user changed in it: show them what would be different. This template is the one place in the workflow that names an agent, its command or its model.
+4. Write `settings.md` from the template below, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
 5. Commit it all with `python3 .workflow/record.py save setup "written by /swe-setup"`.
 
 ```markdown
@@ -95,6 +115,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Check command: `COMMAND`
 - Prepare a new worktree: none
 - Shared by all worktrees: nothing
+- Issues come from: GitHub, OWNER/REPO, read with `gh`
 - Git host: GitHub, OWNER/REPO, public, with `gh`
 - Merge a spec with: "Rebase and merge"
 - Merge a single issue with: "Squash and merge"
@@ -104,44 +125,13 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Push: `COMMAND LINE`
 - Agents get: `GH_TOKEN=none`
 - Maintainer: LOGIN
-- Session history: none
 - Backup of this folder: none
-
-## How a command is typed
-
-    /skill:NAME TEXT
-
-This is the main agent's own form, such as `/skill:swe-implement 7`, with a space after the name. The skills write `/NAME TEXT`. Pi doesn't run that, nor a command that a line break follows: it takes both for plain text, and the agent does whatever it reads into them. If another agent becomes the main agent below, write its form here.
-
-## Agents
-
-| Job | Agent | Vendor | Start command | Orchestrator may answer its questions |
-| --- | --- | --- | --- | --- |
-| Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
-| Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto --settings '{"promptSuggestionEnabled":false}'` | no |
-| Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
-| Final checker | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
-| Stand-in | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
-
-- A start command is complete: copy it character for character, and add nothing but the agent's first prompt as its last argument. It stays open as a live session, so it has no flag that prints one answer and exits.
-- A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
-- The `--no-daemon` in Codex's line keeps the commands it runs inside its own tab. No other agent knows that flag.
-- The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
-- A helper that an exploration starts, which is a researcher, a debugger or a prototyper, is the builder's agent. To give one of the three to another agent, add a row for it to the table.
-- Session history is a command that lists and shows every agent's sessions in one place, or `none`. The retro takes each agent's time and tokens from it. atuin is one: when `atuin threads list --limit 1` answers with a session, the line reads `atuin threads`.
-- The last column goes with the agent, not with the job: move it along when another agent takes a job.
-
-## What each agent asks when it starts
-
-- Claude Code: whether to trust the repository, once. Its worktrees are covered. Its `--settings` hold for that one session and turn off the next prompt it suggests in its empty input box, which an orchestrator reading the screen took for a line somebody had typed.
-- Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
-- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. Its commands start in a sandbox with no network and no access outside the worktree. One that fails there it may run again outside, and with `--mode auto` it asks nobody, so the sandbox doesn't hold it in.
-- Pi: nothing, unless the repository has its own `.pi` folder.
+- This machine's settings: `~/.config/swe/settings.md`
 ```
 
-The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. The session history line names the tool that step 1 found, or `none`.
+The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
 
-Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen those parts of `settings.md`, and `git status` in the project doesn't show `.workflow/`.
+Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen `settings.md`, and `git status` in the project doesn't show `.workflow/`.
 
 ## Step 6: Report, and go on
 
@@ -149,11 +139,8 @@ End with a table of what holds each promise, filled in for this repository, from
 
 Say too that the specs, tickets and notes are on this machine alone. A private repository of theirs can be its backup. If they name one, see that it is private, add it as a remote of `.workflow/` and write the remote's name on the backup line of `settings.md`: every command then pushes there. It must stay private, because the notes hold what a public page shouldn't.
 
-Then list what the user has to do before the first build, so that it doesn't stop a minute after it starts:
+Then say what the user has to do before the first build, so that it doesn't stop a minute after it starts: commit what is uncommitted and belongs in the project, because a build starts from the default branch's last commit, and answer each agent that they left in step 3.
 
-- Commit what is uncommitted and belongs in the project. A build starts from the default branch's last commit.
-- Answer, once, each question that an agent asks for the whole repository and saves, which the orchestrator never answers, unless they answered it in step 3. From "What each agent asks when it starts", name each agent that is still to be answered and tell the user to start it once in this folder and answer it there.
-
-Then write down what came along to be kept, as an issue in `draft` with the user's words in it, and tell them its number. Last, go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
+If something came along below `To keep as a draft:`, write it down now as an issue in `draft`, with the user's words in it, and tell them its number. Last, go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
 
 Done when: the user has the table and that list, and has said yes or no to the next command where there is one.

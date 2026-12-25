@@ -3,7 +3,7 @@ Status: draft
 From: ORIGIN
 
 ## Problem
-<What is wrong or missing, and the evidence. For a bug, what was seen, and its reproduction and stack trace if there are any. Then each decision made about it, in a line, with its reason and what was turned down.>
+<The request in the user's own words, if it came from them. Then what is wrong or missing, and the evidence. For a bug, what was seen, and its reproduction and stack trace if there are any. Then each decision made about it, in a line, with its reason and what was turned down.>
 
 ## Done when
 - [ ] <something a reviewer can check>

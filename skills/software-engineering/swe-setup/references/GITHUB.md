@@ -119,4 +119,4 @@ The table for step 6 of the skill, filled in for this repository. Where a rule o
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 | Agents leave live data and services alone | Agents' instructions only |
 
-Be direct about the last two rows. An agent in a tab on the user's machine can reach the user's own `gh` login, and so can a program it runs, such as a dependency's install script, which can also read the agent account's token. The agent account stops accidents and makes the merge rule real for an agent that follows its instructions. Only a container or a separate operating-system user stops one that doesn't.
+Be direct about the last two rows. An agent in a pane on the user's machine can reach the user's own `gh` login, and so can a program it runs, such as a dependency's install script, which can also read the agent account's token. The agent account stops accidents and makes the merge rule real for an agent that follows its instructions. Only a container or a separate operating-system user stops one that doesn't.

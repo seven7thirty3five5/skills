@@ -47,7 +47,7 @@ If the change is of a kind the maintainer must OK, add a second line, whatever t
 
     STOP: <what the maintainer has to decide>
 
-Stop every process you started and close every tab you opened, then end your turn and stay open.
+Stop every process you started and close every pane you opened, then end your turn and stay open.
 
 ## A second review
 

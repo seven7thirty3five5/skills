@@ -42,10 +42,12 @@ TICKET_STATES = {"open", "merged", "dropped"}
 COMMIT_TITLE = r"[a-z]+(\([^()]+\))?!?: \S.*"
 # The heading under which an exploration keeps its list in a draft.
 DECISIONS = "\n## Decisions\n"
+# How the template's line under `## Approval` starts, which stays until the launch.
+WAITS = "<Stays as it is until"
 # What may lie in each kind of folder.
 WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
 PIECE_FILES = (
-    r"from-issue-\d+\.md|build-notes\.md|sessions\.md|pull-request\.md|retro\.md"
+    r"from-issue-[\w-]+\.md|build-notes\.md|sessions\.md|pull-request\.md|retro\.md"
 )
 SPEC_FILES = PIECE_FILES + r"|spec\.md|(unfinished-)?final-check-\d+\.md"
 ISSUE_FILES = PIECE_FILES + r"|issue\.md|" + WORK
@@ -194,6 +196,14 @@ def show(everything: bool) -> None:
                 if confirmed
                 else f"being explored, {still_open} open"
             )
+        elif state == "draft":
+            approval = text.partition("\n## Approval\n")[2].strip()
+            if approval.startswith("Taken back by a wipe"):
+                notes.append("written up, its build was wiped")
+            elif any(WAITS not in line for line in template_text(file)):
+                notes.append("kept in the words it came with")
+            else:
+                notes.append("written up, waits for the launch")
         if state in {"ready-for-agent", "needs-a-human"}:
             started = (folder / "build-notes.md").is_file()
             notes.append("build started" if started else "not started")
@@ -215,6 +225,13 @@ def headings(text: str) -> list[str]:
     return [line for line in text.splitlines() if line.startswith("## ")]
 
 
+def template_text(file: Path) -> list[str]:
+    """The lines that are still as the template has them, waiting to be filled in."""
+    pattern = read(ROOT / "templates" / file.name).splitlines()
+    left = {line for line in pattern if re.search(r"<[^`]+>", line)}
+    return [line for line in read(file).splitlines() if line in left]
+
+
 def check_text(file: Path, template: str, strict: bool) -> list[str]:
     """Headings that are missing and, once approved, text of the template."""
     text = read(file)
@@ -223,10 +240,10 @@ def check_text(file: Path, template: str, strict: bool) -> list[str]:
         f"no heading `{h}`" for h in headings(pattern) if h not in headings(text)
     ]
     if strict:
-        left = {line for line in pattern.splitlines() if re.search(r"<[^`]+>", line)}
-        for line in text.splitlines():
-            if line in left:
-                problems.append(f"still has the template's text: {line[:60]}")
+        problems += [
+            f"still has the template's text: {line[:60]}"
+            for line in template_text(file)
+        ]
     return [f"{file.relative_to(ROOT)}: {p}" for p in problems]
 
 
@@ -346,7 +363,18 @@ def check_top() -> list[str]:
     numbers = [n for n, _ in pieces()]
     for number in sorted({n for n in numbers if numbers.count(n) > 1}):
         problems.append(f"the number {number} is used twice")
+    machine = setting("This machine's settings")
+    if machine and not Path(machine).expanduser().is_file():
+        problems.append(f"settings.md names {machine}, and no such file is there")
     return problems
+
+
+def setting(name: str) -> str:
+    """The first word behind this name in settings.md, or nothing."""
+    file = ROOT / "settings.md"
+    text = read(file) if file.is_file() else ""
+    match = re.search(rf"^- {name}: *(?:`([^`]+)`|([^\s`]+))", text, re.MULTILINE)
+    return (match[1] or match[2]) if match else ""
 
 
 def refuse_strays(problems: list[str]) -> None:
@@ -401,16 +429,13 @@ def save(which: str, message: str) -> None:
 
 
 def backup_remote() -> str:
-    settings = ROOT / "settings.md"
-    if settings.is_file():
-        match = re.search(
-            r"^- Backup of this folder: *`?([^\s`]+)", read(settings), re.MULTILINE
-        )
-        if match and match[1] != "none":
-            # Only a remote that was added by hand, never an address from the file.
-            if match[1] in git("remote").stdout.split():
-                return match[1]
-            print(f"the backup {match[1]} is no remote of .workflow/: tell the user")
+    name = setting("Backup of this folder")
+    if name in ("", "none"):
+        return ""
+    # Only a remote that was added by hand, never an address from the file.
+    if name in git("remote").stdout.split():
+        return name
+    print(f"the backup {name} is no remote of .workflow/: tell the user")
     return ""
 
 

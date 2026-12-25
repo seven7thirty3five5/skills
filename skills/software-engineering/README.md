@@ -1,21 +1,21 @@
 # Software engineering
 
-A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal tabs beside it, and they do the building and the reviewing.
+A workflow that takes a piece of work from a rough idea to merged code, then improves itself from what happened. I talk to one agent, [Pi](https://pi.dev). Pi starts other vendors' coding agents in terminal panes to its right, and they do the building and the reviewing.
 
-> **Status, 2026-12-24: tried on about thirty live builds, none of them on a real git host.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. On that layout ten builds went from a request to the merge, with a plain repository on the same machine in the place of the host: seven with Claude Code as the main agent, and three with Pi on OpenAI's cheapest model. About 210 small tests tried each command on its own. In the last five builds each command started the next, from one typed request to the merge and past sessions that ended half-way. Pi hasn't run the setup on the new layout, and nothing has gone to GitHub or GitLab. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-25: tried on about thirty live builds, none of them on a real git host.** Three tasks from SWE-bench Verified were resolved and a fourth was not, two projects were built from an idea to merged code, and six retros and seven cold reads fed changes back into these skills. The second round changed the rule for findings and the size of a ticket. Then 14 fresh agents from three vendors reviewed the design, and 28 fixes came out of that. After that the record moved into a folder of its own, `.workflow/`, and finished work now always goes to the git host as a pull request. On that layout ten builds went from a request to the merge, with a plain repository on the same machine in the place of the host: seven with Claude Code as the main agent, and three with Pi on OpenAI's cheapest model. About 300 small tests tried each command on its own or a few in a row. In the last six builds each command started the next, from one typed request to the merge and past sessions that ended half-way. The setup by Pi, the abort and the panes of one main agent have each run live once or twice. Nothing has gone to GitHub or GitLab. See [What has been tried](#what-has-been-tried).
 
 | Command | I run it when | It ends with |
 | --- | --- | --- |
-| `swe` | I start a piece of work, or come back to one that stopped | A new session working on it: in the command that fits, or for a small change with a plain prompt and no workflow. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. A new request is restated for the agent there |
-| `swe-setup` | Once per project, and again when these skills have changed | A `.workflow/` folder that git ignores, with the settings file, which holds the check command and which agent does which job, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS` and a few lines in `AGENTS.md`. Then what I came with is started |
+| `swe` | I start a piece of work, or come back to one that stopped | A new session working on it: in the command that fits, or for a small change with a plain prompt and no workflow. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. An abort wipes a build and starts me afresh. A new request is restated for the agent there |
+| `swe-setup` | Once per project, and again when these skills have changed | On the first project, one settings file for the machine: which agent does which job, each of them tried, and where these skills and the agents' sessions are. In each project, a `.workflow/` folder that git ignores, with the check command, where issues come from, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS` and a few lines in `AGENTS.md`. Then what I came with is started |
 | `swe-explore` | I have an idea, a problem or an issue that still needs deciding | The decisions, each saved as I make it, and in the same session the spec |
-| `swe-spec` | The exploring goes on to it by itself. I run it for a draft that waits for my launch | A spec with its tickets, or one single issue when it all comes to one change, and on my word to launch the build in a new tab |
+| `swe-spec` | The exploring goes on to it by itself. I run it for a draft that waits for my launch | A spec with its tickets, or one single issue when it all comes to one change, and on my word to launch the build in its place |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence. A bug or a slowdown is one too, whether or not anybody knows its cause | One reviewed branch for me to merge |
 | `swe-retro` | A spec is merged: the build opens it by itself. I run it when a bug got through a merged build, also a single issue's | Proposed changes to checks, instructions and skills, which I pick from, and the first of them offered as the next build |
 
 **I don't have to know what comes next.** Every command offers the next one when it is finished, and starts it on my yes in a new session. When one stopped half-way, or I don't know where I am, `swe` finds the work and carries it on.
 
-It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a tab and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
+It assumes one thing: my agents run in a terminal multiplexer, so one agent can open a pane and start another. Today that is Herdr and Rex. Nothing else is assumed. No job depends on one vendor's sub-agents, hooks or plan mode, and any vendor's agent can do any job except the main agent's, which stays Pi. That is the reason to use this instead of one vendor's desktop app.
 
 ## Three ways to do a piece of work
 
@@ -36,26 +36,27 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 | Tracker notes | `.workflow/tracker.md`. It says where each part of the record is, what each state means, what an agent in a worktree gets, and how finished work is handed over |
 | State | Whose move a spec or a single issue is: `draft` until I approve it, `ready-for-agent` while the next step is an agent's, `needs-a-human` while it is mine. After that it is closed or dropped. A ticket has no state |
 | Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
-| In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request or a small change that waits for my review or merge, or a worktree, branch or tab that a session left behind. `swe` asks about these before anything new starts |
-| Wipe | Take a build back to a draft: its tabs, worktrees and branches are removed, and the spec waits for my launch again |
-| Pause | Stop a build and keep everything it made: its tabs are closed, and its worktrees, its branches and the record stay, so that it can be carried on later |
+| In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request or a small change that waits for my review or merge, or a worktree, branch or pane that a session left behind. `swe` asks about these before anything new starts |
+| Wipe | Take a build back to a draft, which is what an abort does: its panes, worktrees and branches are removed, the spec waits for my launch again, and a fresh session asks me what I want |
+| Pause | Stop a build and keep everything it made: its panes are closed, and its worktrees, its branches and the record stay, so that it can be carried on later |
 | Decisions | A list at the end of a draft that is being explored: what is decided and why, and what is still open. It is saved after each of my answers |
 | Helper | Another agent that an exploration starts for one question: a researcher, a debugger or a prototyper. It works in a throwaway worktree and leaves a report |
-| Main agent | The agent I talk to, which is Pi |
+| Main agent | The agent I talk to, which is Pi. A project has one at a time, on the left of its tab |
+| Machine's settings | `~/.config/swe/settings.md`, one file for all my projects: which agent does which job and how each is started |
 | Orchestrator | The main agent while it runs `swe-implement`. It starts and follows the other agents and writes no code |
 | Builder, reviewer, final checker | The three jobs other agents do |
 | Verdict | A reviewer's result: `pass`, `changes`, or `unverified` when it couldn't run something the ticket has to show |
 | The spec's branch | The branch that finished tickets are merged into. I merge it into the default branch |
 | Check command | The one command that runs everything a change must pass |
 | Build notes | The orchestrator's notes in the record. A new session reads them and carries on |
-| Wake-up loop | A script in one more tab per build. It watches the agents' tabs and tells the orchestrator when one stops. Nothing else types into the orchestrator's tab |
+| Wake-up loop | A script in a tab of its own, one per build. It watches the agents' panes and tells the orchestrator when one stops. Nothing else types into the orchestrator's pane |
 
 ## The flow
 
 ```mermaid
 flowchart TD
     idea(["A request, or work that stopped"]) --> pick{"swe: sees that nothing is in the middle, says how it read the request and where it goes, and I confirm"}
-    pick -- "the project isn't set up yet" --> setup["swe-setup, once per project: the check command, the agents, the git host"]
+    pick -- "the project isn't set up yet" --> setup["swe-setup, once per project: the check command, the git host, and each agent tried"]
     setup -- "no request yet" --> pick
     setup -- "goes on with the request it was given" --> explore
     setup -- "goes on with the request it was given" --> build
@@ -67,7 +68,7 @@ flowchart TD
     explore -- "I confirm the decisions: same session" --> tospec["swe-spec: Pi writes the spec and its tickets, or one single issue"]
     tospec --> launch{"I say launch"}
     launch -- "edit" --> tospec
-    launch -- "launch: the next tab opens by itself" --> build["swe-implement: Pi orchestrates"]
+    launch -- "launch: a fresh Pi takes this one's place" --> build["swe-implement: Pi orchestrates"]
     build --> ticket["Builder: one ticket or the single issue, one worktree, one branch"]
     ticket --> review["Reviewer from another vendor, two reviews at most"]
     review -- "changes" --> ticket
@@ -93,7 +94,7 @@ flowchart TD
 
 ## Who does what
 
-`swe-setup` writes one settings file in the project, `.workflow/settings.md`. It is the only place that names an agent, its command or its model. To change who does what, I edit that file. Test runs with several builds at once can use a cheaper model for Pi: `swe-eval` asks which. These are the defaults:
+`swe-setup` writes one settings file for the machine, `~/.config/swe/settings.md`. It is the only place that names an agent, its command or its model. To change who does what, in every project at once, I edit that file. A project whose agents should differ names a file of its own in the last line of its `.workflow/settings.md`. Test runs with several builds at once can use a cheaper model for Pi: `swe-eval` asks which. These are the defaults:
 
 | Job | Agent | Vendor |
 | --- | --- | --- |
@@ -118,7 +119,7 @@ In `.workflow/`, a folder in the project's main folder that git ignores there. I
 
 ```
 .workflow/
-├── settings.md               who does which job, the check command, the git host
+├── settings.md               the check command, where issues come from, the git host
 ├── tracker.md                how this folder works
 ├── for-agents.md             the part of that which an agent in a worktree reads
 ├── record.py                 makes, lists, checks, saves and closes pieces of work
@@ -144,7 +145,7 @@ In `.workflow/`, a folder in the project's main folder that git ignores there. I
 ```
 
 - **These are all the files there are.** Each has a template or a first line that it must have, and `record.py check` names what doesn't belong and what is missing.
-- **`record.py list` says what is open.** Nothing is marked as the current spec: several can be under way, each command takes a number, and a mark would be wrong after the first crash.
+- **`record.py list` says what is open,** and of a draft whether it is an idea kept in my words, being explored, or written up. Nothing is marked as the current spec: several can be under way, each command takes a number, and a mark would be wrong after the first crash.
 - **A number is given out once.** Taking the highest number and adding one is not enough: when thirty sessions did that at the same moment, they got two different numbers. The script takes a number by making a folder with that name, which only one of them can do, and the same test then gave thirty.
 - **A name is the outcome in two to four words,** `45-csv-export`, and the branch has the same. A finished piece moves to `closed/` and is never deleted: the next retro reads it, and its number is never used again.
 - **A piece of work names its sessions.** `sessions.md` lists each with its ID, from the exploration to the merge, so that the retro can look up times and tokens and open the one that matters. The worktree alone finds a builder's, but all of Pi's run in the main folder, and a build that was wiped and launched again uses the same worktrees twice.
@@ -153,7 +154,7 @@ In `.workflow/`, a folder in the project's main folder that git ignores there. I
 - **It has a history.** `.workflow/` is a small git repository of its own, which the project's git doesn't see. It keeps every earlier text and the timeline of each piece of work, and `git clean -fdx` in the project leaves it alone. The folder is on one machine only, unless I give it a private repository as a remote: then every command pushes there.
 - **Nothing in the project shows it.** Ignoring it takes a line in `.git/info/exclude`, which is never committed. Code, commits and pull requests name none of it.
 
-**The git host does two things and no more.** Work can start from an issue there: I name `#123`, its text and its comments are copied in as evidence, and the pull request closes it. And a finished piece of work goes there as one pull request, which I read, comment on and merge, from the phone too. The workflow never writes an issue, a label or a comment of its own there. A plain number is always a spec or an issue in `.workflow/`, and `#123` is always the host's. CI runs once, on the finished branch, and a failure there becomes a fix ticket.
+**The git host does two things and no more.** Work can start from an issue there: I name `#123`, its text and its comments are copied in as evidence, and the pull request closes it. When issues live in another tracker, such as Linear, setup writes that down, and they are read from there instead. And a finished piece of work goes there as one pull request, which I read, comment on and merge, from the phone too. The workflow never writes an issue, a label or a comment of its own there. A plain number is always a spec or an issue in `.workflow/`, and `#123` is always the host's. CI runs once, on the finished branch, and a failure there becomes a fix ticket.
 
 What holds the merge back from everyone but me depends on the host. `swe-setup` works it out and reports it:
 
@@ -183,7 +184,7 @@ A spec holds the text of new terms and decisions word for word, so I see it at t
 4. On `pass`, the orchestrator merges the ticket into the spec's branch as one commit and checks that branch again. A ticket can also be merged with a commit that no review saw: when both reviews are used and the builder fixed everything the second one asked for, or after a rebase. Its checks still have to pass, and the final check looks at that commit first. A failure there becomes a fix ticket. It also tells me what the builder decided where the ticket left a choice open.
 5. When every ticket is merged, a final checker from a vendor that built none of it runs every acceptance criterion and reads the whole change. Its failures become one fix ticket, or more only where they can be built side by side. After a second failed final check, the branch comes to me with the failures shown. If the default branch moves in the meantime, the branch is rebased and checked again from the start.
 6. I review and merge. With the branch I get what nobody could verify, the checks that fail at random, the list of those choices again, what builders noticed that is worth a ticket of its own, and the reviewers' notes that nobody acted on. If I ask for changes, together they become one fix ticket, or more only where those can be built side by side.
-7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up and opens `swe-retro` in a new tab.
+7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up, and `swe-retro` takes its place in a fresh session.
 
 A single issue is built the same way without steps 4 and 5: one builder, one reviewer, then the branch comes to me. I say when I merged it, the orchestrator cleans up, and no retro follows. If a bug got through, I give it to `swe-retro` myself.
 
@@ -209,11 +210,12 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 
 ## How agents are started and heard from
 
-- **Started.** The orchestrator opens a new tab in the agent's worktree and starts the agent with its instructions and its task as the first prompt. The instructions are files beside the skill, one per job.
-- **Heard from.** An agent reports by ending its turn. What it has to say is in the record, or in a file in its worktree. No agent types into the orchestrator's tab.
-- **The one that wakes it.** While a build runs, one more tab runs `swe-implement/scripts/wake.py`. Every 10 seconds it asks the multiplexer what state each agent's tab is in, and it types `swe-implement 45 wake` to the orchestrator when an agent has finished, crashed or stopped at a question. While an agent works it also types every 10 minutes, which finds one that hangs. It types every 10 minutes too when the main agent is out of usage, and that starts the build again after the reset. It keeps the Mac awake while an agent works, and goes quiet when only I am awaited.
-- **What I leave unsent holds it back.** A line typed into a tab presses Enter on whatever stands there, so "yes" of "yes, but after a backup" could be sent as my approval. The script reads the input box first and waits while I have text in it.
-- **Questions on an agent's screen.** Nobody watches the agents' tabs, so the setup aims for agents that ask nothing. I answer once, before the first build, the questions an agent saves for the whole repository. Antigravity asks for every new folder, so its start command carries settings for that one session that trust its worktree and let it read there, and its shell starts with no network and no access outside the worktree, but it may run a failed command again outside without asking. If an agent asks anyway, the orchestrator may answer four narrow questions by pressing Enter: trust for the worktree it just made, reading a file inside that worktree, running the project's own checks or tests, and an offer to switch to another model, which it declines. It never picks an "always" choice. The settings file says for which agents it may do this, and Claude Code's questions are always mine. Everything else waits for me.
+- **Where they are.** Pi has the left side of the tab, and there is one Pi per project. Its agents open on the right, one below the other, three at most, and the next one gets a tab of its own, as all do when the window is too narrow. When a step hands over, the next Pi opens on the left and the one before closes, so what I talk to is always in the same place. A script, `swe-implement/scripts/panes.py`, does the opening, naming and closing, because a slip there closes the wrong pane or takes the keyboard while I type. It also refuses a name for Pi's pane that another session wouldn't find: a build that nobody finds is started a second time.
+- **Started.** The orchestrator opens a pane in the agent's worktree and starts the agent with its instructions and its task as the first prompt. The instructions are files beside the skill, one per job.
+- **Heard from.** An agent reports by ending its turn. What it has to say is in the record, or in a file in its worktree. No agent types into the orchestrator's pane.
+- **The one that wakes it.** While a build runs, `swe-implement/scripts/wake.py` runs in a tab of its own. Every 10 seconds it asks the multiplexer what state each agent's pane is in, and it types `swe-implement 45 wake` to the orchestrator when an agent has finished, crashed or stopped at a question. While an agent works it also types every 10 minutes, which finds one that hangs. It types every 10 minutes too when the main agent is out of usage, and that starts the build again after the reset. It keeps the Mac awake while an agent works, and goes quiet when only I am awaited.
+- **What I leave unsent holds it back.** A line typed into a pane presses Enter on whatever stands there, so "yes" of "yes, but after a backup" could be sent as my approval. The script reads the input box first and waits while I have text in it.
+- **Questions on an agent's screen.** Nobody watches the agents, so the setup aims for agents that ask nothing. It starts each of them once in the project with a question of its own, and there I answer what an agent asks once for the whole repository. Antigravity asks for every new folder, so its start command carries settings for that one session that trust its worktree and let it read there, and its shell starts with no network and no access outside the worktree, but it may run a failed command again outside without asking. If an agent asks anyway, the orchestrator may answer four narrow questions by pressing Enter: trust for the worktree it just made, reading a file inside that worktree, running the project's own checks or tests, and an offer to switch to another model, which it declines. It never picks an "always" choice. The machine's settings say for which agents it may do this, and Claude Code's questions are always mine. Everything else waits for me.
 - **Typed to.** Agents stay open. A builder answers its review in the same session, with what it knows intact.
 
 ## What I decide
@@ -223,9 +225,9 @@ Every ticket that doesn't depend on the waiting one keeps moving.
 | Answers while exploring | The `swe-explore` session | The list in the draft, saved after each answer |
 | Which command runs next | The question at the end of each command, or at `swe` | Nothing starts without my yes |
 | The spec and its tickets: launch or edit | The `swe-spec` session | The state `ready-for-agent`, set on my "launch". It is a record and not a lock. The approval line keeps my word beside it |
-| Anything on the list above | The orchestrator's tab | The build notes say what waits, and my answer goes into the ticket's file |
+| Anything on the list above | The orchestrator's pane | The build notes say what waits, and my answer goes into the ticket's file |
 | The merge | The pull request on the git host | A rule there, as far as the host and the plan have one |
-| Which retro changes get built | The `swe-retro` session, then a merge each. A change to the settings file or to a CI workflow is mine to make, with no issue | The same |
+| Which retro changes get built | The `swe-retro` session, then a merge each. A change to a settings file or to a CI workflow is mine to make, with no issue | The same |
 
 On GitHub the merge is enforced where rules exist. The finished branch is pushed, and its pull request opened, by a second GitHub account that I create. Nobody can approve their own pull request, so one rule on the default branch can require my approval, and a new push throws the approval away. I can pass that rule on my own pull requests. A second rule, the checks, has no way round it, for me either. Three things limit it, and `swe-setup` reports which apply: GitHub can't stop the agent account pressing merge on a pull request I have already approved, unless I add a stricter rule; rules exist only on public repositories and paid plans; and any other admin can bypass them as I can.
 
@@ -243,7 +245,8 @@ Starting numbers, kept in `swe-implement` and changed only through a retro.
 | Attempts at one failing check, by one builder or as fix tickets | 3 |
 | Final checks before the branch comes to me with the failures shown | 2 |
 | Time without a commit or a change in its notes before the orchestrator reads an agent's screen | 10 minutes |
-| How often the wake-up loop looks at the agents' tabs | 10 seconds |
+| How often the wake-up loop looks at the agents' panes | 10 seconds |
+| Agents on the right of Pi before the next one gets a tab of its own | 3 |
 
 ## Decisions
 
@@ -253,9 +256,9 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **`swe` restates, and my words go along unchanged.** It tells me in its own words what I am asking for, picks where it goes, and writes the prompt for the agent there: what to start from, what would show that the result is right, what an expert would check, which choices are the agent's to try and which are mine. Those questions come from three prompts in Lauren Tan's pstack: `in-your-own-words`, `sharpen` and `reframe`. The map of where a request enters is modelled on Matt Pocock's `ask-matt`. A rewritten request can drift from what I asked, and the commands take my own words as my approval. So the prompt quotes my request unchanged, marks the rest as its own reading, and I see it before it is sent. From `reframe` only two things are kept: telling apart the problems a request could mean, and calling things by their proper names. Its list of terms with sources teaches me, and the receiving agent doesn't need it. Opening the new session is the `handoff` skill's work, which is kept outside this folder.
 
-**One place to start, and to pick up again.** A build writes down everything it knows, so any session can take it over. What was missing was one place that knows the whole flow and can say where each piece of work stands: an exploration whose session is gone, a draft that waits for my launch, a build that stopped, a question that waits for me, a retro that never ran. So the first thing `swe` does is see that nothing is in the middle: no build that was started and is neither merged nor wiped, no retro that stopped part-way, nothing left in the working space by a session that ended early. If something is, it asks me before anything else whether to carry it on, pause it, wipe it or leave it as it is. To carry a build on, it looks whether the build still has its session, and hands over its command only when it doesn't, so that no build gets a second session. A wipe takes a build back to a draft: its tabs, worktrees and branches are removed on my yes to one question that names all that would be lost, and the spec waits for my launch again. A pause closes a build's tabs and keeps everything else, so that it can be carried on later. get-shit-done has the same as a command of its own. "Leave it" is there because a build that is running normally shouldn't have to be resumed or wiped before I can ask for a typo fix.
+**One place to start, and to pick up again.** A build writes down everything it knows, so any session can take it over. What was missing was one place that knows the whole flow and can say where each piece of work stands: an exploration whose session is gone, a draft that waits for my launch, a build that stopped, a question that waits for me, a retro that never ran. So the first thing `swe` does is see that nothing is in the middle: no build that was started and is neither merged nor wiped, no retro that stopped part-way, nothing left in the working space by a session that ended early. If something is, it asks me before anything else whether to carry it on, pause it, wipe it or leave it as it is. To carry a build on, it looks whether the build still has its session, and hands over its command only when it doesn't, so that no build gets a second session. A wipe takes a build back to a draft: its panes, worktrees and branches are removed on my yes to one question that names all that would be lost, and the spec waits for my launch again. It ends in a fresh session on `swe`, which asks what I want, because the old one's conversation is full of what I just threw away. Nothing in the main folder is reset, since no build works there. A pause closes a build's panes and keeps everything else, so that it can be carried on later. get-shit-done has the same as a command of its own. "Leave it" is there because a build that is running normally shouldn't have to be resumed or wiped before I can ask for a typo fix.
 
-**What other workflows' routers showed.** A router that is loaded into every session did badly twice. Addy Osmani's cost about 3,500 tokens a session for no gain. superpowers routes by text injected at the start of a session, which has open bug reports on four harnesses and was removed for Codex. The routers that remain are typed commands. pstack's `/poteto-mode` matches a task to one of 22 playbooks and has no light path, and one simple question took it close to an hour. get-shit-done's `progress` is the closest to `swe`: one command that says where things stand and sends the request on. From its routing table come two cases here: something to keep for later becomes an issue, and undoing merged work is a change of its own. gstack, BMAD and the Kiro manual route on risk and clarity, not on size, so a change to sign-in, permissions, payments or personal data is never small here. The resume protocols that work read what is written down and compare it with git and the open pull requests before they continue anything, and none needs the old session. That is `swe`'s first step, and it is why a pull request that waits for my review or merge counts as work in the middle. Multiplexers and agents bring sessions back by themselves after a restart, so a build's tab is looked for before its command goes to a new session. This comes from the research of 2026-12-22, and from get-shit-done's commands as its repository stood on 2026-12-23, last changed in May 2026. Starting there costs one more session and one more yes for each request, which is why any command can still be typed by itself.
+**What other workflows' routers showed.** A router that is loaded into every session did badly twice. Addy Osmani's cost about 3,500 tokens a session for no gain. superpowers routes by text injected at the start of a session, which has open bug reports on four harnesses and was removed for Codex. The routers that remain are typed commands. pstack's `/poteto-mode` matches a task to one of 22 playbooks and has no light path, and one simple question took it close to an hour. get-shit-done's `progress` is the closest to `swe`: one command that says where things stand and sends the request on. From its routing table come two cases here: something to keep for later becomes an issue, and undoing merged work is a change of its own. gstack, BMAD and the Kiro manual route on risk and clarity, not on size, so a change to sign-in, permissions, payments or personal data is never small here. The resume protocols that work read what is written down and compare it with git and the open pull requests before they continue anything, and none needs the old session. That is `swe`'s first step, and it is why a pull request that waits for my review or merge counts as work in the middle. Multiplexers and agents bring sessions back by themselves after a restart, so a build's pane is looked for before its command goes to a new session. This comes from the research of 2026-12-22, and from get-shit-done's commands as its repository stood on 2026-12-23, last changed in May 2026. Starting there costs one more session and one more yes for each request, which is why any command can still be typed by itself.
 
 **State in a record, never in a session.** No multiplexer can tell a restarted session what was finished or approved. So everything a build knows is written down in `.workflow/`. The losses people report are uncommitted code and deleted worktrees, which is why builders commit in small steps and nothing is force-removed.
 
@@ -265,7 +268,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **Three states, and each says whose move it is.** A spec or a single issue is a `draft` until I approve it, `ready-for-agent` while the next step is an agent's, and `needs-a-human` while it is mine. Then it is closed or dropped. The first version took Matt Pocock's five triage roles. Those are for issues that other people file: his own notes say that triage is for incoming issues and that the tickets of his spec flow skip it. Here an issue is a spec, or a brief for one agent in one worktree.
 
-**No state for being built.** Such a state stops two people from taking the same issue. Here one orchestrator takes a build and writes its tab into the build notes, and a second session reads those before it starts anything. It would also be wrong exactly when I need it, after a crash: it would say that something is being built while nothing is running. The price is that `ready-for-agent` covers both what waits to start and what is under way. `swe` tells the two apart by the build notes.
+**No state for being built.** Such a state stops two people from taking the same issue. Here one orchestrator takes a build and writes its pane into the build notes, and a second session reads those before it starts anything. It would also be wrong exactly when I need it, after a crash: it would say that something is being built while nothing is running. The price is that `ready-for-agent` covers both what waits to start and what is under way. `swe` tells the two apart by the build notes.
 
 **Templates and a script for the folder.** Fixed file names alone didn't stop an agent from adding a file under a name of its own, and nothing kept two sessions from taking one number. A small script does what must not go wrong: numbers, saving one piece without another session's half-written files, and naming what doesn't belong. The formats of a spec and a ticket moved from the skill into templates beside it, so that the script checks against the same text that the agent fills in.
 
@@ -309,7 +312,11 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **One change is a single issue, not a spec.** A spec brings a branch of its own, a final check and a retro. The three benchmark bugs were built as single issues in 8, 16 and 19 minutes. As a spec, each would have had one ticket and three extra steps.
 
-**Builds of one project may run side by side.** They share only the default branch, and I merge them one at a time. A second fix was built beside the first in the same project, each with its own orchestrator.
+**One main agent and one build at a time in a project.** Two builds side by side did work: they share only the default branch, and I merge them one at a time. But each had a Pi of its own, and I had to know which of them a sentence of mine was for. So there is one Pi, always on the left, and side by side is what happens among the tickets of one build. The price is that the next piece waits. What I bring while a build runs is written down as a draft with its number, and offered to me when the build and its retro are through. If it can't wait, the build is paused first. One that only waits for my answer or my merge loses nothing by that.
+
+**One settings file for the machine, not one per project.** Which agents I have, on which models, with which commands, is the same in all my projects and changes with my plans. With a table in every project, a change of plan would have been an edit in each.
+
+**Setup looks for itself, and then tries every agent.** It finds out the multiplexer, the installed agents, the tool that keeps their sessions and the repository these skills come from, and asks me once whether that is right. A program that is installed can still be signed out, out of usage, or without the model that its line names. So each start command in the table is run once in the project and has to give an answer.
 
 **The orchestrator chooses the order, with the evidence in front of it.** On pairs of tasks chosen to conflict, two agents working in sequence passed 54% and two working side by side passed 16% (ParallACT, arXiv 2611.00314). A Carnegie Mellon study found two to four workers best and eight worse, with cost always higher and little time saved (CAID, arXiv 2603.21489). So side by side is for tickets that don't touch the same code, three at most.
 
@@ -409,7 +416,7 @@ Two more fresh agents, from two vendors, then read the 28 fixes. They found that
 
 A third round began on 23 December with a small booking tool, on the version before `.workflow/`. It ran from the setup through an exploration with a researcher and a spec to four built tickets, and was stopped before the last merge because I wanted its sessions closed. The wake-up script did its work there: the orchestrator's turn began 11 to 17 seconds after an agent stopped, and it waited while I had text unsent. A fresh orchestrator took the build over in 76 seconds. What went wrong was the final check described under "A finding has to matter", an exploring session that repeated its researcher's reading, and a line typed for a tab that was no agent's.
 
-The layout in `.workflow/` came after that build began. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 56 tests.
+The layout in `.workflow/` came after that build began. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 61 tests.
 
 That night the new layout ran for the first time, without OpenAI's models: Claude Code was the main agent and the builder, and Antigravity reviewed and did the final checks. Five builds went from a request to the merge, two of them specs that began as an idea and ended with a retro, and two more were thrown away half-way on purpose. Most ran two at a time in one project.
 
@@ -435,7 +442,14 @@ That afternoon Pi had its turn as the main agent on this layout, on GPT-6 Luna, 
 - **Most of what went wrong was one session starting the next.** The launch typed `/swe-implement 3`, which is not how Pi takes a command. The new session read it as plain text and began to change code in the main folder. After a line break behind the command another session read it as plain text too, but that one found the skill by itself. A flag that only Codex knows was given to Pi. Four new sessions opened in whichever tab or space was selected in Herdr, two of them in one that had nothing to do with the project. And three times I was asked for a yes that I had already given. Each of these is now a line in the skills or the tracker notes, and what those lines ask for was seen to work afterwards. The one exception is where a new session opens: the last offer of a next piece named no place again, and the wording after that hasn't run yet.
 - **What I put down to the cheap model.** It retyped a builder's instructions instead of copying them, wrote `13:xx` for a time, said it was going on and then stopped, and sent a start command as a message to a Pi that was already running. None of it cost work.
 
-The wake-up script was tested in 43 made-up situations, and then with real Pi sessions in Herdr and Rex: it held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
+In the night after that three things changed on my word: the setup finds out what it can and keeps one settings file for the machine, an abort ends in a fresh `/swe`, and a project has one main agent, on the left, with its agents on its right. 86 small tests tried them on GPT-6 Luna and Claude Sonnet, in prepared projects with a stand-in for Herdr that writes down every pane that is opened, typed into or closed. Then they ran live, with Pi on Luna, Claude Code as the builder, Antigravity as the reviewer and a Claude session in my place:
+
+- **From an idea in a project without the setup to the merge, in Herdr.** The setup asked once, for everything it had found and proposed, tried both agents in tabs of their own, and went on to the exploring, the issue and the build. Every Pi opened on the left and closed the one before it. The branch was ready to merge 14 minutes after the launch, of which the builder took three and the reviewer five. An idea that I typed while the builder was at work became a draft, the build went on, and after my merge and the clean-up that draft was what it offered me next.
+- **One wrong path in that setup.** It had copied the address of the machine's settings wrongly into the project's, and nothing noticed before the build, which said what was missing and waited for me. `record.py check` now looks whether that file is there.
+- **An abort, in Rex.** "abort this build, i want to start fresh with something else", typed into the build's own pane, led to one question that named the build and what would be lost. After my yes the agents, the worktree and the branch were gone, and all that was left was a fresh Pi on `/swe`. Before the change the main agent closed its own tab first, and the rest stayed.
+- **What the small tests changed.** On Luna the next piece was started after a merge without asking, a question offered four ways that a yes couldn't choose between, and a build was called running although its main agent was gone. A pane got a name by which no other session would have found its build, and once the next main agent was started with the builder's command. Each of these is now a line in the skills or a check in a script. Sonnet did all of them right at the first try.
+
+The pane script was tested in 30 made-up situations, and the wake-up script in 45, and both then with real Pi sessions in Herdr and Rex: the wake-up script held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
 
 Things that went wrong, on purpose or not:
 
@@ -460,9 +474,9 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **The setup with Pi on the `.workflow/` layout.** It asks for a git host, and with only a folder in the host's place Pi refused to go on, on two models, however I put it. A script prepared the projects that Pi built in.
 - **A build with GPT-6.2 Sol as the main agent on that layout,** which is what I run. Pi ran there on GPT-6 Luna, and the small tests used Claude and Luna.
-- **Pi's hand-overs in Rex.** They ran in Herdr.
+- **Pi's hand-overs in Rex,** apart from the fresh `/swe` that an abort ends in. The others ran in Herdr.
+- **Three agents side by side on the right.** The live builds since the change had one ticket each, so a builder and a reviewer. The script's tests cover more.
 - **A review that asks for changes, live on that layout.** Every live review on it passed at once. The planted faults were found by agents tried one at a time.
 - **The git host.** No piece of work has started from an issue there or been handed over there. The rules come from the docs and from the cold reads, none has been applied to a live repository, and nothing has been pushed as the agent account. The page for GitLab and other hosts comes from the documentation alone.
 - **A second failed builder, and a finding that a builder declines twice.** A reviewer did hold a finding that I declined in a builder's place, but no build has gone on from there to ask me.
@@ -482,7 +496,8 @@ The closest existing system is Andon, which runs a similar shape on Herdr. After
 ```
 software-engineering/
 ├── swe-setup/
-│   ├── SKILL.md                       makes `.workflow/` and holds the template of the settings file
+│   ├── SKILL.md                       makes `.workflow/` and holds the template of the project's settings
+│   ├── assets/machine/settings.md     the template of the machine's settings: the one file that names agents and models
 │   ├── assets/workflow/               copied into each project's `.workflow/`
 │   │   ├── tracker.md                 how the folder works, the states, the hand-over
 │   │   ├── for-agents.md              what an agent in a worktree reads
@@ -508,7 +523,9 @@ software-engineering/
 │   │   ├── BUILDER.md                 instructions for a builder
 │   │   ├── REVIEWER.md                instructions for a reviewer
 │   │   └── FINAL-CHECKER.md           instructions for the final checker
-│   ├── scripts/wake.py                watches the agents' tabs and wakes the orchestrator
+│   ├── scripts/
+│   │   ├── panes.py                   opens, names, lists and closes panes: the main agent left, its agents right
+│   │   └── wake.py                    watches the agents' panes and wakes the orchestrator
 │   └── references/
 │       ├── SINGLE-ISSUE.md            building one issue that has no spec
 │       └── TROUBLE.md                 quiet or failed agents, conflicts, a vendor running out
@@ -525,6 +542,6 @@ software-engineering/
         └── SEVERAL-AT-ONCE.md         several sessions testing at the same time
 ```
 
-All six are commands I can type, and each starts the next by itself. They hand over to a new session, and only `swe-explore` goes on to `swe-spec` in its own. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. To open tabs they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged. Each project has its own copy of the tracker notes, the record script and the templates, so I run `swe-setup` there again after an update, and it brings them up to date.
+All six are commands I can type, and each starts the next by itself. They hand over to a new session, and only `swe-explore` goes on to `swe-spec` in its own. A seventh skill, `swe-eval`, is how the workflow is tested: it uses them on real projects, writes down what went wrong, feeds that back into them, and cleans up after itself. They open and close panes with a script of their own. To read one and type into it they rely on the skill that the session has for its multiplexer, which is not part of this folder. They hand over with the `handoff` skill, which is kept outside this folder too. Without it they give me the command to type. Pi gets them as a Pi package installed from this repository: `pi install` once per machine, and `pi update` after a change to them is merged. Each project has its own copy of the tracker notes, the record script and the templates, so I run `swe-setup` there again after an update, and it brings them up to date.
 
 They are written to the house rules of my `make-skill` skill: each states its prerequisites and what done is, keeps a progress checklist, ends every step with a state that can be checked, and keeps the instructions it hands to other agents in `agents/`.

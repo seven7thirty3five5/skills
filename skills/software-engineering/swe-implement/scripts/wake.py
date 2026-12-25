@@ -2,10 +2,11 @@
 """Wake the main agent when one of its agents needs it.
 
 Runs in a tab of its own, in Herdr (`hc`) or Rex (`rex`). It asks the
-multiplexer for the state of every tab whose name starts with --watch, and
-types --line into the main agent's tab when one of them has stopped working or
+multiplexer for the state of every pane whose name starts with --watch, and
+types --line into the main agent's pane when one of them has stopped working or
 has gone. It is the only thing that types there, so that nothing is sent
-together with what the user has half typed.
+together with what the user has half typed. The names are those that `panes.py`
+gives.
 
   wake.py --main ID --watch PREFIX --line TEXT --check   look once, type nothing
   wake.py --main ID --watch PREFIX --line TEXT           run until ID is gone
@@ -14,12 +15,12 @@ together with what the user has half typed.
 It holds the line back while the main agent sits at a question, while its input
 box holds text or can't be found, and while it works, for up to ten minutes.
 With nothing to report it types the line every ten minutes for as long as an
-agent works, or the main agent's tab shows an error, which is how a main agent
+agent works, or the main agent's pane shows an error, which is how a main agent
 that is out of usage gets started again. When no agent works any more it does so
 once more and is then quiet.
 
 Needs Python 3.9 and nothing else. On a Mac it keeps the machine awake while an
-agent works, while the main agent's tab shows an error, and while it waits for
+agent works, while the main agent's pane shows an error, and while it waits for
 a time.
 """
 
@@ -41,7 +42,7 @@ LAST_LOOK = "a last look, since no agent is working"
 
 
 @dataclass
-class Tab:
+class Status:
     name: str
     state: str  # working, idle, done, blocked, error, or none when nothing reports
     mark: str  # changes when a new turn has ended
@@ -52,7 +53,7 @@ class Tab:
 
 
 class LookFailed(Exception):
-    """The multiplexer didn't answer, which says nothing about any tab."""
+    """The multiplexer didn't answer, which says nothing about any pane."""
 
 
 def run(*command: str, timeout: int = 20) -> str:
@@ -80,18 +81,25 @@ class Herdr:
     def names(self) -> dict[str, str]:
         found = run_json("hc", "ls", "--json")
         rows = found.get("terminals", []) if isinstance(found, dict) else found
-        # A tab opened through the Herdr window has no name of its own. Its
-        # `where` then ends in the name on the tab: `herdr-app / NAME`.
-        return {
-            row["address"]: row.get("name")
-            or (row.get("where") or "").rpartition(" / ")[2]
-            for row in rows
-        }
+        return {row["address"]: self.name(row) for row in rows}
 
-    def tab(self, address: str, name: str) -> Tab:
+    def name(self, row: dict) -> str:
+        if row.get("name"):
+            return row["name"]
+        # A pane opened through the Herdr window has no name of its own, so
+        # `panes.py` puts one on it as a label, which only `get` shows. A tab
+        # opened by hand has the end of its `where`: `herdr-app / NAME`.
+        try:
+            labels = run_json("hc", "get", row["address"], "--json").get("labels") or {}
+        except LookFailed:
+            labels = {}  # it was closed since the list was made
+        by_hand = (row.get("where") or "").rpartition(" / ")[2]
+        return labels.get("swe") or by_hand
+
+    def status(self, address: str, name: str) -> Status:
         got = run_json("hc", "get", address, "--json")
         status = got.get("status") or {}
-        return Tab(name, status.get("state") or "none", str(got.get("turn", "")))
+        return Status(name, status.get("state") or "none", str(got.get("turn", "")))
 
     def screen(self, address: str) -> str:
         return run("hc", "read", "--lines", "0", address)
@@ -120,22 +128,25 @@ class Rex:
                 return {}
             raise
         self.session = found["session_id"]
+        # Rex calls a block that nobody named `shell`.
         return {
             block["block_id"]: window.get("label") or ""
+            if block.get("label") in (None, "", "shell")
+            else block["label"]
             for window in found.get("windows", [])
             for layer in window.get("layers", [])
             for block in layer.get("blocks", [])
         }
 
-    def tab(self, address: str, name: str) -> Tab:
+    def status(self, address: str, name: str) -> Status:
         got = run_json("rex", "block", "call", "-b", address, "program_status")
         records = got.get("records") or [{}]
         last = max(records, key=lambda record: record.get("updated_at", ""))
         state = last.get("state") or "none"
         # Rex counts no turns. `done` with a new time is a new turn. Going from
-        # `done` to `idle` is only the user having looked at the tab.
+        # `done` to `idle` is only the user having looked at the pane.
         mark = last.get("updated_at", "") if state == "done" else ""
-        return Tab(name, state, mark)
+        return Status(name, state, mark)
 
     def screen(self, address: str) -> str:
         # The capture brings the scrollback too, and only its end is the screen.
@@ -197,83 +208,83 @@ class Loop:
     def __init__(self, mux: Herdr | Rex, options: argparse.Namespace) -> None:
         self.mux = mux
         self.options = options
-        self.settled: dict[str, Tab] = {}  # what each agent's tab last showed for sure
-        self.seen: dict[str, Tab] = {}  # what it showed at the last look
+        self.settled: dict[str, Status] = {}  # what each agent last showed for sure
+        self.seen: dict[str, Status] = {}  # what it showed at the last look
         self.missing: dict[str, int] = {}
         self.closed: set[str] = set()  # went while the main agent worked
-        self.main_kind = ""  # what the main agent's tab showed at the last look
+        self.main_kind = ""  # what the main agent's pane showed at the last look
         self.awake = Awake()
-        self.news: dict[str, str] = {}  # what to wake the main agent for, by tab
+        self.news: dict[str, str] = {}  # what to wake the main agent for, by pane
         self.typed_at = time.monotonic()
         self.last_word_given = False
         self.held = ""
 
-    def look(self) -> tuple[Tab | None, dict[str, Tab]]:
+    def look(self) -> tuple[Status | None, dict[str, Status]]:
         try:
             return self.look_once()
         except (KeyError, TypeError, AttributeError) as error:
             raise LookFailed(f"it answered something unexpected: {error!r}") from error
 
-    def look_once(self) -> tuple[Tab | None, dict[str, Tab]]:
+    def look_once(self) -> tuple[Status | None, dict[str, Status]]:
         names = self.mux.names()
         main = self.options.main
         prefix = (self.options.watch or "").lower()
-        own_tab = os.environ.get("HC_TERMINAL_ID") or os.environ.get("REX_BLOCK")
+        own_pane = os.environ.get("HC_TERMINAL_ID") or os.environ.get("REX_BLOCK")
         agents = {
             address: self.agent(address, name)
             for address, name in names.items()
             if prefix
             and name.lower().startswith(prefix)
-            and name.lower() != prefix + "wake"
-            and address not in (main, own_tab)
+            and name.lower() not in (prefix + "wake", prefix + "wake-at")
+            and address not in (main, own_pane)
         }
-        return (self.mux.tab(main, "main") if main in names else None), agents
+        return (self.mux.status(main, "main") if main in names else None), agents
 
-    def agent(self, address: str, name: str) -> Tab:
+    def agent(self, address: str, name: str) -> Status:
         try:
-            return self.mux.tab(address, name)
+            return self.mux.status(address, name)
         except LookFailed:
-            return Tab(name, "none", "")  # one tab that can't be read hides no other
+            return Status(name, "none", "")  # one unreadable pane hides no other
 
-    def take_in(self, main: Tab, agents: dict[str, Tab]) -> None:
-        for address, tab in agents.items():
+    def take_in(self, main: Status, agents: dict[str, Status]) -> None:
+        for address, now in agents.items():
             self.missing.pop(address, None)
             self.closed.discard(address)
             before, settled = self.seen.get(address), self.settled.get(address)
-            self.seen[address] = tab
+            self.seen[address] = now
             # Two looks in a row have to agree: an agent that starts, or that is
             # between two steps, shows a state for a moment.
-            if before is None or (before.kind, before.mark) != (tab.kind, tab.mark):
+            if before is None or (before.kind, before.mark) != (now.kind, now.mark):
                 continue
-            new_turn = bool(settled and tab.mark and tab.mark != settled.mark)
-            if settled is None or settled.kind != tab.kind or new_turn:
-                if tab.kind == "working":
+            new_turn = bool(settled and now.mark and now.mark != settled.mark)
+            if settled is None or settled.kind != now.kind or new_turn:
+                if now.kind == "working":
                     self.news.pop(address, None)  # somebody has dealt with it
-                elif settled is not None or tab.kind != "none":
-                    self.news[address] = f"{tab.name} is {tab.state}"
-                self.settled[address] = tab
-            elif tab.mark:
-                self.settled[address] = tab
+                elif settled is not None or now.kind != "none":
+                    self.news[address] = f"{now.name} is {now.state}"
+                self.settled[address] = now
+            elif now.mark:
+                self.settled[address] = now
         for address in [known for known in self.seen if known not in agents]:
             self.missing[address] = self.missing.get(address, 0) + 1
-            # Its turn may have ended between closing the tab and this look.
+            # Its turn may have ended between closing the pane and this look.
             if "working" in (main.kind, self.main_kind):
                 self.closed.add(address)
             if self.missing[address] < 2:
                 continue
             gone = self.settled.pop(address, None) or self.seen[address]
             del self.seen[address], self.missing[address]
-            # The main agent closes tabs whose work is done, during its own turn.
+            # The main agent closes panes whose work is done, during its own turn.
             if address in self.closed and gone.kind == "stopped":
                 self.news.pop(address, None)
-            # A tab that never showed a state ran a plain program, such as a check.
+            # A pane that never showed a state ran a plain program, such as a check.
             # An agent that ended and left its shell is in the news already.
             elif gone.kind != "none" or address in self.news:
                 self.news[address] = f"{gone.name} has gone"
             self.closed.discard(address)
         self.main_kind = main.kind
 
-    def due(self, main: Tab, agents: dict[str, Tab]) -> str:
+    def due(self, main: Status, agents: dict[str, Status]) -> str:
         if self.news:
             self.last_word_given = False
             if main.kind == "working" and not self.overdue():
@@ -282,8 +293,8 @@ class Loop:
         if not self.overdue():
             return ""
         if main.kind == "error":
-            return "the main agent's tab shows an error"
-        if any(tab.kind == "working" for tab in agents.values()):
+            return "the main agent's pane shows an error"
+        if any(now.kind == "working" for now in agents.values()):
             self.last_word_given = False
             return "time for a look"
         if agents and not self.last_word_given:
@@ -293,12 +304,12 @@ class Loop:
     def overdue(self) -> bool:
         return time.monotonic() - self.typed_at >= self.options.again
 
-    def deliver(self, main: Tab, reason: str) -> bool:
+    def deliver(self, main: Status, reason: str) -> bool:
         why_not = ""
         if main.kind == "blocked":
-            why_not = "a question is open in the main agent's tab"
+            why_not = "a question is open in the main agent's pane"
         elif main.kind == "none":
-            why_not = "no agent reports from the main agent's tab"
+            why_not = "no agent reports from the main agent's pane"
         else:
             text = unsent_text(self.mux.screen(self.options.main))
             if text is None:
@@ -340,12 +351,12 @@ class Loop:
                 if main is None:
                     main_missing += 1
                     if main_missing >= 3:
-                        say("the main agent's tab has gone, so this stops")
+                        say("the main agent's pane has gone, so this stops")
                         return 0
                 else:
                     main_missing = 0
                     self.take_in(main, agents)
-                    works = any(tab.kind == "working" for tab in agents.values())
+                    works = any(now.kind == "working" for now in agents.values())
                     self.awake.set(works or main.kind == "error")
                     if reason := self.due(main, agents):
                         self.deliver(main, reason)
@@ -359,7 +370,7 @@ class Loop:
         say(f"waiting until {moment:%F %H:%M}")
         self.awake.set(True)
         try:
-            self.look()  # learns which session this is, while the tab is there
+            self.look()  # learns which session this is, while the pane is there
         except LookFailed as error:
             say(f"the multiplexer didn't answer, trying again: {error}")
         while True:
@@ -368,7 +379,7 @@ class Loop:
                 try:
                     main, _ = self.look()
                     if main is None:
-                        say("the main agent's tab has gone, so this stops")
+                        say("the main agent's pane has gone, so this stops")
                         return 0
                     if main.kind != "working" and self.deliver(main, "it is time"):
                         return 0
@@ -379,13 +390,13 @@ class Loop:
     def check(self) -> int:
         main, agents = self.look()
         if main is None:
-            print(f"main agent: no tab has the ID {self.options.main}")
+            print(f"main agent: no pane has the ID {self.options.main}")
             return 1
         print(f"main agent: {main.state}")
         if self.options.watch:
-            print(f"tabs named {self.options.watch}...: {len(agents)}")
-        for address, tab in agents.items():
-            print(f"  {tab.name} ({address}): {tab.state}")
+            print(f"panes named {self.options.watch}...: {len(agents)}")
+        for address, now in agents.items():
+            print(f"  {now.name} ({address}): {now.state}")
         text = unsent_text(self.mux.screen(self.options.main))
         print(
             "input box: not found, so unsent text can't be seen"
@@ -414,9 +425,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--main", required=True, help="ID of the main agent's tab")
+    parser.add_argument("--main", required=True, help="ID of the main agent's pane")
     parser.add_argument("--line", required=True, help="the line to type there")
-    parser.add_argument("--watch", help="how the names of the agents' tabs start")
+    parser.add_argument("--watch", help="how the names of the agents' panes start")
     parser.add_argument("--at", help="type the line once, after 'YYYY-MM-DD HH:MM'")
     parser.add_argument("--check", action="store_true", help="look once and stop")
     parser.add_argument("--multiplexer", choices=["herdr", "rex"])

@@ -3,7 +3,7 @@ Status: draft
 From: ORIGIN
 
 ## Problem
-<What is wrong or missing, for whom, and the evidence. For a bug, what was seen, and its reproduction and stack trace if there are any.>
+<The request in the user's own words, if it came from them. Then what is wrong or missing, for whom, and the evidence. For a bug, what was seen, and its reproduction and stack trace if there are any.>
 
 ## Outcome
 <What will be true when this is done, in the user's terms.>

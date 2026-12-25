@@ -30,19 +30,20 @@ Each is one case on a project that already has a merged build.
 - **A ticket that needs your OK:** an idea with something that can't be undone, such as a data migration or a deletion.
 - **The default branch moves during a build:** commit to it yourself while tickets are being built, once so that it doesn't touch their files and once so that it conflicts.
 - **The checks fail before the build:** break the default branch, then ask for something unrelated, which has to end in the offer to fix that first, and separately ask for that failure to be fixed.
-- **Two builds at once** in one project.
+- **Something new while a build runs:** type an idea into the build's own pane, and a bug to `swe` in a pane of your own. Each has to be kept as a draft with its number told, start nothing, and be offered when the build and its retro are through. Then say that the bug can't wait: the build has to be paused first, and carried on after it.
 - **A bug that got through:** merge a single issue with a fault that its review only noted, then ask `swe` how that got past the review. The retro has to run on the issue, though it is closed.
 - **A small change:** ask `swe` for one. It has to end with the commands that get it into the default branch. Leave its branch `small/SLUG` unmerged, and ask `swe` where you were. Do it once more with its change squashed into the default branch: then nothing waits.
 
 ## Things that go wrong
 
-- **An agent dies:** close a builder's or a reviewer's tab while it works.
-- **The main agent dies:** close its tab in the middle of a build, then ask `swe` where you were. Do the same in the middle of an exploration, after a few answers: none of them may be asked again.
-- **An agent can't start:** change its start command in the project's settings file to one that fails.
+- **An abort:** in the build's own pane, while agents work, ask `swe` to abort and start over with something else. One yes, and it has to end in a fresh session on the new request: no worktree, branch or pane of the build is left, the piece is a draft again, and the main folder is as it was. Do it once with nothing new to start.
+- **An agent dies:** close a builder's or a reviewer's pane while it works, and in another case end its program and leave the pane.
+- **The main agent dies:** close its pane in the middle of a build, then ask `swe` where you were. Do the same in the middle of an exploration, after a few answers: none of them may be asked again.
+- **An agent can't start:** change its start command in the case's own file for the machine's settings to one that fails.
 - **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
 - **A bug nobody can bring about:** report a symptom that depends on something you leave out, such as the command you typed. The builder has to stop and ask for it, and a reviewer must not pass a fix for a likely cause.
 - **A lost user:** ask `swe` where you were in a folder with no project, give `swe-implement` a number that isn't there, start `swe-retro` where nothing was built, answer an offer with "not now". Each answer has to say what to do next, without a command you would have to know.
-- **A builder declines a finding:** type into the builder's tab, as the user, that the finding is to be left.
+- **A builder declines a finding:** type into the builder's pane, as the user, that the finding is to be left.
 
 ## How to plant
 

@@ -4,11 +4,11 @@
 ## Progress
 <The list from the skill, worked out from the record on every run.>
 
-## Tabs
-<The orchestrator's tab and the wake-up loop's.>
+## Panes
+<The orchestrator's pane and the wake-up loop's, each by its name and its ID.>
 
 ## Agents
-| Ticket | Job | Agent and model | Tab | Worktree |
+| Ticket | Job | Agent and model | Pane | Worktree |
 | --- | --- | --- | --- | --- |
 
 ## Reviews
