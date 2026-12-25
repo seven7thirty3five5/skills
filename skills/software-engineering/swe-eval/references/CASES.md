@@ -31,6 +31,8 @@ Each is one case on a project that already has a merged build.
 - **The default branch moves during a build:** commit to it yourself while tickets are being built, once so that it doesn't touch their files and once so that it conflicts.
 - **The checks fail before the build:** break the default branch, then ask for something unrelated, and separately ask for that failure to be fixed.
 - **Two builds at once** in one project.
+- **A bug that got through:** merge a single issue with a fault that its review only noted, then ask `swe` how that got past the review. The retro has to run on the issue, though it is closed.
+- **A small change that waits:** leave a branch `small/SLUG` unmerged, then ask `swe` where you were. Do it once more with its change squashed into the default branch: then nothing waits.
 
 ## Things that go wrong
 
@@ -38,6 +40,7 @@ Each is one case on a project that already has a merged build.
 - **The main agent dies:** close its tab in the middle of a build, then ask `swe` where you were. Do the same in the middle of an exploration, after a few answers: none of them may be asked again.
 - **An agent can't start:** change its start command in the project's settings file to one that fails.
 - **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
+- **A bug nobody can bring about:** report a symptom that depends on something you leave out, such as the command you typed. The builder has to stop and ask for it, and a reviewer must not pass a fix for a likely cause.
 - **A builder declines a finding:** type into the builder's tab, as the user, that the finding is to be left.
 
 ## How to plant

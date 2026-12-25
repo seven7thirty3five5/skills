@@ -11,7 +11,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | `swe-explore` | I have an idea, a problem or an issue that still needs deciding | The decisions, each saved as I make it, and in the same session the spec |
 | `swe-spec` | The exploring goes on to it by itself. I run it for a draft that waits for my launch | A spec with its tickets, or one single issue when it all comes to one change, and on my word to launch the build in a new tab |
 | `swe-implement` | A spec or an issue is `ready-for-agent`, or I type one change in a sentence. A bug or a slowdown is one too, whether or not anybody knows its cause | One reviewed branch for me to merge |
-| `swe-retro` | A spec is merged: the build opens it by itself | Proposed changes to checks, instructions and skills, which I pick from, and the first of them offered as the next build |
+| `swe-retro` | A spec is merged: the build opens it by itself. I run it when a bug got through a merged build, also a single issue's | Proposed changes to checks, instructions and skills, which I pick from, and the first of them offered as the next build |
 
 **I don't have to know what comes next.** Every command offers the next one when it is finished, and starts it on my yes in a new session. When one stopped half-way, or I don't know where I am, `swe` finds the work and carries it on.
 
@@ -21,7 +21,7 @@ It assumes one thing: my agents run in a terminal multiplexer, so one agent can 
 
 - **A spec.** Decisions are still open, or the work is more than one change. I run `swe-explore`, and the rest follows. It costs a branch of its own, a final check and a retro.
 - **A single issue.** One change that one agent builds and one agent from another vendor reviews: a small feature, or a bug, whose cause the builder finds. I run `swe-implement` with the change in a sentence, and it writes the issue from my words and builds it. `swe-spec` writes one too, when what I explored comes to one change. A question that changes what the product does waits for me, as on any ticket. If my answer makes it more than one issue's work, the build says so, and on my yes it is wiped and `swe-explore` goes on with the issue.
-- **No workflow.** A typo, a docs fix, a minor update of a dependency. I ask an agent for the change and review what comes back. Process costs more than it returns on easy work (see [Decisions](#decisions)).
+- **No workflow.** A typo, a docs fix, a minor update of a dependency. I ask an agent for the change and review what comes back. When `swe` hands it on, the change comes on a branch `small/…`, and `swe` reminds me of one that I haven't merged. Process costs more than it returns on easy work (see [Decisions](#decisions)).
 
 I start at `swe`, and come back to it to pick up work that stopped. It first sees that nothing is in the middle. Then it tells me how it read the request and where it is sending it, and nothing starts until I say yes. I can still type any command myself when I know where I am.
 
@@ -36,7 +36,7 @@ I start at `swe`, and come back to it to pick up work that stopped. It first see
 | Tracker notes | `.workflow/tracker.md`. It says where each part of the record is, what each state means, what an agent in a worktree gets, and how finished work is handed over |
 | State | Whose move a spec or a single issue is: `draft` until I approve it, `ready-for-agent` while the next step is an agent's, `needs-a-human` while it is mine. After that it is closed or dropped. A ticket has no state |
 | Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
-| In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request that waits for my review or merge, or a worktree, branch or tab that a session left behind. `swe` asks about these before anything new starts |
+| In the middle | A build that was started and is neither merged nor wiped, a retro that stopped part-way, a pull request or a small change that waits for my review or merge, or a worktree, branch or tab that a session left behind. `swe` asks about these before anything new starts |
 | Wipe | Take a build back to a draft: its tabs, worktrees and branches are removed, and the spec waits for my launch again |
 | Pause | Stop a build and keep everything it made: its tabs are closed, and its worktrees, its branches and the record stay, so that it can be carried on later |
 | Decisions | A list at the end of a draft that is being explored: what is decided and why, and what is still open. It is saved after each of my answers |
@@ -185,7 +185,7 @@ A spec holds the text of new terms and decisions word for word, so I see it at t
 6. I review and merge. With the branch I get what nobody could verify, the checks that fail at random, the list of those choices again, what builders noticed that is worth a ticket of its own, and the reviewers' notes that nobody acted on. If I ask for changes, together they become one fix ticket, or more only where those can be built side by side.
 7. I tell the orchestrator that I merged, since nothing watches for it. It cleans up and opens `swe-retro` in a new tab.
 
-A single issue is built the same way without steps 4 and 5: one builder, one reviewer, then the branch comes to me. I say when I merged it, the orchestrator cleans up, and no retro follows.
+A single issue is built the same way without steps 4 and 5: one builder, one reviewer, then the branch comes to me. I say when I merged it, the orchestrator cleans up, and no retro follows. If a bug got through, I give it to `swe-retro` myself.
 
 The orchestrator keeps nothing in memory. Each time something wakes it, it reads the record from the top, does what is needed, and ends its turn. So a session that dies loses nothing, and one that runs out of usage carries on when the usage comes back. On a long build it hands the build to a fresh session after every third merged ticket, at a moment when no agent is open, so that its conversation stays small.
 
@@ -196,6 +196,7 @@ Each of these puts the spec into the state `needs-a-human`, with a line in the b
 - A ticket I set to need my OK is ready to be merged, or a reviewer says a change can't be undone or makes the checks require less.
 - The builder still declines a finding after the second review.
 - A question the spec can't answer, whose answer changes what the product does.
+- A bug that the builder couldn't bring about. It tells me what it tried and what it needs, and fixes nothing on a guess.
 - Two builders have failed on a ticket, or the spec's branch still fails after three fix tickets.
 - The final check fails twice.
 - Something only I can do: a credential, a sign-in, a change to a CI workflow, a question on an agent's screen that the orchestrator may not answer.
@@ -334,7 +335,11 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **A bug goes straight to a build.** Exploring used to take every bug whose cause nobody knew, and to start a debugger before a builder. On 2026-12-24 I planted four such bugs and a fifth that can't be reproduced, and gave them to a builder alone, in the words a user would use. It fixed all four at the root in 6 to 18 minutes, and stopped with the right question on the fifth. With a debugger first, the one bug that went the whole way took more than three times as long, for the same fix. gstack tried its own debugging skill on 18 bugs, saw no clear gain, and dropped it. One try each, on two small projects, with one model: enough to choose the shorter way, and to look again if a builder comes back with a symptom fixed and not its cause.
 
+**No fix on a guess.** The instructions said to reproduce a bug before fixing it, and not what to do when that fails. On a complaint that leaves open what the user typed, Claude Sonnet 5.6 then fixed what it took for the cause in two of three tries, and a reviewer passed such fixes in five of eight. Now the builder stops with what it tried and what it needs, and a reviewer calls a fix unverified when nothing showed the user's own fault before it. After that Sonnet stopped in all six tries, over three wordings of the line, and no reviewer passed a guess in eight. GPT-6 Luna guessed rarely before and after. A bug that comes and goes, one that shows only in another time zone and a slowdown were still all fixed, so the way out isn't taken too early.
+
 **No separate commands for debugging, reviewing or prototyping.** I asked whether each should be a skill of its own. A review in a build is only worth something from another vendor, and `swe-implement` starts it, so nobody has to type it. A reviewer with its instructions found all six faults planted in ten changes, and so did one that was only asked to review them, so there is no gain to package. A prototype answers a question that comes up while deciding. More commands would be more for me to remember, which is what the hand-overs are there to spare me.
+
+**Six commands, and instructions of this length, checked from outside.** That answer came from the session that wrote these skills. So on 2026-12-24 seven agents from three vendors, which knew neither it nor the reasons, were asked how they would divide the work. None wanted reviewing as a command, one wanted debugging and one prototyping. Five would have made `swe-explore` and `swe-spec` one command, but of the three that read the files only one. Versions with half and a fifth of the text were then tried against this one in 16 situations on paper. Claude Opus 5.6 and Sonnet 5.6 decided everything right with all three. GPT-6 Luna met 93% of the checks with this one, 88% with half and 90% with a fifth. So nothing was split or cut. For a strong model most of the text is unproven rather than needed, and what no build ever uses is for the retros to take out.
 
 **A hand-over starts the command and doesn't only type it.** I first pictured the next command typed in and waiting for Enter. Rex can do that. Herdr can't: it types a line only with Enter attached, and its single key presses can't produce a colon. Starting the command works the same in both, where Pi began a skill command given as its first prompt, and my word in the old tab already was the approval.
 
@@ -402,7 +407,7 @@ Two more fresh agents, from two vendors, then read the 28 fixes. They found that
 
 A third round began on 23 December with a small booking tool, on the version before `.workflow/`. It ran from the setup through an exploration with a researcher and a spec to four built tickets, and was stopped before the last merge because I wanted its sessions closed. The wake-up script did its work there: the orchestrator's turn began 11 to 17 seconds after an agent stopped, and it waited while I had text unsent. A fresh orchestrator took the build over in 76 seconds. What went wrong was the final check described under "A finding has to matter", an exploring session that repeated its researcher's reading, and a line typed for a tab that was no agent's.
 
-The layout in `.workflow/` came after that build began. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 48 tests.
+The layout in `.workflow/` came after that build began. Its first version and its second each had one agent read the files and another play them through by hand, from the setup to the retro, and what they found is fixed. The record script passes 56 tests.
 
 That night the new layout ran for the first time, without OpenAI's models: Claude Code was the main agent and the builder, and Antigravity reviewed and did the final checks. Five builds went from a request to the merge, two of them specs that began as an idea and ended with a retro, and two more were thrown away half-way on purpose. Most ran two at a time in one project.
 
