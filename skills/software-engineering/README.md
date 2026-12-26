@@ -526,7 +526,17 @@ It also ran live in Herdr, on Luna again:
 - **Five changes were merged live in Herdr,** with Claude Code as the main agent and Antigravity as the reviewer. A small one was shown to me in a little over two minutes, then changed and merged on one message. A risky one, charging whole euros, took nine and a half minutes from the request to the clean-up, its review included. One had its agent ended half-way: a new session found the change within 40 seconds and finished it. On the last I asked for a review of what was already finished. The reviewer's vendor was out of usage, the build took none of the offers on its screen, and on my word it handed the change over without a review, and said so.
 - **18 gaps came up, and all are closed.** Five fresh readers, who played ten stories through the text, found more than half of them. The worst was work that one agent alone had not committed yet: it was lost, or taken for mine, when it went to a review or its session died. Others were a finished small change that couldn't get a review, something urgent that paused a build and then went nowhere, and a pull request that stayed open, and could have been merged, while its change was under review.
 
-The pane script was tested in 30 made-up situations, and the wake-up script in 45, and both then with real Pi sessions in Herdr and Rex: the wake-up script held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
+**The same evening Pi ran it on GPT-6.2 Sol,** the model I use, live in Herdr, with Claude Code as the builder and Antigravity as the reviewer. It was all one small project, one request after the other, most of them typed in plain words into the pane that had just finished something:
+
+- **Two clear small changes** were shown to me two and three minutes after I asked, the second with pictures of before and after. Both were in on "merge".
+- **A risky one,** whole euros in the billing, took nine minutes from my yes to the hand-over, its review included.
+- **A wish without a plan,** "I keep losing track of who has paid", became a talk of eleven questions in three forms. "Write it up" ended it with two questions still open. At the launch page I asked for two more things, and the one issue became a spec with two tickets, the first of which needed my OK because it changes the file's format. It was ready to merge 46 minutes after the launch, through everything in the next point. After "merged" it cleaned up, and the retro opened by itself, proposed one rule and took my no.
+- **I broke that build three times.** Its main agent was killed twice, once together with its wake-up loop, and "where were we?" in the same pane carried it on within 75 seconds. The third time I changed a finished ticket's last commit behind its builder's back, so that a private letter could be read by everybody, and took the tests for that out as well. Pi saw that this wasn't the commit its builder had reported, and asked the builder, who named the fault. Then it stopped the ticket and asked me before it touched anything.
+- **An abort,** typed in plain words into a third build, asked one question that named what would be lost, and left only a fresh Pi on `/swe`.
+- **What went wrong was bookkeeping, apart from one thing.** An agent alone gave its pane no name. The setup rewrote two files that it only has to copy. After a crash the build had two panes for its wake-up loop, and the new session wasn't on the build's list. The one thing: a finished piece of work ended without a question, and the small change that I then typed was made straight in the main folder, on the default branch, and left there uncommitted. Now it asks what I want to do next, and takes the answer to `/swe`. Each of these is a line in the skills or a check in a script.
+- **What it cost.** By Pi's own count a small change came to 35 to 40 cents, the reviewed one to 70, and the spec to 3.20 dollars, with its talk and the three breakdowns. On a small OpenAI plan that was about 1%, 1.5% and 7% of a week, and 5%, 9% and 42% of a five-hour window.
+
+The pane script was tested in 35 made-up situations, and the wake-up script in 45, and both then with real Pi sessions in Herdr and Rex: the wake-up script held its line back while a half-typed answer stood in the input box, and typed it once the box was empty.
 
 Things that went wrong, on purpose or not:
 
@@ -551,12 +561,10 @@ Things that went wrong, on purpose or not:
 
 Not tried yet:
 
-- **The one line of steps with Pi as the main agent.** It ran on Claude Opus and Sonnet only: OpenAI's weekly limit was used up. A cheap model needed more lines than Claude did in every earlier trial, so that is the first thing to watch.
+- **Three fixes of that last evening:** the setup leaving the files it copies as they are, a main agent restarted in its own pane under the last wording, and what a retro does with the next request. The other fixes held when they were tried again.
 - **A pull request by one agent alone,** and my approval of it on a real host. In the trials a plain repository or a stand-in for `gh` took the host's place.
 - **A look back over ten changes in real use.** The rule that offers it, and the counting behind it, ran only in prepared projects.
 - **Whether one reviewer is enough for a risky change.** Two of the three faults found in the trial were seen by only one of two.
-- **A spec with several tickets out of the one command, live.** The live run came to a single issue. The specs that were built live were written while `swe-spec` was a command of its own.
-- **A build with GPT-6.2 Sol as the main agent on the `.workflow/` layout,** which is what I run. Pi ran there on GPT-6 Luna, and the small tests used Claude and Luna.
 - **Pi's hand-overs in Rex,** apart from the fresh `/swe` that an abort ends in. The others ran in Herdr.
 - **Three agents side by side on the right.** The live builds since the change had one ticket each, so a builder and a reviewer. The script's tests cover more.
 - **A review that asks for changes, live on that layout.** Every live review on it passed at once. The planted faults were found by agents tried one at a time.
