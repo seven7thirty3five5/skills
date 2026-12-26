@@ -61,7 +61,7 @@ Make the starting record in a folder `start` in the log folder, with the script,
 
     python3 scripts/check_leftovers.py record LOG/start --list PROJECTS --tree WORKTREES --tree RECORDS --sum SETTINGS
 
-By itself it lists the top level of the home folder, of the cache folders and of the temporary folders. Give it the projects folder, the worktrees folder even if there is none yet, and for each agent this run may start, its session records as `--tree` and each settings file it can change as `--sum`. `references/EACH-AGENT.md` says where those are. It prints one line for each place. It refuses to write over a record that is there, because a record made after a run has begun hides what the run left.
+By itself it lists the top level of the home folder, of the cache folders and of the temporary folders. Give it the projects folder, the folders `~/worktrees` and `~/references` even if there are none yet, and for each agent this run may start, its session records as `--tree` and each settings file it can change as `--sum`. `references/EACH-AGENT.md` says where those are. It prints one line for each place. It refuses to write over a record that is there, because a record made after a run has begun hides what the run left.
 
 Beside the record, write what the script can't read, one file each:
 
@@ -124,7 +124,7 @@ Done when: every finding carries one of the four marks.
 ## Step 6: Clean up
 
 1. Close every space, session and pane that you or your agents opened, and stop any process still running from your projects.
-2. Make one dated folder in the system's trash, and move each project and its worktrees folder there.
+2. Make one dated folder in the system's trash, and move each project there, with its folders in `~/worktrees` and `~/references`.
 3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records, and put each settings file back.
 4. Search the machine for every name the run used: each project's folder, and what each project builds, as its own manifest names it. Give each name in every form a tool writes, such as `my-proj` and `my_proj`:
 

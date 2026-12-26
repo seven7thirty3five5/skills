@@ -17,15 +17,17 @@ This is the main agent's own form, such as `/skill:swe-implement 7`, with a spac
 | --- | --- | --- | --- | --- |
 | Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
 | Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto --settings '{"promptSuggestionEnabled":false}'` | no |
-| Reviewer | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
-| Final checker | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
-| Stand-in | Codex | OpenAI | `codex --no-daemon -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Reviewer | Codex | OpenAI | `codex --no-daemon --disable plugins -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Second reviewer | none | | | |
+| Final checker | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
+| Stand-in | Codex | OpenAI | `codex --no-daemon --disable plugins -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
 
 - A start command is complete: copy it character for character, and add nothing but the agent's first prompt as its last argument. It stays open as a live session, so it has no flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
-- The `--no-daemon` in Codex's line keeps the commands it runs inside its own pane. No other agent knows that flag.
+- The `--no-daemon` in Codex's line keeps the commands it runs inside its own pane. Its `--disable plugins` takes away the plugin that drives the user's own browser and screen: a reviewer that was to look at a page asked to use that, and stood still. No other agent knows these two.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
-- A helper that an exploration starts, which is a researcher, a debugger or a prototyper, is the builder's agent. To give one of the three to another agent, add a row for it to the table.
+- With a second reviewer, both do the first review of everything that gets one, at the same time and each alone. It comes from a vendor that is neither the builder's nor the reviewer's: here that is the final checker's agent, with the same start command.
+- A helper that an exploration starts, which is a researcher, a debugger, a prototyper or a porter, is the builder's agent. To give one of them to another agent, add a row for it to the table.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
 ## What each agent asks when it starts

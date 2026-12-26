@@ -30,7 +30,7 @@ The text that came with the invocation is the idea or the problem, or the number
 
 ## Rules
 
-1. **Decisions are the user's.** Ask up to four together, numbered, when none of them hangs on the answer to another. What hangs on an answer is asked after it. Give each your recommendation and its reason, so that a plain yes takes all of them, and "2: no, ..." changes one. End each message with: Or say "write it up", and I decide the rest. Look up what can be looked up instead of asking.
+1. **Decisions are the user's.** Ask up to four together, numbered, when none of them hangs on the answer to another. What hangs on an answer is asked after it. Give each your recommendation and its reason, so that a plain yes takes all of them, and "2: no, ..." changes one. End each message that asks with: Or say "write it up", and I decide the rest. Look up what can be looked up instead of asking.
 2. **Push back** when the user is wrong, and say when you think they are being misled. When two of you mean different things by a word, or the code calls it something else, settle the word too, and put it on the list.
 3. **The draft holds everything, not this conversation.** After every answer of the user's and every helper's report, write it there and save, before you ask the next thing. In your reply, say what changed and what is still open. A session that dies then loses nothing that matters, and the next one goes on from the draft.
 4. **The user's "launch" starts the build, and nothing else does.** It is the one yes at the end: the write-up needs none, because nothing is built from it before. Edits they ask for afterwards are made in what you wrote and shown again.
@@ -53,7 +53,7 @@ A session that has only the draft to go on first reads what step 1 names, and fo
 
 If another pane is named for the draft's number and an agent is still at work on it there, send the user to it and stop. One that has build notes, or is in another state than `draft`, belongs to its build: hand `/swe` over with its number.
 
-**"Write it up" ends the questions.** When the user says that, in whatever words, with the command or at any point after it, ask nothing more. Make the draft if there is none, put what was decided into its list, and for each point still open what you propose, marked as yours. Write `Confirmed: by NAME on DATE, with "write it up"` on its first line, save, and go straight on with step 4. Step 5 then names every choice that was yours, and their "launch" takes them.
+**"Write it up" ends the questions.** When the user says that, in whatever words, with the command or at any point after it, ask nothing more. What comes from another project still gets its porter first, and an address that you had to look up for it is still theirs to confirm. Make the draft if there is none, put what was decided into its list, and for each point still open what you propose, marked as yours. Write `Confirmed: by NAME on DATE, with "write it up"` on its first line, save, and go straight on with step 4. Step 5 then names every choice that was yours, and their "launch" takes them.
 
 ## The list
 
@@ -87,11 +87,12 @@ Done when: the user confirmed your statement of the idea, and the draft holds it
 
 Work through every open decision:
 
-- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher: what a library or a service really does, how others solved the problem, or a question that takes wide reading of this codebase.
+- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher: what a library or a service really does, how others solved the problem, starting with the projects whose clones are in `~/references/REPOSITORY/`, or a question that takes wide reading of this codebase.
 - **Prototype** when a decision turns on whether something works, or on how it should look or feel: start a prototyper.
+- **Bring it over** when the user wants here what another open-source project has: start a porter. It reads the thing there, and reports the licence, how it behaves, and what this project has in the place of what it leans on. Then decide with the user, part by part, what is different here, and whether it is written new from the porter's rules or its code is taken over. Code comes over only under a licence that allows it, such as MIT, BSD or Apache-2.0, and its notices come along. If the licence doesn't allow it, tell the user, and settle what it should do here from its documentation and from what they want, or drop it. When it is only to look like the other one, a prototyper is enough.
 - **Look for what would stop a build:** a credential or account it will need from the user, a file that defines the checks, anything that can't be undone, an interface that another ticket will depend on.
 
-Start a second helper on the same question, from another vendor, only if the user asks for a comparison. `references/HELPERS.md` says how a helper is started, watched and closed. Its instructions are in `agents/RESEARCHER.md`, `agents/DEBUGGER.md` or `agents/PROTOTYPER.md`.
+Start a second helper on the same question, from another vendor, only if the user asks for a comparison. `references/HELPERS.md` says how a helper is started, watched and closed, and names the instructions in `agents/` for each kind.
 
 Done when: the list shows no open decision that changes what gets built, and every helper's worktree, branch and pane is gone.
 
@@ -115,7 +116,7 @@ Show one page: the outcome, each choice that you made and the user hasn't seen, 
 
 When they say "launch":
 
-1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue, with `Without a review: REASON` behind it when there is to be none. In the same step, set it to `ready-for-agent`, and save.
+1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue, with `Without a review: REASON` behind it when there is to be none. If they asked for a second reviewer, `With a second reviewer.` goes behind either. In the same step, set it to `ready-for-agent`, and save.
 2. Finish or stop anything you started that is still running.
 3. Open the main agent on `/swe-implement NUMBER`, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
 

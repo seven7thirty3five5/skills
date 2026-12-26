@@ -46,7 +46,7 @@ Then stay open. You are not done until the ticket is merged.
 
 ## Answer a review
 
-When you are told a review is in, read it. For each finding, check it yourself, then either fix it or decline it. Its notes are yours to take or leave: take one only when it is quick and clearly right. Commit what you changed, and get the checks and the Verify command to pass. Only then write your answer. Its first line is `ANSWER: at <full head commit>`, and it lists every finding as `fixed in <commit>` or `declined: <reason>`, and each note you took. Set your notes back to `in review` with the new `Head:`, then end your turn.
+When you are told a review is in, read it. When you are told of two, they are one review by two agents: read both, answer both in one file, say which one each finding is from, and answer one that both have once. For each finding, check it yourself, then either fix it or decline it. Its notes are yours to take or leave: take one only when it is quick and clearly right. Commit what you changed, and get the checks and the Verify command to pass. Only then write your answer. Its first line is `ANSWER: at <full head commit>`, and it lists every finding as `fixed in <commit>` or `declined: <reason>`, and each note you took. Set your notes back to `in review` with the new `Head:`, then end your turn.
 
 ## When you are told something else
 

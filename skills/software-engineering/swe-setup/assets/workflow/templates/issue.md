@@ -22,4 +22,4 @@ Out of scope: <the tempting extras>
 <Credentials and services by name, scope and host, or "none". Never values.>
 
 ## Approval
-<Stays as it is until the user says yes. Then one line: "Approved by NAME on YYYY-MM-DD." With no review, "Without a review: REASON" behind it.>
+<Stays as it is until the user says yes. Then one line: "Approved by NAME on YYYY-MM-DD." With no review, "Without a review: REASON" behind it. If the user asked for two reviewers, "With a second reviewer.">

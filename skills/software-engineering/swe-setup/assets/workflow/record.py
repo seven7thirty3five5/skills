@@ -39,14 +39,15 @@ SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
 PIECE = re.compile(r"(\d+)-(.+)")
 STATES = {"draft", "ready-for-agent", "needs-a-human", "closed", "dropped"}
 TICKET_STATES = {"open", "merged", "dropped"}
-# The title of whatever becomes one commit, a ticket or a single issue.
+# The title of whatever becomes one commit, a ticket or a single issue, unless the
+# project's settings name another form for it.
 COMMIT_TITLE = r"[a-z]+(\([^()]+\))?!?: \S.*"
 # The heading under which an exploration keeps its list in a draft.
 DECISIONS = "\n## Decisions\n"
 # How the template's line under `## Approval` starts, which stays until the launch.
 WAITS = "<Stays as it is until"
 # What may lie in each kind of folder.
-WORK = r"notes\.md|review-\d+\.md|answer-\d+\.md|unfinished-review-\d+\.md"
+WORK = r"notes\.md|answer-\d+\.md|(unfinished-)?(second-)?review-\d+\.md"
 PIECE_FILES = (
     r"from-issue-[\w-]+\.md|build-notes\.md|sessions\.md|pull-request\.md|retro\.md"
 )
@@ -55,7 +56,7 @@ ISSUE_FILES = PIECE_FILES + r"|issue\.md|" + WORK
 TICKET_FILES = r"ticket\.md|" + WORK
 REBASE_FILES = r"rebase\.md|" + WORK.replace(r"notes\.md|", "")
 FIRST_LINE = {
-    r"review-\d+\.md": r"VERDICT: (pass|changes|unverified), at [0-9a-f]{40}\b",
+    r"(second-)?review-\d+\.md": r"VERDICT: (pass|changes|unverified), at [0-9a-f]{40}\b",
     r"answer-\d+\.md": r"ANSWER: at [0-9a-f]{40}\b",
     r"final-check-\d+\.md": r"FINAL CHECK: (pass|fail), at [0-9a-f]{40}\b",
     r"rebase\.md": r"REBASE:",
@@ -307,6 +308,10 @@ def check_folder(folder: Path, files: str, folders: str = "") -> list[str]:
 
 
 def check_title(file: Path) -> list[str]:
+    settings = ROOT / "settings.md"
+    form = field(settings, "- Commit titles") if settings.is_file() else ""
+    if form not in ("", "Conventional Commits"):
+        return []  # a form of the project's own, which its AGENTS.md describes
     if re.fullmatch(COMMIT_TITLE, title(file)):
         return []
     rule = "becomes a commit's title, so it needs the form of one"

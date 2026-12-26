@@ -34,9 +34,9 @@ The email that links a commit to the agent account is its no-reply address, `ID+
 
 ## Part 2: Files, in one pull request
 
-Open one pull request as the user with a CI workflow, `CODEOWNERS` and a block in `AGENTS.md`. Leave it open until part 4.
+Open one pull request as the user with a CI workflow, `CODEOWNERS`, a block in `AGENTS.md`, and what step 2 of the skill adds to the project. Make it in a throwaway worktree, on a branch from the default branch as it is on GitHub, so that the main folder and what the user hasn't committed there stay as they are. Leave it open until part 4.
 
-- **CI.** If the project has CI, keep it, and ask the user which of its jobs a change has to pass. Then a job named `check` waits for those, runs whatever became of them (`if: always()`), and fails unless every one of them succeeded: without that, GitHub skips it when one of them fails, and lets the merge through. Otherwise write a workflow with one job named `check`, which prepares the checkout and runs the check command, with read access to the repository and no secrets. No other condition and no path filter may skip `check`: GitHub counts a skipped job as passed. It runs on every pull request into the default branch.
+- **CI.** If the project has CI, keep it, and ask the user which of its jobs a change has to pass. If those leave out part of the whole check, add a job that runs it. Then a job named `check` waits for all of these, runs whatever became of them (`if: always()`), and fails unless every one of them succeeded: without that, GitHub skips it when one of them fails, and lets the merge through. Otherwise write a workflow with one job named `check`, which prepares the checkout and runs the whole check, with read access to the repository and no secrets. No other condition and no path filter may skip `check`: GitHub counts a skipped job as passed. It runs on every pull request into the default branch.
 - **`CODEOWNERS`,** at `.github/CODEOWNERS`: one line naming the user for everything. If the project has one, change it only as the user says, and look who it names for each path: anybody it names besides the user can give the approval there. Say so, and put it in the final table. Never the agent account, which could then approve for them. GitHub skips a line it can't parse without saying so, so ask GitHub for the file's errors on the pull request's branch: the default branch doesn't have the file yet.
 - **`AGENTS.md`.** These lines, for any agent that works in the repository, whoever runs it. They say nothing about this workflow or about the user's accounts and machine, because other people work here another way. If the file says the same already, leave it alone.
 
@@ -51,15 +51,15 @@ Open one pull request as the user with a CI workflow, `CODEOWNERS` and a block i
       - `GLOSSARY.md`, where there is one, has the words this project uses for its own things. Use them in code, tests and texts.
       - `docs/adr/`, where there is one, has the decisions behind the design. Don't undo one in passing.
 
-  Look at the history first. If its commit messages follow another form, or a contributing guide gives one, write that form under `## Git` in place of the first line: a project keeps its own style. The user's personal habits don't go here. They belong in the instructions file that each of their agents reads for every project.
+  Where the whole check is a command of its own, the first line names that one, and one more names the quick check, for while someone works. Look at the history first. If its commit messages follow another form, or a contributing guide gives one, write that form under `## Git` in place of the first line. If it keeps a glossary or its decisions under another name, name those in place of the two here. If the user agreed to it, what holds for every agent in another file, such as `CLAUDE.md`, moves in here, and one line there points to this file. The user's personal habits don't go here. They belong in the instructions file that each of their agents reads for every project.
 
-  Create neither of those two now: the first change that settles a term or such a decision brings the file.
+  Create neither a glossary nor decisions now: the first change that settles a term or such a decision brings the file.
 
 ## Part 3: The merge rules
 
 Propose each of these, and apply it on a yes. On a private repository on the free plan GitHub refuses rulesets: skip them, say so, and let the final table say that nothing enforces the merge rules there. Look first for rules that are there already, rulesets and the older branch protection both: GitHub applies them all together, and one that asks for signed commits or a merge queue changes how a merge works here.
 
-**Merge settings.** Squash and rebase are allowed, and merge commits are not. A squash commit takes the pull request's title and description as its message. Branches are deleted on merge, and auto-merge is off. Squash is how a single issue's pull request is merged. Rebase is how the user merges a spec's pull request, which keeps one commit per ticket.
+**Merge settings.** Squash and rebase are allowed, and merge commits are not. A squash commit takes the pull request's title and description as its message. Branches are deleted on merge, and auto-merge is off. Squash is how a single issue's pull request is merged. Rebase is how the user merges a spec's pull request, which keeps one commit per ticket. If they want a spec to be one commit as well, leave rebase off, and `Merge a spec with` in `settings.md` says squash too.
 
 **Two rulesets on the default branch,** both active. They are two because a bypass passes a whole ruleset: in one, the user would skip the checks each time they merged a pull request of their own.
 
@@ -76,13 +76,13 @@ Propose each of these, and apply it on a yes. On a private repository on the fre
 
 Nothing but the admin role is on that bypass list. GitHub's API takes a role as a bare number: admin is 5. 4 is write, the role the agent account has, and with it that account could pass the rule. The bypass is what lets the user merge their own pull requests, which nobody else can approve. It works on anyone's pull request, so the rule is only as strong as the user's login is private, and it doesn't bind another admin at all.
 
-Add the `check` requirement only once a `check` job has run on a pull request: before that, every pull request would wait for a check that never reports. Don't require that review threads are resolved: on a public repository, anyone's comment would then hold up a merge.
+Add the `check` requirement only once a `check` job has run on a pull request: before that, every pull request would wait for a check that never reports. The rules hold up the pull requests that are open already, too: tell the user which, and that each has to be brought up to date, and approved, before it can be merged. Don't require that review threads are resolved: on a public repository, anyone's comment would then hold up a merge.
 
 **Stricter: only an admin can merge.** The two rulesets require the user's approval of the change. They don't stop the agent account pressing merge once that approval is given. One more rule in the approval ruleset closes that: it restricts updates to the default branch. The cost is that every merge then asks the user to confirm that they are bypassing a rule. It is untried: offer it, and test it on the first pull request if the user wants it.
 
 ## Part 4: Merge, and read back
 
-The user merges the pull request from part 2 once its `check` run is green. Then bring the main folder to the default branch as it now is on GitHub, with a fast-forward. If it holds changes that aren't committed, say so and let the user do it.
+The user merges the pull request from part 2 once its `check` run is green. Then bring the main folder up to date, as the end of the skill's step 4 says.
 
 Where the rulesets were made, read both back from GitHub, as the user, and compare them with the lists in part 3, line by line: both are active, the first has an empty bypass list, and the second's holds the admin role alone, through a pull request. The rules that GitHub lists for a branch leave the bypass list out, so they are not enough. Say which line GitHub doesn't show, and ask the user to look once at each ruleset's page, where the bypass list is in words.
 

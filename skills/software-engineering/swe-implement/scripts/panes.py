@@ -2,10 +2,11 @@
 """Open, name, find and close the panes of this workflow, in Herdr or Rex.
 
 The main agent has the left side of its tab, and there is one of it. The agents
-it starts get the right side, one below the other. A fourth one, or one for
-which there is no room, gets a tab of its own beside it. An agent's pane never
-takes the keyboard from the user. The next main agent's does, because they go on
-in it.
+it starts share the right side: two of them one below the other, more of them
+also side by side. A seventh one, or one for which there is no room, gets a tab
+of its own. So does a wake-up loop, which Herdr then keeps out of its lists. An
+agent's pane never takes the keyboard from the user. The next main agent's does,
+because they go on in it.
 
   panes.py check                             which multiplexer, and where agents open
   panes.py name NAME                         gives the pane this runs in its name
@@ -33,6 +34,7 @@ Needs Python 3.9 and `wake.py` beside it.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -44,7 +46,7 @@ from pathlib import Path
 
 from wake import Herdr, LookFailed, Rex, run, run_json
 
-MOST_ON_THE_RIGHT = 3
+MOST_ON_THE_RIGHT = 6
 # On less than this, an agent's questions and its input box don't fit.
 MIN_COLUMNS, MIN_ROWS = 50, 14
 ENDED = "[ended, exit code"
@@ -66,6 +68,9 @@ class Pane:
     rows: int
     folder: str
     program: str
+    # In Herdr. An agent's: how it was split off on the right, `tl` for the left
+    # half of the top half. The main agent's: the size that the right side has.
+    place: str = ""
 
 
 class HerdrPanes:
@@ -90,6 +95,7 @@ class HerdrPanes:
             got.get("rows") or 0,
             front.get("cwd") or got.get("cwd") or "",
             (got.get("status") or {}).get("app") or front.get("name") or "",
+            labels.get("swe.place", ""),
         )
 
     def all(self) -> list[Pane]:
@@ -114,6 +120,27 @@ class HerdrPanes:
     def window(self, command: str, **arguments) -> dict:
         return run_json("herdr-app", "do", command, json.dumps(arguments))
 
+    def sizes(self, right: list[Pane]) -> list[tuple[int, int]]:
+        """Worked out: Herdr goes on giving a pane's old size while its tab is hidden."""
+        columns, rows = self.own.columns, self.own.rows
+        shown = run_json("herdr-app", "status").get("tab") == self.own.tab
+        if not shown and self.own.place:
+            columns, rows = map(int, self.own.place.split("x"))
+        places = [pane.place for pane in right]
+        found = []
+        for pane in right:
+            share = {"lr": 1.0, "tb": 1.0}
+            for i, half in enumerate(pane.place):
+                pair = "lr" if half in "lr" else "tb"
+                other = pane.place[:i] + pair.replace(half, "")
+                if any(p.startswith(other) for p in places):  # else it has closed
+                    share[pair] /= 2
+            wide, high = int(columns * share["lr"]), int(rows * share["tb"])
+            if shown:  # its size is the real one, and the user may have moved a border
+                wide, high = min(wide, pane.columns), min(high, pane.rows)
+            found.append((wide, high))
+        return found
+
     def split(self, beside: Pane, side: str, name: str, start: list[str]) -> Pane:
         places = self.places()
         mine = places[self.own.address][0]
@@ -125,6 +152,13 @@ class HerdrPanes:
         )
         self.name(made["terminal"], name)
         self.window("pane.rename", pane=made["pane"], name=name)
+        if beside.address == self.own.address:
+            half = f"{beside.columns // 2}x{beside.rows}"
+            run("hc", "label", self.own.address, f"swe.place={half}")
+        else:
+            old, new = "tb" if side == "below" else "lr"
+            run("hc", "label", beside.address, f"swe.place={beside.place}{old}")
+            run("hc", "label", made["terminal"], f"swe.place={beside.place}{new}")
         if side == "left":
             self.window("pane.swap", pane=mine, target=made["pane"])
         else:
@@ -153,6 +187,14 @@ class HerdrPanes:
                 *("--", *start),
             )["address"]
         return self.pane(made)
+
+    def put_away(self, pane: Pane) -> str:
+        """Its tab leaves the lists and runs on. Herdr brings it back when it is shown."""
+        if self.can_split and pane.tab:
+            with contextlib.suppress(LookFailed):  # an older Herdr can't
+                self.window("tab.settle", id=pane.tab)
+                return ", which Herdr keeps out of its lists"
+        return ""
 
     def name(self, address: str, name: str) -> None:
         run("hc", "label", address, f"swe={name}")
@@ -204,6 +246,27 @@ class RexPanes:
             run_json("rex", "block", "inspect", address, "--json")["block"]
         )
 
+    def sizes(self, right: list[Pane]) -> list[tuple[int, int]]:
+        """Worked out from the smallest, because one that isn't shown keeps an old size."""
+        view = run_json("rex", "api", "call", "-s", self.session, "session.view")
+        parts = {}
+
+        def walk(node: dict) -> None:
+            if "split" in node:
+                walk(node["split"]["before"])
+                walk(node["split"]["after"])
+            else:
+                parts[node["block_id"]] = node["rect"][2:]
+
+        for window in view["windows"]:
+            for layer in window["layers"]:
+                if layer["kind"] == "tiled":
+                    walk(layer["layout"])
+        mine = [(pane, *parts[pane.address]) for pane in (self.own, *right)]
+        columns = min(pane.columns / width for pane, width, _ in mine)
+        rows = min(pane.rows / height for pane, _, height in mine)
+        return [(int(columns * w), int(rows * h)) for _, w, h in mine[1:]]
+
     def split(self, beside: Pane, side: str, name: str, start: list[str]) -> Pane:
         focus = "true" if side == "left" else "false"
         return self.found(
@@ -220,6 +283,9 @@ class RexPanes:
         )
         self.name(address, name)
         return self.found(address)
+
+    def put_away(self, pane: Pane) -> str:
+        return ""  # Rex has no place for a window that isn't in its list
 
     def name(self, address: str, name: str) -> None:
         run("rex", "block", "rename", address, name)
@@ -275,16 +341,19 @@ def open_agent(
     right = [p for p in there if under(p, parts[0]) and p.tab == panes.own.tab]
     if panes.can_split and not right and panes.own.columns >= 2 * MIN_COLUMNS:
         return panes.split(panes.own, "right", name, start), "on the right"
-    tallest = max(right, key=lambda pane: pane.rows, default=None)
-    if (
-        panes.can_split
-        and tallest
-        and len(right) < MOST_ON_THE_RIGHT
-        and tallest.rows >= 2 * MIN_ROWS
-        and panes.own.rows >= (len(right) + 1) * MIN_ROWS
-    ):
-        made = panes.split(tallest, "below", name, start)
-        return made, f"below {tallest.name}"
+    if panes.can_split and 0 < len(right) < MOST_ON_THE_RIGHT:
+        sizes = panes.sizes(right)
+        largest = max(range(len(right)), key=lambda i: sizes[i][0] * sizes[i][1])
+        beside, (columns, rows) = right[largest], sizes[largest]
+        wide, tall = columns >= 2 * MIN_COLUMNS, rows >= 2 * MIN_ROWS
+        # Two lie one below the other, where lines have their full length. From
+        # the third on they stand side by side: rows run out before columns do.
+        if tall and (len(right) == 1 or not wide):
+            made = panes.split(beside, "below", name, start)
+            return made, f"below {beside.name}"
+        if wide:
+            made = panes.split(beside, "right", name, start)
+            return made, f"right of {beside.name}"
     return panes.new_tab(name, folder, start), "in a tab of its own"
 
 
@@ -300,7 +369,9 @@ def open_program(
         panes.close(pane.address)
         print(f"closed the old {name}, which had ended")
     start = ["sh", "-c", PLAIN, "swe", folder, file]
-    return panes.new_tab(name, folder, start), "in a tab of its own"
+    made = panes.new_tab(name, folder, start)
+    away = panes.put_away(made) if re.search(r"-wake(-at)?$", name) else ""
+    return made, f"in a tab of its own{away}"
 
 
 def see_it_run(panes: HerdrPanes | RexPanes, made: Pane, where: str) -> int:

@@ -45,20 +45,23 @@ The text that came with the invocation names a step to redo, gives the user's an
 
 1. **Show each change before you make it, and wait for a yes.** Settings outlast this session. When the user asked for the update itself, a file from `assets/workflow/` that nobody has edited, by the history and `git status` of `.workflow/`, needs no second yes: replace it, and say what changed in it.
 2. **Read back what you changed.** A step is finished when the change shows, not when the command returned.
-3. **Nothing of the workflow goes into the project.** All of it lives in `.workflow/`, which git is told to ignore. The project gets only what serves everyone who works on it: a CI workflow, the file that names who approves changes, and a few lines in `AGENTS.md` that name nothing of this workflow, because others may work here another way. They go in by step 4's one pull request, which the user merges.
+3. **Nothing of the workflow goes into the project.** All of it lives in `.workflow/`, which git is told to ignore. The project gets only what serves everyone who works on it: a check script where step 2 needs one, a CI workflow, the file that names who approves changes, and a few lines in `AGENTS.md` that name nothing of this workflow, because others may work here another way. They go in by step 4's one pull request, which the user merges.
 
 ## Step 1: Look, then ask once
 
 Find all of this out yourself. Ask the user nothing that a command can tell you.
 
-- **The project:** the default branch, the remote and its git host, an existing `.workflow/` and what is in it, the commands the project already has for formatting, lint, types and tests, and whether `AGENTS.md`, `GLOSSARY.md` and `docs/adr/` exist. If there is a `.workflow/` that this skill didn't write, stop and ask: another tool may use that name.
+- **The project:** the default branch, the remote and its git host, an existing `.workflow/` and what is in it, the commands the project already has for formatting, lint, types and tests, and how long they take, the form of its commit messages, from its guide, its hooks and its history, and what it tells people and agents about itself: `AGENTS.md` or another file with instructions for agents, a glossary, records of decisions. If there is a `.workflow/` that this skill didn't write, stop and ask: another tool may use that name.
 - **The machine:** the multiplexer, and the machine's settings, or another file that the user named for them. If the file is there, see that what it names still is. If it isn't, find out what belongs in it. `assets/machine/settings.md` is its template, and the one place in the workflow that names an agent, its command or its model. Which coding agents are installed, the template's and any other? Does one tool keep every agent's sessions, as the template's last section says? Where did the main agent install this workflow's skills from, may the user push there, and where on this machine is a clone of it?
 
-Then read steps 2, 3 and 5, and give the user one message with what you found and what you propose from it: the check command, what prepares a worktree and what worktrees share, the Agents table, and the line for the repository's exclude file. Under it ask what only they can say, each question with the answer you would give:
+**A project keeps the ways it has:** the form of its commit messages, and the name and place of its glossary and its decisions. When its instructions for agents are in a file that only one vendor's agents read, such as `CLAUDE.md`, propose to move what holds for every agent into `AGENTS.md`. What only that vendor's agents can use stays, below one line that points to `AGENTS.md`. Otherwise the other vendors' agents never see the rules, and the one that reads its own file may never see `AGENTS.md`. A number that the host adds to a title when it merges, such as `(#412)`, is no part of the form of commit messages, and no agent writes one. Where each pull request becomes one commit, ask whether a spec's should too, or keep one for each ticket.
+
+Then read steps 2, 3 and 5, and give the user one message with what you found and what you propose from it: the check command, and the whole check if that is another one, what prepares a worktree and what worktrees share, the Agents table, and the line for the repository's exclude file. Under it ask what only they can say, each question with the answer you would give:
 
 - Is what you found right, and may you go on with what you propose? Their yes to this is the yes that those three steps need. Ask again there only for what turns out otherwise.
 - Where do this project's issues come from? Specs and tickets stay in `.workflow/`: this is where an issue is read that somebody else wrote. It is the git host, unless they name another tracker, such as Linear or Jira. Then find the tool that reads it here, and read one issue with it.
 - On a new machine: does the retro take the agents' sessions from that one tool, or from each agent's own files? And are the workflow's skills theirs to change, or somebody else's?
+- Is there another open-source project that they want to bring something over from? Step 5 clones each one they name. They can add one at any time, by naming it in an exploration or with `git clone`.
 
 Done when: the user has the report with what you propose, and has answered.
 
@@ -66,22 +69,26 @@ Done when: the user has the report with what you propose, and has answered.
 
 One command runs everything a change must pass: formatting, lint, types, tests. Agents and people all run it, so that "it passes" means one thing. If the project has several commands, wrap them in one. If it has none, propose the smallest honest one. In a project with no code yet, that may only check that the files are there: say so, and write `(provisional: the first ticket brings the real checks)` after it in the settings file. If the command is more than one the project already has, make it a script that is committed, such as `scripts/check`, so that agents, people and CI all call the same thing and a ticket can extend it.
 
-Agents run it in worktrees: fresh checkouts that hold only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there and no way to read outside its worktree. So two more things belong to it:
+**When all of it takes more than about two minutes,** propose two commands, because each ticket runs the check command about four times. The check command is then the quick one: the formatting, the lint, the types and the tests that are done within that time. The whole check runs everything. It runs once on finished work, before the user gets it, and in CI. Say what the quick one leaves out.
 
-- **What prepares a new worktree:** one command, which the orchestrator runs in each one before anything else and again when its commit changes, such as an install, or a copy of a file with test values. The check command then needs nothing from outside the worktree. Never put real secrets in what it copies. `none` if a fresh checkout is enough.
+Agents run them in worktrees: fresh checkouts that hold only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there and no way to read outside its worktree. So two more things belong to it:
+
+- **What prepares a new worktree:** one command, which the orchestrator runs in each one before anything else and again when its commit changes, such as an install, or a copy of a file with test values. The checks then need nothing from outside the worktree. Never put real secrets in what it copies. `none` if a fresh checkout is enough.
 - **What worktrees would share:** a database, a port, a service with one account. Give each worktree its own where the project allows it, such as a name taken from the folder. What is left is written down, and builds then let one agent work at a time.
 
-Neither command may name a path of this machine: CI runs them too.
+None of these commands may name a path of this machine: CI runs them too.
 
-It has to pass on the default branch as it is, because a builder can't make a branch pass that failed before it started. If it fails there, settle that with the user before going on: fix the cause, or narrow the command and write down what it leaves out. Files it needs that aren't committed yet are the user's to commit: say which, and wait.
+The checks have to pass on the default branch as it is, because a builder can't make a branch pass that failed before it started. If one fails there, settle that with the user before going on: fix the cause, or narrow the command and write down what it leaves out. Files they need that aren't committed yet are the user's to commit: say which, and wait.
 
-Done when: the check command, what prepares a worktree and what worktrees share are agreed, and in a throwaway worktree of the default branch's last commit, which you then removed, the one ran and the other passed. Do item 1 of step 5 now, and put a `.workflow/` folder with an untidy Markdown file into that worktree first, because every agent's worktree will hold such files, and some formatters and linters don't know that git ignores them. If the check trips over it, the project's own settings for that tool have to leave the folder out: propose that change. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
+Done when: the check command, the whole check, what prepares a worktree and what worktrees share are agreed, and in a throwaway worktree of the default branch's last commit, which you then removed, the preparation ran and the checks passed. Do item 1 of step 5 now, and put a `.workflow/` folder with an untidy Markdown file and an untidy source file into that worktree first, because every agent's worktree will hold such files, and some formatters and linters don't know that git ignores them. If the check trips over it, the project's own settings for that tool have to leave the folder out: propose that change. Such a change and a new script go into step 4's pull request. Until that is merged, try them in the throwaway worktree, uncommitted. If running it leaves files that `git status` shows, such as a cache folder, say so: the project should ignore them before a build starts.
 
 ## Step 3: The agents
 
-The Agents table comes from the machine's settings, or on a new machine from the template: which agent does which job, and the command that starts each. The last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. Show them the whole table: they keep it or change it. For a job whose agent isn't installed here, propose one that is. Its own help gives the start command: one that names the model, stays open as a live session, and lets it work in its worktree without asking for each step.
+The Agents table comes from the machine's settings, or on a new machine from the template: which agent does which job, and the command that starts each. The last column says whether the orchestrator may answer four questions on that agent's screen by pressing Enter: whether to trust the worktree it was just started in, whether it may read a file inside that worktree, whether it may run the project's own checks or tests, and whether to switch to another model, which it declines. Every other question waits for the user. Show them the whole table: they keep it or change it. For a job whose agent isn't installed here, propose one that is. Its own help gives the start command: one that names the model, stays open as a live session, and lets it work in its worktree without asking for each step. If it can drive the user's own browser or screen, that is switched off there.
 
 The table has to give the reviewer and the final checker a different vendor than the builder. A build checks this and starts nothing when it can't hold, because an agent that reviews its own vendor's work misses the same things. Give the reviewer a model at least as strong as the builder's. With only two vendors, the reviewer is the final checker too and nobody can stand in: write `none` for the stand-in, and tell the user that a build waits when either one is out of usage.
+
+A second reviewer is the user's to ask for, and `none` until they do. It comes from a vendor that is neither the builder's nor the reviewer's, and then both review everything that gets a review. In trials it found faults in risky changes that one reviewer had missed, and nothing more in ordinary ones.
 
 Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Open each different start command of the table, all at the same time, with `panes.py open MAIN_FOLDER --tab REPOSITORY-setup-JOB --run FILE`, where FILE holds the line `exec START 'What is 17 + 25? Reply with the number alone.'`. Read each until it shows 42, then close it with `panes.py close`. What can come instead:
 
@@ -96,7 +103,7 @@ Done when: the user has agreed the table, each agent in it has answered in this 
 
 On GitHub, read `references/GITHUB.md` now and do its parts: the agent account, the files in one pull request, the merge rules, the user's merge of that pull request, and a trial of the agent account. On any other host, read `references/OTHER-HOSTS.md`, which says what to do in place of each part.
 
-Done when: every part is done and read back from the host, or skipped for a reason that the file gives, and the pull request is merged.
+Done when: every part is done and read back from the host, or skipped for a reason that the file gives, the pull request is merged, and the main folder has it. For that, fetch, and bring in the host's default branch with `git merge --ff-only`, which keeps what isn't committed and refuses when it would touch any of it. If it refuses, or the folder is on another branch, tell the user and leave it to them.
 
 ## Step 5: The folder
 
@@ -105,6 +112,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then. Rewrite none of it for this project, because a later run brings these files up to date: where the host has something else than a pull request, the `Git host` line of `settings.md` says what stands in its place.
 4. Write `settings.md` from the template below, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
 5. Commit it all with `python3 .workflow/record.py save setup "written by /swe-setup"`.
+6. Clone each project that they named in step 1, with its history, to `~/references/REPOSITORY/NAME`: REPOSITORY is this project, as in the path of a worktree, and NAME is the other one. It never goes into this project, because agents there would take its instructions for orders.
 
 ```markdown
 # Workflow settings
@@ -113,10 +121,12 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 - Default branch: main
 - Check command: `COMMAND`
+- Whole check: the check command
 - Prepare a new worktree: none
 - Shared by all worktrees: nothing
 - Issues come from: GitHub, OWNER/REPO, read with `gh`
 - Git host: GitHub, OWNER/REPO, public, with `gh`
+- Commit titles: Conventional Commits
 - Merge a spec with: "Rebase and merge"
 - Merge a single issue with: "Squash and merge"
 - Agent account: LOGIN, commits as NAME <EMAIL>
@@ -129,9 +139,9 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - This machine's settings: `~/.config/swe/settings.md`
 ```
 
-The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
+Where the whole check is a command of its own, its line gives that command and how long it takes. Where commit messages have another form here, also one that adds something to Conventional Commits, the line on commit titles gives that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
 
-Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen `settings.md`, and `git status` in the project doesn't show `.workflow/`.
+Done when: the files are in the last commit of `.workflow/`'s repository, `python3 .workflow/record.py check` finds nothing wrong, the user has seen `settings.md`, `git status` in the project doesn't show `.workflow/`, and each project they named is cloned.
 
 ## Step 6: Report, and go on
 

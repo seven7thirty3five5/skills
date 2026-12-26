@@ -27,7 +27,7 @@ From: ORIGIN
 <Credentials and services by name, scope and host, or "none". Never values.>
 
 ## Approval
-<Stays as it is until the user says "launch". Then two lines: "Approved by NAME on YYYY-MM-DD: this spec and tickets 01, 02, 03." and "Needs the user's OK before it is merged: 02", or "none".>
+<Stays as it is until the user says "launch". Then two lines: "Approved by NAME on YYYY-MM-DD: this spec and tickets 01, 02, 03." and "Needs the user's OK before it is merged: 02", or "none". If the user asked for two reviewers, a third: "With a second reviewer.">
 
 ## Amendments
 <Only what changes after the launch, in dated entries that are added at the end and never edited: what changed, why, and where the user's agreement is recorded. "None yet." until then.>

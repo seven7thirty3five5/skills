@@ -17,7 +17,7 @@ How to fill this in. Remove this comment when you are done.
 | --- | --- |
 | Run | START to END, LENGTH, by SESSION |
 | Skills under test | REPOSITORY at COMMIT, and at COMMIT when the run ended |
-| Agents | Main: AGENT, MODEL. Builder: AGENT, MODEL. Reviewer: AGENT, MODEL. Final checker: AGENT, MODEL |
+| Agents | Main: AGENT, MODEL. Builder: AGENT, MODEL. Reviewer: AGENT, MODEL. Second reviewer: AGENT, MODEL, or none. Final checker: AGENT, MODEL |
 | Git host | Which one, or none: a bare repository stood in for it |
 | Log | FOLDER |
 

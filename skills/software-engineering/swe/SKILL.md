@@ -101,7 +101,7 @@ Done when: you can say in a line what will be true when this is done, and it is 
 
 Take each rule by itself, in this order:
 
-1. **Talk** when something is open: the user says that they are unsure, or the request leaves out a choice that changes what gets built, that neither the code nor the project's documents settle, and that the user couldn't simply judge from a first version. Not open are:
+1. **Talk** when something is open: the user says that they are unsure, or the request leaves out a choice that changes what gets built, that neither the code nor the project's documents settle, and that the user couldn't simply judge from a first version. What they want brought over from another project is always open: its licence, and what has to be different here. Not open are:
    - a choice with an obvious answer: make it, and name it in your message;
    - a matter of taste, such as "nicer": one version is built and shown, and the user says what to change;
    - a bug or a slowdown whose cause nobody knows: whoever builds the fix finds it.
@@ -150,7 +150,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 ## Step 6: Hand over
 
-For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-implement NUMBER` all the same.
+For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-implement NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
 Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane, so name that pane in the command that opens it. A pane that is opened with no place named goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of `.workflow/settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
