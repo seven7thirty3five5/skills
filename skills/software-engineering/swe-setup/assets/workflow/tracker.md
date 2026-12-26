@@ -110,7 +110,7 @@ The user never has to know which command comes next: each one offers it when it 
 4. `/swe-retro`, alone, when this piece brought what the last line of `list` counts since the last retro to or past 10, 20, 30 and so on. In between it isn't offered, so that a no isn't asked again after every change.
 5. `/swe-implement NUMBER` for one that is ready in the project where the workflow's skills are developed, when the machine's settings name it.
 
-If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and tell them that `/swe` carries any of them on, or takes something new.
+If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and ask what they want to do next. Whatever they answer, also something small, is text typed behind `/swe`: follow that skill with it here, in this session. It opens a new session for the work, and this one changes nothing itself.
 
 ## Panes
 
