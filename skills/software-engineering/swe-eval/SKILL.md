@@ -75,7 +75,7 @@ Done when: `start` holds the script's record and those three files, and the log 
 
 ## Step 2: Plan the cases
 
-A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the workflow's paths, and over the things that happen to a project after its first merge.
+A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the steps that a piece of work can take, and over the things that happen to a project after its first merge.
 
 Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included. If there are any, ask the user once whether the main agent runs on a cheaper model in those, and on which. Otherwise it runs on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
@@ -97,7 +97,7 @@ For each case:
 
 1. Write the clock time in the log. Start the main agent on the workflow's command in a new space or session in the project's main folder, one for each project, with a shell under it. `references/EACH-AGENT.md` says how it loads the skills under test instead of an installed copy.
 2. Follow it by reading its pane and the panes it opens. Each hand-over puts a new main agent on the left and closes the one before. Answer what it asks the user, as rule 6 says. Where it waits for your OK or your review, look as a user would, at the hand-over text and the diff, and answer.
-3. At hand-over, write the time. Merge the way it told you, exactly. Tell it you merged, and let it clean up. If a retro opens, answer its proposals as the user would: what you accept there is a finding for step 5.
+3. At hand-over, write the time. Merge the way it told you, exactly. Tell it you merged, and let it clean up. Where one agent worked alone, look at what it shows and answer "merge". If a retro opens, answer its proposals as the user would: what you accept there is a finding for step 5.
 4. Judge the result, as rule 2 says: the checks on the default branch; the behaviour the case was about, tried from outside; the worktrees, branches, panes and processes that are left; and whether the spec, tickets and notes are in the state the skills describe.
 5. Write the result in the log: the times, the reviews and what they found, everything you did by hand, pass or fail against the plan, and each finding.
 

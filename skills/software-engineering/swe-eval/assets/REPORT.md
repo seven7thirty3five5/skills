@@ -23,7 +23,7 @@ How to fill this in. Remove this comment when you are done.
 
 ## Cases
 
-| # | Case | Result | With the workflow | One agent alone | Done by hand |
+| # | Case | Result | With the workflow | Given to an agent directly | Done by hand |
 | --- | --- | --- | --- | --- | --- |
 | 1 | WHAT THE USER DID, in PROJECT | pass | TIME to hand-over | TIME, same result or not | N things |
 

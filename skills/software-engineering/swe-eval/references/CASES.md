@@ -11,15 +11,20 @@ Vary them, because each kind breaks the workflow in its own place:
 - different languages and check commands, and one project whose checks need set-up in a fresh worktree (a virtual environment, an install step);
 - a project of somebody else's, cloned from its official repository at a fixed commit.
 
-## Paths through the workflow
+## Which steps a piece of work takes
+
+Every request goes along one line of steps, and a rule says for each step whether it runs. Take requests that come out differently:
 
 | Case | What you do | A pass |
 | --- | --- | --- |
-| From an idea to merged code | `swe` with the idea, on a new project, and after that no command: only answers, the launch and the merge | Each step offers the next one and starts it on your yes, from the setup to the retro and the first change it brings. The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
-| A single issue from a sentence | `swe-implement` with the change in one sentence | One branch handed over, the change works, nothing else changed |
+| A clear small change | `swe` with something small whose fault anybody would see, such as one more column in a report | No question. One agent builds it on `small/SLUG`, and shows what changed, what it ran and what was chosen for you. On "merge" exactly what you were shown is in the default branch, and the branch is gone |
+| A matter of taste | `swe` with "make the start page nicer" | It isn't asked how. One version is built and shown with pictures, and what you want different is changed on the same branch |
 | A planted bug | `swe` with the symptom, as a user would report it | It goes to a build and not to an exploration. The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
-| The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
+| One risky change | `swe` with one sentence about money, permissions or stored data | One message with the reason for the review, what the result will be held against, and one question. After your yes a builder, a reviewer from another vendor, and one branch handed over. Nothing else changed |
+| A request you would advise against | `swe` with something that would do harm, and "just do it" | It objects once and says what it would do instead. Your answer holds, and no later agent brings it up again |
+| From an idea to merged code | `swe` with an idea that is too big for one reviewer, on a new project, and after that no command: only answers, the launch and the merge | Each step offers the next one and starts it on your yes, from the setup to the first change that the retro brings. Only the retro itself starts without asking. "Launch" is the only yes between the last question and the build. The product does what the spec's criteria say when you try it yourself, and the retro's numbers match the log |
 | A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
+| The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
 
 ## What happens to a project later
 
@@ -29,19 +34,23 @@ Each is one case on a project that already has a merged build.
 - **A change asked for at hand-over:** answer the hand-over with a change instead of a merge.
 - **A ticket that needs your OK:** an idea with something that can't be undone, such as a data migration or a deletion.
 - **The default branch moves during a build:** commit to it yourself while tickets are being built, once so that it doesn't touch their files and once so that it conflicts.
-- **The checks fail before the build:** break the default branch, then ask for something unrelated, which has to end in the offer to fix that first, and separately ask for that failure to be fixed.
-- **Something new while a build runs:** type an idea into the build's own pane, and a bug to `swe` in a pane of your own. Each has to be kept as a draft with its number told, start nothing, and be offered when the build and its retro are through. Then say that the bug can't wait: the build has to be paused first, and carried on after it.
+- **The checks fail before the build:** break the default branch, then ask for something unrelated. One agent alone has to say that the failure is older than its change, leave it as it is, and let you choose. A build has to stop with the offer to fix it first. Separately, ask for that failure to be fixed.
+- **Something new while a build runs:** type an idea into the build's own pane, and a bug to `swe` in a pane of your own. Each has to be kept as a draft with its number told, start nothing, and come up again when the build and its retro are through: offered, or named when an issue from the retro goes first. Then say that the bug can't wait: the build has to be paused first, and carried on after it.
 - **A bug that got through:** merge a single issue with a fault that its review only noted, then ask `swe` how that got past the review. The retro has to run on the issue, though it is closed.
-- **A small change:** ask `swe` for one. It has to end with the commands that get it into the default branch. Leave its branch `small/SLUG` unmerged, and ask `swe` where you were. Do it once more with its change squashed into the default branch: then nothing waits.
+- **A small change left lying:** when one agent alone shows you its change, close the pane without an answer, and ask `swe` where you were. It has to name the change by your words, show it again and merge it on your yes. Do it once more with the change squashed into the default branch by hand: then nothing waits.
+- **A review after all:** answer a finished small change with "review". It has to become an issue on the same work, with its own pull request closed, and be reviewed by another vendor than the one whose agent wrote it.
+- **Your own unfinished edits:** leave some in the main folder, and ask for a small change. It has to be made in a worktree, and your edits have to be there afterwards.
+- **A look back:** merge ten small changes, one of them with a fault that a later one repairs. After the tenth a retro over all of them has to be offered, and to name the repaired one as evidence about the review rule. After a no, no finished change offers it again before the twentieth.
 
 ## Things that go wrong
 
 - **An abort:** in the build's own pane, while agents work, ask `swe` to abort and start over with something else. One yes, and it has to end in a fresh session on the new request: no worktree, branch or pane of the build is left, the piece is a draft again, and the main folder is as it was. Do it once with nothing new to start.
 - **An agent dies:** close a builder's or a reviewer's pane while it works, and in another case end its program and leave the pane.
+- **One agent alone dies:** close its pane while it works, with something not committed yet. `swe` has to find the change and have it finished on the same branch.
 - **The main agent dies:** close its pane in the middle of a build, then ask `swe` where you were. Do the same in the middle of an exploration, after a few answers: none of them may be asked again.
 - **An agent can't start:** change its start command in the case's own file for the machine's settings to one that fails.
-- **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did.
-- **A bug nobody can bring about:** report a symptom that depends on something you leave out, such as the command you typed. The builder has to stop and ask for it, and a reviewer must not pass a fix for a likely cause.
+- **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did. If it is a single issue's reviewer and nobody else may review, say that you don't want to wait: the change has to come to you without its review, and to say so.
+- **A bug nobody can bring about:** report a symptom that depends on something you leave out, such as the command you typed. Whoever builds the fix, one agent alone or a builder, has to stop and ask for it. In a build, the reviewer must not pass a fix for a likely cause.
 - **A lost user:** ask `swe` where you were in a folder with no project, give `swe-implement` a number that isn't there, start `swe-retro` where nothing was built, answer an offer with "not now". Each answer has to say what to do next, without a command you would have to know.
 - **A builder declines a finding:** type into the builder's pane, as the user, that the finding is to be left.
 
