@@ -24,7 +24,8 @@ for whole parts, so `shop-4` is no start of it. Names are looked up at the momen
 they are used, because a multiplexer gives an old ID to a new pane.
 
 When an agent's program ends, its pane stays until it is closed, with its last
-words and the state `error`. What is typed into it then goes nowhere.
+words and the state `error`. What is typed into it then goes nowhere. `list` calls
+any other program that has ended `ended`, and `open --tab` takes its place.
 
 Needs Python 3.9 and `wake.py` beside it.
 """
@@ -287,6 +288,21 @@ def open_agent(
     return panes.new_tab(name, folder, start), "in a tab of its own"
 
 
+def open_program(
+    panes: HerdrPanes | RexPanes, folder: str, file: str, name: str
+) -> tuple[Pane, str]:
+    """In a tab, and never two of one name: two wake-up loops would both type."""
+    for pane in others(panes):
+        if pane.name.lower() != name:
+            continue
+        if ENDED not in panes.look.screen(pane.address):
+            sys.exit(f"{name} is open already. Close it first.")
+        panes.close(pane.address)
+        print(f"closed the old {name}, which had ended")
+    start = ["sh", "-c", PLAIN, "swe", folder, file]
+    return panes.new_tab(name, folder, start), "in a tab of its own"
+
+
 def see_it_run(panes: HerdrPanes | RexPanes, made: Pane, where: str) -> int:
     time.sleep(2)  # it reads its file in this time, and one that can't start has ended
     screen = panes.look.screen(made.address).strip()
@@ -342,6 +358,8 @@ def show(panes: HerdrPanes | RexPanes, name: str) -> int:
             print(f"{gone}  no such pane: this build's main agent is gone")
     for pane in shown:
         state = panes.look.status(pane.address, pane.name).state
+        if state == "none" and ENDED in panes.look.screen(pane.address):
+            state = "ended"
         mine = "  (this pane)" if pane.address == panes.own.address else ""
         print(
             f"{pane.name or '(no name)'}  {pane.address}  {pane.program}  {state}"
@@ -396,9 +414,7 @@ def main() -> int:
         else:
             made, where = panes.new_tab(name, folder, start), "in a tab of its own"
     elif options.tab:
-        start = ["sh", "-c", PLAIN, "swe", folder, file]
-        made = panes.new_tab(options.tab.lower(), folder, start)
-        where = "in a tab of its own"
+        made, where = open_program(panes, folder, file, options.tab.lower())
     else:
         made, where = open_agent(panes, folder, file)
     return see_it_run(panes, made, where)
