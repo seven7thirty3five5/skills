@@ -102,7 +102,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
 1. Tell git to ignore `.workflow/` without changing any file in the repository: add the line `.workflow/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place.
 2. Make `.workflow/` in the project's main folder, and a git repository in it. Its history is what brings back a file that was overwritten, and `git clean -fdx` in the project spares a folder that is a repository. Turn commit signing off in that repository, because a question for a passphrase would stop a build, and give it the project's `user.name` and `user.email`.
-3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then.
+3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then. Rewrite none of it for this project, because a later run brings these files up to date: where the host has something else than a pull request, the `Git host` line of `settings.md` says what stands in its place.
 4. Write `settings.md` from the template below, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
 5. Commit it all with `python3 .workflow/record.py save setup "written by /swe-setup"`.
 
