@@ -8,6 +8,7 @@
   record.py check [NUMBER]                              what doesn't belong or is missing
   record.py save NUMBER MESSAGE                         check a piece, and commit it alone
   record.py save setup MESSAGE                          the same for the files at the top
+  record.py save retros MESSAGE                         the same for the folder retros/
   record.py close NUMBER                                move a closed or dropped piece to closed/
 
 SLUG is two to four words in lower case, joined by hyphens, that name the
@@ -31,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TOP = {"settings.md", "tracker.md", "for-agents.md", "record.py"}
-TOP_FOLDERS = {"templates", "closed"}
+TOP_FOLDERS = {"templates", "closed", "retros"}
 TEMPLATES = "spec issue ticket build-notes sessions retro"
 STRAY = "doesn't belong here"
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+){1,3}")
@@ -118,11 +119,14 @@ def title(file: Path) -> str:
     return read(file).partition("\n")[0].removeprefix("# ").strip()
 
 
-def retro_stopped(folder: Path) -> bool:
-    """Whether a retro was begun here and has a step that isn't ticked."""
-    file = folder / "retro.md"
+def unfinished(retro: Path) -> bool:
+    """Whether this retro was begun and has a step that isn't ticked."""
     step = r"^- \[ \] (Prerequisites|[1-5]\. )"
-    return file.is_file() and bool(re.search(step, read(file), re.MULTILINE))
+    return retro.is_file() and bool(re.search(step, read(retro), re.MULTILINE))
+
+
+def retro_stopped(folder: Path) -> bool:
+    return unfinished(folder / "retro.md")
 
 
 def take_number(used: list[int], prefix: str = "") -> int:
@@ -218,7 +222,44 @@ def show(everything: bool) -> None:
         kind = file.stem
         rows.append(f"{number:>4}  {state:<16} {kind:<6} {title(file)}")
         rows.append(f"{'':>6}{folder.relative_to(ROOT)}; {'; '.join(notes)}")
+    for file in sorted((ROOT / "retros").glob("*.md")):
+        if unfinished(file):
+            rows.append(f"{'':>6}retros/{file.name}: look back begun, not finished")
     print("\n".join(rows) or "nothing is open")
+    print(since_retro())
+
+
+def since_retro() -> str:
+    """What came into the default branch since a retro last read it, as one line."""
+    branch = setting("Default branch") or "main"
+
+    def project(*args: str) -> str:
+        command = ["git", "-C", str(ROOT.parent), *args]
+        done = subprocess.run(command, check=False, capture_output=True, text=True)
+        return "" if done.returncode else done.stdout.strip()
+
+    here = (
+        f"origin/{branch}"
+        if project("rev-parse", "-q", "--verify", f"origin/{branch}")
+        else branch
+    )
+    count = ("rev-list", "--count", "--first-parent")
+    counts = []
+    for pattern in ("*/retro.md", "closed/*/retro.md", "retros/*.md"):
+        for file in ROOT.glob(pattern):
+            commit = re.match(r"`?([0-9a-f]{7,40})", field(file, "Read up to"))
+            if commit and file.parent.name != "templates":
+                counts.append(project(*count, f"{commit[1]}..{here}"))
+    known = [int(n) for n in counts if n]
+    if known:
+        return f"{min(known)} merged into {here} since the last retro"
+    first = git("log", "--reverse", "--format=%cI").stdout.split("\n")[0]
+    merged = project(*count, f"--since={first}", here) if first else ""
+    return (
+        f"{merged} merged into {here} since the setup, and no retro yet"
+        if merged
+        else ""
+    )
 
 
 def headings(text: str) -> list[str]:
@@ -288,7 +329,10 @@ def check_piece(folder: Path) -> list[str]:
     state = field(file, "Status")
     if state not in STATES:
         problems.append(f"{file.relative_to(ROOT)}: `Status: {state}` is no state")
-    live = state not in {"draft", "dropped"}
+    # One agent alone builds a kept draft from its words, without a branch line,
+    # and leaves the rest of the file as it was.
+    alone = state == "closed" and kind == "issue" and not field(file, "Branch")
+    live = state not in {"draft", "dropped"} and not alone
     problems += check_text(file, file.name, live)
     if live and not re.search(
         r"^## Approval\n+(Approved|Asked for|Accepted) by ",
@@ -353,6 +397,10 @@ def check_top() -> list[str]:
     problems += check_folder(
         ROOT / "templates", f"({TEMPLATES.replace(' ', '|')})\\.md"
     )
+    if (ROOT / "retros").is_dir():
+        problems += check_folder(ROOT / "retros", r"\d{4}-\d\d-\d\d(-\d)?\.md")
+        for file in sorted((ROOT / "retros").glob("*.md")):
+            problems += check_text(file, "retro.md", False)
     for parent in (ROOT, ROOT / "closed"):
         for entry in sorted(parent.iterdir()) if parent.is_dir() else []:
             known = TOP_FOLDERS if entry.is_dir() else TOP
@@ -388,10 +436,10 @@ def save(which: str, message: str) -> None:
     top = git("rev-parse", "--show-toplevel").stdout.strip()
     if not top or Path(top).resolve() != ROOT:
         fail(f"{ROOT} is no longer a git repository of its own: tell the user")
-    if which == "setup":
+    if which in {"setup", "retros"}:
         problems = check_top()
-        names = sorted(TOP) + ["templates"]
-        message = f"setup: {message}"
+        names = ["retros"] if which == "retros" else sorted(TOP) + ["templates"]
+        message = f"{which}: {message}"
     else:
         problems = check_piece(find(which))
         # Both places, so that a move to closed/ is one commit.

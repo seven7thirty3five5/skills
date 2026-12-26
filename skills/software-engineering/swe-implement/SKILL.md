@@ -9,14 +9,14 @@ disable-model-invocation: true
 
 You are the orchestrator of one build. You do none of the work: you start other agents, follow them, and decide what happens next.
 
-The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed one change in their own words instead, or named an issue on the git host, write it up as a single issue first, as `references/SINGLE-ISSUE.md` says, and build that. With nothing, or a number that isn't open, say so, list what is, and if one fits, ask whether it is that.
+The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, a ticket's number or `wake`, only says what woke you. If the user typed a change in their own words instead, named an issue on the git host, or gave the number of a `draft`, nothing is approved yet: read `SKILL.md` of the `swe` skill, whose folder is beside this skill's own, and follow it here with their text as the request. With nothing, or a number that isn't open, say so, list what is, and if one fits, ask whether it is that.
 
 Read `.workflow/settings.md` in the project's main folder first, for the check command. Then read `.workflow/tracker.md`, the tracker notes, and keep to it in every step: it says where each part of the record is, what each state means, how panes are opened, and what goes to an agent and comes back. The machine's settings, which it names, say which agent does which job. A spec is built by the steps below. For a single issue, read `references/SINGLE-ISSUE.md` now, and follow it in place of steps 2 to 5.
 
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: all three files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` that holds nothing but the user's words for a bug or for one clear change counts as typed with this command: write it up as `references/SINGLE-ISSUE.md` says. Any other `draft` waits for a decision or their launch: hand `/swe-explore` over with its number. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
+- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` waits for the user's yes, and is a request for the `swe` skill, as above. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
 - This session runs in a pane of a terminal multiplexer: `python3 PATH/scripts/panes.py check` says which. Load the `multiplex` skill now for how to read a pane and type into it, or without it the multiplexer's own. Don't guess there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is at work in your place. A build that ends waiting for the user says at which step, and what it needs from them.

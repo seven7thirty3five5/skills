@@ -56,6 +56,7 @@ The orchestrator may type to you to rebase your branch, or to make a change the 
 
 - A question the ticket and spec don't answer, whose answer changes what the product does: don't guess. Set your notes to `blocked` with the question and the options you see, and end your turn.
 - A missing credential, a sign-in, or a change to a CI workflow: the same.
+- The change turns out much bigger than one reviewer can read whole, which is about 500 changed lines without the tests and without what a tool changed: the same, with how you would cut it.
 - When the answer comes, set your notes back to `building` before you go on.
 
 ## When your task says to resolve a rebase

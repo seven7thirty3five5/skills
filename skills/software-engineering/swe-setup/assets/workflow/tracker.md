@@ -16,6 +16,7 @@ Two write in `.workflow/`: the user, and the main agent they are talking to, of 
     ├── for-agents.md          what an agent in a worktree reads
     ├── record.py              makes, lists, checks, saves and closes pieces of work
     ├── templates/             what each file starts from
+    ├── retros/                retros over more than one piece, each named by its date
     ├── 7-csv-export/          a spec
     │   ├── spec.md
     │   ├── from-issue-123.md  the issue on the git host that it came from, if any
@@ -55,9 +56,9 @@ One agent writes each file, and a review, an answer or a final check is never wr
     python3 .workflow/record.py close 7
 
 - **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. `save` puts the number in front of your message, so leave it out. Keep titles and messages in single quotes, because in double quotes the shell runs what stands between backticks. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
-- **`list`** shows every open piece with its state and how far it is, a closed one too while its retro isn't finished, and with `--all` everything. Nothing says which one is "the current" one: several can be under way, and each has its own number.
+- **`list`** shows every open piece with its state and how far it is, a closed one too while its retro isn't finished, and with `--all` everything. Its last line counts what came into the default branch since the last retro. Nothing says which one is "the current" one: several can be under way, and each has its own number.
 - **`check`** names what doesn't belong, headings that are missing, two tickets with one title, an approval that isn't there, and a review without its verdict. Put right what it names.
-- **`save`** checks a piece and commits it alone. It saves nothing while a file lies there that doesn't belong, because such a file may hold a secret, and history keeps what it gets. Save once per turn in which you wrote here. For the files at the top it is `save setup`.
+- **`save`** checks a piece and commits it alone. It saves nothing while a file lies there that doesn't belong, because such a file may hold a secret, and history keeps what it gets. Save once per turn in which you wrote here. For the files at the top it is `save setup`, and for `retros/` it is `save retros`.
 - **`close`** moves a closed or dropped piece to `closed/` and saves it. Nothing is ever deleted: the next retro reads the last ones, and a number is never used again.
 
 - **Commit titles** follow the form that the project's `AGENTS.md` gives. Where the skills say Conventional Commit, they mean that form.
@@ -83,13 +84,13 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 
 | Status | Means |
 | --- | --- |
-| `draft` | Not approved yet: an idea kept for later, one that is being explored, or a spec or an issue that waits for the user's launch |
+| `draft` | Not approved yet: an idea kept for later, one that is being explored, or a spec or an issue that waits for the user's yes |
 | `ready-for-agent` | The user approved it, and the next step is an agent's: to start its build, or to carry it on. A build starts on this state and on no other |
 | `needs-a-human` | The next step on something in it is the user's: a question to answer, an OK to give, or the finished branch to review and merge |
 | `closed` | Merged by the user. A spec stays where it is until its retro is finished, and then goes to `closed/`. A single issue goes there at once |
 | `dropped` | It will not be done |
 
-- Something becomes `ready-for-agent` only on the user's word: their "launch" of it, a change they asked for in their own words, a change they picked in a retro, their answer to what waited for them, or the line set by their own hand.
+- Something becomes `ready-for-agent` only on the user's word: their "launch" of it or their yes to its lines, a change they picked in a retro, their answer to what waited for them, or the line set by their own hand.
 - A build under way has no state of its own. It stays `ready-for-agent`, and its build notes show that a build has taken it and how far it is.
 - A ticket has no state, and the orchestrator of its build works out where it stands. Its line says `open`, `merged` or `dropped`. The commit that a merged ticket became is the one with its title among those that the spec's branch has and the default branch hasn't. So no two tickets of a spec have the same title.
 
@@ -101,11 +102,13 @@ The user never has to know which command comes next: each one offers it when it 
 2. Load the `handoff` skill and hand over with it. The command and its text are the prompt, in the form that the machine's settings give under "How a command is typed". The new session runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from there, character for character. It opens on the left of your own pane: name your pane in the command that opens it, or it goes wherever the user is looking, which may be another project. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it. Once it is sent, see on its screen that the skill runs.
 3. Only on a no, or without that skill or what it needs, give the user the command, in that same form, to type into a new session of the main agent in that folder. If the work has a number, tell them that `/swe`, typed in that form too, finds it again at any time. If it has none, it is written down nowhere yet: offer to keep it as a draft.
 
-**When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and offer the first of these that there is, by the steps above. The user has to say yes to it, also when it is approved already. Name the others in a line each:
+**When a piece of work is finished,** which is a single issue after its clean-up, a spec after its retro, what one agent alone made and merged, and anything that was dropped, no command follows from it by itself. So look at `record.py list`, and offer the first of these that there is, by the steps above. The user has to say yes to it, also when it is approved already. Name the others in a line each:
 
-1. `/swe-implement NUMBER` for the first piece that is `ready-for-agent` and that no build has taken.
-2. The next command for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on. It is `/swe-implement NUMBER` for one that holds nothing but their words for a bug or one clear change, and `/swe-explore NUMBER` for any other.
-3. `/swe-implement NUMBER` for one that is ready in the project where the workflow's skills are developed, when the machine's settings name it.
+1. `/swe-implement NUMBER` for a build that is paused.
+2. `/swe-implement NUMBER` for the first piece that is `ready-for-agent` and that no build has taken.
+3. The next command for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on. After a change that has no number, that is a draft with today's date on its `From:` line. It is `/swe-explore NUMBER` for a spec and for one that is being explored, and `/swe NUMBER` for any other.
+4. `/swe-retro`, alone, when this piece brought what the last line of `list` counts since the last retro to or past 10, 20, 30 and so on. In between it isn't offered, so that a no isn't asked again after every change.
+5. `/swe-implement NUMBER` for one that is ready in the project where the workflow's skills are developed, when the machine's settings name it.
 
 If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and tell them that `/swe` carries any of them on, or takes something new.
 
@@ -114,7 +117,7 @@ If there is none, say so, give each piece that is still open a line, a paused or
 **A project has one main agent at a time,** the one the user talks to. It has the left side of its tab. The agents it starts have the right side, or tabs of their own when there is no room. `scripts/panes.py` of the `swe-implement` skill, beside the folder of the skill you are following, opens, names, lists and closes all of them in Herdr and in Rex, and `--help` says how. Use it for all four: it finds a pane by its name at that moment, leaves the keyboard with the user, and never closes the pane it is run in, except with `--own`. For what is on a pane's screen, load the `multiplex` skill, or without it the multiplexer's own. In another multiplexer, do the same with its own commands.
 
 - **Your own pane** is named `REPOSITORY-NUMBER`, in lower case, for the piece you are at work on. Give it that name with `panes.py name` as soon as you know the number. By it another session finds you, and sees that somebody is at work on this piece.
-- **When the user brings something new** while you are at work, such as an idea, a bug or a small change, write it down as something to keep for later. Tell them its number, and that you come back to it when this piece is through, and go on. If it can't wait, they say so: then what is going on is paused first, as `references/RESUME.md` of the `swe` skill says. If it is only a question, answer it.
+- **When the user brings something new** while you are at work, such as an idea, a bug or a small change, write it down as something to keep for later. Tell them its number, and that you come back to it when this piece is through, and go on. If it can't wait, they say so: then what is going on is paused first, as `references/RESUME.md` of the `swe` skill says, and you hand `/swe` over with what can't wait, in their words. If it is only a question, answer it.
 
 ## Open the main agent
 
@@ -167,7 +170,7 @@ When the user has a build wiped, the record goes back to before its launch.
 
 ## The retro's record
 
-A build's record is the folder of its spec or single issue, its history, and the commits that it brought into the default branch, which the build notes name after the user's merge. The retro's own record is `retro.md` in that folder, also when the folder is in `closed/` already. When it is finished, `close` the spec.
+A build's record is the folder of its spec or single issue, its history, and the commits that it brought into the default branch, which the build notes name after the user's merge. The retro's own record is `retro.md` in that folder, also when the folder is in `closed/` already. When it is finished, `close` the spec. A retro that follows no one piece has its record in `retros/YYYY-MM-DD.md` instead, copied from the same template. The line `Read up to:` at the top of either names the last commit on the default branch that the retro has read, and `list` counts from there.
 
 ## Hand over
 

@@ -1,4 +1,5 @@
 # Retro
+Read up to: <the last commit on the default branch that this retro has read>
 
 ## Progress
 <The list from the skill.>
