@@ -55,7 +55,7 @@ Find all of this out yourself. Ask the user nothing that a command can tell you.
 - **The project:** the default branch, the remote and its git host, an existing `~/agents/workflow/REPOSITORY/` and what is in it, the commands the project already has for formatting, lint, types and tests, and how long they take, the form of its commit messages, from its guide, its hooks and its history, and what it tells people and agents about itself: `AGENTS.md` or another file with instructions for agents, a glossary, records of decisions. If the project has a `.workflow/` of its own, stop and ask: agents get their copies under that name.
 - **The machine:** the multiplexer, and the machine's settings, or another file that the user named for them. If the file is there, see that what it names still is. If it isn't, find out what belongs in it. `assets/machine/settings.md` is its template, and the one place in the workflow that names an agent, its command or its model. Which coding agents are installed, the template's and any other? Does one tool keep every agent's sessions, as the template's last section says? Where did the main agent install this workflow's skills from, may the user push there, and where on this machine is a clone of it?
 
-**A record that is there already** names its main folder in its `settings.md`. If that is this one, the project was set up before, perhaps in an earlier clone: go on from what is there. Only if the record is about something else, which had this name before, propose to rename its folder. If it is another folder that still exists, stop: records, worktrees and panes go by the folder's name, so the user has to rename one of the two. With no record under this name, look whether another in `~/agents/workflow/` names this repository on the git host. If its main folder is still there, this is a second clone: ask in which of the two they work, and the record goes with that one. When the main folder was moved or renamed, propose to correct the line and the paths in the notes of open builds, to give the project's folders in `~/agents/workflow/`, `~/agents/worktrees/` and `~/agents/references/` its new name, and then to run `git worktree repair` with the path of each worktree.
+**A record may be there already:** under this project's name, or under another one in `~/agents/workflow/`, whose `settings.md` names this repository on the git host. If there is one, read `references/EXISTING-RECORD.md` before you propose anything.
 
 **A project keeps the ways it has:** the form of its commit messages, and the name and place of its glossary and its decisions. When its instructions for agents are in a file that only one vendor's agents read, such as `CLAUDE.md`, propose to move what holds for every agent into `AGENTS.md`. What only that vendor's agents can use stays, below one line that points to `AGENTS.md`. Otherwise the other vendors' agents never see the rules, and the one that reads its own file may never see `AGENTS.md`. A number that the host adds to a title when it merges, such as `(#412)`, is no part of the form of commit messages, and no agent writes one. Where each pull request becomes one commit, ask whether a spec's should too, or keep one for each ticket.
 
@@ -113,37 +113,11 @@ Done when: every part is done and read back from the host, or skipped for a reas
 1. Each agent gets its copies in a `.workflow/` in its worktree. Tell git to ignore that without changing any file in the repository: add the line `/.workflow/` to the repository's own exclude file, `info/exclude` in its common git folder, which every worktree shares, unless the line is there already. `.gitignore` is a committed file, so it is not the place.
 2. Make `~/agents/workflow/REPOSITORY/`, and a git repository in it. Its history is what brings back a file that was overwritten. Turn commit signing off in that repository, because a question for a passphrase would stop a build, and give it the project's `user.name` and `user.email`.
 3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then. Rewrite none of it for this project, because a later run brings these files up to date: where the host has something else than a pull request, the `Git host` line of `settings.md` says what stands in its place.
-4. Write `settings.md` from the template below, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
+4. Write `settings.md` from its template, `assets/settings.md`, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
 5. Commit it all with `python3 ~/agents/workflow/REPOSITORY/record.py save setup "written by /swe-setup"`.
 6. Clone each project that they named in step 1, with its history, to `~/agents/references/REPOSITORY/NAME`: REPOSITORY is this project, and NAME is the other one. Then make the clone read-only: `chmod -R a-w`. It never goes into this project, because agents there would take its instructions for orders.
 
-```markdown
-# Workflow settings
-
-Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workflow reads it when it starts.
-
-- Main folder: `~/PATH`
-- Default branch: main
-- Check command: `COMMAND`
-- Whole check: the check command
-- Prepare a new worktree: none
-- Shared by all worktrees: nothing
-- Issues come from: GitHub, OWNER/REPO, read with `gh`
-- Git host: GitHub, OWNER/REPO, public, with `gh`
-- Commit titles: Conventional Commits
-- Merge a spec with: "Rebase and merge"
-- Merge a single issue with: "Squash and merge"
-- Agent account: LOGIN, commits as NAME <EMAIL>
-- Agent account's token expires: YYYY-MM-DD
-- As the agent account: `COMMAND LINE`
-- Push: `COMMAND LINE`
-- Agents get: `GH_TOKEN=none`
-- Maintainer: LOGIN
-- Backup of this folder: none
-- This machine's settings: `~/.config/swe/settings.md`
-```
-
-Where the whole check is a command of its own, its line gives that command and how long it takes. Where commit messages have another form here, also one that adds something to Conventional Commits, the line on commit titles gives that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
+**Filling in `settings.md`.** Where the whole check is a command of its own, its line gives that command and how long it takes. Where commit messages have another form here, also one that adds something to Conventional Commits, the line on commit titles gives that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
 
 Done when: the files are in the last commit of the record's repository, `python3 ~/agents/workflow/REPOSITORY/record.py check` finds nothing wrong, the user has seen `settings.md`, `git check-ignore .workflow/x` in the project prints that path, and each project they named is cloned, read-only.
 
