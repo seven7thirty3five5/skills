@@ -97,7 +97,11 @@ A spec or a single issue is in one state at a time, on its `Status:` line. It sa
 
 ## The next command
 
-The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Telling them what to type is no offer. A command that has to stop early leaves nobody stuck either: it says what is missing, and ends with the question whose yes goes on from there. Where nothing else fits, that is handing `/swe` over. Where a skill says to hand `/NAME TEXT` over, read these three again and do them in order:
+The user never has to know which command comes next: each one offers it when it is finished, and starts it on their yes. Telling them what to type is no offer. A command that has to stop early leaves nobody stuck either: it says what is missing, and ends with the question whose yes goes on from there. Where nothing else fits, ask what they want done, and route the answer.
+
+**To route a request,** which is anything the user wants that has no command yet, read `SKILL.md` of the `swe` skill and follow it with their words here, in this session. It opens the session that does the work, and this one changes nothing itself. Never start a session on `/swe`: only the user types that, and a session that did would know less than you do and open just another one.
+
+Where a skill says to hand `/NAME TEXT` over, read these three again and do them in order:
 
 1. If the work has a number, write into its record what this session knows and the record doesn't, and save. The new session reads the record and its prompt, and nothing of this conversation.
 2. Load the `handoff` skill and hand over with it. The command and its text are the prompt, in the form that the machine's settings give under "How a command is typed". The new session runs in the main folder of the project that the work belongs to, and is started with the main agent's start command from there, character for character. It opens on the left of your own pane: name your pane in the command that opens it, or it goes wherever the user is looking, which may be another project. The skill shows the user the command and asks them once. That question is the offer, so don't ask one of your own before it. Once it is sent, see on its screen that the skill runs.
@@ -107,24 +111,24 @@ The user never has to know which command comes next: each one offers it when it 
 
 1. `/swe-apply NUMBER` for a build that is paused.
 2. `/swe-apply NUMBER` for the first piece that is `ready-for-agent` and that no build has taken.
-3. The next command for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on. After a change that has no number, that is a draft with today's date on its `From:` line. It is `/swe-align NUMBER` for a spec and for one that is being talked through, and `/swe NUMBER` for any other.
+3. The next command for a `draft` with a higher number than this piece, the lowest first: the user brought it while this work was going on. After a change that has no number, that is a draft with today's date on its `From:` line. It is `/swe-align NUMBER` for a spec and for one that is being talked through. Any other has no command: offer it in a question of your own, and route it on their yes.
 4. `/swe-retro`, alone, when this piece brought what the last line of `list` counts since the last retro to or past 10, 20, 30 and so on. In between it isn't offered, so that a no isn't asked again after every change.
 5. `/swe-apply NUMBER` for one that is ready in the project where the workflow's skills are developed, when the machine's settings name it.
 
-If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and ask what they want to do next. Whatever they answer, also something small, is text typed behind `/swe`: follow that skill with it here, in this session. It opens a new session for the work, and this one changes nothing itself.
+If there is none, say so, give each piece that is still open a line, a paused or stopped build first, and ask what they want to do next. Route whatever they answer, also something small.
 
 ## Panes
 
 **A project has one main agent at a time,** the one the user talks to. It has the left side of its tab. The agents it starts have the right side, or tabs of their own when there is no room. `scripts/panes.py` of the `swe-apply` skill, beside the folder of the skill you are following, opens, names, lists and closes all of them in Herdr and in Rex, and `--help` says how. Use it for all four: it finds a pane by its name at that moment, leaves the keyboard with the user, and never closes the pane it is run in, except with `--own`. For what is on a pane's screen, load the `multiplex` skill, or without it the multiplexer's own. In another multiplexer, do the same with its own commands.
 
 - **Your own pane** is named `REPOSITORY-NUMBER`, in lower case, for the piece you are at work on. Give it that name with `panes.py name` as soon as you know the number. By it another session finds you, and sees that somebody is at work on this piece.
-- **When the user brings something new** while you are at work, such as an idea, a bug or a small change, write it down as something to keep for later. Tell them its number, and that you come back to it when this piece is through, and go on. If it can't wait, they say so: then what is going on is paused first, as `references/RESUME.md` of the `swe` skill says, and you hand `/swe` over with what can't wait, in their words. If it is only a question, answer it.
+- **When the user brings something new** while you are at work, such as an idea, a bug or a small change, write it down as something to keep for later. Tell them its number, and that you come back to it when this piece is through, and go on. If it can't wait, they say so: then what is going on is paused first, as `references/RESUME.md` of the `swe` skill says, and then you route what can't wait. If it is only a question, answer it.
 
 ## Open the main agent
 
-Four things end with the next main agent at work in your place, and no others: a launch, a build that goes on in a fresh session, the retro after a spec's merge, and a wipe. Ask nothing first, and leave the `handoff` skill out of it: the user's yes came earlier, and they may be away.
+Four things end with the next main agent at work in your place, and no others: a launch, a build that goes on in a fresh session, the retro after a spec's merge, and a wipe with nothing new to start. Ask nothing first, and leave the `handoff` skill out of it: the user's yes came earlier, and they may be away.
 
-1. Write two files outside the repository. `PROMPT_FILE` holds the command, with its text on the same line, in the form under "How a command is typed" in the machine's settings. The other holds the line `exec START "$(cat PROMPT_FILE)"`, where `START` is the start command from there in the row of the main agent, not the builder's, character for character. Read both there again when you write them.
+1. Write two files outside the repository. `PROMPT_FILE` holds the command, with its text on the same line, in the form under "How a command is typed" in the machine's settings. The other holds the line `exec START "$(cat PROMPT_FILE)"`, where `START` is the start command from there in the row of the main agent, not the builder's, character for character. Read both there again when you write them. After a wipe there is no command: the line is `exec START` alone, and in 3 you see that the agent waits for the user.
 2. Run `panes.py next MAIN_FOLDER REPOSITORY-NUMBER --run FILE` with the second file, where NUMBER is the piece that the new agent goes to work on. It opens on the left of your pane.
 3. See on its screen that the skill runs. An agent at work without it took the command for plain text, and may already be changing code: stop it, undo what it changed in the main folder and nothing that lay there uncommitted before, and start again with the right form. If it doesn't start, keep your own pane and say why.
 4. Close your own pane, as the last thing you do: `panes.py close --own`. The user goes on in the new one, so no report follows.

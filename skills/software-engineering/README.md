@@ -121,7 +121,7 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 ### The commands
 
 - **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
-- **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It is typed and not loaded into every session, which cost other projects tokens for no gain.
+- **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it: no step opens a session on it, because such a session would only open another. A step that needs a request routed does that itself, by the same file. It isn't loaded into every session, which cost other projects tokens for no gain.
 - **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
 - **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because Herdr can't do that and I have already said yes.
 

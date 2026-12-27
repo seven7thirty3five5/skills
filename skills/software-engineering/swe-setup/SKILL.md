@@ -20,7 +20,7 @@ A run produces the two things that every other command of this workflow reads.
 
 Finished work reaches the user as one pull request on the project's git host. So a run also sets up an account for the agents there, and rules under which only the user merges, as far as the host can hold them. It ends with a report of what holds each promise. Run it as the user.
 
-The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in the record's folder that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below the words `Next, once the setup is done:` stands the command that the user was on the way to, with its text. Keep it word for word for step 6, and do nothing of it here. What stands below a line `To keep as a draft:` is no part of that command: step 6 writes it down.
+The text that came with the invocation names a step to redo, gives the user's answers ahead of time, or is empty. With no step named, go through every step: one whose "Done when" already holds is reported and skipped, so running this again is safe. It also brings every file in the record's folder that comes from `assets/workflow/` up to date. An answer given ahead of time counts as the user's answer to that step's question. Below the words `Next, once the setup is done:` stands what the user was on the way to: a command with its text, or a request in their words. Keep it word for word for step 6, and do nothing of it here. What stands below a line `To keep as a draft:` is no part of that: step 6 writes it down.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
@@ -129,6 +129,6 @@ Say too that the specs, tickets and notes are on this machine alone. A private r
 
 Then say what the user has to do before the first build, so that it doesn't stop a minute after it starts: commit what is uncommitted and belongs in the project, because a build starts from the default branch's last commit, and answer each agent that they left in step 3.
 
-If something came along below `To keep as a draft:`, write it down now as an issue in `draft`, with the user's words in it, and tell them its number. Last, go on, as the tracker notes that you wrote say under "The next command". Hand over the command that came with the invocation, with its text. After a first setup without one, hand `/swe` over alone, which asks the user what they want done. After a step that was only redone, nothing follows.
+If something came along below `To keep as a draft:`, write it down now as an issue in `draft`, with the user's words in it, and tell them its number. Last, go on as the tracker notes say under "The next command". Hand over the command that came with the invocation, with its text, or route the request that did. After a first setup without either, ask the user what they want done, and route that. After a step that was only redone, nothing follows.
 
 Done when: the user has the table and that list, and has said yes or no to the next command where there is one.

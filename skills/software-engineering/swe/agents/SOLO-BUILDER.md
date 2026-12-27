@@ -27,7 +27,7 @@ Then write to them, short enough for a phone: what is different now, what you ra
 - **"review"**, and another vendor's agent looks at it first.
 - What to change.
 
-On "review", here or in one of the cases above, hand `/swe` over with the `handoff` skill, with their words, that they want a review, what you found, and your branch. If you have a pull request open, close it first, and say there why: what gets reviewed has one of its own. Their word is the yes: tell the skill so, and it sends without another question.
+On "review", here or in one of the cases above, do what `PATH/swe/references/RESUME.md` says in item 7 to have a small change reviewed, here in this session, with what you found. Say in the pull request, if you have one open, why it closes: what gets reviewed has one of its own. Their word is the yes: tell the `handoff` skill so, and it sends without another question.
 
 ## Merge it
 
@@ -37,4 +37,4 @@ Merge nothing without their word. On it:
 2. Merge it the way this project does it. Never approve it in the user's name, and never use a right of theirs to get past a rule: where the host asks for their own approval, they merge it there, and you go on once they have.
 3. Switch the folder back to the default branch, bring that up to date, and delete your branch. If you worked in a worktree, remove it and your branch, and leave the folder as it is.
 4. If the change has a number in the record, set its `Status:` to `closed` and run `python3 ~/agents/workflow/REPOSITORY/record.py close NUMBER`, or it is offered again.
-5. Say in a line that it is in. Where the project has that `tracker.md`, go on as it says under "The next command" for a finished piece of work. Without one, ask what they want to do next. Whatever they answer, also something small, is text typed behind `/swe`: follow that skill with it here, in this session. It opens a new session for the work, and this one changes nothing itself.
+5. Say in a line that it is in. Where the project has that `tracker.md`, go on as it says under "The next command" for a finished piece of work. Without one, ask what they want to do next. Whatever they answer, also something small, is a request: follow `PATH/swe/SKILL.md` with it here, in this session. It opens a new session for the work, and this one changes nothing itself.
