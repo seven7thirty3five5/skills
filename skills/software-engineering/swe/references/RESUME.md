@@ -10,13 +10,13 @@ Take the specs and issues from step 1, or only the one the request names, and re
 
 | What the record shows | Where it stands | What carries it on |
 | --- | --- | --- |
-| `draft` that holds nothing but the user's words | Kept for later | You. Its words are the request, from step 2 of `SKILL.md` on. Ask first whether to start on it now, unless they named it to `swe`, by its number or in words: that was the yes |
+| `draft` that holds nothing but the user's words, with no unmerged branch `small/*` whose description names it, which is item 7 | Kept for later | You. Its words are the request, from step 2 of `SKILL.md` on. Ask first whether to start on it now, unless they named it to `swe`, by its number or in words: that was the yes |
 | `draft` of a single issue that is written up, and has no `## Decisions`, and whose Approval doesn't say that it changes or was brought back | It waits for the user's yes | You, from step 5 of `SKILL.md` on: show it and ask. After a wipe, ask first what should be different this time |
 | Any other `draft` | It waits for the user: for a decision, or for their launch. Its text says how far it is | `swe-align NUMBER` |
 | `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-apply NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
-| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave, to read the change and to merge it, and ask them to say here when they have. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
-| Merged, and the working space still holds something of its build | In the middle: merged, and not cleaned up | `swe-apply NUMBER`, which cleans up and opens a spec's retro |
+| `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave, to read the change and to merge it, and ask them to say here when they have. See first whether it is merged already: then the next row holds. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
+| Merged, and the working space still holds something of its build, or the state isn't `closed` yet | In the middle: merged, and not cleaned up | `swe-apply NUMBER`, which cleans up and opens a spec's retro |
 | Merged, and its retro record is unfinished | In the middle: the retro stopped part-way | `swe-retro NUMBER`, or `swe-retro` alone for a look back in `retros/` |
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
 | Dropped, a merged single issue with no retro record, or anything merged with a finished one | Nothing to carry on | Say so, and do what its row under "Input" says |
@@ -40,9 +40,10 @@ A talk and a retro have a session too, in a pane of that same name. One that is 
 `/swe` was typed where a step of the workflow is under way. First write into its record what this conversation decided and the record lacks.
 
 - **Without a new request,** say in a few lines where it stands and what it waits for, and go on with it here, as its own skill or instructions say. Nothing is handed over. If they are stuck, name what else they can do: leave it for later, pause it, or drop it. A run of `/swe` that waits for an answer puts its question again.
-- **With a new request, in a talk:** the talk is saved as a draft and waits. Say so with its number, and go on with the request from step 2 of `SKILL.md`. The handover closes this pane.
+- **With a new request, in a talk:** the talk is saved as a draft and waits. Say so with its number, and go on with the request from step 1 of `SKILL.md`. The handover closes this pane.
 - **With a new request, in a build:** item 5 says what happens to it.
-- **With a new request, in a retro, a setup or a small change:** propose which goes first, in one question. The other is kept: a request as a draft, and the rest by its record or its branch.
+- **With a new request, in a retro, a setup or a small change:** propose which goes first, in one question, unless they said. The other is kept: a request as a draft, and the rest by its record or its branch.
+- **With something else than an answer, while a run of `/swe` waits for one:** it takes the place of that question. If the first request is written down nowhere and they didn't take it back, keep it as a draft, and tell them its number.
 
 ## 3. What belongs to no piece of work
 
@@ -61,7 +62,11 @@ Give one line for each piece: its number and title, where it stands, whose move 
 - **A build with an agent at work** is left without asking: say which, and where it runs. New work waits for it. So write a new request down as a draft, as the tracker notes say for something to keep for later, tell them its number and that it comes up when this build is through, and stop there. Pause the build for it only when they say that it can't wait.
 - **A build that waits only for the user,** for their answer or their merge, holds no new request up. Propose to pause it, which loses nothing, and to go on with the request, both on one yes.
 
-For each other piece in the middle, propose the one of these that you would choose, in a question that a plain yes answers, and name the others beside it:
+**When they said what to do with a piece,** as in "carry on with 12", "pause 12" or "I merged 11", that was the yes: do it, and tell them in a line what else is in the middle. A number alone doesn't say it, and a wipe always shows its list first.
+
+**When several are in the middle,** as after a crash, they still get one message with one question. A plain yes to it carries on the first of these and leaves the others as they are: what is merged and not cleaned up, a build that stopped, a retro or a setup that stopped, a small change. If they named a piece, or said what goes first, the question is about that one instead. Say that the others are offered again when that one is through.
+
+Of the piece that you ask about, propose the one of these that you would choose, in a question that a plain yes answers, and name the others beside it:
 
 - **Carry it on.** Go to step 6 of `SKILL.md` with its command, and the number alone after it. The new session knows only the record. So show the prompt with this question, and one yes covers the note and the handover, and the `handoff` skill doesn't ask again. On it, before you hand over, write into the build notes what it would otherwise miss, dated, and save: under "Waits for the user" the user's answer to an open question, in their words, and in the log anything you saw that the record doesn't say or gets wrong, such as a ticket whose code lacks what its "Done when" asks, marked as seen by `swe` and to be checked. For a retro, write it into the retro record. If the user also brought a new request, write it down as a draft first, as the tracker notes say for something to keep for later, and tell them its number.
 - **Pause it.** Item 8. Then go on with their request, from step 2 of `SKILL.md`.
@@ -83,7 +88,7 @@ Abort, cancel, throw away, start over: they all mean this. A wipe takes a build 
    - Of a single issue, keep `issue.md`, `from-issue-N.md`, `sessions.md`, and of `evidence/` what these name. Remove everything else.
    - Take out every `Branch:` and `Pull request:` line, the spec's or the issue's too, and every OK of the user's to merge something: it was for work that is gone. In place of all that stands under `## Approval`, write `Taken back by a wipe on DATE.`, which the next approval replaces in turn. Set the state to `draft`, and save.
 5. **Check:** `git worktree list`, the branches and the multiplexer show nothing of the build but your own pane, and its state is `draft`, or `dropped`.
-6. **Go on in a fresh session.** If they asked for new work, take that from step 2 of `SKILL.md` on, here, without what they said about the abort, which is done: the session that step 6 there opens is the fresh one. If not, open the main agent with no command, in a pane named `REPOSITORY`, as the tracker notes say under "Open the main agent". It waits for whatever the user types. Your own pane closes last.
+6. **Go on in a fresh session.** If they asked for new work, take that from step 2 of `SKILL.md` on, here, without what they said about the abort, which is done: the session that step 6 there opens is the fresh one. If they want this same piece started over, ask what should be different this time, and go on with it as item 1 says: the session that this opens is the fresh one. If neither, also when the piece was dropped, open the main agent with no command, in a pane named `REPOSITORY`, as the tracker notes say under "Open the main agent". It waits for whatever the user types. Your own pane closes last.
 
 What belongs to no piece of work is wiped the same way. It has no record to take back and needs no fresh session.
 

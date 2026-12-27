@@ -15,16 +15,16 @@ The input is the text that came with the invocation. When it names a piece of wo
 
 | Input | What this run does |
 | --- | --- |
-| Nothing | A look back over everything that was merged since the last retro, with its record in `retros/`. If nothing has been merged here since the setup, say so, and ask what they want done instead |
+| Nothing | A look back over everything that was merged since the last retro, with its record in `retros/`. If nothing has been merged here since the setup, say so, ask what they want done instead, and route that |
 | The user's own words | A bug that escaped, or something to look into: see below. If they want something built or changed, there is nothing to look back on: say so, and route it as a request |
 | An issue or a pull request that is new here | If the issue says that something is wrong with the product, a bug that escaped. If it asks for something new, there is nothing to look back on: say so, and route it as a request. A merged pull request is a change without a record: look back on that one, with the record in `retros/` |
 | A draft | If it is a bug in something that was merged, a bug that escaped. Otherwise it isn't built: say so, and offer what carries it on, as `references/RESUME.md` of the `swe` skill says |
 | Approved, not started | The same |
 | Under way | The same, and say what is still open |
-| Merged | The retro of that piece. If it has a finished one, say so, and ask what else they want to look at |
+| Merged | The retro of that piece. If its state isn't `closed` yet, the clean-up goes first: offer `/swe-apply NUMBER`, which does it and then opens the retro. If it has a finished one, say so, and ask what else they want to look at |
 | Dropped | Nothing of it was merged: say so, and offer the look back over everything |
 
-**A bug that escaped:** trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. A look back that finds one keeps its own record. If one agent alone made it, or the user, the record goes into `retros/`, and git and the session show how it came about. A retro doesn't repair the bug. If it is still there, see before you start that the record has it, as a draft with its `From:` line, and tell the user its number.
+**A bug that escaped:** trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. A look back that finds one keeps its own record. If one agent alone made it, or the user, and it has no folder in the record, the retro's goes into `retros/`, and git and the session show how it came about. A retro doesn't repair the bug. If it is still there, see before you start that the record has it, as a draft with its `From:` line, and tell the user its number.
 
 A single issue stands in here for both the spec and its one ticket.
 

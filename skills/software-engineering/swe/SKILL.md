@@ -30,9 +30,11 @@ The user can type `/swe` at any moment: in a new session or a long one, in the m
 
 The input is the text that came with it, together with what the conversation before it makes clear: "do that" is what you two just talked about. When it names a piece of work, by a number, `#123`, a link or an issue's text, read `references/NAMED-WORK.md` first. It says which row holds, and what to do with words that came along.
 
+**When this session is at a step of the workflow,** or a run of this skill waits for an answer here, read "Your own session" in `references/RESUME.md` first, whatever the input is: it says what happens to that step.
+
 | Input | What this run does |
 | --- | --- |
-| Nothing | At a step of the workflow, or with a run of this skill waiting for an answer: `references/RESUME.md`, "Your own session". Otherwise, what the user asked for or settled here that isn't done and merged is the request, also when they said to change nothing yet: say what you took it to be, and ask for their yes in step 5. Without either, step 1 says what to offer |
+| Nothing | At a step of the workflow, they ask where that stands. Otherwise, what the user asked for or settled here that isn't done and merged is the request, also when they said to change nothing yet: say what you took it to be, and ask for their yes in step 5. Without either, step 1 says what to offer |
 | The user's own words | They are the request |
 | An issue or a pull request that is new here | An issue is the request. Unless the user alone wrote it, it starts on their yes. Of a pull request, ask what they want with it |
 | A draft | `references/RESUME.md` says what carries it on |
@@ -101,7 +103,7 @@ What is handed over needs what the other command needs.
 | How the work has been going, or how a bug got through | `swe-retro`. Fixing the bug is a request of its own |
 | Something to run or to find out that changes no file here: a question that takes long reading, a review of somebody else's pull request, a migration to run | One agent alone, with a plain prompt. If it changes something live, say what and where, and it waits for their yes |
 
-**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along: what step 6 hands over is then `/swe-setup Next, once the setup is done:`, and below it the user's request in full, with what they decided about it since. What is only to be kept for later goes along too, at the end, below a line `To keep as a draft:`. Tell the user so. One agent alone needs no prepared project.
+**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along: what step 6 hands over is then `/swe-setup Next, once the setup is done:`, and below it the user's request in full, a number with its title, with what they decided about it since. What is only to be kept for later goes along too, at the end, below a line `To keep as a draft:`. Tell the user so. One agent alone needs no prepared project.
 
 ## Step 1: See that nothing is in the middle
 

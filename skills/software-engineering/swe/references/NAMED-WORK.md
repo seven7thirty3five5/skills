@@ -40,7 +40,7 @@ For one that is new here, two things change what you do with it:
 | A draft | `Status: draft`, and no unmerged `small/*` branch whose description names it |
 | Approved, not started | `ready-for-agent`, and no build notes |
 | Under way | Build notes, and `ready-for-agent` or `needs-a-human`. A `small/*` branch that isn't merged is too, but it is one agent's alone and no build: item 7 of `RESUME.md` says how it goes on |
-| Merged | `closed` |
+| Merged | `closed`. Or build notes and another state, but the work is in the default branch: the user merged, and nobody was there to write it down. So look at that, or ask the git host, before you call a piece that waited for its merge "under way" |
 | Dropped | `dropped` |
 
 What that row says is what this run does. Where it is this command's own work, go on here, also when the user named the piece by its issue. Where it isn't, that is no error of theirs: say in a line where the piece stands, and end with one question that goes on from there, which a yes answers where that is possible. Naming an approved piece to `swe` or `swe-apply`, also by its ticket or its issue, is already the yes to its build: say what gets built, and go on. What `swe` finds in the middle, it still asks about first. To route a request is to follow `SKILL.md` of the `swe` skill with it, here in this session. That happens before this command's prerequisites are checked, because then only those of the other one count.
