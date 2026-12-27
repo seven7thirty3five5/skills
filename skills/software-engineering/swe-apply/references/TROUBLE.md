@@ -48,5 +48,3 @@ If the change makes most of the tickets wrong, say so, and ask whether to settle
 **You were started and the build notes name another pane.** See "One orchestrator per build" in the skill.
 
 **The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
-
-**Cleaning up.** Remove a worktree with `git worktree remove`, never by force. If it holds changes that aren't committed, or commits whose work the user has neither merged nor dropped, leave it and tell the user. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.

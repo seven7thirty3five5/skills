@@ -1,6 +1,6 @@
 # What goes into a worktree, and what comes back
 
-For the orchestrator: before it starts an agent, each time before it types to one, and when an agent's turn has ended. An agent may be refused when it reaches outside its worktree. So it works on copies in a folder `.workflow/` there, and only you carry files between that folder and the record.
+For the orchestrator: before it starts an agent, each time before it types to one, when an agent's turn has ended, and before it removes a worktree. An agent may be refused when it reaches outside its worktree. So it works on copies in a folder `.workflow/` there, and only you carry files between that folder and the record.
 
 **Git has to ignore `.workflow/`** before anything is in it: `git check-ignore .workflow/x` in the worktree prints that path. If it prints nothing, the project was cloned anew: add the line `/.workflow/` to `info/exclude` in its common git folder.
 
@@ -21,5 +21,10 @@ Copy over what is there, because an answer or an amendment may have changed it, 
 
 When its turn has ended, copy what the agent wrote into the folder that its files came from: a builder's `notes.md` and `answer-N.md`, a reviewer's `review-N.md`, a second reviewer's `second-review-N.md`, a final checker's `final-check-N.md`, the `rebase.md` of one that resolved a conflict, and what any of them added to `evidence/`, never over a file that is there under the same name. Leave the copies you gave it, such as `spec.md`: they may be older than the record's.
 
-- **Unfinished** is a review or a final check without its first line, the verdict, and one whose agent stopped in the middle of its turn, whatever its first line says. Leave it where it is.
-- **Before you remove a worktree,** whatever the reason, bring back all that its agent wrote: git ignores these files, so `git status` doesn't show them, and they go with the worktree. An unfinished review or final check comes back with `unfinished-` in front of its name, and counts as nothing.
+**Unfinished** is a review or a final check without its first line, the verdict, and one whose agent stopped in the middle of its turn, whatever its first line says. Leave it where it is.
+
+## Removing a worktree
+
+1. **Bring back all that its agent wrote,** whatever the reason: git ignores these files, so `git status` doesn't show them, and they go with the worktree. An unfinished review or final check comes back with `unfinished-` in front of its name, and counts as nothing.
+2. **Remove it with `git worktree remove`, never by force.** Git refuses when something in it isn't committed, and offers `--force`, which would delete that too. What a check or a tool left there, such as a coverage file, you delete yourself, and try again. Anything else may be somebody's work: leave the worktree, and tell the user what it holds.
+3. **Delete its branch** only when the work on it is merged or dropped. A branch whose work got new commit IDs in the merge, as a squash gives it, doesn't look merged to git: delete it with `git branch -D` once you have seen that its work is in the branch it went into, or that its pull request is merged.
