@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: "Replaces the current agent with a fresh one in a new pane of the terminal multiplexer. Use whenever the user asks to hand off, to pass the work to a new agent, or to carry on in a fresh session or with a clean context, and whenever a skill or task says to hand its next step, prompt or command to a fresh agent, even if nobody says handoff. This is how a handover is carried out, whatever its prompt says. Not for starting a helper, worker or sub-agent while the current session carries on."
-compatibility: "Requires a session running in a pane of a terminal multiplexer, and a skill for working in that multiplexer."
+compatibility: "Requires a session running in a pane of a terminal multiplexer, and the multiplex skill."
 ---
 
 # Hand off
@@ -12,8 +12,8 @@ Move the work to a fresh agent in a new pane, and close your own pane once that 
 
 **Prerequisites.** Check both first, and stop and say which is missing:
 
-- Your session runs in a pane of a terminal multiplexer.
-- The skill this session has for working in the terminal multiplexer it is running in, which says how to open, read, type into and close panes there. Load it now.
+- You have the `multiplex` skill.
+- Your session runs in a pane of a terminal multiplexer. Load the `multiplex` skill now, to see that, and to open, read, type into and close panes in the steps below.
 
 **Done.** The new agent is working on the prompt and your pane is closed. Otherwise your pane is still open and the user knows why.
 
