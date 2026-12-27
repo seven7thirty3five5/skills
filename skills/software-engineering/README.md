@@ -165,8 +165,8 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 
 ## What has been tried
 
-- **Worked:** more than forty builds between 2026-12-23 and 2026-12-26, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. A plain repository on the same machine stood in for the git host.
-- **Not tried yet:** GitHub or GitLab, a live build since instructions replaced the scripts, a spec with several tickets since the record moved out of the project, and a look back over ten changes in real use.
+- **Worked:** more than forty builds between 2026-12-23 and 2026-12-27, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. A plain repository on the same machine stood in for the git host. The last two ran without any script, a spec of two tickets in one multiplexer and a single issue in another.
+- **Not tried yet:** GitHub or GitLab, a wait for an agent's usage to come back, and a look back over ten changes in real use.
 - **The limits are first guesses,** and only a retro should change them: 300 and 500 lines, four questions at a time, two failed builders, two final checks, three merged tickets for each main session, ten quiet minutes, ten changes before a retro. About thirty tickets are too few to tune them from.
 
 The full evidence and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.
