@@ -1,5 +1,5 @@
 # Build notes
-<One line that names the skill, and says to read it again in full when a session no longer has its text.>
+<One line that names the skill and its page for this kind of work, and says to read both again in full when a session no longer has their text.>
 
 ## Progress
 <The list from the skill, worked out from the record on every run.>
