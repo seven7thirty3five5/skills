@@ -1,7 +1,7 @@
 ---
 name: swe-setup
 description: "Produces a project set up for the software-engineering workflow: a folder outside it for its settings, specs and tickets, the merge rules on its git host, one settings file for this machine's agents, each of them tried, and a report of what is enforced and what is not. Use for /swe-setup."
-compatibility: "Requires git and python3, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
+compatibility: "Requires git, python3, the workflow's other commands, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
 disable-model-invocation: true
 ---
 
@@ -25,6 +25,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. If the repository or its first commit is missing, offer to make it, the commit with a README, on the user's yes.
+- The folder of `swe-apply` beside this skill's own, and `python3`, 3.9 or later: this command uses its script.
 - This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. `python3 PATH/swe-apply/scripts/panes.py check` says which it is, and `PATH` is the folder that this skill's own folder is in. Never say there is none from a guess.
 - You have the `handoff` and `multiplex` skills, with which each step opens the next one and reads what an agent shows. They come from where this skill does.
 - The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, give the user the whole command that makes the repository on their host, private unless they want it public, and pushes to it, and go on when they say that it is there.
@@ -92,7 +93,7 @@ The table has to give the reviewer and the final checker a different vendor than
 
 A second reviewer is the user's to ask for, and `none` until they do. It comes from a vendor that is neither the builder's nor the reviewer's, and then both review everything that gets a review. In trials it found faults in risky changes that one reviewer had missed, and nothing more in ordinary ones.
 
-Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Open each different start command of the table, all at the same time, with `panes.py open MAIN_FOLDER --tab REPOSITORY-setup-JOB --run FILE`, where FILE holds the line `exec START 'What is 17 + 25? Reply with the number alone.'`. Read each until it shows 42, then close it with `panes.py close`. What can come instead:
+Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Open each different start command of the table, all at the same time, with `panes.py open MAIN_FOLDER --tab REPOSITORY-setup-JOB --run FILE`, where FILE holds the line `exec START 'What is 17 + 25? Reply with the number alone.'`. With the `multiplex` skill loaded, read each until it shows 42, then close it with `panes.py close`. What can come instead:
 
 - **A question,** such as whether to trust this repository, which some agents ask once for each. No orchestrator may answer it, so the first build would stop there. Tell the user which tab it is in, and wait until they have answered it.
 - **An error,** such as a sign-in, a model that the plan doesn't have, or usage that has run out. Tell the user what it says. They put it right, or the job goes to another agent.

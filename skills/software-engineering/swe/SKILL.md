@@ -1,7 +1,7 @@
 ---
 name: swe
 description: "Produces work under way on the user's request, or on work picked up again, with nothing else left in the middle: says back what is wanted, objects once where it should, chooses the steps that the work takes, and opens what comes next. Also pauses a build, or aborts it and starts afresh. Use for /swe."
-compatibility: "Requires git, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
+compatibility: "Requires git, python3, the workflow's other commands, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
 disable-model-invocation: true
 ---
 
@@ -29,13 +29,14 @@ A project that is set up has its settings, its tracker notes and its record in `
 **Prerequisites.** Check these first:
 
 - You are in the project's main folder, not in a worktree of it. In a worktree, say which folder to run this in, and stop.
+- The folders of `swe-setup`, `swe-align`, `swe-apply` and `swe-retro` beside this skill's own, and `python3`, 3.9 or later: this command hands work to them and runs a script of `swe-apply`. If one is missing, say which, and stop.
 - The `handoff` skill, which opens the new session, and what that skill needs. Without it, do steps 1 to 5 and give the user the prompt, to paste into a session they start themselves.
 
 **Done.** The new session is working on the prompt and this one is closed, as the `handoff` skill says. Otherwise the user has the prompt and knows where to give it, has their answer, or knows where their work stands and that nothing is to be handed over.
 
 **Progress.** Work down this list, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
-- [ ] Prerequisites met: the main folder, and the `handoff` skill or the user knows they will get a prompt to paste
+- [ ] Prerequisites met: the main folder, the other commands, and the `handoff` skill or the user knows they will get a prompt to paste
 - [ ] 1. Nothing in the middle: the working space is clean, or the user has said what happens to each unfinished piece
 - [ ] 2. Understand: you can say in a line what will be true when this is done, and it is one piece of work
 - [ ] 3. Choose the steps: each rule is taken by itself, with its reason

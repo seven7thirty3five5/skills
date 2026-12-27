@@ -1,7 +1,7 @@
 ---
 name: swe-apply
 description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by agents from more than one vendor, for the user to merge. Use for /swe-apply."
-compatibility: "Requires git, a terminal multiplexer whose panes agents can open, and a project set up by /swe-setup."
+compatibility: "Requires git, python3, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff skill."
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ First read `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workf
 **Prerequisites.** Check these first, on every run, and stop and say which is missing:
 
 - A prepared project: all three files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
+- The folder of `swe` beside this skill's own, because this command reads its `SKILL.md`, and `python3`, 3.9 or later, for the scripts here.
 - Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` waits for the user's yes, and is a request for the `swe` skill, as above. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
 - This session runs in a pane of a terminal multiplexer: `python3 PATH/scripts/panes.py check` says which. Load the `multiplex` skill now for how to read a pane and type into it, or without it the multiplexer's own. Don't guess there is none.
 
@@ -23,7 +24,7 @@ First read `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workf
 
 **Progress.** The build notes start with one line that names this skill and says to read it again in full when a session no longer has its text. Then comes this list, worked out from the record on every run. Tick an item only when it holds:
 
-- [ ] Prerequisites met: a prepared project, something to build, a multiplexer
+- [ ] Prerequisites met: a prepared project, the `swe` command, something to build, a multiplexer
 - [ ] 1. Take the build: the build notes name your pane
 - [ ] 2. Build the tickets: every ticket is merged into the spec's branch
 - [ ] 3. Final check: it passed at the head of the spec's branch

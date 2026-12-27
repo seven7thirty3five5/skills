@@ -1,7 +1,7 @@
 ---
 name: swe-retro
 description: "Produces proposals for improving checks, instructions and skills after a merged build, and an issue for each one the user picks. Use for /swe-retro."
-compatibility: "Requires git and a project set up by /swe-setup, with whatever its issue tracker needs. Starting the first accepted change also needs the handoff skill."
+compatibility: "Requires git, python3, the workflow's other commands, and a project set up by /swe-setup. Starting the first accepted change also needs the handoff skill."
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - A prepared project: both of these files are there. Without them there is no record of a build either.
+- The folders of `swe` and `swe-apply` beside this skill's own, and `python3`, 3.9 or later: this command uses their files and scripts.
 - A merged build: the work of its branch, `spec/NUMBER-SLUG` or `issue/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork. A look back over everything needs neither of these two: what had no record is in git.
 
@@ -23,7 +24,7 @@ Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is
 
 **Progress.** Keep this list at the top of the retro record, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
-- [ ] Prerequisites met: a prepared project, a merged build, its record
+- [ ] Prerequisites met: a prepared project, the other commands, a merged build, its record
 - [ ] 1. Score: the last retro's changes are scored
 - [ ] 2. Gather: the numbers for this build are written down
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
