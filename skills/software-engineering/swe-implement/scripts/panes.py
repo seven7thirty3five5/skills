@@ -20,9 +20,9 @@ because they go on in it.
 
 FILE holds shell lines that `sh` runs in the folder, and has been read when the
 command returns. An agent is named by the end of its worktree's path in lower
-case: ~/worktrees/shop/45/export-button is `shop-45-export-button`. NAME stands
-for whole parts, so `shop-4` is no start of it. Names are looked up at the moment
-they are used, because a multiplexer gives an old ID to a new pane.
+case: ~/agents/worktrees/shop/45/export-button is `shop-45-export-button`. NAME
+stands for whole parts, so `shop-4` is no start of it. Names are looked up at the
+moment they are used, because a multiplexer gives an old ID to a new pane.
 
 When an agent's program ends, its pane stays until it is closed, with its last
 words and the state `error`. What is typed into it then goes nowhere. `list` calls

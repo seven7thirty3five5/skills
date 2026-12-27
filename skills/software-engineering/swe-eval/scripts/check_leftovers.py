@@ -31,8 +31,8 @@ EXIT_CLEAN, EXIT_FOUND, EXIT_USAGE, EXIT_NOT_CHECKED = 0, 1, 2, 3
 
 EPILOG = """\
 examples:
-  check_leftovers.py record LOG/start --list ~/Projects --tree ~/worktrees \\
-      --tree ~/workflow --tree ~/.pi/agent/sessions --sum ~/.codex/config.toml
+  check_leftovers.py record LOG/start --list ~/Projects --tree ~/agents/worktrees \\
+      --tree ~/agents/workflow --tree ~/.pi/agent/sessions --sum ~/.codex/config.toml
   check_leftovers.py search LOG/start my-proj my_proj --skip LOG
   check_leftovers.py compare LOG/start
 

@@ -13,7 +13,7 @@ The text that came with the invocation is the idea or the problem, or the number
 
 **Prerequisites.** Check these first:
 
-- A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
+- A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - Something to explore, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe` over with the user's words, or with the number of the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 - No build running: a project has one main agent at a time. If `record.py list` shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 
@@ -69,7 +69,7 @@ It stands at the end of the draft, under its own heading, with one line for each
     - Needed from the user: AN ACCOUNT OR A CREDENTIAL, BY NAME
     - Open: QUESTION. Waits for: the user, or the helper in worktree PATH
 
-An open point that is settled turns into the line it became. Save with `python3 ~/workflow/REPOSITORY/record.py save NUMBER 'WHAT CHANGED'`.
+An open point that is settled turns into the line it became. Save with `python3 ~/agents/workflow/REPOSITORY/record.py save NUMBER 'WHAT CHANGED'`.
 
 ## Step 1: Understand
 
@@ -87,7 +87,7 @@ Done when: the user confirmed your statement of the idea, and the draft holds it
 
 Work through every open decision:
 
-- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher: what a library or a service really does, how others solved the problem, starting with the projects whose clones are in `~/references/REPOSITORY/`, or a question that takes wide reading of this codebase.
+- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher: what a library or a service really does, how others solved the problem, starting with the projects whose clones are in `~/agents/references/REPOSITORY/`, or a question that takes wide reading of this codebase.
 - **Prototype** when a decision turns on whether something works, or on how it should look or feel: start a prototyper.
 - **Bring it over** when the user wants here what another open-source project has: start a porter. It reads the thing there, and reports the licence, how it behaves, and what this project has in the place of what it leans on. Then decide with the user, part by part, what is different here, and whether it is written new from the porter's rules or its code is taken over. Code comes over only under a licence that allows it, such as MIT, BSD or Apache-2.0, and its notices come along. If the licence doesn't allow it, tell the user, and settle what it should do here from its documentation and from what they want, or drop it. When it is only to look like the other one, a prototyper is enough.
 - **Look for what would stop a build:** a credential or account it will need from the user, a file that defines the checks, anything that can't be undone, an interface that another ticket will depend on.

@@ -24,7 +24,7 @@ All work goes along one line, and each step on it has a rule of its own that say
 
 The text that came with the invocation is the request: something new, or work to pick up again. With none, do step 1, which says what to offer.
 
-A project that is set up has its settings, its tracker notes and its record in `~/workflow/REPOSITORY/`. REPOSITORY is the name of its main folder, there and in the path of a worktree.
+A project that is set up has its settings, its tracker notes and its record in `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of its main folder, there and in the path of a worktree.
 
 **Prerequisites.** Check these first:
 
@@ -72,10 +72,10 @@ A project that is set up has its settings, its tracker notes and its record in `
 
 A request that is only a question needs none of this: answer it. Otherwise look at four things before you look at the request. A folder that is no repository has nothing in the middle.
 
-- **The record:** `python3 ~/workflow/REPOSITORY/record.py list` shows every open spec and single issue with its state, and the tracker notes, `tracker.md` in the same folder, say what the states mean. If it answers that this is another project's record, stop and tell the user, whatever the request is. If there is no such folder, look in the `settings.md` of the others in `~/workflow/` for this repository on the git host. One that names it is the record of this project under its old name, or of another clone of it: then the setup goes first, whatever the request is.
+- **The record:** `python3 ~/agents/workflow/REPOSITORY/record.py list` shows every open spec and single issue with its state, and the tracker notes, `tracker.md` in the same folder, say what the states mean. If it answers that this is another project's record, stop and tell the user, whatever the request is. If there is no such folder, look in the `settings.md` of the others in `~/agents/workflow/` for this repository on the git host. One that names it is the record of this project under its old name, or of another clone of it: then the setup goes first, whatever the request is.
 - **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say. Only the workflow's own can be in the middle. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
-- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `explore/*` and `small/*`, the folders under `~/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-implement/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
+- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `explore/*` and `small/*`, the folders under `~/agents/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-implement/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
 
 Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being explored, and an approved piece that was never started are not in the middle: they wait.
 

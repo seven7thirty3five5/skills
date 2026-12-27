@@ -11,7 +11,7 @@ Work has been merged. Make the next piece need less of the user's time and less 
 
 The text that came with the invocation is the number of a merged spec or single issue, or a bug that escaped. With none, it is a look back over everything that was merged since the last retro, and the record goes into `retros/`. If nothing has been merged here since the setup, say so, and hand `/swe` over. Given a bug, trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. If one agent alone made it, or the user, the record goes into `retros/`, and git and the session show how it came about. A single issue stands in here for both the spec and its one ticket.
 
-Read `settings.md` in `~/workflow/REPOSITORY/` first, where REPOSITORY is the name of the project's main folder, then `tracker.md` there, the tracker notes, and the machine's settings, which they name. Their section "The retro's record" says where the record of the build is and where the retro record goes.
+Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is the name of the project's main folder, then `tracker.md` there, the tracker notes, and the machine's settings, which they name. Their section "The retro's record" says where the record of the build is and where the retro record goes.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 

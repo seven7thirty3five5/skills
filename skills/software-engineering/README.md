@@ -7,7 +7,7 @@ A workflow that takes a piece of work from a rough idea to merged code, then imp
 | Command | I run it when | It ends with |
 | --- | --- | --- |
 | `swe` | I start a piece of work, or come back to one that stopped | A new session working on it. It first sees that nothing is in the middle: unfinished work is carried on, paused or wiped, on my word. An abort wipes a build and starts me afresh. Of a new request it says what will be true when it is done, and which steps it takes. A clear small change then starts at once. For anything else it asks me once |
-| `swe-setup` | Once per project, new or old, and again when these skills have changed | On the first project, one settings file for the machine: which agent does which job, each of them tried, and where these skills and the agents' sessions are. For each project, a folder `~/workflow/<repo>` with the check command, where issues come from, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS`, a few lines in `AGENTS.md`, and a script for the checks where there was none. Then what I came with is started |
+| `swe-setup` | Once per project, new or old, and again when these skills have changed | On the first project, one settings file for the machine: which agent does which job, each of them tried, and where these skills and the agents' sessions are. For each project, a folder `~/agents/workflow/<repo>` with the check command, where issues come from, and all that keeps the folder in order. On the project's git host, an account for the agents and the merge rules, and a pull request for me with a CI workflow, `CODEOWNERS`, a few lines in `AGENTS.md`, and a script for the checks where there was none. Then what I came with is started |
 | `swe-explore` | Something is still open, I want what another open-source project has, or the work is too big for one reviewer: `swe` opens it. I can type it myself with an idea, a problem or a draft that waits for me | A spec with its tickets, or one single issue when it all comes to one change, from decisions that are saved as I make them. On my word to launch, the build in its place |
 | `swe-implement` | A spec or an issue is `ready-for-agent`: my yes or my "launch" opens it. With a change typed in words it does what `swe` does | One branch for me to merge, reviewed unless I dropped the review |
 | `swe-retro` | A spec is merged: the build opens it by itself. After about ten smaller changes I am offered one over all of them. I run it when a bug got through | Proposed changes to checks, instructions and skills, which I pick from, and the first of them offered as the next build |
@@ -55,7 +55,7 @@ I start at `swe`, and come back to it to pick up work that stopped. I can still 
 | Ticket | One slice of a spec, built by one agent and small enough for one reviewer to read whole |
 | Single issue | One change that is written down, because it was talked through, gets a review or came out of a retro, and that needs no spec |
 | One agent alone | The main agent, when it makes one change by itself from the request to the merge. The change has no folder in the record, unless it was kept there for later first. Its branch is `small/…` |
-| The record | The specs, tickets, notes and reviews of this workflow: files in `~/workflow/<repo>`, outside the project |
+| The record | The specs, tickets, notes and reviews of this workflow: files in `~/agents/workflow/<repo>`, outside the project |
 | Tracker notes | `tracker.md` in that folder. It says where each part of the record is, what each state means, what an agent in a worktree gets, and how finished work is handed over |
 | State | Whose move a spec or a single issue is: `draft` until I approve it, `ready-for-agent` while the next step is an agent's, `needs-a-human` while it is mine. After that it is closed or dropped. A ticket has no state |
 | Ready | In the state `ready-for-agent`, which a spec or single issue gets on my word. `swe-implement` starts on nothing else |
@@ -148,10 +148,10 @@ When a job's agent is out of usage or can't start, the stand-in takes the job. W
 
 ## Where specs and tickets are kept
 
-In `~/workflow/<repo>`, outside the project. `<repo>` is the name of the project's main folder, as in the path of a worktree. The folder is the same for every project, whatever its git host:
+In `~/agents/workflow/<repo>`, outside the project. `<repo>` is the name of the project's main folder, as in the path of a worktree. The folder is the same for every project, whatever its git host:
 
 ```
-~/workflow/shop/
+~/agents/workflow/shop/
 ├── settings.md               the check command, where issues come from, the git host
 ├── tracker.md                how this folder works
 ├── for-agents.md             the part of that which an agent in a worktree reads
@@ -201,9 +201,11 @@ What holds the merge back from everyone but me depends on the host. `swe-setup` 
 | GitLab | On paid plans | To a role, on every plan. The agents' account gets a role that can't merge |
 | Bitbucket and others | Not looked up yet: setup reads the host's documentation | |
 
-Worktrees are at `~/worktrees/<repo>/<spec or issue number>/<slice>`, away from the project. Spec 45 with a ticket that adds an export button gives `45/export-button` for its builder, `45/export-button-review` for its reviewer, `45/export-button-second-review` for a second one, and `45/final` for the spec's branch and the final check. A ticket's branch is named for its slice alone, `export-button`. The spec's branch is `spec/45-csv-export`. A single issue uses branch `issue/52-<slug>` and worktrees `52/build` and `52/review`. An exploration's helper uses `explore-<slug>/1`. A change by one agent alone is on `small/<slug>` in the main folder, or in a worktree when I have work of my own there. While the main folder is on that branch, what I edit there counts as part of the change. My words are saved with that branch, in git's own description of it.
+Worktrees are at `~/agents/worktrees/<repo>/<spec or issue number>/<slice>`, away from the project. Spec 45 with a ticket that adds an export button gives `45/export-button` for its builder, `45/export-button-review` for its reviewer, `45/export-button-second-review` for a second one, and `45/final` for the spec's branch and the final check. A ticket's branch is named for its slice alone, `export-button`. The spec's branch is `spec/45-csv-export`. A single issue uses branch `issue/52-<slug>` and worktrees `52/build` and `52/review`. An exploration's helper uses `explore-<slug>/1`. A change by one agent alone is on `small/<slug>` in the main folder, or in a worktree when I have work of my own there. While the main folder is on that branch, what I edit there counts as part of the change. My words are saved with that branch, in git's own description of it.
 
-Clones of projects that I want something from are laid out the same way, at `~/references/<repo>/<project>`. The setup asks for them, and I can add one at any time, by naming it in an exploration or with `git clone`.
+Clones of projects that I want something from are laid out the same way, at `~/agents/references/<repo>/<project>`. The setup asks for them, and I can add one at any time, by naming it in an exploration or with `git clone`.
+
+So everything that the agents make or read outside a project is in one folder, `~/agents`. Its three parts need different care. The records in `workflow` exist only there, and the other two can be made again. A tool that has to be told which projects' settings it may run, such as mise, should trust `~/agents/worktrees` and not all of `~/agents`, because `references` holds other people's code.
 
 ### What everyone sees
 
@@ -377,7 +379,7 @@ The research behind these was gathered by research agents on 2026-12-22 from pap
 
 **My browser and my screen stay mine.** Codex comes with a plugin that drives the browser I use myself. A reviewer that was to look at a printed page asked for it, and then waited for my answer. Every agent is now told to look at pages in a browser that it starts itself, or to say what it couldn't see, and Codex starts without that plugin.
 
-**Nothing of mine is public until the pull request is.** Specs, issues, reviews and retros stay in `~/workflow/`. The first version published them as issues, so I had to read each text before it went out. Now one text goes out, the pull request's, with the branch, whose name there leaves out the private number. An answer on an issue, or a proposal to the owner of these skills, goes out only when I have seen its exact words and said yes.
+**Nothing of mine is public until the pull request is.** Specs, issues, reviews and retros stay in `~/agents/workflow/`. The first version published them as issues, so I had to read each text before it went out. Now one text goes out, the pull request's, with the branch, whose name there leaves out the private number. An answer on an issue, or a proposal to the owner of these skills, goes out only when I have seen its exact words and said yes.
 
 **Two rules on GitHub, not one.** The right to pass a rule covers all of it. With one rule, merging my own pull request would also have let me skip its checks.
 
@@ -622,7 +624,7 @@ The closest existing system is Andon, which runs a similar shape on Herdr. After
 ```
 software-engineering/
 ├── swe-setup/
-│   ├── SKILL.md                       makes a project's folder in `~/workflow/`, and holds the template of its settings
+│   ├── SKILL.md                       makes a project's folder in `~/agents/workflow/`, and holds the template of its settings
 │   ├── assets/machine/settings.md     the template of the machine's settings: the one file that names agents and models
 │   ├── assets/workflow/               copied into that folder
 │   │   ├── tracker.md                 how the folder works, the states, the hand-over

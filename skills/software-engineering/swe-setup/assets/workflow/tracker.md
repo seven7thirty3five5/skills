@@ -1,6 +1,6 @@
 # How this project tracks its work
 
-Specs, tickets, reviews and notes are files in the folder that this file is in, `~/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder, here and in the path of a worktree. The folder is outside the project, so that no tool that packs, publishes or deletes the project takes it along. It is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file.
+Specs, tickets, reviews and notes are files in the folder that this file is in, `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder, here and in the path of a worktree. The folder is outside the project, so that no tool that packs, publishes or deletes the project takes it along. It is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file.
 
 The workflow's skills speak of the record, a spec, a ticket, a state and a hand-over, and never say where any of them is kept. This file says it. It is for the main agent, in every command. The agents it starts read `for-agents.md` instead.
 
@@ -10,7 +10,7 @@ Two write here: the user, and the main agent they are talking to, of which a pro
 
 ## The files
 
-    ~/workflow/REPOSITORY/
+    ~/agents/workflow/REPOSITORY/
     ├── settings.md            the project's settings: the check command, the git host
     ├── tracker.md             this file
     ├── for-agents.md          what an agent in a worktree reads
@@ -49,12 +49,12 @@ One agent writes each file, and a review, an answer or a final check is never wr
 
 **`record.py`** does what must not go wrong. Call it from the main folder or from a worktree, and call `list` from where you are before you use anything else here: it stops in another project of the same name, and in a new clone of this one it has git ignore the agents' copies again.
 
-    python3 ~/workflow/REPOSITORY/record.py new spec csv-export --title 'CSV export' --from 'the user'
-    python3 ~/workflow/REPOSITORY/record.py new ticket export-button --in 7 --title 'feat(export): add a button'
-    python3 ~/workflow/REPOSITORY/record.py list
-    python3 ~/workflow/REPOSITORY/record.py check 7
-    python3 ~/workflow/REPOSITORY/record.py save 7 'ticket 01 passed its review'
-    python3 ~/workflow/REPOSITORY/record.py close 7
+    python3 ~/agents/workflow/REPOSITORY/record.py new spec csv-export --title 'CSV export' --from 'the user'
+    python3 ~/agents/workflow/REPOSITORY/record.py new ticket export-button --in 7 --title 'feat(export): add a button'
+    python3 ~/agents/workflow/REPOSITORY/record.py list
+    python3 ~/agents/workflow/REPOSITORY/record.py check 7
+    python3 ~/agents/workflow/REPOSITORY/record.py save 7 'ticket 01 passed its review'
+    python3 ~/agents/workflow/REPOSITORY/record.py close 7
 
 - **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. `save` puts the number in front of your message, so leave it out. Keep titles and messages in single quotes, because in double quotes the shell runs what stands between backticks. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
 - **`list`** shows every open piece with its state and how far it is, a closed one too while its retro isn't finished, and with `--all` everything. Its last line counts what came into the default branch since the last retro. Nothing says which one is "the current" one: several can be under way, and each has its own number.
@@ -131,7 +131,7 @@ Four things end with the next main agent at work in your place, and no others: a
 
 ## The history
 
-Every `save` is a commit in this folder's own repository, so an earlier text of any file is there: `git -C ~/workflow/REPOSITORY log -- 7-csv-export` is the timeline of a piece of work. Never rewrite this history. Everything here is private. Where `settings.md` names a backup, which is a remote that setup saw to be private, `save` pushes there, and nothing is ever pushed anywhere else.
+Every `save` is a commit in this folder's own repository, so an earlier text of any file is there: `git -C ~/agents/workflow/REPOSITORY log -- 7-csv-export` is the timeline of a piece of work. Never rewrite this history. Everything here is private. Where `settings.md` names a backup, which is a remote that setup saw to be private, `save` pushes there, and nothing is ever pushed anywhere else.
 
 ## The sessions
 
@@ -154,7 +154,7 @@ Every `save` is a commit in this folder's own repository, so an earlier text of 
 ## The orchestrator's steps here
 
 - **The default branch** is the one on the git host. The user merges there, so the local one may be behind, and it is theirs to move. Fetch first, and use `origin/DEFAULT_BRANCH` wherever a step names the default branch. Make branches from it with `--no-track`, or git offers to push them to it.
-- **The spec's branch** is made at the start in a worktree of its own, `~/worktrees/REPOSITORY/NUMBER/final`, prepared like any other. Tickets are merged there, the check command runs there and the final check too, so the main folder stays as it is. A rebase gives every commit in it a new ID. So name commits by their titles in the build notes, and give the final checker the IDs they have when it starts.
+- **The spec's branch** is made at the start in a worktree of its own, `~/agents/worktrees/REPOSITORY/NUMBER/final`, prepared like any other. Tickets are merged there, the check command runs there and the final check too, so the main folder stays as it is. A rebase gives every commit in it a new ID. So name commits by their titles in the build notes, and give the final checker the IDs they have when it starts.
 - **The checks pass** on a ticket when its builder's notes say `in review` and their `Head:` line names the branch's head commit. On the spec's branch they pass when you ran the check command in its worktree at its head commit, and it passed.
 - **Merge a ticket** in the worktree of the spec's branch, as one squashed commit that has the ticket's title, given to `git commit` from a file with `-F`, and only while the ticket's branch still ends at the commit you found fit: compare the two just before you merge. If the merge conflicts, undo it there with `git reset --merge`, because a squash leaves nothing for `git merge --abort` to abort, and type to the builder to rebase onto the spec's branch. After the commit, set the ticket's `Status:` line to `merged` and run the check command there. Git never sees a squashed branch as merged, so delete the ticket's branch by force once its commit is in the spec's branch.
 - **Waiting for the user** is the state `needs-a-human`, with a line in the build notes saying which ticket waits and what for. Tell the user in your pane, and they answer there. Add their answer as a comment to the ticket's file, or to the spec's when no one ticket is concerned, and set the state back to `ready-for-agent` when nothing else waits for them.
