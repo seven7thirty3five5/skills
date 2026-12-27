@@ -51,9 +51,11 @@ What that row says is what this run does. Where it is this command's own work, g
 
 `7, but refunds over 100 need a manager's code` changes what was written down. Write such words into the record before the number is handed over or built: the next session goes by the record, and they would be lost. Words that only say how to go about it, such as which ticket to look at first, change nothing and go along.
 
+Where a line below goes on with a command, do that here if it is this one. If it is another, use the `handoff` skill, once the record is saved, to start it with the number in a new session.
+
 - **A draft:** write them under its `## Problem`, as the user's, and go on with it. If it is written up already, bring its other lines in line with them first, and when they open a decision, it goes on with `swe-align NUMBER`, which starts the list again.
 - **Approved, and no build has it:** the approval was for something else.
-  - A single issue, and the words open no decision: take the review rule in step 3 of the `swe` skill's `SKILL.md` again, and show the user the lines of the issue as they would be now, in one question. Their yes approves them. Then write their words under its `## Problem`, the new lines, and a new approval line, with `Without a review: REASON` behind it if the rule asks for none, save, and go on to its build: `swe-apply` here, and any other command by starting `swe-apply NUMBER` in a new session with the `handoff` skill.
+  - A single issue, and the words open no decision: take the review rule in step 3 of the `swe` skill's `SKILL.md` again, and show the user the lines of the issue as they would be now, in one question. Their yes approves them. Then write their words under its `## Problem`, the new lines, and a new approval line, with `Without a review: REASON` behind it if the rule asks for none, save, and go on with `swe-apply NUMBER`.
   - A spec, or words that open a decision: say so, and ask whether to take the approval back and talk it through. On their yes, write their words under its `## Problem`, and `Taken back on DATE, because it changes.` in place of what stands under `## Approval`, set it to `draft`, save, and go on with `swe-align NUMBER`.
 - **A build has it:** they go to that build, as the user's. If its main agent is there, the user says it in that pane. Otherwise write them into the build notes under "Waits for the user" before the build is carried on: it settles what changes.
 - **Merged or dropped:** as its row says, with these words as what they want.

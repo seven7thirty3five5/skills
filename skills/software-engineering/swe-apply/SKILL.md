@@ -32,7 +32,7 @@ Check them on every run. They count when the row above has work for this command
 | --- | --- |
 | The folder of `swe` beside this one | Say that it is missing, and stop |
 | A prepared project: `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of the project's main folder, and the machine's settings, which they name | Use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session, and below that line this command with its text |
-| The `handoff` and `multiplex` skills. Load `multiplex` now, for every pane and every wait of this build | Say which is missing, and stop |
+| The `handoff` and `multiplex` skills. Load the `multiplex` skill now, for every pane and every wait of this build | Say which is missing, and stop |
 | A pane of a multiplexer, which the `multiplex` skill tells you | Every agent of a build works in one. Give the user the command to type into a session that runs in one, and stop |
 | No other work under way: one build at a time | Step 1 says what to ask |
 | A piece in the state `ready-for-agent`. One that has build notes is carried on in `needs-a-human` too, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec | The table above says |
