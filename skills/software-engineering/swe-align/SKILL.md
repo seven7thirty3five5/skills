@@ -1,6 +1,6 @@
 ---
 name: swe-align
-description: "Produces a spec with its tickets, or one single issue, that the user has approved and a build is at work on, from an idea, a problem or a draft: settles the decisions with the user, saves each as they make it, and writes them up. Use for /swe-align."
+description: "Produces a spec with its tickets, or one single issue, that the user has approved and a build is at work on. Use for /swe-align."
 compatibility: "Requires git, python3, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff skill for a request that belongs elsewhere."
 disable-model-invocation: true
 ---

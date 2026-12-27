@@ -1,6 +1,6 @@
 ---
 name: swe
-description: "Produces work under way on the user's request, or on work picked up again, with nothing else left in the middle: says back what is wanted, objects once where it should, chooses the steps that the work takes, and opens what comes next. Also pauses a build, or aborts it and starts afresh. Use for /swe."
+description: "Produces work under way on what the user wants, new or picked up again, with nothing else left in the middle. Use for /swe."
 compatibility: "Requires git, python3, the workflow's other commands, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
 disable-model-invocation: true
 ---
