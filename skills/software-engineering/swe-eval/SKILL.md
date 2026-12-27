@@ -1,7 +1,7 @@
 ---
 name: swe-eval
 description: "Produces a log of what worked and what went wrong when the software-engineering workflow was used on real projects, with the changes made to its skills because of it, and leaves the machine as it was found. Use for /swe-eval."
-compatibility: "Requires git, python3, a terminal multiplexer whose panes this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
+compatibility: "Requires git, a terminal multiplexer whose panes this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
 disable-model-invocation: true
 ---
 
@@ -19,7 +19,6 @@ The text that came with the invocation is the assignment. It may name the cases 
 - A folder for projects and a folder for the log, both from the assignment or the user. The log folder is outside every project.
 - This session's shell can open a pane in the multiplexer, type into it, read it and ask its state. The multiplexer's own guide has the commands.
 - The agents the cases need are installed and signed in: the main agent, and a builder and a reviewer from different vendors.
-- `python3`, version 3.9 or later, which runs the script in `scripts/`.
 
 **Done.** All of these hold:
 
@@ -58,13 +57,15 @@ These hold in every step.
 
 ## Step 1: Record the starting state
 
-Make the starting record in a folder `start` in the log folder, with the script, before anything of the run exists:
+Before anything of the run exists, write down what is on the machine, in a folder `start` in the log folder. Put the commands into a script there, `look.sh`, because step 6 runs the same ones again. It prints, sorted and each place under a heading:
 
-    python3 scripts/check_leftovers.py record LOG/start --list PROJECTS --tree WORKTREES --tree RECORDS --sum SETTINGS
+- the names at the top of the home folder, the projects folder, the cache folders (`~/.cache`, `~/Library/Caches`) and the temporary folders (`$TMPDIR`, `/tmp`, `/var/tmp`);
+- every path with its size under `~/agents`, and under each folder where an agent that this run may start keeps its sessions;
+- a checksum of each settings file that one of those agents can change.
 
-By itself it lists the top level of the home folder, of the cache folders and of the temporary folders. Give it the projects folder, the folder `~/agents` even if there is none yet, and for each agent this run may start, its session records as `--tree` and each settings file it can change as `--sum`. `references/EACH-AGENT.md` says where those are. It prints one line for each place. It refuses to write over a record that is there, because a record made after a run has begun hides what the run left.
+`references/EACH-AGENT.md` says where the agents keep theirs. A place that isn't there yet is printed as missing, and errors stay in the output: what couldn't be read wasn't recorded. Run it into `start/before.txt`, and see that every place is in it. From then on leave that file alone: one made after a run has begun hides what the run left, and step 6 also goes by its time.
 
-Beside the record, write what the script can't read, one file each:
+Beside it, write what the script can't read, one file each:
 
 - the multiplexer's panes, tabs and sessions, which shows which are the user's;
 - any tool of the user's that records shell commands or agents' sessions, with how many it holds now;
@@ -72,7 +73,7 @@ Beside the record, write what the script can't read, one file each:
 
 Start the log: a file `LOG.md` in the log folder, with the progress list at its top, the time and the assignment.
 
-Done when: `start` holds the script's record and those three files, and the log has its first entry.
+Done when: `start` holds `look.sh`, `before.txt` and those three files, and the log has its first entry.
 
 ## Step 2: Plan the cases
 
@@ -127,16 +128,13 @@ Done when: every finding carries one of the four marks.
 1. Close every space, session and pane that you or your agents opened, and stop any process still running from your projects.
 2. Make one dated folder in the system's trash, and move each project there, with its folders in `~/agents/worktrees`, `~/agents/references` and `~/agents/workflow`. A clone in `references` is read-only and can't be moved until you run `chmod -R u+w` on it.
 3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records, and put each settings file back.
-4. Search the machine for every name the run used: each project's folder, and what each project builds, as its own manifest names it. Give each name in every form a tool writes, such as `my-proj` and `my_proj`:
+4. Search the machine for every name the run used: each project's folder, and what each project builds, as its own manifest names it, in every form a tool writes, such as `my-proj` and `my_proj`, and in any case. Go through the home folder and the temporary folders, without the log folder, and list:
+   - each path whose name holds one of them;
+   - each file that holds one inside and has changed since the starting record, databases too: `find FOLDER -type f -cnewer LOG/start/before.txt -exec grep -ilF -e NAME -e NAME {} +`;
+   - what is new since then in the temporary folders, and in the cache folders two levels deep, whatever it is called.
 
-       python3 scripts/check_leftovers.py search LOG/start NAME NAME --skip LOG
-
-   It prints each file or folder whose name holds one of them, each file changed since the record that holds one inside, and what is new in the cache and temporary folders. Go through every line. Move what is the run's. Write down what is somebody else's, and what is the run's but can't be moved, with the reason. Run it again until every line it prints is written down.
-5. Compare the machine with the starting record, and the three files you wrote by hand with what they list now:
-
-       python3 scripts/check_leftovers.py compare LOG/start
-
-For both commands, exit status 1 means lines to go through, and 3 means it could not check: read its message. `--help` has the options.
+   Keep the errors with the lists: a folder that couldn't be read wasn't searched. On a Mac, write `/tmp/` with its final slash, or `find` stops at the link. Go through every line. Move what is the run's. Write down what is somebody else's, and what is the run's but can't be moved, with the reason. Search again until every line is written down.
+5. Compare the machine with the starting record: run `start/look.sh` again, into `after.txt` in the log folder, and go through what `diff` shows between the two. Compare the three files you wrote by hand with what they list now.
 
 Done when: every line of the search and the comparison is written down with its reason, no pane or process of the run is left, and the log lists what could not be put back.
 
@@ -156,6 +154,6 @@ Done when: `REPORT.md` has every heading of the template and nothing left to fil
 - Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, emptied one in 46 minutes as well.
 - Agents leave things running: test runners, servers, panes of their own. Look for them when you judge a case, and again in step 6.
 - A tool that records the user's shell or their agents' sessions, as atuin does, records every session of the run as well, and may have no command that removes one. Report how many it took.
-- A starting record made after an earlier run hides what that run left. Search for the earlier run's names too, with `--since` set to when it began.
-- Some agents rename the tab or the session they run in. `panes.py` names panes by a label of its own, which they don't touch.
+- A starting record made after an earlier run hides what that run left. Search for the earlier run's names too, in every file changed since that one began.
+- Some agents rename the tab or the session they run in. The workflow names panes by a label of its own, which they don't touch.
 - In a session that nobody has looked at, a multiplexer may keep a pane too small to split, 80 by 24 or so. Agents then open in tabs of their own, which is right for such a pane and shows nothing of how it looks to the user.
