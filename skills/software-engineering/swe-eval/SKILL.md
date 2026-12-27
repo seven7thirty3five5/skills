@@ -1,7 +1,7 @@
 ---
 name: swe-eval
 description: "Produces a log of what worked and what went wrong when the software-engineering workflow was used on real projects, with the changes made to its skills because of it, and leaves the machine as it was found. Use for /swe-eval."
-compatibility: "Requires git, a terminal multiplexer whose panes this session can open, read and type into from its shell, the workflow's main agent, and a builder and a reviewer from different vendors, all signed in. Benchmark cases also need network access."
+compatibility: "Requires git, a terminal multiplexer whose panes this session can open, read and type into from its shell, and the agents that the user works with, all signed in. Benchmark cases also need network access."
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ The text that came with the invocation is the assignment. It may name the cases 
 - The user has said that this session may open panes in their multiplexer, start their agents and create projects. The assignment carries their words, or ask.
 - A folder for projects and a folder for the log, both from the assignment or the user. The log folder is outside every project.
 - This session's shell can open a pane in the multiplexer, type into it, read it and ask its state. The multiplexer's own guide has the commands.
-- The agents the cases need are installed and signed in: the main agent, and a builder and a reviewer from different vendors.
+- The agents the cases need are installed and signed in. Which agent does which job stands in the user's own settings of this machine, `~/.config/swe/settings.md`. If there are none, ask them.
 
 **Done.** All of these hold:
 
@@ -79,7 +79,7 @@ Done when: `start` holds `look.sh`, `before.txt` and those three files, and the 
 
 A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and "What has been tried" in the README, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the steps that a piece of work can take, and over the things that happen to a project after its first merge.
 
-Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included. If there are any, ask the user once whether the main agent runs on a cheaper model in those, and on which. Otherwise it runs on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
+Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included. If there are any, ask the user once whether the main agent runs on a cheaper model in those, and on which. Otherwise it runs on the one in the user's own settings. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
 Done when: every case is in the log with those five things.
 
@@ -89,7 +89,7 @@ Make each project in the projects folder as its owner would have it before turni
 
 The workflow hands finished work over on a git host. A repository there is made only on the user's word, in the run's assignment or when you ask once: public or private, under which account, and that deleting it afterwards is theirs. Without one, give the project a bare repository in the projects folder as its remote, and say in the report which steps that leaves untested: the account, the rules, the draft, the host's checks and the merge there. You then stand in for the host: tell setup so, let it write plain `git push` in the settings file and skip the account and the rules, and at a hand-over read `pull-request.md` as the pull request and merge the pushed branch there yourself.
 
-Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. In the text behind the command, name a file of the case's own, in the log folder, for the machine's settings: otherwise it reads or writes the user's own, `~/.config/swe/settings.md`. Once it has written that file, change the main agent's start command there as `references/EACH-AGENT.md` says, so that it loads the skills under test and names the model of this case. The workflow opens each later main agent from that line. Unchanged, it gives them the template's model and an installed copy of the skills, or none.
+Then run `swe-setup` in the project as its user. That is a case too: it is the first thing a user meets. In the text behind the command, name a file of the case's own, in the log folder, for the machine's settings: otherwise it reads or writes the user's own. Make that file a copy of theirs first, unless the case is a machine without settings: finding out about every agent takes a while. Once the setup has gone through it, change the main agent's start command there as `references/EACH-AGENT.md` says, so that it loads the skills under test and names the model of this case. The workflow opens each later main agent from that line. Unchanged, it gives them the user's own model and an installed copy of the skills, or none.
 
 Done when: each project has nothing uncommitted, its check command passes on the default branch, the last line of its settings names the case's own file for the machine's settings, and the main agent's start command there loads the skills under test, on the model of its case.
 

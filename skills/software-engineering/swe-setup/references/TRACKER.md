@@ -122,7 +122,7 @@ If there is none, say so, give each piece that is still open a line, a paused or
 
 Four things end with the next main agent at work in your place, and no others: a launch, a build that goes on in a fresh session, the retro after a spec's merge, and a wipe with nothing new to start. Ask nothing first, and leave the `handoff` skill out of it: the user's yes came earlier, and they may be away.
 
-1. Write two files outside the repository. `PROMPT_FILE` holds the command, with its text on the same line, in the form under "How a command is typed" in the machine's settings. The other holds the line `exec START "$(cat PROMPT_FILE)"`, where `START` is the start command from there in the row of the main agent, not the builder's, character for character. Read both there again when you write them. After a wipe there is no command: the line is `exec START` alone, and in 3 you see that the agent waits for the user.
+1. Write two files outside the repository. `PROMPT_FILE` holds the command, with its text on the same line, in the form under "How a command is typed" in the machine's settings. The other holds the line `exec START "$(cat PROMPT_FILE)"`, where `START` is the start command from there in the row of the main agent, not the builder's, character for character. Read both there again when you write them. After a wipe there is no command: the line is `exec START` alone, and in 3 you see that the agent waits for the user. It is `exec START` alone too where the machine's settings say that this agent takes no prompt there: type the command to it once it waits for input, unmarked, as the `multiplex` skill says of a prompt that the user has approved.
 2. Open a pane on the left of your own that runs the second file with `sh` in the main folder, has the keyboard, and goes on when your pane closes. Name it `REPOSITORY-NUMBER`, where NUMBER is the piece that the new agent goes to work on.
 3. See on its screen that the skill runs. An agent at work without it took the command for plain text, and may already be changing code: stop it, undo what it changed in the main folder and nothing that lay there uncommitted before, and start again with the right form. If it doesn't start, keep your own pane and say why.
 4. Close your own pane, as the last thing you do. The user goes on in the new one, so no report follows.
@@ -132,6 +132,8 @@ Four things end with the next main agent at work in your place, and no others: a
 For every agent but the main agent, the file that its pane runs holds this line. It is written out because a slip in it lets the agent act on the git host as the user. `START` is the job's start command from the machine's settings, character for character, and `AGENTS_GET` stands for what the line "Agents get" in `settings.md` holds: a token that the host refuses, so that the host's tool fails instead of using the user's login.
 
     export AGENTS_GET && exec START "$(cat PROMPT_FILE)"
+
+Where the machine's settings say that an agent takes no prompt there, the line ends with `START`, and the prompt file goes into the worktree's `.workflow/` and stays there. Once the agent waits for input, type `Read .workflow/PROMPT_FILE and do what it says.`
 
 Where `settings.md` names an agent account, commits carry its name: put `GIT_AUTHOR_NAME="NAME" GIT_AUTHOR_EMAIL="EMAIL" GIT_COMMITTER_NAME="NAME" GIT_COMMITTER_EMAIL="EMAIL"` after `AGENTS_GET`, and before each commit of your own to the spec's branch.
 

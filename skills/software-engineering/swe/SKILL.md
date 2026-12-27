@@ -16,7 +16,7 @@ All work goes along one line, and each step on it has a rule of its own that say
 | Talk | when something is open | `swe-align`, with the user |
 | Write down what the result will be held against | after a talk, and before a review | you, for one clear change. Otherwise `swe-align` |
 | Build, and run the checks | always | `swe-apply` for what is written down, otherwise one agent alone |
-| Review by another vendor's agent | when its rule says so | `swe-apply` |
+| Review by another agent | when its rule says so | `swe-apply` |
 | Final check of the whole | when there were tickets | `swe-apply` |
 | Merge | always, on the user's word | |
 

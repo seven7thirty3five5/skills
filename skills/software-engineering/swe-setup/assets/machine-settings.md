@@ -1,51 +1,41 @@
 # Workflow settings of this machine
 
-Written by /swe-setup on YYYY-MM-DD, for every project here whose own `settings.md` in `~/agents/workflow/` names this file. Edit it by hand: every command of the workflow reads it when it starts.
+Written by /swe-setup on YYYY-MM-DD, for every project here whose own `settings.md` in `~/agents/workflow/` names this file. Nothing else in the workflow names an agent, its command or its model. Edit it by hand: every command of the workflow reads it when it starts.
 
-- Sessions: atuin
 - The workflow's skills: OWNER/REPO, the user's own, developed in FOLDER
+- Reviews by the builder's own vendor: no
 
 ## How a command is typed
 
-    /skill:NAME TEXT
+    FORM
 
-This is the main agent's own form, such as `/skill:swe-apply 7`, with a space after the name. The skills write `/NAME TEXT`. Pi doesn't run that, nor a command that a line break follows: it takes both for plain text, and the agent does whatever it reads into them. If another agent becomes the main agent below, write its form here.
+This is the main agent's own form for what the skills write as `/NAME TEXT`, as it was tried here. In another form a command can arrive as plain text, and the agent then does whatever it reads into it. If another agent becomes the main agent below, write its form here.
 
 ## Agents
 
-| Job | Agent | Vendor | Start command | Orchestrator may answer its questions |
+| Job | Agent and model | Vendor | Start command | Orchestrator may answer its questions |
 | --- | --- | --- | --- | --- |
-| Main agent and orchestrator | Pi | OpenAI, for its model | `pi --model openai-codex/gpt-6.2-sol --thinking high` | |
-| Builder | Claude Code | Anthropic | `claude --model claude-opus-5-6 --effort high --permission-mode auto --settings '{"promptSuggestionEnabled":false}'` | no |
-| Reviewer | Codex | OpenAI | `codex --no-daemon --disable plugins -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Main agent and orchestrator | AGENT, MODEL | VENDOR | `START` | |
+| Builder | AGENT, MODEL | VENDOR | `START` | no |
+| Reviewer | AGENT, MODEL | VENDOR | `START` | no |
 | Second reviewer | none | | | |
-| Final checker | Antigravity | Google | `agy --settings "{\"trustedWorkspaces\":[\"$PWD\"],\"permissions\":{\"allow\":[\"read_file($PWD)\"]}}" --model gemini-4-neon-high --mode auto -i` | yes |
-| Stand-in | Codex | OpenAI | `codex --no-daemon --disable plugins -m gpt-6.2-sol -c model_reasoning_effort=high` | yes |
+| Final checker | AGENT, MODEL | VENDOR | `START` | no |
+| Stand-in | AGENT, MODEL | VENDOR | `START` | no |
 
-- A start command is complete: copy it character for character, and add nothing but the agent's first prompt as its last argument. It stays open as a live session, so it has no flag that prints one answer and exits.
+- The vendor is whoever makes the model. One agent can have several rows, each with another vendor's model.
+- A start command is complete: copy it character for character, and add nothing but the agent's first prompt as its last argument. An agent that is started without a prompt gets the command without a `--` or a flag at its end that only introduces one. It stays open as a live session, so it has no flag that prints one answer and exits.
 - A start command is run by `sh` in the agent's worktree, so `$PWD` in it is that worktree.
-- The `--no-daemon` in Codex's line keeps the commands it runs inside its own pane. Its `--disable plugins` takes away the plugin that drives the user's own browser and screen: a reviewer that was to look at a page asked to use that, and stood still. No other agent knows these two.
-- The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
-- With a second reviewer, both do the first review of everything that gets one, at the same time and each alone. It comes from a vendor that is neither the builder's nor the reviewer's: here that is the final checker's agent, with the same start command.
+- The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent's row aside, by the rules in `swe-apply` for who may do which job.
+- With a second reviewer, both do the first review of everything that gets one, at the same time and each alone. It comes from a vendor that is neither the builder's nor the reviewer's.
 - A helper that a talk starts, which is a researcher, a debugger, a prototyper, a porter or a reader, is the builder's agent. To give one of them to another agent, add a row for it to the table.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
-## What each agent asks when it starts
+## What to know about each agent
 
-- Claude Code: whether to trust the repository, once. Its worktrees are covered. Its `--settings` hold for that one session and turn off the next prompt it suggests in its empty input box, which an orchestrator reading the screen took for a line somebody had typed.
-- Codex: whether to trust the folder, once for the repository, and its worktrees are covered. It asks to review hooks on every start until the user saves an answer. It takes its approval and sandbox settings from its own `config.toml`.
-- Antigravity: nothing, with the start command above. Its `--settings` hold for that one session and are never saved: they trust the worktree it is started in and let it read files there. Without them it asks whether to trust every new folder, a worktree included, and then whether it may read the worktree's `.git` file. Its commands start in a sandbox with no network and no access outside the worktree. One that fails there it may run again outside, and with `--mode auto` it asks nobody, so the sandbox doesn't hold it in.
-- Pi: nothing, unless the repository has its own `.pi` folder.
+An entry for each agent: what each flag in its start command is for, and what it asks when it starts, once for a repository or in every worktree. Two more things only where they are so: it takes no prompt in its start command, and the multiplexer shows no state for it, with how its screen then shows that a turn has ended.
+
+- AGENT: WHAT TO KNOW
 
 ## Where sessions are found
 
-**With `atuin` on the line above,** in one place for every agent. `atuin threads list --workspace FOLDER --style ndjson` lists the sessions that ran at or under a folder, with the agent, the model, the start, the end and the tokens, and `atuin threads show ID --style json` shows one. atuin keeps them when `atuin threads list --limit 1` answers with a session.
-
-**With `each agent's own files` there,** in these. In the first three, every line is JSON with a `timestamp`: the first and the last are the session's start and end.
-
-| Agent | Session files | Folder it ran in | Tokens |
-| --- | --- | --- | --- |
-| Pi | `~/.pi/agent/sessions/*/*.jsonl` | `cwd` in the first line | the sum of `message.usage` |
-| Claude Code | `~/.claude/projects/*/*.jsonl` | `cwd` in its lines | the sum of `message.usage`, with each `message.id` once: one answer stands in several lines |
-| Codex | `~/.codex/sessions/*/*/*/rollout-*.jsonl` | `payload.cwd` in the first line | the last `token_count` line, which holds the running total |
-| Antigravity | `~/.gemini/antigravity-cli/conversations/*.db` | a path inside the file | not readable: `unknown` |
+<The user's tool that records the sessions of every agent, with the command that lists those of a folder and the one that shows a session. Without such a tool, a line for each agent: the command or the files that list its sessions, and where the folder, the start, the end and the tokens of each stand. What can't be found is `unknown`.>

@@ -1,12 +1,12 @@
 # Software engineering
 
-A workflow that takes a piece of work from a rough idea to merged code. I talk to one agent, [Pi](https://pi.dev). It makes a clear small change by itself. For anything riskier or bigger it starts other vendors' coding agents in terminal panes beside it: one builds, and one from another vendor reviews.
+A workflow that takes a piece of work from a rough idea to merged code. I talk to one coding agent, the main agent. It makes a clear small change by itself. For anything riskier or bigger it starts other agents in terminal panes beside it: one builds, and one from another vendor reviews. Which agents those are is found out on each machine. The skills name none.
 
-> **Status, 2026-12-26:** tried on more than forty live builds, none of them on a real git host yet. See [Why it is built this way](#why-it-is-built-this-way) and [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-27:** tried on more than forty live builds, none of them on a real git host yet. See [Why it is built this way](#why-it-is-built-this-way) and [What has been tried](#what-has-been-tried).
 
 ## Commands
 
-I type `/skill:swe` and what I want, or nothing to pick up work that stopped. Each command starts the next one, after asking me unless I have already said yes, so `swe` is the only one I have to remember.
+I start `swe` with what I want, or with nothing to pick up work that stopped. Each command starts the next one, after asking me unless I have already said yes, so `swe` is the only one I have to remember.
 
 | Command | What it does |
 | --- | --- |
@@ -23,7 +23,7 @@ I type `/skill:swe` and what I want, or nothing to pick up work that stopped. Ea
 ```mermaid
 flowchart TD
     want(["I say what I want"]) --> swe["swe: chooses the steps"]
-    swe -- "clear and safe" --> alone["A fresh Pi builds it alone and shows me"]
+    swe -- "clear and safe" --> alone["A fresh agent builds it alone and shows me"]
     swe -- "costly if it's wrong" --> yes{"I say yes to a written issue"}
     swe -- "something is open, or it's big" --> align["swe-align: we settle it, and it is written up"]
     align --> launch{"I say launch"}
@@ -57,23 +57,22 @@ Each step has a rule that says whether it runs. I can add or drop a talk or a re
 
 - **Before a build:** a clear small change starts without a question. A talk or a review waits for my yes, and what came out of a talk for my "launch".
 - **During a build:** it stops for me only when it has to, for example for a question the spec can't answer, a credential, anything live, a ticket on which two builders failed, or one that can't be undone.
-- **The merge:** always mine. For a small change I say "merge", and Pi merges exactly what it showed me. Where the host asks for my approval, I approve and merge there.
+- **The merge:** always mine. For a small change I say "merge", and the agent merges exactly what it showed me. Where the host asks for my approval, I approve and merge there.
 
 ## Who does what
 
-These are the defaults. They are named in one file, `~/.config/swe/settings.md`, and I change them there.
-
-| Job | Agent |
+| Job | Who gets it |
 | --- | --- |
-| Main agent: talks with me, makes small changes, leads a build | Pi, on GPT-6.2 Sol |
-| Builder | Claude Code, on Opus 5.6 |
-| Reviewer, and stand-in when another agent is out of usage | Codex, on GPT-6.2 Sol |
-| Second reviewer | None, until I ask for one |
-| Final checker | Antigravity, on Gemini 4 Neon |
+| Main agent: talks with me, makes small changes, leads a build | The agent I open |
+| Builder | The one I choose |
+| Reviewer | One from another vendor, on a model at least as strong as the builder's |
+| Second reviewer | None, until I ask for one from a third vendor |
+| Final checker | One from another vendor than the builder, the third where there is one |
+| Stand-in, when another agent is out of usage | Whichever fits the rule about vendors |
 
-Whoever reviews or does the final check comes from a different vendor than every agent that wrote the code.
+The first setup on a machine looks for the agents there, asks me which to use, learns from each one's own help how it is started, and tries it. The answer is one file, `~/.config/swe/settings.md`, where I change it later. The vendor is whoever makes the model, so one agent that runs several vendors' models can have every job. Where there is only one vendor, the setup asks me whether it may review its own work.
 
-Pi is always the left pane, one per project. Its agents open on the right, or in tabs of their own when there is no room.
+The main agent is always the left pane, one per project. Its agents open on the right, or in tabs of their own when there is no room.
 
 ## Where things are
 
@@ -91,17 +90,13 @@ Tools such as mise should trust `~/agents/worktrees` and not all of `~/agents`, 
 
 It needs a terminal multiplexer that the `multiplex` skill knows, a git host where I am an admin, and the `handoff` and `multiplex` skills.
 
-```bash
-pi install git:github.com/seven7thirty3five5/skills
-```
-
-Then run `/skill:swe-setup` in each project. After an update, run `pi update --extensions`, and the setup again in each project.
+Install the skills into the agent I talk to, as [the repository's page](../../README.md#install-my-skills) says or in that agent's own way. The agents it starts need none of them. Then run `swe-setup` in each project, and again after an update.
 
 ## Why it is built this way
 
 It started from four conditions, and most decisions follow from them:
 
-- **It works with any vendor's agents.** All it assumes is a terminal multiplexer, where one agent can open a pane and start another, and a git host. No job depends on one vendor's sub-agents, hooks or plan mode.
+- **It works with any vendor's agents.** All it assumes is a terminal multiplexer, where one agent can open a pane and start another, and a git host. No job depends on one vendor's sub-agents, hooks or plan mode, and no skill of the workflow names an agent, a model or an extension.
 - **My attention is the scarce thing.** I decide what gets built and what gets merged, and am asked for little in between.
 - **I shouldn't have to remember the flow.** Each command knows what comes next.
 - **It improves itself,** from what happened in real builds and with my yes.
@@ -122,24 +117,24 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 
 - **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
 - **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it: no step opens a session on it, because such a session would only open another. A step that needs a request routed does that itself, by the same file. It isn't loaded into every session, which cost other projects tokens for no gain.
-- **Instructions, and no script.** Three scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. A fourth woke Pi when an agent had stopped. The multiplexer's own command does that now.
+- **Instructions, and no script.** Three scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. A fourth woke the main agent when another had stopped. The multiplexer's own command does that now.
 - **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
 - **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because not every multiplexer can do that and I have already said yes.
 
 ### The agents
 
 - **The reviewer comes from another vendor.** This is my rule, since working across vendors is the point. The evidence is mixed: one study found more planted errors that way, another saw correct work made worse. So a builder may decline a finding, and there are two reviews at most, because accuracy hardly rises after the second.
-- **One reviewer, and a second on request.** Of seven faults in risky changes Codex found five, and Codex with Antigravity all seven. On small changes one was enough *(here)*. That is also why Codex reviews and Antigravity does the final check.
+- **One reviewer, and a second on request.** Of seven faults in risky changes one reviewer found five, and two from different vendors all seven. On small changes one was enough *(here)*.
 - **A finding has to matter.** Told to report everything, reviewers used up both rounds on cases nobody would meet *(here)*. The rest is passed on to me as notes.
-- **The main agent is Pi, because it belongs to no vendor and I control it.** One benchmark saw no loss from that: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI). The other jobs run each vendor's model in that vendor's own agent. That Claude Code builds is a default, and no builders were compared.
-- **In a build it only leads, and writes no code.** It reads its whole conversation again after every wait, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
-- **It waits in the background where it can, and nothing types into its pane.** Reports typed by agents, and lines typed by a script, went out together with what I had half written *(here)*. With a tool that runs a command in the background and wakes it, such as the package `pi-background` in Pi, I can talk to it all along. Without one it waits in its turn, and to say something I press Esc before Enter. After its own usage limit I have to tell it to go on.
+- **Any agent can have any job, and the setup finds out how.** Until 27 December the settings' template named four agents with their start commands, because they had been tried. But machines differ in what they have, and new agents come out all the time. So the template is empty now, and the setup reads each agent's help and tries it as a build would use it. No agents were compared for any job. One benchmark saw no loss outside a vendor's own agent: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI).
+- **In a build the main agent only leads, and writes no code.** It reads its whole conversation again after every wait, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
+- **It waits in the background where it can, and nothing types into its pane.** Reports typed by agents, and lines typed by a script, went out together with what I had half written *(here)*. With a tool that runs a command in the background and wakes it, I can talk to it all along. Without one it waits in its turn, and to say something I interrupt it first. An agent that doesn't tell the multiplexer its state is looked at every two minutes instead. After its own usage limit I have to tell it to go on.
 - **It hears of my review or merge from the host,** where the host has a command for that, so I don't have to say it twice. What it hears only tells it to look at the pull request.
 - **Only the `multiplex` skill knows any multiplexer.** The others say in words what should happen in a pane, so another multiplexer is one more section there.
 - **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID).
 - **Live sessions in panes, not one-shot runs.** I can watch them and type into them, and a builder answers its review with what it knows intact.
 - **One main agent and one build per project.** With two, I had to know which one a sentence of mine was for.
-- **Agents and models are named only in the machine's settings and their template,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
+- **Agents and models are named only in the machine's settings,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
 
 ### Quality
 
@@ -157,7 +152,7 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 - **Outside the project.** Committed, a spec would differ on every branch. Ignored by git inside the project, npm and pnpm would have published it *(here)*, and deleting the project would lose it.
 - **Three states that say whose move it is:** `draft`, `ready-for-agent` and `needs-a-human`. Then a piece is `closed` or `dropped`. There is no state for "being built", because after a crash it would be wrong. The build notes show that.
 - **The project gets only what serves everybody:** `AGENTS.md`, `GLOSSARY.md`, lasting decisions in `docs/adr/`, and where they are missing a check script, a CI workflow and `CODEOWNERS`. A project with its own ways keeps them.
-- **Clones of other projects are outside mine and read-only.** Inside, Claude Code obeyed the instructions it found in them *(here)*. A feature is taken over only where the licence allows it.
+- **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions it found in them *(here)*. A feature is taken over only where the licence allows it.
 
 ### The retro
 
@@ -167,8 +162,9 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 
 ## What has been tried
 
-- **Worked:** more than forty builds between 2026-12-23 and 2026-12-27, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. A plain repository on the same machine stood in for the git host. The last two ran without the workflow's scripts, a spec of two tickets in one multiplexer and a single issue in another. In the second, the wait has become a shorter command since, tried only in short runs. The same goes for waiting in the background, tried with a stand-in for `pi-background`, and for the spec's reader, run once in a real talk.
-- **Not tried yet:** GitHub or GitLab, waiting with `pi-background` itself, hearing of a merge from the host, a wait for an agent's usage to come back, and a look back over ten changes in real use.
+- **Worked:** more than forty builds between 2026-12-23 and 2026-12-27, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. Pi or Claude Code led them, and Claude Code, Codex and Antigravity had the other jobs. A plain repository on the same machine stood in for the git host. The last four ran without the workflow's scripts, three in one multiplexer and one in another, where the wait has become a shorter command since, tried only in short runs. The same goes for waiting in the background, tried with a stand-in for the tool that does it, and for the spec's reader, run once in a real talk.
+- **Worked with agents that no skill can know:** two made-up ones, each with a command, flags and rules of its own. One of them takes no prompt when it starts, shows no state and has no list of its sessions. The setup found that out from their help and its trials, asked me twice, and a change with a review then went from a sentence to merged code. On a machine with one vendor, the build started nothing until I allowed that vendor to review its own work. For the real agents, a setup led by Pi found start commands much like those that had been tried for days before.
+- **Not tried yet:** GitHub or GitLab, any other real agent, hearing of a merge from the host, a wait for an agent's usage to come back, and a look back over ten changes in real use.
 - **The limits are first guesses,** and only a retro should change them: 300 and 500 lines, four questions at a time, two failed builders, two final checks, three merged tickets for each main session, ten quiet minutes, ten changes before a retro. About thirty tickets are too few to tune them from.
 
 The full evidence and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.

@@ -51,7 +51,7 @@ Open one pull request as the user with a CI workflow, `CODEOWNERS`, a block in `
       - `GLOSSARY.md`, where there is one, has the words this project uses for its own things. Use them in code, tests and texts.
       - `docs/adr/`, where there is one, has the decisions behind the design. Don't undo one in passing.
 
-  Where the whole check is a command of its own, the first line names that one, and one more names the quick check, for while someone works. Look at the history first. If its commit messages follow another form, or a contributing guide gives one, write that form under `## Git` in place of the first line. If it keeps a glossary or its decisions under another name, name those in place of the two here. If the user agreed to it, what holds for every agent in another file, such as `CLAUDE.md`, moves in here, and one line there points to this file. The user's personal habits don't go here. They belong in the instructions file that each of their agents reads for every project.
+  Where the whole check is a command of its own, the first line names that one, and one more names the quick check, for while someone works. Look at the history first. If its commit messages follow another form, or a contributing guide gives one, write that form under `## Git` in place of the first line. If it keeps a glossary or its decisions under another name, name those in place of the two here. If the user agreed to it, what holds for every agent in a file that only some agents read moves in here, and one line there points to this file. The user's personal habits don't go here. They belong in the instructions file that each of their agents reads for every project.
 
   Create neither a glossary nor decisions now: the first change that settles a term or such a decision brings the file.
 
@@ -88,7 +88,7 @@ Where the rulesets were made, read both back from GitHub, as the user, and compa
 
 ## Part 5: One trial of the agent account
 
-The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last three. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
+The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last three. They are written out because a slip in one acts on GitHub as the user, and nobody sees it. For a repository on a GitHub server of a company's own, put that server's name in place of `github.com`, add `--hostname` with it to `gh auth token`, and use `GH_ENTERPRISE_TOKEN` in place of `GH_TOKEN`, which `gh` doesn't read for such a server.
 
 - As the agent account:
 

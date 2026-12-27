@@ -24,7 +24,7 @@ Where the project takes changes by pull request, open yours first, as `~/agents/
 Then write to them, short enough for a phone: what is different now, what you ran and what it showed, each choice that was made for them, by you or by the agent before you, and what you couldn't check. If it is something to look at, make pictures of it, before and after, in a browser that you start yourself and never in the user's own, and give their paths. End with what they can answer:
 
 - **"merge"**, and you merge exactly this. Where the host asks for their own approval, give them the pull request's link instead: they approve and merge it there, and tell you.
-- **"review"**, and another vendor's agent looks at it first.
+- **"review"**, and another agent looks at it first.
 - What to change.
 
 On "review", here or in one of the cases above, do what `PATH/swe/references/RESUME.md` says in item 7 to have a small change reviewed, here in this session, with what you found. Say in the pull request, if you have one open, why it closes: what gets reviewed has one of its own. Their word is the yes: tell the `handoff` skill so, and it sends without another question.

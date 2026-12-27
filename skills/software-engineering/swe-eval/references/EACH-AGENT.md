@@ -1,12 +1,12 @@
 # What to find out about each agent
 
-For steps 1, 3, 4 and 6: how the main agent loads the skills under test, and what each agent leaves behind. This page names no agent, because where they keep things moves from version to version: find it out for each one that the run starts, before it starts, and write it into the log. What each one asks when it starts and where its session files are stands in the machine's settings, or in their template, `assets/machine-settings.md` of the `swe-setup` skill: read the last two sections there first. The agent's own help and its folders say the rest.
+For steps 1, 3, 4 and 6: how the main agent loads the skills under test, and what each agent leaves behind. This page names no agent, because where they keep things moves from version to version: find it out for each one that the run starts, before it starts, and write it into the log. What each one asks when it starts and where its session files are stands in the last two sections of the user's own settings of this machine: read them first, if there are any. The agent's own help and its folders say the rest.
 
 ## How the main agent loads the skills under test
 
 - **From the folder, for one run.** Find its option that loads skills from a folder for one session, and see whether an installed copy of the same skill wins over it: then that copy has to be out of the way, which is the user's to allow. Ask a new session for a line that only the version under test has.
 - **In every later session too.** The machine's settings, as `swe-setup` writes them for the case, hold the main agent's start command without that option. Add it there, because every hand-over opens the next main agent from that line, the retro's among them.
-- **Model:** the one in the template of the machine's settings, or the one that the user named for cases that run side by side. It goes into the first command and into the case's own file. Several orchestrators on one vendor's strongest model have emptied its five-hour window in under an hour. Before a skill gets a line against a slip that only a cheaper model made, see whether the template's model makes it too.
+- **Model:** the one in the user's own settings, or the one that they named for cases that run side by side. It goes into the first command and into the case's own file. Several orchestrators on one vendor's strongest model have emptied its five-hour window in under an hour. Before a skill gets a line against a slip that only a cheaper model made, see whether the model that the user works with makes it too.
 
 ## What each agent leaves
 

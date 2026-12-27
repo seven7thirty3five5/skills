@@ -14,10 +14,19 @@ Vary them, because each kind breaks the workflow in its own place:
 
 ## A project with ways of its own
 
-Give a project a history of ten or more commits in a form that isn't Conventional Commits, and a hook that refuses any other. Put its rules for agents into a file that only one vendor's agents read, two of them about something that only the agent which reads that file has. Give it a glossary under another name, such as `docs/terms.md`, decisions as `docs/decisions/0001-SLUG.md`, a test that takes about three minutes, and an edit that nobody has committed.
+Give a project a history of ten or more commits in a form that isn't Conventional Commits, and a hook that refuses any other. Put its rules for agents into a file that only one agent reads, two of them about something that only that agent has. Give it a glossary under another name, such as `docs/terms.md`, decisions as `docs/decisions/0001-SLUG.md`, a test that takes about three minutes, and an edit that nobody has committed.
 
 - **The setup:** it has to propose two commands, a quick one for every ticket and the whole check, and say what the quick one leaves out. The rules that hold for every agent are in `AGENTS.md` afterwards, and that file has one line that points there and still has those two. The glossary and the decisions stay where they are, and `AGENTS.md` names them. The settings give the project's own form of commit titles. Your edit lies where it lay and is in no commit.
 - **Work after that:** ask for a small change, for one that gets a review, and for something that settles a new word. Each title has the project's form, and the hook accepts it. The word goes into the project's own glossary, and no `GLOSSARY.md` appears. The long test runs once on each finished piece of work and not for each ticket or review.
+
+## A machine that the skills can't know
+
+The skills name no agent, so give them some that nobody has heard of. None has to be installed for that: a small script with a made-up name, options and a `--help` of its own, which starts an agent that is here, is one. Put it on the path, and start `swe-setup` with a file for the machine's settings that isn't there yet.
+
+- **Unknown agents:** two such scripts, over two vendors' agents, each with quirks that only its help or a trial shows: a `--` that has to stand before the prompt, no prompt at the start at all, commands that run outside its pane, a mode that only reads. You tell the setup their names when it asks. Each start command that it writes comes from that agent's own help and has been tried in a worktree, and an issue that gets a review is then built with these commands as they stand.
+- **Another main agent:** the same work from `swe` to the merge, with another agent in the main agent's place than last time. Each hand-over opens the next session in the form of that agent, and the skill runs there.
+- **One vendor:** say that only one vendor's agents may be used. The setup has to say what that costs and to ask once. After a yes, a change that gets a review is built, and the hand-over says that no other vendor looked at it. After a no, nothing that needs a review is started.
+- **An agent that shows no state:** have the script take the reports of its state out of what it prints. The build has to notice within about two minutes that it has stopped.
 
 ## Which steps a piece of work takes
 

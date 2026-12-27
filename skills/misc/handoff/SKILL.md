@@ -21,7 +21,7 @@ Move the work to a fresh agent in a new pane, and close your own pane once that 
 
 Keep this order. Your pane stays open until the new agent is working, so a handoff that fails can be seen and put right.
 
-1. **Start the new agent.** Open a pane to the left of yours and start a fresh agent in it, with no prompt yet. Start it so that it keeps running after your pane closes. Unless you were asked for something else, start the same agent you are (Pi, Claude Code, Codex CLI, Antigravity CLI and so on) on the model and reasoning level you are on now, and add no other flags. The status line of your own pane, or the command you were started with, shows the model and level if you don't know them.
+1. **Start the new agent.** Open a pane to the left of yours and start a fresh agent in it, with no prompt yet. Start it so that it keeps running after your pane closes. Unless you were asked for something else, start the same agent you are, on the model and reasoning level you are on now, and add no other flags. The command that the process in your own pane was started with shows which program that is, also where it isn't the name you know yourself by. The same command, or the pane's status line, shows the model and level. If neither does, ask the user.
 2. **Get it ready.** Wait until it is ready for a prompt. If it stops at a question first, such as whether to trust the folder, answer it so that it starts. A question you can't answer for the user, such as a sign-in, goes to them: say what it asks and wait.
 3. **Type the prompt in without sending it**, so the user can see it waiting in the new pane. If your multiplexer can only type text together with Enter, show the user the prompt instead and hold it back until step 5.
 4. **Ask the user to confirm.** Say that on their yes you send the prompt and close your pane, which ends your session and anything still running in it. Say too if the new agent's model or reasoning level is not yours.
@@ -37,6 +37,7 @@ The prompt may start a skill by its command, as a person would type it. Each age
 | Claude Code | `/review`, or `/plugin:review` when a plugin brings it |
 | Codex CLI | `$review` |
 | Antigravity CLI | `/review` |
+| Any other | as its help or its own list of commands shows it. If it has none, or runs none that reaches it this way: `Read PATH/review/SKILL.md and follow it.` |
 
 - **Write it the new agent's way**, whichever way it was given to you. A new agent of another kind needs that skill installed too.
 - **Put it first.** The command opens the prompt, with nothing before it, and the rest of the prompt follows as the skill's request. Anywhere else, most agents read it as plain text.
@@ -49,4 +50,4 @@ If a step fails, read the new pane to see what happened, put it right if you can
 
 ## Gotchas
 
-- Claude Code takes a long prompt as a pasted block and runs no command inside one: about 1,000 characters when typed, more than two lines when pasted. Type the command by itself, then the rest after it. Where text can only go in whole, close the waiting agent after the user's yes and start one with the prompt as its start argument.
+- Some agents take a long prompt as a pasted block and run no command inside one. In Claude Code that is about 1,000 characters when typed, and more than two lines when pasted. Type the command by itself, then the rest after it. Where text can only go in whole, close the waiting agent after the user's yes and start one with the prompt as its start argument.

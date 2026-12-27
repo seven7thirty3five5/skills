@@ -1,6 +1,6 @@
 ---
 name: swe-apply
-description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by agents from more than one vendor, for the user to merge. Use for /swe-apply."
+description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by different agents, for the user to merge. Use for /swe-apply."
 compatibility: "Requires git, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff and multiplex skills."
 disable-model-invocation: true
 ---
@@ -77,16 +77,17 @@ The Agents table in the machine's settings gives each job's agent, its vendor an
 
 2. Write the start line from the tracker notes to a file beside the prompt file, and open a pane in the worktree that runs that file with `sh`, named as the tracker notes say under "Panes". By that name you find it again.
 
-3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: questions appear late, and one after another. The machine's settings list what each agent asks. Its status proves nothing yet: it can be idle straight after the start, and some agents show none at a question. If its first turn fails with an error while the agent stays open, type to it to do its task, once, before you count it as unable to start. Then remove both files.
+3. Read its screen until it is working, answering only what "Questions on an agent's screen" allows. Wait a few seconds before each read: questions appear late, and one after another. The machine's settings list what each agent asks. Its status proves nothing yet: it can be idle straight after the start, and some agents show none at a question. If its first turn fails with an error while the agent stays open, type to it to do its task, once, before you count it as unable to start. Then remove both files, but not a prompt file that the tracker notes put into `.workflow/`.
 
-To type to an agent, read its screen first, since typing into a question answers it. Text waiting in its input box is nobody's draft: the agent suggested it, and it goes when you type, or a line of yours wasn't sent. Then type the line and check that its turn started: a line can sit in the box until Enter is pressed again.
+To type to an agent, read its screen first, since typing into a question answers it. Text waiting in its input box is a line of yours that wasn't sent, or one that the agent itself suggests, which goes when you type. Then type the line and check that its turn started: a line can sit in the box until Enter is pressed again.
 
 **Who may do which job.**
 
-1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check.
+1. A reviewer, and the final checker, come from a different vendor than every agent that wrote the code they check. Only when no other vendor in the table can do it, and the machine's settings allow reviews by the builder's own vendor, one of that vendor does: in a new session, on another model than the builder's where the table has one. Say so in the build notes and when you hand over.
 2. The session that wrote a spec doesn't build it, and a session that reviews did neither.
-3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check.
-4. When a job's agent is out of usage, can't start, or is ruled out by rules 1 to 3, the stand-in takes the job if the rules hold with it. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, the main agent aside, if they hold with that one. Say so in the build notes and when you hand over. If they hold with none, start nothing and tell the user.
+3. The builders of one spec never come from every vendor in the table, the main agent's row aside: one vendor is left for the final check. With a single vendor there, rule 1 says what holds.
+4. When a job's agent is out of usage, can't start, or is ruled out by rules 1 to 3, the stand-in takes the job if the rules hold with it. If the stand-in is that same agent, or the rules wouldn't hold with it, another agent from the table takes the job, the main agent's row aside, if they hold with that one. Say so in the build notes and when you hand over.
+5. Before the first builder starts, see that these rules leave somebody for each job that this piece of work needs, the final check of a spec too. If they leave nobody, start nothing and tell the user: a single issue can go without its review, on their word.
 
 Write every agent and model that will work on a ticket into the build notes before it starts.
 
@@ -99,7 +100,7 @@ Answer a question only when the agent's row in the Agents table says you may, it
 3. whether it may run a command, and the command is the check command or the ticket's Verify command, a part of one of them, or the same test program with other arguments, with nothing else joined to it;
 4. whether to switch to another model, and one choice keeps the one it has: take that one.
 
-Enter takes the choice that is highlighted. If that isn't the one that answers this one question, move to it with the keys that the question shows, and read the pane again before you press Enter. Where the multiplexer only sends lines, send an empty one, which may need its force option, because the program there is waiting. Then read the screen again. Leave alone every choice that allows more than was asked: always, for this conversation, saved to settings. Every other question waits for the user: a sign-in, hooks, a credential, any other file or command, and all from an agent whose row says no. Tell them which pane and what it asks. Once that agent works again, they have answered it: note that, and it waits no longer.
+Answer in the way that the question shows, by a key, a word, or Enter for the choice that is highlighted. If that isn't the one that answers this one question, move to it first, and read the pane again before you press Enter. Where Enter is the answer and the multiplexer only sends lines, send an empty one, which may need its force option, because the program there is waiting. Then read the screen again. Leave alone every choice that allows more than was asked: always, for this conversation, saved to settings. Every other question waits for the user: a sign-in, hooks, a credential, any other file or command, and all from an agent whose row says no. Tell them which pane and what it asks. Once that agent works again, they have answered it: note that, and it waits no longer.
 
 ## Build notes and limits
 

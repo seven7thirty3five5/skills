@@ -15,7 +15,7 @@ Use only the multiplexer you're in, even when the other one is installed.
 
 **Herdr**, if `$HC_TERMINAL_ID` is set. It names your terminal. Run `herdr-core --skill` and follow it. For the window that shows your terminal, with its spaces, tabs and panes, also run `herdr-app --skill`. The command is `herdr-core`, or `hc` for short, and never `herdr`, which is an older, different multiplexer.
 
-**Neither**, if neither is set. You aren't in a multiplexer, so there is no pane of yours to work from. Tell the user instead of opening one elsewhere.
+**See that the pane is yours** before you first go by that name: read it, and find this conversation there. Some agents run their commands in a process outside their pane, which has neither variable, or one left over from another pane. So if it shows something else, or neither is set, look through the panes of each of the two that is installed here for the one with this conversation, and begin every command of yours with an `export` of the variable with that pane's name. If you find none, tell the user instead of opening a pane elsewhere.
 
 ## Wait for an agent
 
@@ -23,17 +23,19 @@ An agent stops when its turn ends, when it asks something, when it fails, and wh
 
 **Herdr:** `herdr-core wait --children any --timeout 540`. It hears every agent that is a child of yours. One that `herdr-app` opened is not. So start an agent that you will wait for with `herdr-core run --bg --no-notify --outlive-parent`, with the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. Without the second label it gets a new tab. `herdr-app` can move its pane afterwards. For an agent that isn't your child, `herdr-core wait TERMINAL --timeout 540`. A message to you ends this wait too: start it again.
 
-**Rex:** `rex do -s "$REX_BLOCK" -e 'rex.wait("terminal.program_status_changed", function(e) return e.block_id ~= os.getenv("REX_BLOCK") and e.record.state ~= "working" end, 540)'`. It ends when any agent in your session but you stops working. It hears only what happens from then on, so ask for each agent's state right before it: `rex block call -b BLOCK program_status`. An agent whose pane is closed shows up when the nine minutes are over. `rex wait` is for a program that exits, and an agent stays open after its turn.
+**Rex:** `rex do -s "$REX_BLOCK" -e 'rex.wait("terminal.program_status_changed", function(e) return e.block_id ~= os.getenv("REX_BLOCK") and e.record.state ~= "working" end, 540)'`. It ends when any agent in your session but you stops working. An agent whose pane is closed shows up when the nine minutes are over. `rex wait` is for a program that exits, and an agent stays open after its turn.
 
 **Where the command runs** depends on your own tools:
 
 - **In the background,** if you have a tool that runs a command there and gives you a new turn when it ends. Start it with that tool and end your turn: the user can talk to you all along. Have one such wait running for all agents together, never one for each, and see that it runs before you end a turn while an agent is at work. It ends when your session does, so a session that carries on starts its own.
-- **In your turn,** if you have none. What the user types to you by hand then stays queued until the wait is over. Tell them once, before the first wait: the key that interrupts you, Esc in most agents, ends it, and their message then goes out with Enter. After you have answered, wait again. Give your shell tool a limit longer than the wait's.
+- **In your turn,** if you have none. What the user types to you by hand then stays queued until the wait is over. Tell them once, before the first wait: the key that interrupts you, Esc in most agents, ends it, and their message then goes out with Enter. After you have answered, wait again. Give your shell tool a limit longer than the wait's. If it allows none that long, make the wait shorter.
 
 In both:
 
 - **Before the first wait,** read the agent's screen until it is at work. One that has just started shows as idle for a few seconds, and one that stands at a question may show no state at all.
+- **Right before each wait,** ask for the state of every agent you are waiting for: `herdr-core ls` in Herdr, `rex block call -b BLOCK program_status` in Rex. If one of them has stopped by now, read it instead of waiting. In Rex the wait hears only what happens from then on, and in Herdr it leaves out an agent that had stopped when you last read its pane.
 - **When the wait ends,** read the pane. The state only says where to look, and an agent between two steps can show as stopped for a moment. After nine minutes without news the wait ends by itself: look at each agent, and wait again.
+- **An agent that shows no state** while its screen shows it at work never reports any, so no wait hears it stop. As long as one like that is at work, wait 120 seconds in place of 540, and read its pane each time.
 - **On a Mac,** put `caffeinate -i` in front of the command, so that the machine doesn't go to sleep while you wait.
 
 ## What the guides leave out
@@ -44,4 +46,4 @@ In both:
 
 **Text that waits unsent, in Herdr.** In Herdr, text reaches a program only with Enter attached: that is `herdr-core send`. `herdr-core keys` is for named keys, and prose typed with it comes out garbled. So text can't wait unsent in a program's input box there. Hold it back and send it at the moment it should run.
 
-**Who Herdr says text is from.** Text an agent sends with `herdr-core send` arrives marked with the sender, as `<hc from="t7">TEXT</hc>`. The agent that gets it reads a message from another agent, and a command in it, such as `/skill:name`, is not run as a command. Text the user has approved word for word, such as a handoff prompt, can go unmarked, as if typed: `env -u HC_TERMINAL_ID herdr-core send TERMINAL TEXT`.
+**Who Herdr says text is from.** Text an agent sends with `herdr-core send` arrives marked with the sender, as `<hc from="t7">TEXT</hc>`. The agent that gets it reads a message from another agent, and a skill's command in it is not run. Text the user has approved word for word, such as a handoff prompt, can go unmarked, as if typed: `env -u HC_TERMINAL_ID herdr-core send TERMINAL TEXT`.
