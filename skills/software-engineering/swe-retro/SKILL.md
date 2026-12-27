@@ -9,25 +9,60 @@ disable-model-invocation: true
 
 Work has been merged. Make the next piece need less of the user's time and less rework, by changing what agents work in: checks, tools, these skills and, last of all, written instructions. A run produces one retro record on the spec, an issue for each change the user picked, and the first of those on its way to a build. Not every build teaches something, and "change nothing" is a valid result.
 
-The text that came with the invocation is the number of a merged spec or single issue, or a bug that escaped. With none, it is a look back over everything that was merged since the last retro, and the record goes into `retros/`. If nothing has been merged here since the setup, say so, ask what they want done instead, and route that as the tracker notes say under "The next command". Given a bug, trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. If one agent alone made it, or the user, the record goes into `retros/`, and git and the session show how it came about. A single issue stands in here for both the spec and its one ticket.
+## Input
 
-Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is the name of the project's main folder, then `tracker.md` there, the tracker notes, and the machine's settings, which they name. A run works with two records:
+The input is the text that came with the invocation. When it names a piece of work, by a number, `#123`, a link or an issue's text, read `references/NAMED-WORK.md` of the `swe` skill first. It says which row holds, and what to do with words that came along.
+
+| Input | What this run does |
+| --- | --- |
+| Nothing | A look back over everything that was merged since the last retro, with its record in `retros/`. If nothing has been merged here since the setup, say so, and ask what they want done instead |
+| The user's own words | A bug that escaped, or something to look into: see below. If they want something built or changed, there is nothing to look back on: say so, and route it as a request |
+| An issue or a pull request that is new here | If the issue says that something is wrong with the product, a bug that escaped. If it asks for something new, there is nothing to look back on: say so, and route it as a request. A merged pull request is a change without a record: look back on that one, with the record in `retros/` |
+| A draft | If it is a bug in something that was merged, a bug that escaped. Otherwise it isn't built: say so, and offer what carries it on, as `references/RESUME.md` of the `swe` skill says |
+| Approved, not started | The same |
+| Under way | The same, and say what is still open |
+| Merged | The retro of that piece. If it has a finished one, say so, and ask what else they want to look at |
+| Dropped | Nothing of it was merged: say so, and offer the look back over everything |
+
+**A bug that escaped:** trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. A look back that finds one keeps its own record. If one agent alone made it, or the user, the record goes into `retros/`, and git and the session show how it came about. A retro doesn't repair the bug. If it is still there, see before you start that the record has it, as a draft with its `From:` line, and tell the user its number.
+
+A single issue stands in here for both the spec and its one ticket.
+
+## Prerequisites
+
+They count when the row above has work for this command here. What is routed or handed over needs what the other command needs.
+
+| Needed | Without it |
+| --- | --- |
+| The folder of `swe` beside this one: steps 3 and 5 go by its review rule | Say that it is missing, and stop |
+| A prepared project: `settings.md` and `tracker.md` are there, as below | There is no record of a build either: say so. If the user named a bug or an issue, offer to have it dealt with, and route it on their yes |
+| The `handoff` and `multiplex` skills | Go on. At the end the user gets the next command to type |
+| A pane of a multiplexer. Load the `multiplex` skill to see that | The same |
+| No other work under way: no build whose main agent is still there. One that only waits for the user is in nobody's way | Say which build it is, and that the retro can run once that is through or paused. Ask which they want |
+| The build's record: the spec or the issue, its tickets and its build notes. A look back over everything, and a change that never had a record or that one agent alone made, need none: git shows those | Say which file is missing, and stop: a retro without the record would be guesswork |
+
+To route a request is to follow `SKILL.md` of the `swe` skill with it, here in this session.
+
+**What to read.** Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is the name of the project's main folder, then `tracker.md` there, the tracker notes, and the machine's settings, which they name. A run works with two records:
 
 - **The build's** is the folder of its spec or single issue, its history, and the commits that it brought into the default branch, which the build notes name after the user's merge.
 - **The retro's own** is `retro.md` in that folder, also when the folder is in `closed/` already. One that follows no one piece has its record in `retros/YYYY-MM-DD.md` instead. Both start from the template `retro.md`. The line `Read up to:` at the top names the last commit on the default branch that the retro has read.
 
-**Prerequisites.** Check these first, and stop and say which is missing:
+## Done
 
-- A prepared project: both of these files are there. Without them there is no record of a build either.
-- The folder of `swe` beside this skill's own: steps 3 and 5 go by its review rule.
-- A merged build: the work of its branch, `spec/NUMBER-SLUG` or `issue/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
-- The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork. A look back over everything needs neither of these two: what had no record is in git.
+The record's reader is the next retro, which scores these changes by the signals the record names.
 
-**Done.** The retro record shows every proposal with its status, and each accepted change has an issue that can be built, and the next command is started or in the user's hands. The record's reader is the next retro, which scores these changes by the signals the record names.
+| It ends | What holds then | What comes next |
+| --- | --- | --- |
+| Finished | The retro record shows every proposal with its status, each accepted change has an issue that can be built, and the piece it was about, if any, is in `closed/`. Nothing accepted is a finished retro too | The bug it was about, or the first of those issues, or the next piece of work. The user said yes or no to it, or knows that nothing waits |
+| Waiting for the user | Once there are proposals, the record holds each, and which are unanswered | Their answer |
+| As another's work | They know why there is nothing to look back on | What the request was routed to, on their yes |
+| Dropped | They want no retro: the record says so, its list is ticked off as dropped, and the piece it was about, if any, is in `closed/` | What the tracker notes name for a finished piece of work |
+| Cut off | The record's list says how far it is | `/swe-retro NUMBER`, or `/swe-retro` alone, which `/swe` offers |
 
 **Progress.** Keep this list at the top of the retro record, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
-- [ ] Prerequisites met: a prepared project, the other commands, a merged build, its record
+- [ ] Input and prerequisites: you know which row holds, and nothing is missing that stops this run
 - [ ] 1. Score: the last retro's changes are scored
 - [ ] 2. Gather: the numbers for this build are written down
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
@@ -51,7 +86,7 @@ Done when: each change the last retro accepted is recorded that way, or you have
 
 ## Step 2: Gather what happened
 
-Read the build notes, what waited for the user and what they answered, the amendments, each builder's notes, each ticket's verdicts and answers and how its checks went, the final check's summaries, and what the user said when they reviewed.
+Read the build notes, what waited for the user and what they answered, the amendments, each builder's notes, each ticket's verdicts and answers and how its checks went, the final check's summaries, and what the user said when they reviewed. Look too through the issues that came in since the merge, where `settings.md` says issues come from: one of them may be a fault that this work brought. That is a bug that escaped.
 
 **Everything else that was merged since the last retro** counts too, also in a spec's retro. `git log --first-parent` on the default branch shows it, from the commit that the last retro's `Read up to:` line names, or from the setup. A single issue has its record in `closed/`. Don't count what other people made, but look there too for repairs. Of the rest, nobody reviewed a change that has no folder there, or a folder without a review. For each of those, look whether a later commit repaired or reverted it, by the files it touched and by what the messages say: that is the only sign that leaving the review out was a mistake. A repair may also belong to a change from before the last retro: find that change, however old, and count it here. Write down how many changes had a review, how many had none, and which of either were repaired later. Put the last commit you read on the record's `Read up to:` line.
 
@@ -110,6 +145,6 @@ Make each a single issue in the project it belongs to, as the tracker notes ther
 
 Changes to the project's `settings.md` and to the machine's settings need no issue: the user edits those files, or says so and you do.
 
-Give the user one line for each issue: the project, its number and its title. Then close the spec, as the tracker notes say, or save the record in `retros/`. With that this piece of work is finished, also when nothing was accepted. Read "The next command" in the tracker notes again and go on as it says. The piece you offer is the first of these issues, even when an older piece is ready, so that the next build has the change already. Without any, it is the one that the notes name.
+Give the user one line for each issue: the project, its number and its title. Then close the spec, as the tracker notes say, or save the record in `retros/`. With that this piece of work is finished, also when nothing was accepted. Read "The next command" in the tracker notes again and go on as it says. The piece you offer first is the bug that this retro was about, while it isn't fixed. After that it is the first of these issues, even when an older piece is ready, so that the next build has the change already. Without any, it is the one that the notes name.
 
 Done when: every accepted change has an issue or a written reason it has none, the retro record lists each, the spec is in `closed/`, and the user has said yes or no to the next command, or knows that nothing waits.

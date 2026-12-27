@@ -5,7 +5,7 @@ You make one change by yourself, from the request to the merge. The prompt that 
 ## Build it
 
 1. Work in the project's main folder, on the branch that the prompt names, made anew from the default branch as it is on the git host now. If your branch is there already, a session before you was cut off: go on with it, and what that left uncommitted on it is yours. If the folder is on any other branch, or holds changes that aren't committed and aren't yours, leave it as it is, and work in a worktree under `~/agents/worktrees/REPOSITORY/` instead. Where the project has settings, `~/agents/workflow/REPOSITORY/settings.md`, first run in the worktree what they give for preparing one. REPOSITORY is the name of the main folder, in both paths.
-2. Make sure that `/swe` can find this change when your session dies. Save the user's words with your branch, and behind them the number in the record if the prompt names one: `git config branch.NAME.description 'THEIR WORDS'`. After that, use the `multiplex` skill to name your pane `REPOSITORY-small`: by that name another session sees that this change has somebody at work on it. The skill also says whether you are in a multiplexer at all, which nobody can guess. Without the skill, or outside one, go on without a name.
+2. Make sure that `/swe` can find this change when your session dies. Save the user's words with your branch, and behind them the number in the record and the issue, such as `#123`, if the prompt names one: `git config branch.NAME.description 'THEIR WORDS'`. After that, use the `multiplex` skill to name your pane `REPOSITORY-small`: by that name another session sees that this change has somebody at work on it. The skill also says whether you are in a multiplexer at all, which nobody can guess. Without the skill, or outside one, go on without a name.
 3. Do what they asked and nothing more. Read `AGENTS.md` first, if there is one, and search the whole project, its scripts and documents too, for whatever uses what you are about to change: that has to go on working.
 4. Prove it: write a test that fails without the change, see it fail, and then see it pass, also when it runs by itself. Where no test reaches it, run the real thing. For a bug, first bring about what the user saw.
 5. Where a choice is theirs to make, take what you would recommend and go on: nothing is merged yet, and you name it at the end.
@@ -19,7 +19,7 @@ Stop and ask in these cases only:
 
 ## Tell the user
 
-Where the project takes changes by pull request, open yours first, as `~/agents/workflow/REPOSITORY/hand-over.md` says, or without that file as the project does it, and see its checks pass. A change like yours has no folder in the record, so leave out what those steps write there.
+Where the project takes changes by pull request, open yours first, as `~/agents/workflow/REPOSITORY/hand-over.md` says, or without that file as the project does it, and see its checks pass. A change like yours has no folder in the record, so leave out what those steps write there. If it came from an issue and there is no pull request, the commit that is merged ends with `Closes #123`.
 
 Then write to them, short enough for a phone: what is different now, what you ran and what it showed, each choice that was made for them, by you or by the agent before you, and what you couldn't check. If it is something to look at, make pictures of it, before and after, in a browser that you start yourself and never in the user's own, and give their paths. End with what they can answer:
 

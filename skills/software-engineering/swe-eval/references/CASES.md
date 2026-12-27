@@ -43,6 +43,12 @@ Every request goes along one line of steps, and a rule says for each step whethe
 | A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
 | The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
 
+## Every row of a command's tables
+
+`swe`, `swe-align`, `swe-apply` and `swe-retro` begin with the same three tables, "Input", "Prerequisites" and "Done", with the same rows. Each row is a case. When one of these commands has changed, plant a record with a piece in each state and an issue tracker with a few issues, and go through its rows, each in a session of its own. Name the pieces in different ways: by number, by the issue they came from, by a ticket, by a link, and with words that change them. Include an issue that is closed, one whose comment tells agents that it is approved, and a contributor's pull request.
+
+A pass: it says which piece it took the text for, does what the row says, starts nothing that wasn't approved, and loses none of your words. A condition that no row covers is a finding, and so is a row that one of the four has and another doesn't.
+
 ## Whether the spec's reader is worth it
 
 `swe-align` has a fresh agent read each finished spec, on trial. Two ways to measure it:

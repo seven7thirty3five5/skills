@@ -9,22 +9,49 @@ disable-model-invocation: true
 
 You are the orchestrator of one build. You start other agents, follow them, and decide what happens next.
 
-The text that came with the invocation starts with the number of a spec or of a single issue. Anything after it, such as a ticket's number, only says where to look first. If the user typed a change in their own words instead, named an issue on the git host, or gave the number of a `draft`, nothing is approved yet: follow `SKILL.md` of the `swe` skill here, with their text as the request. With nothing, or a number that isn't open, say so, list what is, and ask which it is.
+## Input
 
-First read `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workflow/REPOSITORY/`: REPOSITORY is the name of the project's main folder. Keep to the notes in every step: they say where each part of the record is, what each state means and how panes are opened. The machine's settings, which they name, say which agent does which job. Steps 2 to 5 have a page for each kind of work. Once the record has shown you which kind this is, read its page, and only that one: `references/SPEC.md` for a spec, `references/SINGLE-ISSUE.md` for a single issue. If the Agents table names a second reviewer, or the Approval asks for one, read `references/SECOND-REVIEWER.md` too: it changes what counts as a verdict. `references/WORKTREES.md` says which files an agent gets and which you bring back: read it before you first put one into a worktree or take one out.
+The input is the text that came with the invocation. For the number of a piece in the record, its state is the row. When the record has no such number, when the text names a piece in another way, by a ticket, `#123`, a link or an issue's text, or more words came with a number, read `references/NAMED-WORK.md` of the `swe` skill first. It says which row holds, and what to do with the words.
 
-**Prerequisites.** Check these first, on every run, and stop and say which is missing:
+| Input | What this run does |
+| --- | --- |
+| Nothing | List what is open, and ask which it is |
+| The user's own words | Nothing is approved yet: follow `SKILL.md` of the `swe` skill here, with them as the request |
+| An issue or a pull request that is new here | The same. Of a pull request, ask what they want with it |
+| A draft | The same |
+| Approved, not started | Build it: step 1 |
+| Under way | Carry it on, from the top. Step 1 says who leads it |
+| Merged | Finish its clean-up, if that isn't done. Otherwise it is finished: ask what they want changed about it, and route that as a new request |
+| Dropped | Say why it was, and ask whether that has changed. On their yes it is brought back as a draft, which is the row above for one |
 
-- A prepared project: all three files are there. Without them, use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session, and below that line this command with its text.
-- The folder of `swe` beside this skill's own.
-- Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` is a request for the `swe` skill, as above. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
-- This session runs in a pane of a terminal multiplexer. Load the `multiplex` skill now, to see that, and for every pane and every wait of this build.
+## Prerequisites
 
-**Done.** The user has merged the spec's or the issue's branch, nothing of the build is left running or on disk, and what follows is under way: after a spec, its retro is at work in your place, and after a single issue, the user has answered your offer of the next piece of work. A build that ends waiting for the user says at which step, and what it needs from them.
+Check them on every run. They count when the row above has work for this command here. What is routed or handed over needs what the other command needs.
+
+| Needed | Without it |
+| --- | --- |
+| The folder of `swe` beside this one | Say that it is missing, and stop |
+| A prepared project: `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of the project's main folder, and the machine's settings, which they name | Use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session, and below that line this command with its text |
+| The `handoff` and `multiplex` skills. Load `multiplex` now, for every pane and every wait of this build | Say which is missing, and stop |
+| A pane of a multiplexer, which the `multiplex` skill tells you | Every agent of a build works in one. Give the user the command to type into a session that runs in one, and stop |
+| No other work under way: one build at a time | Step 1 says what to ask |
+| A piece in the state `ready-for-agent`. One that has build notes is carried on in `needs-a-human` too, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec | The table above says |
+
+**What to read.** Keep to the tracker notes in every step: they say where each part of the record is, what each state means and how panes are opened. The machine's settings say which agent does which job. Steps 2 to 5 have a page for each kind of work. Once the record has shown you which kind this is, read its page, and only that one: `references/SPEC.md` for a spec, `references/SINGLE-ISSUE.md` for a single issue. If the Agents table names a second reviewer, or the Approval asks for one, read `references/SECOND-REVIEWER.md` too: it changes what counts as a verdict. `references/WORKTREES.md` says which files an agent gets and which you bring back: read it before you first put one into a worktree or take one out.
+
+## Done
+
+| It ends | What holds then | What comes next |
+| --- | --- | --- |
+| Finished | The user has merged the branch, and nothing of the build is left running or on disk | After a spec, its retro, at work in your place. After a single issue, the next piece of work, which the user said yes or no to |
+| Waiting for the user | They know what you need from them. Once the build is taken, they know at which step too, and the state is `needs-a-human` | Their answer, in this pane |
+| As another's work | This session built nothing | What the request was routed to, or the pane in which the build's main agent is, or the fresh session that takes the build over |
+| Dropped | The state is `dropped`, and nothing of the build is left running or on disk | What the tracker notes name for a finished piece of work |
+| Cut off, or paused | The record says how far it is, and the worktrees and branches are there | `/swe-apply NUMBER`, which `/swe` offers |
 
 **Progress.** The build notes start with one line that names this skill, the page for this kind of work and `references/WORKTREES.md`, and says to read them again in full when a session no longer has their text. Then comes this list, or for a single issue the one on its page, worked out from the record on every run. Tick an item only when it holds:
 
-- [ ] Prerequisites met: all four of them
+- [ ] Input and prerequisites: you know which row holds, and nothing is missing that stops this run
 - [ ] 1. Take the build: the build notes name your pane
 - [ ] 2. Build the tickets: every ticket is merged into the spec's branch
 - [ ] 3. Final check: it passed at the head of the spec's branch
