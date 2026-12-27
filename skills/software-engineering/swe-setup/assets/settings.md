@@ -18,6 +18,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - As the agent account: `COMMAND LINE`
 - Push: `COMMAND LINE`
 - Agents get: `VARIABLE=none`
+- Hear of a review or a merge: `COMMAND LINE`
 - Maintainer: LOGIN
 - Backup of this folder: none
 - This machine's settings: `~/.config/swe/settings.md`

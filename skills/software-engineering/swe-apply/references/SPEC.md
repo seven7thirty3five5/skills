@@ -47,7 +47,7 @@ Done when: a `FINAL CHECK: pass` summary that shows no failure names the head of
 
 ## Step 4: Hand over
 
-Hand the spec's branch to the user as `hand-over.md` in the record's folder says, with what nobody verified, the checks that failed at random, what the builders noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. They tell you when they have reviewed or merged. If they ask for changes, take the hand-over back as that file says: together they become one fix ticket, or more only where those can be built side by side, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, take the hand-over back too, and go back to step 3.
+Hand the spec's branch to the user as `hand-over.md` in the record's folder says, with what nobody verified, the checks that failed at random, what the builders noted for a later ticket and the reviewers' notes that were left as they are, then end your turn. You learn of their review or merge as that file says. If they ask for changes, take the hand-over back as that file says: together they become one fix ticket, or more only where those can be built side by side, the count of final checks starts again, and the branch comes back. If their merge is refused because the default branch has moved, take the hand-over back too, and go back to step 3.
 
 Done when: the user has merged the spec's branch.
 

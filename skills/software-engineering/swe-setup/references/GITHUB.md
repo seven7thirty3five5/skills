@@ -88,7 +88,7 @@ Where the rulesets were made, read both back from GitHub, as the user, and compa
 
 ## Part 5: One trial of the agent account
 
-The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last two. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
+The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last three. They are written out because a slip in one acts on GitHub as the user, and nobody sees it:
 
 - As the agent account:
 
@@ -101,6 +101,12 @@ The settings file needs these lines, with the names filled in. With `Agent accou
   `references/HAND-OVER.md` says what goes in for `COMMIT` and `BRANCH`.
 
 - Agents get: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails instead of using the user's login.
+
+- Hear of a review or a merge, where `URL` stands for the pull request's address:
+
+      gh event listen --resource URL --event com.github.pull_request.review.submitted.v1,com.github.pull_request.comment.created.v1,com.github.pull_request.state.changed.v1
+
+  This is a preview that GitHub turns on for one account at a time, and `gh` has it since 2.105. Try it as the user, with `--timeout 10s`, on the pull request from part 2, also when that one is merged already. If it prints that it is listening, write the line. If GitHub refuses it, or `gh` doesn't know it, write `none`: the user then says when they have merged.
 
 With an agent account, try the first two once now, on the user's yes. In a throwaway worktree on a new branch, commit one small file with the agent account's name and no-reply address as author and committer, push the branch, open a draft pull request that is titled as a trial, change the commit and push it again with a lease. See on GitHub that all of it was done by the agent account and that `check` ran. Then close the pull request, and remove the branch in both places and the worktree.
 

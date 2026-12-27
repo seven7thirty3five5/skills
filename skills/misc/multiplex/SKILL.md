@@ -19,24 +19,28 @@ Use only the multiplexer you're in, even when the other one is installed.
 
 ## Wait for an agent
 
-An agent stops when its turn ends, when it asks something, when it fails, and when it or its pane is gone. To hear of it, stay in your turn and run your multiplexer's own command for it, as it stands here. Write no script around it or in its place. Don't sleep, don't ask for its state in a loop, and don't have anything type into your pane: such a line gets sent together with what the user has half typed there.
+An agent stops when its turn ends, when it asks something, when it fails, and when it or its pane is gone. To hear of it, run your multiplexer's own command for it, as it stands here. Write no script around it or in its place. Don't sleep, don't ask for its state in a loop, and don't have anything type into your pane: such a line gets sent together with what the user has half typed there.
 
-**Herdr:** `herdr-core wait --children any --timeout 600`. Every agent you started is a child of yours, in whatever pane it is. For one that you didn't start, `herdr-core wait TERMINAL --timeout 600`.
+**Herdr:** `herdr-core wait --children any --timeout 540`. It hears every agent that is a child of yours. One that `herdr-app` opened is not. So start an agent that you will wait for with `herdr-core run --bg --no-notify --outlive-parent`, with the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. Without the second label it gets a new tab. `herdr-app` can move its pane afterwards. For an agent that isn't your child, `herdr-core wait TERMINAL --timeout 540`. A message to you ends this wait too: start it again.
 
-**Rex:** `rex do -s "$REX_BLOCK" -e 'rex.wait("terminal.program_status_changed", function(e) return e.record.state ~= "working" end, 600)'`. It ends when any agent in your session stops working. It hears only what happens from then on, so ask for each agent's state right before it: `rex block call -b BLOCK program_status`. An agent whose pane is closed shows up when the ten minutes are over. `rex wait` is for a program that exits, and an agent stays open after its turn.
+**Rex:** `rex do -s "$REX_BLOCK" -e 'rex.wait("terminal.program_status_changed", function(e) return e.block_id ~= os.getenv("REX_BLOCK") and e.record.state ~= "working" end, 540)'`. It ends when any agent in your session but you stops working. It hears only what happens from then on, so ask for each agent's state right before it: `rex block call -b BLOCK program_status`. An agent whose pane is closed shows up when the nine minutes are over. `rex wait` is for a program that exits, and an agent stays open after its turn.
+
+**Where the command runs** depends on your own tools:
+
+- **In the background,** if you have a tool that runs a command there and gives you a new turn when it ends. Start it with that tool and end your turn: the user can talk to you all along. Have one such wait running for all agents together, never one for each, and see that it runs before you end a turn while an agent is at work. It ends when your session does, so a session that carries on starts its own.
+- **In your turn,** if you have none. What the user types to you by hand then stays queued until the wait is over. Tell them once, before the first wait: the key that interrupts you, Esc in most agents, ends it, and their message then goes out with Enter. After you have answered, wait again. Give your shell tool a limit longer than the wait's.
 
 In both:
 
 - **Before the first wait,** read the agent's screen until it is at work. One that has just started shows as idle for a few seconds, and one that stands at a question may show no state at all.
-- **When the wait ends,** read the pane. The state only says where to look, and an agent between two steps can show as stopped for a moment. After ten minutes without news the wait ends by itself: look at each agent, and wait again. Give your shell tool a limit longer than that.
-- **What the user types to you by hand doesn't end the wait.** It stays queued until the wait is over. Tell them once, before the first wait: the key that interrupts you, Esc in most agents, ends it, and their message then goes out with Enter. After you have answered, wait again.
+- **When the wait ends,** read the pane. The state only says where to look, and an agent between two steps can show as stopped for a moment. After nine minutes without news the wait ends by itself: look at each agent, and wait again.
 - **On a Mac,** put `caffeinate -i` in front of the command, so that the machine doesn't go to sleep while you wait.
 
 ## What the guides leave out
 
 **The name of a pane.** When a skill gives a pane a name, that is the block's label in Rex. In Herdr it is a label called `name`: set it with `herdr-core label TERMINAL name=NAME`, also on a pane that got a name when it was started, because that one can't be changed. `herdr-core ls --label name=NAME` finds it again. `ls` alone doesn't show labels, and `herdr-core get TERMINAL` does.
 
-**Herdr without `herdr-app`.** `herdr-app` splits and arranges panes. On a machine that doesn't have it, start the program with `herdr-core run`, giving it the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. It opens in your tab, and you can't choose which side.
+**Herdr without `herdr-app`.** `herdr-app` splits and arranges panes. On a machine that doesn't have it, start the program with `herdr-core run` and the two labels named under "Wait for an agent". It opens in your tab, and you can't choose which side.
 
 **Text that waits unsent, in Herdr.** In Herdr, text reaches a program only with Enter attached: that is `herdr-core send`. `herdr-core keys` is for named keys, and prose typed with it comes out garbled. So text can't wait unsent in a program's input box there. Hold it back and send it at the moment it should run.
 
