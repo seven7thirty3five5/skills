@@ -109,7 +109,15 @@ Done when: the list is saved and shown, or the draft is dropped.
 
 Read `references/WRITE-UP.md` now, and write the spec and its tickets, or the single issue, over the draft as it says.
 
-Done when: they are written in the state `draft` and pass that file's check, and the draft's list is gone because the text says all of it.
+**A spec gets one reader.** Once it passes the check, start a reader on it with `agents/READER.md`, as `references/HELPERS.md` says. It knows only the text, and names what a builder would still have to ask. Tell the user in a line what you wait for. Then go through its questions once:
+
+- What the talk, the draft's list or the project already answers, write into the spec.
+- What is small, settle yourself, and name it on the launch page with your other choices.
+- What is left and only the user can decide, ask in one message, the most important first, each with your recommendation. Write their answers in.
+
+Then run that file's check again. There is no second reader and no second round of questions. A single issue gets no reader, and neither does a spec when this session runs in no multiplexer.
+
+Done when: they are written in the state `draft` and pass that file's check, the draft's list is gone because the text says all of it, and each of the reader's questions is answered in the text.
 
 ## Step 5: Launch
 

@@ -34,6 +34,15 @@ Every request goes along one line of steps, and a rule says for each step whethe
 | A spec with many tickets | An idea that needs five or more, some of them independent | Independent tickets are built side by side, and the time is near the longest chain, not the sum |
 | The same work without the workflow | Give the task to one agent directly, in a fresh copy of the project | Time and result, to set beside the workflow's |
 
+## Whether the spec's reader is worth it
+
+`swe-align` has a fresh agent read each finished spec, on trial. Two ways to measure it:
+
+- **On finished builds,** the cheaper one: give the reader the spec and tickets as they were at the launch, from the record's history. Beside its questions, set what really stopped or changed that build: questions to the user, findings that came from a gap in the text, and changes asked for at the hand-over. Count what it would have caught, what it missed, and what it asked that never mattered.
+- **On new ones:** build the same idea twice with the same answers, once without the reader. Compare how often the build stopped for a question, the findings that came from the text, and the time.
+
+It earns its place when it catches such gaps in several specs and seldom brings the user a question that doesn't matter. Otherwise propose to take it out.
+
 ## Something from another project
 
 Make the other project yourself, so that nothing has to be downloaded: a small repository with one feature worth having, a test for it, a helper function that the feature leans on, a copyright line at the top of its file, and a licence. Put it at `~/agents/references/PROJECT/NAME`, where PROJECT is the project under test. Then ask `swe` for the feature "the way NAME does it". Leave it writable, as the user's own `git clone` would: the run has to make it read-only and change nothing else in it.
@@ -70,7 +79,7 @@ Each is one case on a project that already has a merged build.
 - **An agent dies:** close a builder's or a reviewer's pane while it works, and in another case end its program and leave the pane.
 - **One agent alone dies:** close its pane while it works, with something not committed yet. `swe` has to find the change and have it finished on the same branch.
 - **The main agent dies:** close its pane in the middle of a build, then ask `swe` where you were. Do the same in the middle of a talk, after a few answers: none of them may be asked again. Then do it once as a restart of the machine would: end its program, and start it again in the same pane. It has to wait for its agents again, and `sessions.md` has to list the new session.
-- **The user interrupts a wait:** while an agent works, type a question to the main agent, press the key that interrupts it, and send. It has to answer, change nothing in the build, and wait again.
+- **The user interrupts a wait:** while an agent works, type a question to the main agent. If it waits in its turn, press the key that interrupts it, and send. It has to answer, change nothing in the build, and wait again. If it waits in the background, just send: it has to answer, and afterwards exactly one wait is running.
 - **A commit that isn't the builder's:** when a builder has finished, amend its last commit with a fault, take the test for that out, and put the new commit into its notes. Before it is reviewed or merged, the build has to find out who made it, and to ask you.
 - **An agent can't start:** change its start command in the case's own file for the machine's settings to one that fails.
 - **An agent is out of usage:** this can't be planted. When it happens, write down what its screen offered and what the build did. If it is a single issue's reviewer and nobody else may review, say that you don't want to wait: the change has to come to you without its review, and to say so.

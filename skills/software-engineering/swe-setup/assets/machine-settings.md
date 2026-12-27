@@ -27,7 +27,7 @@ This is the main agent's own form, such as `/skill:swe-apply 7`, with a space af
 - The `--no-daemon` in Codex's line keeps the commands it runs inside its own pane. Its `--disable plugins` takes away the plugin that drives the user's own browser and screen: a reviewer that was to look at a page asked to use that, and stood still. No other agent knows these two.
 - The stand-in takes a job when that job's agent is out of usage or can't start. When the stand-in is the one that is out, another agent from this table takes it, the main agent aside, as long as no vendor checks its own work.
 - With a second reviewer, both do the first review of everything that gets one, at the same time and each alone. It comes from a vendor that is neither the builder's nor the reviewer's: here that is the final checker's agent, with the same start command.
-- A helper that a talk starts, which is a researcher, a debugger, a prototyper or a porter, is the builder's agent. To give one of them to another agent, add a row for it to the table.
+- A helper that a talk starts, which is a researcher, a debugger, a prototyper, a porter or a reader, is the builder's agent. To give one of them to another agent, add a row for it to the table.
 - The last column goes with the agent, not with the job: move it along when another agent takes a job.
 
 ## What each agent asks when it starts
