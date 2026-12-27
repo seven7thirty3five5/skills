@@ -170,7 +170,7 @@ For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `#
 
 Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
-**A command** is written the way the `handoff` skill gives for the new agent, with what follows on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
+**A command** has the form that the machine's settings give under "How a command is typed", or without them the one that the `handoff` skill gives for the new agent, with its text on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
 
 **The prompt** is for an agent that knows nothing of this conversation. Use only the lines that have something to say:
 
