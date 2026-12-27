@@ -9,14 +9,14 @@ disable-model-invocation: true
 
 Turn an idea into work that is ready to build, together with the user: settle every decision that matters, write them up as a spec with tickets, or as a single issue when it all comes to one change, and on their "launch" open the build. Everything stays in one draft in the project's record from the first question on. A run writes no production code.
 
-The text that came with the invocation is the idea or the problem, or the number of a draft to go on with. With none, it is what the two of you have just talked through. If there was no such talk, ask which of the drafts that `record.py list` shows it is, or what else they want to work through.
+The text that came with the invocation is the idea or the problem, or the number of a draft to go on with. With none, it is what the two of you have just talked through. If there was no such talk, ask which of the drafts in the record it is, or what else they want to work through.
 
 **Prerequisites.** Check these first:
 
 - A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- The folders of `swe` and `swe-apply` beside this skill's own, and `python3`, 3.9 or later: this command uses their files and scripts. If one is missing, say which, and stop.
+- The folders of `swe` and `swe-apply` beside this skill's own, and `python3`, 3.9 or later: this command uses their files, and the script that says when a helper has stopped. If one is missing, say which, and stop.
 - Something to align on, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and route the user's words, or the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
-- No build running: a project has one main agent at a time. If `record.py list` shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
+- No build running: a project has one main agent at a time. If the record shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 
 **Done.** The spec or the single issue carries the user's approval and is `ready-for-agent`, and the build is at work in your place, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
@@ -40,9 +40,9 @@ The text that came with the invocation is the idea or the problem, or the number
 
 ## Where a draft goes on
 
-`record.py list` says how far a draft is:
+Its text says how far a draft is, as the tracker notes say under "What is open":
 
-| `list` says | Go on with |
+| The draft is | Go on with |
 | --- | --- |
 | kept in the words it came with | step 1 |
 | being talked through | step 2. Say in a few lines what is decided and what is open, and ask nothing again that is decided |
@@ -70,13 +70,13 @@ It stands at the end of the draft, under its own heading, with one line for each
     - Needed from the user: AN ACCOUNT OR A CREDENTIAL, BY NAME
     - Open: QUESTION. Waits for: the user, or the helper in worktree PATH
 
-An open point that is settled turns into the line it became. Save with `python3 ~/agents/workflow/REPOSITORY/record.py save NUMBER 'WHAT CHANGED'`.
+An open point that is settled turns into the line it became. Save as the tracker notes say, with what changed as the message.
 
 ## Step 1: Understand
 
-Read before you ask: `AGENTS.md`, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the idea, if they are there, the code and tests near the idea, and any issue named, with its comments. A plain number is one in this project's record, and `#123` or a link is one on the git host: the tracker notes say how to read each.
+Read before you ask: `AGENTS.md`, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the idea, if they are there, the code and tests near the idea, and any issue named, with its comments. A plain number is one in this project's record. `#123` or a link is one on the git host or in another tracker: read `from-an-issue.md` in the record's folder first.
 
-An idea gets its draft before your first question, unless you were given one: make an issue with `record.py new issue`, as the tracker notes say. Put the user's words under `## Problem`, in full and unchanged, start the list with the decisions you see are open, start `sessions.md`, and save. Tell the user the number, and name your pane for it, as the tracker notes say.
+An idea gets its draft before your first question, unless you were given one: make an issue as the tracker notes say. Put the user's words under `## Problem`, in full and unchanged, start the list with the decisions you see are open, start `sessions.md`, and save. Tell the user the number, and name your pane for it, as the tracker notes say.
 
 Then say in a few lines what you take the idea to be and what you already see in the code, and correct the draft by what they answer.
 
@@ -101,7 +101,7 @@ Done when: the list shows no open decision that changes what gets built, and eve
 
 When nothing is open any more, ask nothing further. Write `Confirmed: by NAME on DATE, with their last answer` on the list's first line, and save. Show the list, short enough for a phone: the outcome, then what you decided yourself and they haven't seen, then what is left out and what could go wrong. Say that you are writing it up now, and that they can correct any of it at any time. Then go on with step 4 in this same turn.
 
-If they decide that it isn't worth building, drop the draft as the tracker notes say, with the reason in it.
+If they decide that it isn't worth building, drop the draft, as the tracker notes say, with the reason in it.
 
 Done when: the list is saved and shown, or the draft is dropped.
 
@@ -121,6 +121,6 @@ When they say "launch":
 2. Finish or stop anything you started that is still running.
 3. Open the main agent on `/swe-apply NUMBER`, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
 
-That needs this session to run in a pane of a terminal multiplexer, which `panes.py check` tells. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-apply NUMBER`, in the form that the machine's settings give.
+That needs this session to run in a pane of a terminal multiplexer: the notes say under "Panes" how you see that. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-apply NUMBER`, in the form that the machine's settings give.
 
 Done when: the approval line is there and the state is `ready-for-agent`, and either the build is at work and closing your own pane is all that is left, or the user has that command.

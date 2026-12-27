@@ -98,7 +98,7 @@ The settings file needs these lines, with the names filled in. With `Agent accou
 
       git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/OWNER/REPO.git COMMIT:refs/heads/BRANCH
 
-  Put the commit itself in, or `${COMMIT}` with the braces: zsh reads `$COMMIT:r` as something else, and the push fails.
+  `references/HAND-OVER.md` says what goes in for `COMMIT` and `BRANCH`.
 
 - Agents get: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails instead of using the user's login.
 

@@ -2,7 +2,7 @@
 
 For step 4 of `SKILL.md`. The confirmed list of the draft becomes a spec with its tickets, or one single issue. Everything the build needs has to be in there: it reads what you write and nothing from this conversation. What you write holds decisions, not code. Keep the headings of the templates as they are, because the build finds things by them. If the draft has tickets already, first change or remove what the list no longer agrees with, then go on from what is missing.
 
-Write over the draft instead of beside it, any tickets it has included: it keeps its number, as the single issue or as the spec, and the user's own words stay in its problem. Make each ticket's file with `record.py`, as the tracker notes say, and fill in what the templates ask for. The draft's list, `## Decisions`, stays at the end until you have checked your work. If the work came from an issue on the git host, name it as the tracker notes say, and leave that one as it is.
+Write over the draft instead of beside it, any tickets it has included: it keeps its number, as the single issue or as the spec, and the user's own words stay in its problem. Make each ticket's file as the tracker notes say, and fill in what the templates ask for. The draft's list, `## Decisions`, stays at the end until you have checked your work. If the work came from an issue on the git host or in another tracker, `from-an-issue.md` in the record's folder says how it is named and kept.
 
 The helpers' reports and reproductions are in its `evidence/`: name each where the text relies on it. If it has no `sessions.md` yet, copy that from its template, and give it the rows that the tracker notes say.
 
@@ -25,7 +25,7 @@ The helpers' reports and reproductions are in its `evidence/`: name each where t
 
 ## Check
 
-Check your work. Run `record.py check` on it. No text of a template is left, apart from the Approval's, which you put back if a wipe took its place. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again. Last, go through the draft's list point by point: once the text and its tickets say all of it, and still say which choices were yours and not the user's, take the list out and save.
+Check your work. The piece holds together as the tracker notes say. No text of a template is left, apart from the Approval's, which you put back if a wipe took its place. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again. Last, go through the draft's list point by point: once the text and its tickets say all of it, and still say which choices were yours and not the user's, take the list out and save.
 
 ## Titles
 

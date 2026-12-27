@@ -2,7 +2,7 @@
 
 Read this when the project's git host isn't GitHub. It is step 4 of the skill. What has to be true at the end is the same, and each host has its own way there, which its documentation gives. Read that first, for the plan this project is on: what a free plan can hold differs from host to host. Nothing here has been applied to a real repository yet: when something turns out otherwise, tell the user so that this file gets corrected.
 
-Do the parts of `GITHUB.md` in order, with these in place of what it says about GitHub:
+Do the parts of `references/GITHUB.md` in order, with these in place of what it says about GitHub:
 
 1. **The agent account.** A second account of the user's, whose password and token are theirs to handle, with access to this repository alone and no more than it needs: push a branch, open a pull request and change it. If the host lets a role push branches and not merge into the default branch, that is the role. If it can hold neither that nor a required approval, the account gains little: say so, and leave it out if the user agrees.
 2. **The files, in one pull request.** The CI workflow in the host's own form, with one job named `check` that can't be skipped. The host's file for code owners, if the plan reads it. The same lines in `AGENTS.md`.

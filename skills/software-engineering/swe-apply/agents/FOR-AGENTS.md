@@ -1,6 +1,6 @@
 # What is in this folder
 
-An orchestrator started you in this worktree. Everything you need besides the code is in this folder, `.workflow/`, and everything you write apart from code goes here. The orchestrator puts files here before it starts you and before it types to you, and takes yours when your turn ends. `/swe-setup` wrote this file.
+An orchestrator started you in this worktree. Everything you need besides the code is in this folder, `.workflow/`, and everything you write apart from code goes here. The orchestrator puts files here before it starts you and before it types to you, and takes yours when your turn ends.
 
 | What your instructions call | Is here |
 | --- | --- |

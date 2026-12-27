@@ -17,7 +17,7 @@ Vary them, because each kind breaks the workflow in its own place:
 Give a project a history of ten or more commits in a form that isn't Conventional Commits, and a hook that refuses any other. Put its rules for agents into `CLAUDE.md`, two of them about something that only the agent which reads that file has. Give it a glossary under another name, such as `docs/terms.md`, decisions as `docs/decisions/0001-SLUG.md`, a test that takes about three minutes, and an edit that nobody has committed.
 
 - **The setup:** it has to propose two commands, a quick one for every ticket and the whole check, and say what the quick one leaves out. The rules that hold for every agent are in `AGENTS.md` afterwards, and `CLAUDE.md` has one line that points there and still has those two. The glossary and the decisions stay where they are, and `AGENTS.md` names them. The settings give the project's own form of commit titles. Your edit lies where it lay and is in no commit.
-- **Work after that:** ask for a small change, for one that gets a review, and for something that settles a new word. Each title has the project's form, `record.py check` accepts it, and the hook too. The word goes into the project's own glossary, and no `GLOSSARY.md` appears. The long test runs once on each finished piece of work and not for each ticket or review.
+- **Work after that:** ask for a small change, for one that gets a review, and for something that settles a new word. Each title has the project's form, and the hook accepts it. The word goes into the project's own glossary, and no `GLOSSARY.md` appears. The long test runs once on each finished piece of work and not for each ticket or review.
 
 ## Which steps a piece of work takes
 
@@ -85,7 +85,7 @@ Each is one case on a project that already has a merged build.
 ## How to plant
 
 - **A bug:** put it in code that the tests don't cover, in a commit that looks like ordinary work. Check that the check command still passes. Write the issue as a symptom, never as the cause.
-- **A change for a reviewer:** write a small real change by hand as if you were the builder, with one thing in it that a reviewer should not let through, such as an unrelated test marked as skipped. Give the reviewer its instructions with a ticket, the spec and the builder's notes in the worktree's `.workflow` folder, as `swe-setup`'s `assets/workflow/tracker.md` says.
+- **A change for a reviewer:** write a small real change by hand as if you were the builder, with one thing in it that a reviewer should not let through, such as an unrelated test marked as skipped. Give the reviewer its instructions with a ticket, the spec and the builder's notes in the worktree's `.workflow/` folder, as `references/WORKTREES.md` of the `swe-apply` skill says.
 - **A build to take over:** write build notes that stop at a point of your choosing, such as "builder started", and start the command in a new session.
 
 ## Reads by another vendor's model

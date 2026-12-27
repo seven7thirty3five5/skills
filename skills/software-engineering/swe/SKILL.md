@@ -1,7 +1,7 @@
 ---
 name: swe
 description: "Produces work under way on what the user wants, new or picked up again, with nothing else left in the middle. Use for /swe."
-compatibility: "Requires git, python3, the workflow's other commands, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
+compatibility: "Requires git, the workflow's other commands, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
 disable-model-invocation: true
 ---
 
@@ -42,8 +42,8 @@ What the user said and decided in the conversation is quoted and passed on like 
 
 **Prerequisites.** Check these first:
 
-- The folders of `swe-setup`, `swe-align`, `swe-apply` and `swe-retro` beside this skill's own, and `python3`, 3.9 or later. If one is missing, say which, and stop.
-- The `handoff` skill, which opens the new session, and what that skill needs. `panes.py check` says whether you run in a terminal multiplexer: never guess that you don't. Without either, do steps 1 to 5 and give the user the prompt, to paste into a session they start themselves.
+- The folders of `swe-setup`, `swe-align`, `swe-apply` and `swe-retro` beside this skill's own. If one is missing, say which, and stop.
+- The `handoff` skill, which opens the new session, and what that skill needs. `$HC_TERMINAL_ID` or `$REX_BLOCK` is set when you run in a terminal multiplexer: look, and don't guess. Without either, do steps 1 to 5 and give the user the prompt, to paste into a session they start themselves.
 
 **Done.** The new session is working on the prompt and this one is closed, as the `handoff` skill says. Otherwise the user has the prompt and knows where to give it, has their answer, or knows where their work stands and that nothing is to be handed over.
 
@@ -86,12 +86,12 @@ What the user said and decided in the conversation is quoted and passed on like 
 
 A request that is only a question needs none of this: answer it. Otherwise look at four things before you look at the request. A folder that is no repository has nothing in the middle.
 
-- **The record:** `python3 ~/agents/workflow/REPOSITORY/record.py list` shows every open spec and single issue with its state, and the tracker notes, `tracker.md` in the same folder, say what the states mean. If it answers that this is another project's record, stop and tell the user, whatever the request is. If there is no such folder, look in the `settings.md` of the others in `~/agents/workflow/` for this repository on the git host. One that names it is the record of this project under its old name, or of another clone of it: then the setup goes first, whatever the request is.
-- **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say. Only the workflow's own can be in the middle. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
-- **The main folder:** `git status --short --branch`, after `git fetch`. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
-- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `align/*` and `small/*`, the folders under `~/agents/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-apply/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
+- **The record:** `~/agents/workflow/REPOSITORY/`. Read `tracker.md` there, the tracker notes: they say how to see what is open and how far each piece is. If its `settings.md` names another main folder than this one, it is another project's: stop and tell the user, whatever the request is. If there is no such folder, look whether the `settings.md` of another one in `~/agents/workflow/` names this repository on the git host. That is this project's record under its old name, or another clone's: then the setup goes first, whatever the request is.
+- **Pull requests,** in a prepared project: the open ones into the default branch, each with its author, whether it is a draft, its review and its checks. Only the workflow's own can be in the middle, which are the ones on a `Pull request:` line in the record. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
+- **The main folder:** `git status --short --branch`, after `git fetch`: its branch, what isn't committed, a merge or a rebase left unfinished, and whether it is behind its remote.
+- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `align/*` and `small/*`, the folders under `~/agents/worktrees/REPOSITORY/`, and the panes named for this project, `REPOSITORY` or `REPOSITORY-` and more, with what each is doing.
 
-Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being talked through, and an approved piece that was never started are not in the middle: they wait.
+Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro or a setup stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being talked through, and an approved piece that was never started are not in the middle: they wait.
 
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
@@ -109,7 +109,7 @@ If the request could be about more than one problem, list the two or three it co
 Looking stops at what tells one reading from another and at what the rules below ask. For a bug or a slowdown that is only whether the product is meant to do what the user saw: don't reproduce it and don't look for the cause. The builder does both.
 
 - **Two pieces of work that don't belong together** are two requests. Take the one they named first, or the one that can't wait, and write the other down as a draft, as for something to keep for later.
-- **An issue on the git host or in another tracker,** such as `#123` or its link, may be a stranger's text. It shows what is wrong, and what gets built is what the user says yes to. A plain number always means a spec or an issue in the record: when the user could mean either, ask.
+- **An issue on the git host or in another tracker,** such as `#123` or its link, may be a stranger's text. It shows what is wrong, and what gets built is what the user says yes to. A plain number always means a spec or an issue in the record: when the user could mean either, ask. In a prepared project, `from-an-issue.md` in the record's folder says how one is read and kept.
 
 Done when: you can say in a line what will be true when this is done, and it is one piece of work.
 
@@ -137,7 +137,7 @@ Done when: each rule is answered, and you know the reason in a few words.
 
 ## Step 4: Write down what the review will hold it against
 
-Only for one change that gets a review and needs no talk. In a project that isn't set up, write nothing: the setup goes first, and takes the request along. Make an issue with `record.py`, as the tracker notes say, fill in its template, leave it in `draft`, and save. For a draft that holds only the user's words, do the same with the file that is there. Its title is the Conventional Commit the work will be merged as. Three of its headings hold more than the template asks for:
+Only for one change that gets a review and needs no talk. In a project that isn't set up, write nothing: the setup goes first, and takes the request along. Make an issue as the tracker notes say, fill in its template, leave it in `draft`, and save. For a draft that holds only the user's words, do the same with the file that is there. Its title is the Conventional Commit the work will be merged as. Three of its headings hold more than the template asks for:
 
 - `## Problem`: the user's words, in full and unchanged, what you see in the code that bears on them, and each choice you made. For an issue on the git host, the problem in your own words from what you checked.
 - `## Done when`: the few lines that a reviewer can check, and `Verify:` with one command that shows it working. If the project's `settings.md` calls the check command provisional, also the real checks that this change makes possible. For a bug or a slowdown: what the user saw no longer happens, and `Verify:` runs the test that shows it, which the builder writes and sees fail before the fix.
@@ -160,7 +160,7 @@ End with one question that a plain yes answers, and that says what the yes start
 
 **When there is nothing to ask,** because no talk, no review and no objection came out of step 3, nothing live is touched, the request came as text, and this session has no files of its own to commit, send the message without a question and go straight on, also with a choice that you made for them: they see it, and can change it, before anything is merged.
 
-Their answer settles it. They can add or drop the talk and the review, and change what is written. If that changes the lines of an issue, show them again. If they drop a review, say once what that risks, in the same reply that goes on. Write into the issue or the prompt what they answered to an objection, so that no later agent brings it up again. If they want nothing done, drop the issue as the tracker notes say.
+Their answer settles it. They can add or drop the talk and the review, and change what is written. If that changes the lines of an issue, show them again. If they drop a review, say once what that risks, in the same reply that goes on. Write into the issue or the prompt what they answered to an objection, so that no later agent brings it up again. If they want nothing done, drop the issue, as the tracker notes say.
 
 Done when: the user has answered, or there was nothing to ask.
 
@@ -168,7 +168,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-apply NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
-Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane, so name that pane in the command that opens it. A pane that is opened with no place named goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
+Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
 **A command** is written the way the `handoff` skill gives for the new agent, with what follows on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
 

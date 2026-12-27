@@ -5,8 +5,8 @@ Runs in a tab of its own, in Herdr (`hc`) or Rex (`rex`). It asks the
 multiplexer for the state of every pane whose name starts with --watch, and
 types --line into the main agent's pane when one of them has stopped working or
 has gone. It is the only thing that types there, so that nothing is sent
-together with what the user has half typed. The names are those that `panes.py`
-gives.
+together with what the user has half typed. The names are the
+ones that the tracker notes give.
 
   wake.py --main ID --watch PREFIX --line TEXT --check   look once, type nothing
   wake.py --main ID --watch PREFIX --line TEXT           run until ID is gone
@@ -87,7 +87,7 @@ class Herdr:
         if row.get("name"):
             return row["name"]
         # A pane opened through the Herdr window has no name of its own, so
-        # `panes.py` puts one on it as a label, which only `get` shows. A tab
+        # it gets one as a label, `swe=NAME`, which only `get` shows. A tab
         # opened by hand has the end of its `where`: `herdr-app / NAME`.
         try:
             labels = run_json("hc", "get", row["address"], "--json").get("labels") or {}

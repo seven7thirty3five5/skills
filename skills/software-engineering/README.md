@@ -73,7 +73,7 @@ These are the defaults. They are named in one file, `~/.config/swe/settings.md`,
 
 Whoever reviews or does the final check comes from a different vendor than every agent that wrote the code.
 
-Pi is always the left pane, one per project. Up to six agents share the right side.
+Pi is always the left pane, one per project. Its agents open on the right, or in tabs of their own when there is no room.
 
 ## Where things are
 
@@ -106,7 +106,7 @@ It started from four conditions, and most decisions follow from them:
 - **I shouldn't have to remember the flow.** Each command knows what comes next.
 - **It improves itself,** from what happened in real builds and with my yes.
 
-Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026-12-26. The others come from papers and other projects' reports, and weren't reproduced.
+Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026-12-27. The others come from papers and other projects' reports, and weren't reproduced.
 
 ### The steps
 
@@ -122,6 +122,7 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 
 - **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
 - **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it: no step opens a session on it, because such a session would only open another. A step that needs a request routed does that itself, by the same file. It isn't loaded into every session, which cost other projects tokens for no gain.
+- **Instructions, and one script.** Three more scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. The loop that wakes Pi stays a script, because it runs while no agent does.
 - **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
 - **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because Herdr can't do that and I have already said yes.
 
@@ -133,7 +134,7 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 - **The main agent is Pi, because it belongs to no vendor and I control it.** One benchmark saw no loss from that: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI). The other jobs run each vendor's model in that vendor's own agent. That Claude Code builds is a default, and no builders were compared.
 - **In a build it only leads, and writes no code.** It reads its whole conversation again each time it wakes, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
 - **A script wakes it, and agents don't report to it.** Typed reports pressed Enter on what I had half written, and loops that the agent wrote itself missed crashes *(here)*.
-- **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID). Six panes fit beside Pi because three tickets can each have a builder and a reviewer open.
+- **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID).
 - **Live sessions in panes, not one-shot runs.** I can watch them and type into them, and a builder answers its review with what it knows intact.
 - **One main agent and one build per project.** With two, I had to know which one a sentence of mine was for.
 - **Agents and models are named only in the settings file,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
@@ -164,7 +165,7 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 ## What has been tried
 
 - **Worked:** more than forty builds between 2026-12-23 and 2026-12-26, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. A plain repository on the same machine stood in for the git host.
-- **Not tried yet:** GitHub or GitLab, a spec with several tickets since the record moved out of the project, and a look back over ten changes in real use.
+- **Not tried yet:** GitHub or GitLab, a live build since instructions replaced the scripts, a spec with several tickets since the record moved out of the project, and a look back over ten changes in real use.
 - **The limits are first guesses,** and only a retro should change them: 300 and 500 lines, four questions at a time, two failed builders, two final checks, three merged tickets for each main session, ten quiet minutes, ten changes before a retro. About thirty tickets are too few to tune them from.
 
 The full evidence and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.
