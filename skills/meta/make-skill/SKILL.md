@@ -115,7 +115,7 @@ Every skill is built on the same questions, so that all of the owner's skills sh
 | 11 | Is it read-only? | If not: what it may change, and what needs the owner's yes first |
 | 12 | What does its environment need? | Tools, network, access, declared the way the standard provides and checked with the prerequisites. Does it need a git repository, and what does it do outside one? |
 | 13 | What does the owner know about this job that an agent would not? | The answer is the skill's content |
-| 14 | Which parts are done by code? | What needs no judgement: see the house rule on code. Each part is a check outside the skill or a bundled script. For a script, read `references/WRITING-SCRIPTS.md` now, and settle its language and what it must run on |
+| 14 | Does any part need a script, and why won't words do? | See the house rule "Words before scripts". For a script, read `references/WRITING-SCRIPTS.md` now, and settle its language and what it must run on |
 | 15 | How does it check its own work? | |
 | 16 | What happens when something fails? | When to retry, when to stop and ask |
 | 17 | What is it not for? | |
@@ -167,9 +167,9 @@ Where the standard and the owner's house rules disagree, the house rules win onl
 - **Reference files are for paths.** SKILL.md holds what every run needs. A reference file holds what only some paths through the skill need, and SKILL.md says at which point to read it. Do not move text out only to make the body shorter: cut instead.
 - **One term, one place.** One term for each thing. Each fact once, in SKILL.md or in one reference file. What the agent can look up where it works, such as a version, a file list or a command's options, stays there, and the skill says where to look: a copy goes stale.
 - **File names.** Reference files and subagent briefs are named in capitals, as SKILL.md is. A reference file is named for what it is about: `references/BEST-PRACTICES.md`. A brief is named for the role, a noun: `agents/WORKER.md`, not `agents/WORK.md`.
-- **Code for what needs no judgement.** Code is free to run, and a model's reasoning is not. Deterministic work, which comes out the same every time, goes to code: a script, a hook, a linter, a type check or a CI check. A skill bundles a script for that work, and wherever the standard's pages say one is worth bundling.
+- **Words before scripts.** A skill says in plain words what has to hold and names the trap, and leaves the commands to the agent. It bundles a script only for work that must come out the same every time and that words can't secure: it runs while no agent is at work, or agents that followed the words were seen to get it wrong. What must hold in a project, whoever works there, goes to a hook, a linter, a type check or a CI check.
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. Say what to do: a ban puts the unwanted behaviour in front of the model, so keep one for a hard limit, beside what to do instead. No capitals for emphasis.
-- **Folder.** Only SKILL.md, the directories the specification names, `agents/`, and a licence file where the owner wants one. Paths in backticks.
+- **Folder.** Only SKILL.md, the directories the specification names, `agents/`, and a licence file where the owner wants one. Each file is in the directory that the specification has for its kind. Paths in backticks.
 - **Arguments.** Refer to "the text that came with the invocation".
 - **Other skills.** A skill that cannot work without another says so as a prerequisite, tells the agent to load that skill, by name or by its role ("the skill this session has for its multiplexer"), and stops if it is missing: a description alone often fails to load a skill. Plain words are enough where the skill still works without the other.
 
