@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Use the software-engineering workflow on real projects the way its user would, and find where it stops, loses time or gets a wrong result. In a run you play the user: you type the commands, answer the agents, approve and merge. A run produces a log of each case, a list of findings with what was changed in the skills for each, and a machine with no trace of the projects.
 
-The skills under test are the folders beside this one: `swe`, `swe-setup`, `swe-explore`, `swe-implement` and `swe-retro`. The `README.md` beside them describes the workflow and lists what earlier runs tried.
+The skills under test are the folders beside this one: `swe`, `swe-setup`, `swe-align`, `swe-apply` and `swe-retro`. The `README.md` beside them describes the workflow and says in short what has been tried.
 
 The text that came with the invocation is the assignment. It may name the cases to run, the projects that are yours, where the log goes, who edits the skills, and other sessions that run this at the same time. What it leaves open, the steps decide. If it names other sessions, read `references/SEVERAL-AT-ONCE.md` now: it changes how every step is done.
 
@@ -75,7 +75,7 @@ Done when: `start` holds the script's record and those three files, and the log 
 
 ## Step 2: Plan the cases
 
-A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and the README's account of what earlier runs tried, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the steps that a piece of work can take, and over the things that happen to a project after its first merge.
+A case is one thing a user does with the workflow, with a way to tell whether it went right. Take the cases from the assignment. For what it leaves open, read `references/CASES.md` and "What has been tried" in the README, and choose what has not been tried or went wrong last time. Spread the cases over kinds of project, over the steps that a piece of work can take, and over the things that happen to a project after its first merge.
 
 Write each case in the log before it runs: the project, the command, what you plant, what a pass is, and how long the same work would take one agent given it directly. Say which cases run side by side, other sessions' cases included. If there are any, ask the user once whether the main agent runs on a cheaper model in those, and on which. Otherwise it runs on the template's. Keep to about three builds at once for one vendor, counted over every session and every job its agents have in those builds: their usage is shared.
 
@@ -115,7 +115,7 @@ If the assignment names someone else who edits the skills, add the wording you p
 2. Keep to the rules the skills were written by, their size limit among them, and check that every file a skill names still exists.
 3. Commit on the branch the repository is on, one finding or one group of them a commit, with a subject that says what now happens in a build. Push only if the assignment says so.
 4. See it working: run the case again, or a smaller one that reaches the same place. Mark the finding `seen fixed`, `fixed, not seen`, `handed over` or `left`, with the reason for the last.
-5. Bring the README's account of what has been tried up to date.
+5. Bring "What has been tried" in the README up to date. Keep it as short as it is: the details stay in the log.
 
 Then go back to step 2 for another round, while rounds still find things that change how a build behaves. Stop when a round's cases all pass with nothing new, when the assignment's cases are done, or when usage or the user's time runs out.
 

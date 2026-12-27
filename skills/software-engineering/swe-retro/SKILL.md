@@ -37,7 +37,7 @@ Read `settings.md` in `~/agents/workflow/REPOSITORY/` first, where REPOSITORY is
 3. **The retro record is the run's state.** Make it from its template before step 1, write into it at the end of each step, and save it, so that a session that dies can be picked up from it. Read it at the start of each step. A spec that already has one is continued from whatever it leaves unfinished, and so is a look back that `record.py list` calls unfinished: begin no second one beside it. Given a bug on a spec whose retro is finished, add a section for the bug to that record, with a progress list of its own, and keep what is there.
 4. **Keep secrets, private data and details of this machine out of the record and out of every issue.** A session's text can hold all three: write what happened in your own words, and `<REDACTED>` where a quote has one.
 5. **Prefer a check to a sentence.** A check works every time, and an instruction costs tokens on every run. When a check replaces a sentence, delete the sentence.
-6. **Build nothing here.** Each accepted change goes through `/swe-implement` like any other work, so that it is built by one agent and reviewed by another.
+6. **Build nothing here.** Each accepted change goes through `/swe-apply` like any other work, so that it is built by one agent and reviewed by another.
 
 ## Step 1: Score the last retro
 
@@ -53,7 +53,7 @@ Read the build notes, what waited for the user and what they answered, the amend
 
 Write down for each ticket: reviews, findings that were fixed, declined or wrong, with two reviewers which of them had each one, notes that reviewers left, builders, and whether it waited for the user and why. For the build: fix tickets, how often it waited for the user, amendments, final checks, what the user asked to change, and the time from launch to merge.
 
-Add how long each agent worked and the tokens it used. `sessions.md` in the spec's folder names every session, from the exploration to the merge, with its ID. If a row has none, find it by its folder and its time. The machine's settings say where sessions are found: in one tool for all agents, whose own help says how to list, search and show them, or in each agent's own files, from which a few lines of Python add up the times and the tokens without printing what was said. Write `unknown` for what can't be found. Read into a session only to settle what the record leaves open, such as why a builder failed or what the user typed to an agent: one session can be longer than everything else you read here.
+Add how long each agent worked and the tokens it used. `sessions.md` in the spec's folder names every session, from the talk to the merge, with its ID. If a row has none, find it by its folder and its time. The machine's settings say where sessions are found: in one tool for all agents, whose own help says how to list, search and show them, or in each agent's own files, from which a few lines of Python add up the times and the tokens without printing what was said. Write `unknown` for what can't be found. Read into a session only to settle what the record leaves open, such as why a builder failed or what the user typed to an agent: one session can be longer than everything else you read here.
 
 The workflow's limits are first guesses. Tune them from these numbers once twenty or thirty tickets have built up, never from one build. A second reviewer is measured the same way: it is worth its time only for what the first one missed.
 

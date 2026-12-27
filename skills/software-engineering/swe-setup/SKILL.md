@@ -25,7 +25,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. If the repository or its first commit is missing, offer to make it, the commit with a README, on the user's yes.
-- This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. `python3 PATH/swe-implement/scripts/panes.py check` says which it is, and `PATH` is the folder that this skill's own folder is in. Never say there is none from a guess.
+- This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. `python3 PATH/swe-apply/scripts/panes.py check` says which it is, and `PATH` is the folder that this skill's own folder is in. Never say there is none from a guess.
 - You have the `handoff` and `multiplex` skills, with which each step opens the next one and reads what an agent shows. They come from where this skill does.
 - The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, give the user the whole command that makes the repository on their host, private unless they want it public, and pushes to it, and go on when they say that it is there.
 
@@ -63,7 +63,7 @@ Then read steps 2, 3 and 5, and give the user one message with what you found an
 - Is what you found right, and may you go on with what you propose? Their yes to this is the yes that those three steps need. Ask again there only for what turns out otherwise.
 - Where do this project's issues come from? Specs and tickets stay in the record: this is where an issue is read that somebody else wrote. It is the git host, unless they name another tracker, such as Linear or Jira. Then find the tool that reads it here, and read one issue with it.
 - On a new machine: does the retro take the agents' sessions from that one tool, or from each agent's own files? And are the workflow's skills theirs to change, or somebody else's?
-- Is there another open-source project that they want to bring something over from? Step 5 clones each one they name. They can add one at any time, by naming it in an exploration or with `git clone`.
+- Is there another open-source project that they want to bring something over from? Step 5 clones each one they name. They can add one at any time, by naming it in a talk or with `git clone`.
 
 Done when: the user has the report with what you propose, and has answered.
 

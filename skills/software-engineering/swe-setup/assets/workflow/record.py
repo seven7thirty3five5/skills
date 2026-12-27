@@ -45,7 +45,7 @@ TICKET_STATES = {"open", "merged", "dropped"}
 # The title of whatever becomes one commit, a ticket or a single issue, unless the
 # project's settings name another form for it.
 COMMIT_TITLE = r"[a-z]+(\([^()]+\))?!?: \S.*"
-# The heading under which an exploration keeps its list in a draft.
+# The heading under which a talk keeps its list in a draft.
 DECISIONS = "\n## Decisions\n"
 # How the template's line under `## Approval` starts, which stays until the launch.
 WAITS = "<Stays as it is until"
@@ -206,7 +206,7 @@ def show(everything: bool) -> None:
             notes.append(
                 "decisions confirmed, to be written up"
                 if confirmed
-                else f"being explored, {still_open} open"
+                else f"being talked through, {still_open} open"
             )
         elif state == "draft":
             approval = text.partition("\n## Approval\n")[2].strip()
@@ -358,7 +358,7 @@ def check_piece(folder: Path) -> list[str]:
         problems += check_title(file)
     if live and DECISIONS in read(file):
         problems.append(
-            f"{file.relative_to(ROOT)}: still has the exploration's `## Decisions`"
+            f"{file.relative_to(ROOT)}: still has the talk's `## Decisions`"
         )
     for name in ("build-notes.md", "retro.md"):
         if (folder / name).is_file():

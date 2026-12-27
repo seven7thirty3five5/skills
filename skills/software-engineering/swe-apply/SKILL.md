@@ -1,11 +1,11 @@
 ---
-name: swe-implement
-description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by agents from more than one vendor, for the user to merge. Use for /swe-implement."
+name: swe-apply
+description: "Produces one reviewed branch for a spec or a single issue that the user has approved, built and checked by agents from more than one vendor, for the user to merge. Use for /swe-apply."
 compatibility: "Requires git, a terminal multiplexer whose panes agents can open, and a project set up by /swe-setup."
 disable-model-invocation: true
 ---
 
-# Implement
+# Apply
 
 You are the orchestrator of one build. You do none of the work: you start other agents, follow them, and decide what happens next.
 
@@ -158,7 +158,7 @@ Press Enter on the choice that answers this one question, then read the screen a
 - **Build notes:** `build-notes.md` in the spec's folder, edited in place. The log starts each line with the date and time from `date '+%F %H:%M'`.
 - **The wake-up loop** is `scripts/wake.py`, for Herdr and Rex. It runs in a tab of its own, opened with `panes.py open MAIN_FOLDER --tab REPOSITORY-NUMBER-wake --run FILE`, where FILE holds this line:
 
-      python3 PATH/scripts/wake.py --main YOUR_PANE_ID --watch REPOSITORY-NUMBER- --line 'swe-implement NUMBER wake'
+      python3 PATH/scripts/wake.py --main YOUR_PANE_ID --watch REPOSITORY-NUMBER- --line 'swe-apply NUMBER wake'
 
   It types that line into your pane when an agent's turn has ended, when an agent stops at a question or an error, and when its pane has gone. It types it every 10 minutes too, while an agent works or your own usage is out. It waits while a question is open in your pane or text stands unsent in your input box. Tell the user that once. When the first agent works, run it by hand with `--check` added: it has to show your pane's state, the agent's pane and the input box. Then start it, see `watching` in its tab, and keep it until the build ends. If it can't work here, write one that does what the head of the script says, and check it the same way.
 - **Limits:** 2 reviews a ticket; 2 failed builders a ticket; 3 agents working at once, where one waiting on its review doesn't count; 3 attempts at one failing check, by one builder or as fix tickets on the spec's branch; 2 final checks; 10 minutes without a new commit or a change in its notes before you read an agent's screen.

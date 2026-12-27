@@ -1,8 +1,8 @@
 # Work that is in the middle, or picked up again
 
-For step 1 of `SKILL.md` when something is in the middle, and for a request that names a spec, an issue or a pull request by its number, asks to resume, recover, pause or abort work, or asks where things stand. `panes.py` below is the script of `swe-implement` that step 1 of `SKILL.md` names.
+For step 1 of `SKILL.md` when something is in the middle, and for a request that names a spec, an issue or a pull request by its number, asks to resume, recover, pause or abort work, or asks where things stand. `panes.py` below is the script of `swe-apply` that step 1 of `SKILL.md` names.
 
-A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same, and so is an exploration, which saves each decision in a draft as the user makes it.
+A build can always be picked up, because everything it knows is in the record and its command reads that afresh every time it starts. A retro is the same, and so is a talk, which saves each decision in a draft as the user makes it.
 
 ## 1. Where each piece stands
 
@@ -12,42 +12,42 @@ Take the specs and issues from step 1, or only the one the request names, and re
 | --- | --- | --- |
 | `draft` that holds nothing but the user's words | Kept for later | You. Its words are the request, from step 2 of `SKILL.md` on. Ask first whether to start on it now, unless they named it, by its number or in words: that was the yes |
 | `draft` of a single issue that is written up, and has no `## Decisions` | It waits for the user's yes | You, from step 5 of `SKILL.md` on: show it and ask. After a wipe, ask first what should be different this time |
-| Any other `draft` | It waits for the user: for a decision, or for their launch. `list` says how far it is | `swe-explore NUMBER` |
-| `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-implement NUMBER` |
+| Any other `draft` | It waits for the user: for a decision, or for their launch. `list` says how far it is | `swe-align NUMBER` |
+| `ready-for-agent`, with no build notes | Approved, and no build has taken it | `swe-apply NUMBER` |
 | `ready-for-agent`, with build notes | In the middle: being built. The list at the top of the build notes says how far, and their lines say whether the user paused the build | Item 2 decides |
 | `needs-a-human` | In the middle: the next move is the user's. The build notes say what for: a question, an OK, or the finished branch to merge | Tell them what is asked, and for a merge every command the hand-over gave, to read the change and to merge it, and ask them to say here when they have. If that branch or its pull request is gone from the host and nothing was merged, ask first whether they turned it down, and why. Then item 2 |
-| Merged, and the working space still holds something of its build | In the middle: merged, and not cleaned up | `swe-implement NUMBER`, which cleans up and opens a spec's retro |
+| Merged, and the working space still holds something of its build | In the middle: merged, and not cleaned up | `swe-apply NUMBER`, which cleans up and opens a spec's retro |
 | Merged, and its retro record is unfinished | In the middle: the retro stopped part-way | `swe-retro NUMBER`, or `swe-retro` alone for a look back in `retros/` |
 | A merged spec with no retro record | The retro never ran | `swe-retro NUMBER` |
 | Dropped, a merged single issue with no retro record, or anything merged with a finished one | Nothing to carry on | Say so |
 
-Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-implement` to work out when it starts. An issue on the git host or in another tracker, such as `#123`, or a pull request stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, what the issue describes is the request.
+Find whose move it is and what carries it on, and stop there. Where each ticket stands is for `swe-apply` to work out when it starts. An issue on the git host or in another tracker, such as `#123`, or a pull request stands for the spec or the issue here whose `From:` or `Pull request:` line names it. If no line does, it isn't a piece of this workflow's work: go back to step 2 of `SKILL.md` with the request whole, read it as material, and route what the user asks like any other request. With nothing asked beyond the number, what the issue describes is the request.
 
 ## 2. Whether a build still has its session
 
 Two sessions must never run one build. A main agent names its pane `REPOSITORY-NUMBER` for the piece it is at work on, and the build notes give the pane's ID as well. `panes.py list REPOSITORY-NUMBER` shows whether that pane is there, which program is in it, and its state. After the machine or the multiplexer restarts, an agent may have been brought back by itself: a pane with the main agent in it counts, however it got there.
 
-- **The main agent is still in that pane.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that pane. If it is working, or waiting for one of its agents while its wake-up loop is there, it is running: say so, and leave it. If it isn't moving, or the loop is gone, offer to wake it. Read the pane first: a question in it is the user's to answer, and text left unsent in its input box is theirs to send or clear. On their yes, read the box once more, and if it is empty type the plain words `swe-implement NUMBER wake` into it and press Enter, and see that its turn starts. That line only makes it read the record again, so it does no harm when nothing was wrong.
-- **It is the pane you are in.** You are this build's main agent yourself, also when you were only just started there. If this session hasn't read `swe-implement` yet, read it now and take the build as its step 1 says: the wake-up loop may have died with the agent before you, and nobody would wake you. Then say where it stands, do what they asked, and otherwise go on with the build as that skill says.
-- **The pane is gone, or the main agent has left it.** The build has stopped, also when its builder is still at work: nobody takes in what the builder brings. Carrying it on is handing over `swe-implement NUMBER`: the new session takes the build over itself, closes what is left of the old one, and starts the wake-up loop for its own pane.
+- **The main agent is still in that pane.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that pane. If it is working, or waiting for one of its agents while its wake-up loop is there, it is running: say so, and leave it. If it isn't moving, or the loop is gone, offer to wake it. Read the pane first: a question in it is the user's to answer, and text left unsent in its input box is theirs to send or clear. On their yes, read the box once more, and if it is empty type the plain words `swe-apply NUMBER wake` into it and press Enter, and see that its turn starts. That line only makes it read the record again, so it does no harm when nothing was wrong.
+- **It is the pane you are in.** You are this build's main agent yourself, also when you were only just started there. If this session hasn't read `swe-apply` yet, read it now and take the build as its step 1 says: the wake-up loop may have died with the agent before you, and nobody would wake you. Then say where it stands, do what they asked, and otherwise go on with the build as that skill says.
+- **The pane is gone, or the main agent has left it.** The build has stopped, also when its builder is still at work: nobody takes in what the builder brings. Carrying it on is handing over `swe-apply NUMBER`: the new session takes the build over itself, closes what is left of the old one, and starts the wake-up loop for its own pane.
 
 After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own pane or in a new session.
 
-An exploration and a retro have a session too, in a pane of that same name. One that is still open goes on there, and nothing is handed over. If no pane has the name, ask the user in the same message whether they still have it open, by what it was about and not by an ID, and say what carries it on if they don't.
+A talk and a retro have a session too, in a pane of that same name. One that is still open goes on there, and nothing is handed over. If no pane has the name, ask the user in the same message whether they still have it open, by what it was about and not by an ID, and say what carries it on if they don't.
 
 ## 3. What belongs to no piece of work
 
-A worktree, a branch or a pane from step 1 that no row of item 1 accounts for was left by a session that ended early: a helper that no exploration's list names, or a build whose spec was dropped. Only a branch `small/*` isn't one of these: item 7 has it. Name each to the user, with what it seems to belong to. It is in the middle too, and the user says whether it is wiped or left.
+A worktree, a branch or a pane from step 1 that no row of item 1 accounts for was left by a session that ended early: a helper that no talk's list names, or a build whose spec was dropped. Only a branch `small/*` isn't one of these: item 7 has it. Name each to the user, with what it seems to belong to. It is in the middle too, and the user says whether it is wiped or left.
 
 ## 4. What the record doesn't hold
 
-An exploration is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-explore` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-explore` starts from what they remember.
+A talk is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-align` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-align` starts from what they remember.
 
 If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of the record's folder is missing, or the machine's settings are, hand `swe-setup` over again, with the user's request behind it as the map says. It reports what is there before it does anything.
 
 ## 5. Ask the user, and carry on
 
-Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits, with the explorations that have no session any more at its head.
+Give one line for each piece: its number and title, where it stands, whose move it is, and what would carry it on. Put first what is in the middle, then what waits, with the talks that have no session any more at its head.
 
 - **A build with an agent at work** is left without asking: say which, and where it runs. New work waits for it. So write a new request down as a draft, as the map says for something to keep for later, tell them its number and that it comes up when this build is through, and stop there. Pause the build for it only when they say that it can't wait.
 - **A build that waits only for the user,** for their answer or their merge, holds no new request up. Propose to pause it, which loses nothing, and to go on with the request, both on one yes.
@@ -60,7 +60,7 @@ For each other piece in the middle, propose the one of these that you would choo
 - **Leave it as it is.** Say that `/swe` finds it again, and go on with their request, from step 2. A build that the user paused is left without asking: say which, and since when it is paused.
 - **A pull request or a small change that waits for them** is theirs to review and merge first, or to leave: item 7.
 
-If nothing is in the middle, or only builds that run or are paused, the lines are the answer to where things stand. While one runs, end there. Otherwise ask what they want done, open nothing before they answer, and name the one piece that a plain yes would go on with: a build that is paused, or else the exploration that was saved last and has no session any more, or else the first piece that is approved, or else a merged spec whose retro never ran, or else a draft, one that is written up before one that is only kept, and never one whose build was wiped, or else a look back, `/swe-retro` alone, when the last line of `list` counts ten or more merged since the last one. On that yes, or when they named a piece that waits, go on with it as item 1 says: the yes covers the handover too. A piece that waits is dropped on their word, as the tracker notes say. Then ask the same of what is left.
+If nothing is in the middle, or only builds that run or are paused, the lines are the answer to where things stand. While one runs, end there. Otherwise ask what they want done, open nothing before they answer, and name the one piece that a plain yes would go on with: a build that is paused, or else the talk that was saved last and has no session any more, or else the first piece that is approved, or else a merged spec whose retro never ran, or else a draft, one that is written up before one that is only kept, and never one whose build was wiped, or else a look back, `/swe-retro` alone, when the last line of `list` counts ten or more merged since the last one. On that yes, or when they named a piece that waits, go on with it as item 1 says: the yes covers the handover too. A piece that waits is dropped on their word, as the tracker notes say. Then ask the same of what is left.
 
 ## 6. Wiping
 
@@ -87,7 +87,7 @@ For the first two, ask whether they deal with it first or go on without it. Apar
 
 ## 8. Pausing
 
-A pause stops a build and keeps everything it made: the worktrees, the branches and the record. Carrying it on later is item 2, with `swe-implement NUMBER` in a new session.
+A pause stops a build and keeps everything it made: the worktrees, the branches and the record. Carrying it on later is item 2, with `swe-apply NUMBER` in a new session.
 
 1. **List the panes that will close,** by `panes.py list REPOSITORY-NUMBER`: the build's main agent, its wake-up loop and each of its agents. Say what goes with them, which is each agent's conversation. What an agent has not committed stays in its worktree as files.
 2. **On the user's yes,** write one line into the build notes first, with the date and time: paused on the user's word, and which agents were open. Then run `panes.py close --all REPOSITORY-NUMBER`. It leaves the pane you are in.

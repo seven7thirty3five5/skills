@@ -417,7 +417,7 @@ def without_main_agent(names: list[str], name: str) -> list[str]:
     found = {build[0] for build in builds if build}
     if not found and re.search(r"-\d+$", start):  # the name of one build
         rest = [one[len(start) :] for one in names if one.startswith(f"{start}-")]
-        if any(not one.startswith(("-explore-", "-setup-")) for one in rest):
+        if any(not one.startswith(("-align-", "-setup-")) for one in rest):
             found = {start}
     return sorted(found - set(names))
 

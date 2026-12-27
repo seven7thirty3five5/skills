@@ -13,11 +13,11 @@ All work goes along one line, and each step on it has a rule of its own that say
 
 | Step | Runs | Who does it |
 | --- | --- | --- |
-| Talk | when something is open | `swe-explore`, with the user |
-| Write down what the result will be held against | after a talk, and before a review | you, for one clear change. Otherwise `swe-explore` |
-| Build, and run the checks | always | `swe-implement` for what is written down, otherwise one agent alone |
-| Review by another vendor's agent | when its rule says so | `swe-implement` |
-| Final check of the whole | when there were tickets | `swe-implement` |
+| Talk | when something is open | `swe-align`, with the user |
+| Write down what the result will be held against | after a talk, and before a review | you, for one clear change. Otherwise `swe-align` |
+| Build, and run the checks | always | `swe-apply` for what is written down, otherwise one agent alone |
+| Review by another vendor's agent | when its rule says so | `swe-apply` |
+| Final check of the whole | when there were tickets | `swe-apply` |
 | Merge | always, on the user's word | |
 
 `swe-retro` looks back now and then, and `swe-setup` comes before all of them, once per project. Each opens the next one, so `/swe` is all that the user has to remember.
@@ -75,9 +75,9 @@ A request that is only a question needs none of this: answer it. Otherwise look 
 - **The record:** `python3 ~/agents/workflow/REPOSITORY/record.py list` shows every open spec and single issue with its state, and the tracker notes, `tracker.md` in the same folder, say what the states mean. If it answers that this is another project's record, stop and tell the user, whatever the request is. If there is no such folder, look in the `settings.md` of the others in `~/agents/workflow/` for this repository on the git host. One that names it is the record of this project under its old name, or of another clone of it: then the setup goes first, whatever the request is.
 - **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say. Only the workflow's own can be in the middle. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
-- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `explore/*` and `small/*`, the folders under `~/agents/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-implement/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
+- **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `align/*` and `small/*`, the folders under `~/agents/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-apply/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
 
-Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being explored, and an approved piece that was never started are not in the middle: they wait.
+Work is in the middle when a build was started and its work is neither merged nor dropped, when a retro stopped part-way, when a pull request of this workflow or a small change waits for their review or merge, or when the working space holds something of this workflow that belongs to none of these. A draft, also one that is being talked through, and an approved piece that was never started are not in the middle: they wait.
 
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
@@ -115,8 +115,8 @@ What the user said about the steps stands: a talk or a review that they asked fo
 
 | What came out | Step 4 | Step 6 hands over |
 | --- | --- | --- |
-| Talk or tickets | nothing | `/swe-explore` and the prompt below |
-| Review, with neither | the issue | `/swe-implement NUMBER` |
+| Talk or tickets | nothing | `/swe-align` and the prompt below |
+| Review, with neither | the issue | `/swe-apply NUMBER` |
 | None of the three | nothing | the prompt below, without a command, to one agent alone |
 
 Done when: each rule is answered, and you know the reason in a few words.
@@ -152,7 +152,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 ## Step 6: Hand over
 
-For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-implement NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
+For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-apply NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
 Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane, so name that pane in the command that opens it. A pane that is opened with no place named goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
@@ -176,7 +176,7 @@ Hand over with the `handoff` skill, to a new session in the project's main folde
     - Not asked for: what a reader might add that the user didn't ask for.
     - Chosen for the user: each choice that you made. Your last message names it, because they may not have seen it.
     - The record: NUMBER, when the request was kept there as a draft.
-    - The user's to decide: what is open, for `swe-explore`.
+    - The user's to decide: what is open, for `swe-align`.
 
 - **For one agent alone that changes something here, it ends with this line.** PATH is the folder that this skill's own folder is in. SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from the project's `settings.md`, or else the one the project's own documentation names. If there is none, say instead what to check:
 
@@ -192,4 +192,4 @@ Done when: the new session is working on it, or the user has the prompt.
 
 - Don't start on the work to save a step. A request that looks quick is still handed over.
 - A small diff can be a risky change. Look at what it touches before you leave a review out.
-- The user's "launch" of what was explored is theirs to say to `swe-explore`.
+- The user's "launch" of what was talked through is theirs to say to `swe-align`.

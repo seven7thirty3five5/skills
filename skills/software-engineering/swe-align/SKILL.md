@@ -1,11 +1,11 @@
 ---
-name: swe-explore
-description: "Produces a spec with its tickets, or one single issue, that the user has approved and a build is at work on, from an idea, a problem or a draft: settles the decisions with the user, saves each as they make it, and writes them up. Use for /swe-explore."
+name: swe-align
+description: "Produces a spec with its tickets, or one single issue, that the user has approved and a build is at work on, from an idea, a problem or a draft: settles the decisions with the user, saves each as they make it, and writes them up. Use for /swe-align."
 compatibility: "Requires git, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff skill for a request that belongs elsewhere."
 disable-model-invocation: true
 ---
 
-# Explore
+# Align
 
 Turn an idea into work that is ready to build, together with the user: settle every decision that matters, write them up as a spec with tickets, or as a single issue when it all comes to one change, and on their "launch" open the build. Everything stays in one draft in the project's record from the first question on. A run writes no production code.
 
@@ -14,14 +14,14 @@ The text that came with the invocation is the idea or the problem, or the number
 **Prerequisites.** Check these first:
 
 - A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- Something to explore, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe` over with the user's words, or with the number of the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
+- Something to align on, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe` over with the user's words, or with the number of the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 - No build running: a project has one main agent at a time. If `record.py list` shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 
 **Done.** The spec or the single issue carries the user's approval and is `ready-for-agent`, and the build is at work in your place, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
 **Progress.** Work down this list, and tick an item only when it holds. The user sees one line of it, at the end of a message: the step you are at, and what it waits for.
 
-- [ ] Prerequisites met: a prepared project, something to explore
+- [ ] Prerequisites met: a prepared project, something to align on
 - [ ] 1. Understand: the idea has a draft, and the user confirmed what it is
 - [ ] 2. Decide: no decision that matters is open
 - [ ] 3. Show the list: the user has it, and it is saved
@@ -44,7 +44,7 @@ The text that came with the invocation is the idea or the problem, or the number
 | `list` says | Go on with |
 | --- | --- |
 | kept in the words it came with | step 1 |
-| being explored | step 2. Say in a few lines what is decided and what is open, and ask nothing again that is decided |
+| being talked through | step 2. Say in a few lines what is decided and what is open, and ask nothing again that is decided |
 | decisions confirmed, to be written up | step 4 |
 | written up, waits for the launch | step 5 |
 | written up, its build was wiped | step 5, but ask first what should be different this time, unless they or the draft have said. If that opens a decision, start the list again with it and go back to step 2 |
@@ -60,7 +60,7 @@ If another pane is named for the draft's number and an agent is still at work on
 It stands at the end of the draft, under its own heading, with one line for each point:
 
     ## Decisions
-    Kept by /swe-explore since DATE and TIME. Confirmed: no
+    Kept by /swe-align since DATE and TIME. Confirmed: no
 
     - Decided: WHAT. Why: REASON. Turned down: ALTERNATIVE, because REASON
     - Word: TERM, and what it means here
@@ -118,8 +118,8 @@ When they say "launch":
 
 1. Write the approval line into the spec, with the tickets the user confirmed need their OK, or into the single issue, with `Without a review: REASON` behind it when there is to be none. If they asked for a second reviewer, `With a second reviewer.` goes behind either. In the same step, set it to `ready-for-agent`, and save.
 2. Finish or stop anything you started that is still running.
-3. Open the main agent on `/swe-implement NUMBER`, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
+3. Open the main agent on `/swe-apply NUMBER`, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
 
-That needs this session to run in a pane of a terminal multiplexer, which `panes.py check` tells. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-implement NUMBER`, in the form that the machine's settings give.
+That needs this session to run in a pane of a terminal multiplexer, which `panes.py check` tells. Never say there is none from a guess. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-apply NUMBER`, in the form that the machine's settings give.
 
 Done when: the approval line is there and the state is `ready-for-agent`, and either the build is at work and closing your own pane is all that is left, or the user has that command.
