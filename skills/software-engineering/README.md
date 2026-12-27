@@ -89,7 +89,7 @@ Tools such as mise should trust `~/agents/worktrees` and not all of `~/agents`, 
 
 ## Install
 
-It needs Herdr or Rex, a git host where I am an admin, and the `handoff` and `multiplex` skills.
+It needs a terminal multiplexer that the `multiplex` skill knows, a git host where I am an admin, and the `handoff` and `multiplex` skills.
 
 ```bash
 pi install git:github.com/seven7thirty3five5/skills
@@ -122,9 +122,9 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 
 - **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
 - **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it: no step opens a session on it, because such a session would only open another. A step that needs a request routed does that itself, by the same file. It isn't loaded into every session, which cost other projects tokens for no gain.
-- **Instructions, and one script.** Three more scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. The loop that wakes Pi stays a script, because it runs while no agent does.
+- **Instructions, and no script.** Three scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. A fourth woke Pi when an agent had stopped. Pi waits for that itself now.
 - **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
-- **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because Herdr can't do that and I have already said yes.
+- **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because not every multiplexer can do that and I have already said yes.
 
 ### The agents
 
@@ -132,12 +132,13 @@ Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026
 - **One reviewer, and a second on request.** Of seven faults in risky changes Codex found five, and Codex with Antigravity all seven. On small changes one was enough *(here)*. That is also why Codex reviews and Antigravity does the final check.
 - **A finding has to matter.** Told to report everything, reviewers used up both rounds on cases nobody would meet *(here)*. The rest is passed on to me as notes.
 - **The main agent is Pi, because it belongs to no vendor and I control it.** One benchmark saw no loss from that: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI). The other jobs run each vendor's model in that vendor's own agent. That Claude Code builds is a default, and no builders were compared.
-- **In a build it only leads, and writes no code.** It reads its whole conversation again each time it wakes, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
-- **A script wakes it, and agents don't report to it.** Typed reports pressed Enter on what I had half written, and loops that the agent wrote itself missed crashes *(here)*.
+- **In a build it only leads, and writes no code.** It reads its whole conversation again after every wait, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
+- **It waits in its own turn, and nothing types into its pane.** Reports typed by agents, and lines typed by a script, went out together with what I had half written *(here)*. The price: to say something while it waits, I press Esc before Enter, and after its own usage limit I have to tell it to go on.
+- **Only the `multiplex` skill knows any multiplexer.** The others say in words what should happen in a pane, so another multiplexer is one more section there.
 - **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID).
 - **Live sessions in panes, not one-shot runs.** I can watch them and type into them, and a builder answers its review with what it knows intact.
 - **One main agent and one build per project.** With two, I had to know which one a sentence of mine was for.
-- **Agents and models are named only in the settings file,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
+- **Agents and models are named only in the machine's settings and their template,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
 
 ### Quality
 

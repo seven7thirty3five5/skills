@@ -5,7 +5,7 @@
 <The list from the skill, worked out from the record on every run.>
 
 ## Panes
-<The orchestrator's pane and the wake-up loop's, each by its name and its ID.>
+<The orchestrator's pane, by its name and its ID.>
 
 ## Agents
 | Ticket | Job | Agent and model | Pane | Worktree |

@@ -2,7 +2,7 @@
 
 For whoever hands finished work over, or closes its pull request. `/swe-setup` wrote this file, and "here" is the folder it is in.
 
-A finished piece of work goes to the git host as one pull request, which GitLab calls a merge request. Nothing else is written there. Use the tool that `settings.md` names, whose own help says how each thing is done.
+A finished piece of work goes to the git host as one pull request, which some hosts call a merge request. Nothing else is written there. Use the tool that `settings.md` names, whose own help says how each thing is done.
 
 **As whom.** Reading uses the user's own login. Everything that changes something on the host, which is pushing the branch, opening the pull request, changing it and running a check again, is done as the agent account, so that the user's approval can be required. `settings.md` has the two lines for it, tried when the project was set up: "As the agent account", in which `COMMAND` stands for any command, and "Push". With `Agent account: none`, which the user chose, the same things are done as the user.
 

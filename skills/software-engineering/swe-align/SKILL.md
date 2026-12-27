@@ -1,7 +1,7 @@
 ---
 name: swe-align
 description: "Produces a spec with its tickets, or one single issue, that the user has approved and a build is at work on. Use for /swe-align."
-compatibility: "Requires git, python3, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff skill for a request that belongs elsewhere."
+compatibility: "Requires git, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, the multiplex skill, and the handoff skill for a request that belongs elsewhere."
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ The text that came with the invocation is the idea or the problem, or the number
 **Prerequisites.** Check these first:
 
 - A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
-- The folders of `swe` and `swe-apply` beside this skill's own, and `python3`, 3.9 or later: this command uses their files, and the script that says when a helper has stopped. If one is missing, say which, and stop.
+- The folders of `swe` and `swe-apply` beside this skill's own: this command uses their files. If one is missing, say which, and stop.
 - Something to align on, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and route the user's words, or the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 - No build running: a project has one main agent at a time. If the record shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 

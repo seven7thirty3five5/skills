@@ -150,10 +150,10 @@ Done when: `REPORT.md` has every heading of the template and nothing left to fil
 - Text typed into a pane that is showing a question answers the question. Read a pane before you type into it.
 - A typed line can sit unsent in an agent's input box. After typing, check that its turn started.
 - A status of idle straight after a start does not mean finished.
-- Caches keep a project under names of their own. Apple's Python keeps byte code under `~/Library/Caches/com.apple.python`, in folders named by path. uv keeps a build of each project installed in editable mode under a hash, and an entry for each virtual environment it met. npm keeps a packed copy for every time a test packed and installed the project, 692 entries after two rounds, under the package's name and not the folder's. A tool's own tests can leave a cache folder in the home folder too.
+- Caches keep a project under names of their own. A language keeps byte code in a cache folder by path, a package tool keeps a build of a project under a hash, or a packed copy for every time a test installed it, 692 entries after two rounds, under the package's name and not the folder's. A tool's own tests can leave a cache folder in the home folder too.
 - Agents of one vendor share a usage window. Seven builds at once emptied a five-hour window in 46 minutes, and four did in 85. Three sessions with a build each, two of them with the same vendor's model reviewing, emptied one in 46 minutes as well.
 - Agents leave things running: test runners, servers, panes of their own. Look for them when you judge a case, and again in step 6.
-- A tool that records the user's shell or their agents' sessions, as atuin does, records every session of the run as well, and may have no command that removes one. Report how many it took.
+- A tool that records the user's shell or their agents' sessions records every session of the run as well, and may have no command that removes one. Report how many it took.
 - A starting record made after an earlier run hides what that run left. Search for the earlier run's names too, in every file changed since that one began.
 - Some agents rename the tab or the session they run in. The workflow names panes by a label of its own, which they don't touch.
 - In a session that nobody has looked at, a multiplexer may keep a pane too small to split, 80 by 24 or so. Agents then open in tabs of their own, which is right for such a pane and shows nothing of how it looks to the user.

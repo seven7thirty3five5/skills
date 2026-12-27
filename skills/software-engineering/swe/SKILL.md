@@ -43,7 +43,7 @@ What the user said and decided in the conversation is quoted and passed on like 
 **Prerequisites.** Check these first:
 
 - The folders of `swe-setup`, `swe-align`, `swe-apply` and `swe-retro` beside this skill's own. If one is missing, say which, and stop.
-- The `handoff` skill, which opens the new session, and what that skill needs. `$HC_TERMINAL_ID` or `$REX_BLOCK` is set when you run in a terminal multiplexer: look, and don't guess. Without either, do steps 1 to 5 and give the user the prompt, to paste into a session they start themselves.
+- The `handoff` skill, which opens the new session, and a terminal multiplexer: the `multiplex` skill says whether you are in one. Without either, do steps 1 to 5 and give the user the prompt to paste into a new one.
 
 **Done.** The new session is working on the prompt and this one is closed, as the `handoff` skill says. Otherwise the user has the prompt and knows where to give it, has their answer, or knows where their work stands and that nothing is to be handed over.
 
@@ -168,7 +168,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-apply NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
-Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
+Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
 **A command** has the form that the machine's settings give under "How a command is typed", or without them the one that the `handoff` skill gives for the new agent, with its text on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
 
