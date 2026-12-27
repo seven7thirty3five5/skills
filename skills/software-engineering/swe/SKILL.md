@@ -1,7 +1,7 @@
 ---
 name: swe
 description: "Produces work under way on what the user wants, new or picked up again, with nothing else left in the middle. Use for /swe."
-compatibility: "Requires git, the workflow's other commands, the handoff skill, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
+compatibility: "Requires git, the workflow's other commands, the handoff and multiplex skills, and a terminal multiplexer whose panes agents can open, read and close. A route into the workflow also needs what its command needs."
 disable-model-invocation: true
 ---
 
@@ -43,13 +43,13 @@ What the user said and decided in the conversation is quoted and passed on like 
 **Prerequisites.** Check these first:
 
 - The folders of `swe-setup`, `swe-align`, `swe-apply` and `swe-retro` beside this skill's own. If one is missing, say which, and stop.
-- The `handoff` skill, which opens the new session, and a terminal multiplexer: the `multiplex` skill says whether you are in one. Without either, do steps 1 to 5 and give the user the prompt to paste into a new one.
+- The `handoff` and `multiplex` skills and a terminal multiplexer, with which the new session is opened. Load the `multiplex` skill now, to see whether you are in one, and for every pane that a step has you open, read, type into or close. If one of the three is missing, do steps 1 to 5 and give the user the prompt to paste into a new session.
 
 **Done.** The new session is working on the prompt and this one is closed, as the `handoff` skill says. Otherwise the user has the prompt and knows where to give it, has their answer, or knows where their work stands and that nothing is to be handed over.
 
 **Progress.** Work down this list, and tick an item only when it holds. The user sees one line of it, at the end of a reply: the step you are at, and what it waits for.
 
-- [ ] Prerequisites met: the request, the main folder, the other commands, and the `handoff` skill or the user knows they will get a prompt to paste
+- [ ] Prerequisites met: the request, the main folder, the other commands, and both skills with a multiplexer, or the user knows they will get a prompt to paste
 - [ ] 1. Nothing in the middle: the working space is clean, or the user has said what happens to each unfinished piece
 - [ ] 2. Understand: you can say in a line what will be true when this is done, and it is one piece of work
 - [ ] 3. Choose the steps: each rule is taken by itself, with its reason
@@ -80,7 +80,7 @@ What the user said and decided in the conversation is quoted and passed on like 
 | How the work has been going, or how a bug got through | `swe-retro`. Fixing the bug is a request of its own |
 | Something to run or to find out that changes no file here: a question that takes long reading, a review of somebody else's pull request, a migration to run | One agent alone, with a plain prompt. If it changes something live, say what and where, and it waits for their yes |
 
-**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along: hand over `/swe-setup Next, once the setup is done:`, and below it the user's request in full, with what they decided about it since. What is only to be kept for later goes along too, at the end, below a line `To keep as a draft:`. Tell the user so. One agent alone needs no prepared project.
+**Where a command needs a prepared project and there is none,** the setup goes first and carries the request along: what step 6 hands over is then `/swe-setup Next, once the setup is done:`, and below it the user's request in full, with what they decided about it since. What is only to be kept for later goes along too, at the end, below a line `To keep as a draft:`. Tell the user so. One agent alone needs no prepared project.
 
 ## Step 1: See that nothing is in the middle
 
@@ -168,7 +168,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-apply NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
-Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
+Once that is saved, or there is no issue, use the `handoff` skill to give the command or the prompt below to a new session in the project's main folder. It opens on the left of your own pane: name that pane in the command, or the new one goes wherever the user is looking. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
 **A command** has the form that the machine's settings give under "How a command is typed", or without them the one that the `handoff` skill gives for the new agent, with its text on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
 

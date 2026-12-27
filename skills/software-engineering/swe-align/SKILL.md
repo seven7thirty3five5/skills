@@ -13,10 +13,10 @@ The text that came with the invocation is the idea or the problem, or the number
 
 **Prerequisites.** Check these first:
 
-- A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
+- A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/agents/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session, and below that line this command with its text.
 - The folders of `swe` and `swe-apply` beside this skill's own: this command uses their files. If one is missing, say which, and stop.
 - Something to align on, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and route the user's words, or the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
-- No build running: a project has one main agent at a time. If the record shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
+- No build running: a project has one main agent at a time. If the record shows a build under way, load the `multiplex` skill to see whether its main agent is still in the pane named for its number. If it is, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 
 **Done.** The spec or the single issue carries the user's approval and is `ready-for-agent`, and the build is at work in your place, or the user has the command that starts it. The build reads what you wrote and nothing from this conversation, so everything it needs is in there.
 
@@ -129,6 +129,6 @@ When they say "launch":
 2. Finish or stop anything you started that is still running.
 3. Open the main agent on `/swe-apply NUMBER`, as the tracker notes say under "Open the main agent". Their "launch" was the yes for this too, so ask nothing more. It ends with closing your own pane: the user goes on in the build's.
 
-That needs this session to run in a pane of a terminal multiplexer: the notes say under "Panes" how you see that. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-apply NUMBER`, in the form that the machine's settings give.
+That needs this session to run in a pane of a terminal multiplexer: load the `multiplex` skill to see that. If there is none, do item 1 only, and give the user the command to type into a new session of the main agent in the project's main folder: `/swe-apply NUMBER`, in the form that the machine's settings give.
 
 Done when: the approval line is there and the state is `ready-for-agent`, and either the build is at work and closing your own pane is all that is left, or the user has that command.

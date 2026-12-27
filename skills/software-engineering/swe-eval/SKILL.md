@@ -17,7 +17,7 @@ The text that came with the invocation is the assignment. It may name the cases 
 
 - The user has said that this session may open panes in their multiplexer, start their agents and create projects. The assignment carries their words, or ask.
 - A folder for projects and a folder for the log, both from the assignment or the user. The log folder is outside every project.
-- This session's shell can open a pane in the multiplexer, type into it, read it and ask its state. The multiplexer's own guide has the commands.
+- This session's shell can open a pane in the multiplexer, type into it, read it and ask its state. Load the `multiplex` skill now to see that it can, and for every pane of the run. Without that skill, the multiplexer's own guide has the commands.
 - The agents the cases need are installed and signed in. Which agent does which job stands in the user's own settings of this machine, `~/.config/swe/settings.md`. If there are none, ask them.
 
 **Done.** All of these hold:

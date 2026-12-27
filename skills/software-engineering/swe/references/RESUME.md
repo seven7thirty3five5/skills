@@ -29,7 +29,7 @@ Two sessions must never run one build. A main agent names its pane `REPOSITORY-N
 
 - **The main agent is still in that pane.** The build has its session, and no command is handed over: what the user wants to say to the build, they say in that pane. If it is working, which it is also while it waits for its agents, the build is running: say so, and leave it. If its turn has ended and the next move isn't the user's, such as after an error or an interruption, offer to start it again. Read the pane first: a question in it is the user's to answer, and text left unsent in its input box is theirs to send or clear. On their yes, read the box once more, and if it is empty type the plain words `Go on with build NUMBER` into it and press Enter, and see that its turn starts. That only makes it read the record again, so it does no harm when nothing was wrong.
 - **It is the pane you are in.** You are this build's main agent yourself, also when you were only just started there. If this session hasn't read `swe-apply` yet, read it now and take the build as its step 1 says. Then say where it stands, do what they asked, and otherwise go on with the build as that skill says.
-- **The pane is gone, or the main agent has left it.** The build has stopped, also when its builder is still at work: nobody takes in what the builder brings. Carrying it on is handing over `swe-apply NUMBER`: the new session takes the build over itself and closes what is left of the old one.
+- **The pane is gone, or the main agent has left it.** The build has stopped, also when its builder is still at work: nobody takes in what the builder brings. What carries it on is `swe-apply NUMBER` in a new session, as item 5 says: that one takes the build over itself and closes what is left of the old one.
 
 After the user's merge it is the same: the build's session cleans up and opens the retro once it hears of the merge, in its own pane or in a new session.
 
@@ -50,9 +50,9 @@ A worktree, a branch or a pane from step 1 that no row of item 1 accounts for wa
 
 ## 4. What the record doesn't hold
 
-A talk is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-align` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-align` starts from what they remember.
+A talk is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Then use the `handoff` skill, as step 6 of `SKILL.md` says, to start `swe-align` with the user's request, followed by what you found, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-align` starts from what they remember.
 
-If `swe-setup` stopped part-way, hand it over again, with the user's request behind it, as `SKILL.md` says under "What isn't a change": it goes on from its own notes. It did when `setup.md` is still in the record's folder, or when `settings.md` or another file at the top of that folder, or the machine's settings, are missing.
+If `swe-setup` stopped part-way, use the `handoff` skill, as step 6 of `SKILL.md` says, to start it again with the user's request behind it, in the form that stands under "What isn't a change" there: it goes on from its own notes. It did when `setup.md` is still in the record's folder, or when `settings.md` or another file at the top of that folder, or the machine's settings, are missing.
 
 ## 5. Ask the user, and carry on
 

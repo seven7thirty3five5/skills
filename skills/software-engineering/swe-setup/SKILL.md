@@ -20,7 +20,7 @@ The text that came with the invocation names a step to redo, gives the user's an
 **Prerequisites.** Check these first, and stop and say which is missing:
 
 - You are in the main folder of a git repository, not in a worktree of it, and it has at least one commit: a worktree can't be made without one. If the repository or its first commit is missing, offer to make it, the commit with a README, on the user's yes.
-- This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. The `multiplex` skill says how you see that: load it, and never say from a guess that there is none.
+- This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. Load the `multiplex` skill now to see that, and never say from a guess that there is none.
 - You have the `handoff` and `multiplex` skills, with which each step opens the next one and reads what an agent shows. They come from where this skill does.
 - The repository's remote is on a git host, and the host's command line tool, such as `gh` or `glab`, is installed and signed in as the user with admin rights on it. Without a remote, give the user the whole command that makes the repository on their host, private unless they want it public, and pushes to it, and go on when they say that it is there.
 
@@ -92,7 +92,7 @@ The Agents table in the machine's settings says which agent does which job, and 
 
 A second reviewer is the user's to ask for, and `none` until they do. It comes from a vendor that is neither the builder's nor the reviewer's, and then both review everything that gets a review. In trials it found faults in risky changes that one reviewer had missed, and nothing more in ordinary ones.
 
-Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Open each different start command of the table, all at the same time, each in a tab of its own in the main folder, named `REPOSITORY-setup-JOB`, with the line `exec START 'What is 17 + 25? Reply with the number alone.'` run by `sh` from a file. With the `multiplex` skill loaded, read each until it shows 42, then close it. What can come instead:
+Then try them, in every project: only an answer shows that an agent is installed, signed in, and may use its model. Use the `multiplex` skill to open each different start command of the table, all at the same time, each in a tab of its own in the main folder, named `REPOSITORY-setup-JOB`, with the line `exec START 'What is 17 + 25? Reply with the number alone.'` run by `sh` from a file. Read each until it shows 42, then close it. What can come instead:
 
 - **A question,** such as whether to trust this repository, which some agents ask once for each. No orchestrator may answer it, so the first build would stop there. Tell the user which tab it is in, and wait until they have answered it.
 - **An empty input box, or a complaint about the argument:** this agent takes no prompt there. Start it without one, type the question to it, and see that its entry in the machine's settings says so.
@@ -137,6 +137,6 @@ Say too that the specs, tickets and notes are on this machine alone. A private r
 
 Then say what the user has to do before the first build, so that it doesn't stop a minute after it starts: commit what is uncommitted and belongs in the project, because a build starts from the default branch's last commit, and answer each agent that they left in step 3.
 
-If something came along below `To keep as a draft:`, write it down now as an issue in `draft`, with the user's words in it, and tell them its number. Last, remove `setup.md`, and go on as the tracker notes say under "The next command". Hand over the command that came with the invocation, with its text, or route the request that did, word for word. After a first setup without either, ask the user what they want done, and route that. After a step that was only redone, nothing follows.
+If something came along below `To keep as a draft:`, write it down now as an issue in `draft`, with the user's words in it, and tell them its number. Last, remove `setup.md`, and go on as the tracker notes say under "The next command": use the `handoff` skill to start the command that came with the invocation, with its text, or route the request that did, word for word. After a first setup without either, ask the user what they want done, and route that. After a step that was only redone, nothing follows.
 
 Done when: the user has the table and that list, and has said yes or no to the next command where there is one.
