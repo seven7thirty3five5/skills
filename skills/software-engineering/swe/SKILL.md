@@ -22,7 +22,7 @@ All work goes along one line, and each step on it has a rule of its own that say
 
 `swe-retro` looks back now and then, and `swe-setup` comes before all of them, once per project. Each opens the next one, so `/swe` is all that the user has to remember.
 
-The text that came with the invocation is the request: something new, or work to pick up again. With none, do step 1, which says what to offer.
+The text that came with the invocation is the request: something new, or work to pick up again. With none, it is what the user was just talking about in this conversation, where that leaves something to decide or to do. With nothing there either, there is no request: do step 1, which says what to offer.
 
 A project that is set up has its settings, its tracker notes and its record in `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of its main folder, there and in the path of a worktree.
 
@@ -58,7 +58,7 @@ A project that is set up has its settings, its tracker notes and its record in `
 
 | The request | What you do |
 | --- | --- |
-| Nothing, the number of a spec or an issue, a pull request of this workflow, work to resume or recover, a build to pause, or to abort and start afresh, or where things stand | `references/RESUME.md` says |
+| No request at all, the number of a spec or an issue, a pull request of this workflow, work to resume or recover, a build to pause, or to abort and start afresh, or where things stand | `references/RESUME.md` says |
 | A question that your reading in step 2 answers | Answer it with what shows it. Route only what is left |
 | A question about how the workflow works | Answer it in a few plain sentences, from the commands' own files. Say that `/swe` is all they have to remember, and end with the offer of what comes next for them |
 | Something to keep for later, not to start now | Write it down, as the tracker notes say, and tell them its number |
@@ -82,7 +82,7 @@ Work is in the middle when a build was started and its work is neither merged no
 New work is cut from the default branch as it is committed. So tell the user too, in a line each, if the main folder isn't on the default branch, holds changes that aren't committed, or is behind its remote. Those are theirs to put right: change nothing there.
 
 - **Something is in the middle,** or the request names a number, asks to resume, recover, pause or abort work, or asks where things stand: read `references/RESUME.md` and follow it. Nothing new starts until the user has said what happens to each unfinished piece: carry it on, pause it, wipe it, or leave it as it is.
-- **Nothing is in the middle:** say so in a line of your message, name what waits in a line each, and go on. With no request, offer the setup in a project that has none. Otherwise `references/RESUME.md` says what to offer.
+- **Nothing is in the middle:** say so in a line of your message, name what waits in a line each, and go on with the request. Only when there is none, neither typed nor in this conversation, offer something instead: the setup in a project that has none, and in any other what `references/RESUME.md` says.
 
 Done when: the working space is clean, or the user has said what happens to each piece that is in the middle.
 
