@@ -138,7 +138,7 @@ As many rounds as the owner wants:
 
 1. **Show the draft**: where it is, and how each design answer shows up in it.
 2. **Have a fresh agent use it.** Spawn a subagent with a fresh context, with the text of `agents/EVALUATOR.md` as its prompt, word for word, plus the skill's folder, a request like those in step 1 that the skill does not contain and, where a real test needs them, facts about the test machine. Give it nothing else: not the design, nor the result you expect. Where the command may be typed alone, a second one gets a short conversation that ends in the bare command instead. If one says it saw the owner's messages, which some harnesses pass on, repeat its test in a separate session. Fix each place where it went wrong, and each guess that could change the result. If you cannot spawn one, walk the request through yourself, following that file, and tell the owner that no fresh agent has tested the skill. Give another fresh agent the same request without the skill, and show the owner both results. Tell them what the test could not exercise.
-3. **Test what loads.** For a skill the model loads, its description, as the standard's page on descriptions says but lightly: about ten requests, each run once, in sessions where nothing can be changed. For a skill that needs another, that a fresh session loads the other. Beyond these, a full evaluation is a separate job.
+3. **Test what loads.** For a skill the model loads, its description, as the standard's page on descriptions says but lightly: about ten requests, each run once, in sessions where nothing can be changed. For a skill that calls another, that a fresh session loads the other at that step. Beyond these, a full evaluation is a separate job.
 4. **Change it, subtracting first**: replace, narrow or delete a line before adding one. A line the agent without the skill did not need is cut first; cutting what the owner approved in step 3 is put to them. Prefer a narrow correction to a new general rule, and do not turn one example into a requirement for every case.
 5. **Tell the owner** what you removed, replaced and added. If two rounds bring no progress, say so and ask how to proceed.
 
@@ -171,7 +171,22 @@ Where the standard and the owner's house rules disagree, the house rules win onl
 - **Rules** are imperative, with a clause of reason where the reason is not obvious. Say what to do: a ban puts the unwanted behaviour in front of the model, so keep one for a hard limit, beside what to do instead. No capitals for emphasis.
 - **Folder.** Only SKILL.md, the directories the specification names, `agents/`, and a licence file where the owner wants one. Each file is in the directory that the specification has for its kind. Paths in backticks.
 - **Arguments.** Refer to "the text that came with the invocation".
-- **Other skills.** A skill that cannot work without another says so as a prerequisite, tells the agent to load that skill, by name or by its role ("the skill this session has for its multiplexer"), and stops if it is missing: a description alone often fails to load a skill. Plain words are enough where the skill still works without the other.
+
+### Chaining to other skills
+
+A step that calls another skill says so in this form, because a plain verb or that skill's description alone often fails to load it:
+
+> [When], use the `[exact-skill-name]` skill to [goal, and what to pass on].
+
+- **When:** the exact point in the work, such as "Once the analysis is complete" or "Before the final answer".
+- **"Use" or "load", with the word "skill":** this sends the agent to its list of skills. A plain verb has it improvise the step.
+- **The name:** letter for letter as in that skill's frontmatter, in backticks.
+- **The goal:** what that skill is to bring about, and what it gets from this one.
+- **Any harness:** name no harness's own tool or command for loading a skill.
+
+Avoid: "Then commit the change." Use: "Once the tests pass, use the `commit` skill to commit the change, with the issue's number."
+
+A skill that cannot work without the other also names it as a prerequisite, and stops if it is missing. Only a skill that the model loads can be called: for one that the owner starts by hand, the step gives the owner its command to type.
 
 ## Check
 
