@@ -11,7 +11,7 @@ Use the software-engineering workflow on real projects the way its user would, a
 
 The skills under test are the folders beside this one: `swe`, `swe-setup`, `swe-align`, `swe-apply` and `swe-retro`. The `README.md` beside them describes the workflow and says in short what has been tried.
 
-The text that came with the invocation is the assignment. It may name the cases to run, the projects that are yours, where the log goes, who edits the skills, and other sessions that run this at the same time. What it leaves open, the steps decide. If it names other sessions, read `references/SEVERAL-AT-ONCE.md` now: it changes how every step is done.
+The text that came with the invocation is the assignment. It may name the cases to run, the projects that are yours, where the log goes, who edits the skills, and other sessions that run this at the same time. What it leaves open, the steps decide. If it names the log folder of a run that broke off before its clean-up, go on with that run: `LOG.md` there says how far it is. If it names other sessions, read `references/SEVERAL-AT-ONCE.md` now: it changes how every step is done.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
@@ -30,7 +30,7 @@ The text that came with the invocation is the assignment. It may name the cases 
 
 A run that has to stop early still does steps 6 and 7 for what it did.
 
-**Progress.** Keep this list in your replies, and tick an item only when it holds:
+**Progress.** Keep this list at the top of the log, which step 1 starts, and tick an item only when it holds:
 
 - [ ] Prerequisites met
 - [ ] 1. Starting state recorded
@@ -54,6 +54,7 @@ These hold in every step.
 7. **Keep it on this machine**, unless the assignment says otherwise: specs and tickets in local files, no repository, account or post on a hosting service. Download only from a project's or a benchmark's official source, and list each download in the log.
 8. **Move, never delete.** What the run leaves goes into one dated folder in the system's trash, where the user can get it back.
 9. **Keep private details out** of the log, the skills and every commit. An agent's screen can show the user's account name.
+10. **The log is the run's state.** Write a line before you start something and when it has ended, and read the log again at the start of each step. A new session goes on from it.
 
 ## Step 1: Record the starting state
 
@@ -69,7 +70,7 @@ Beside the record, write what the script can't read, one file each:
 - any tool of the user's that records shell commands or agents' sessions, with how many it holds now;
 - the branches and worktrees of the repository that holds the skills under test.
 
-Start the log: a file `LOG.md` in the log folder, with the time and the assignment.
+Start the log: a file `LOG.md` in the log folder, with the progress list at its top, the time and the assignment.
 
 Done when: `start` holds the script's record and those three files, and the log has its first entry.
 
