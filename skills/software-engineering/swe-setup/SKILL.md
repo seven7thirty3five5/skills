@@ -114,7 +114,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 3. Copy everything in `assets/workflow/` into it, as it is, templates included. Leave every word in capitals: whoever acts on that line fills it in then. Rewrite none of it for this project, because a later run brings these files up to date: where the host has something else than a pull request, the `Git host` line of `settings.md` says what stands in its place.
 4. Write `settings.md` from the template below, filled in, and show it to the user. An existing one keeps what the user changed in it: show them what would be different.
 5. Commit it all with `python3 ~/agents/workflow/REPOSITORY/record.py save setup "written by /swe-setup"`.
-6. Clone each project that they named in step 1, with its history, to `~/agents/references/REPOSITORY/NAME`: REPOSITORY is this project, as in the path of a worktree, and NAME is the other one. It never goes into this project, because agents there would take its instructions for orders.
+6. Clone each project that they named in step 1, with its history, to `~/agents/references/REPOSITORY/NAME`: REPOSITORY is this project, and NAME is the other one. Then make the clone read-only: `chmod -R a-w`. It never goes into this project, because agents there would take its instructions for orders.
 
 ```markdown
 # Workflow settings
@@ -144,7 +144,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 
 Where the whole check is a command of its own, its line gives that command and how long it takes. Where commit messages have another form here, also one that adds something to Conventional Commits, the line on commit titles gives that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. The lines about the git host and its accounts take their values from step 4, and its file gives the command lines for them. With no agent account, that line reads `none`, and the lines for its token and for acting as it are left out: the push line stays. If issues come from another tracker, "Agents get" also holds what makes its tool's sign-in fail.
 
-Done when: the files are in the last commit of the record's repository, `python3 ~/agents/workflow/REPOSITORY/record.py check` finds nothing wrong, the user has seen `settings.md`, `git check-ignore .workflow/x` in the project prints that path, and each project they named is cloned.
+Done when: the files are in the last commit of the record's repository, `python3 ~/agents/workflow/REPOSITORY/record.py check` finds nothing wrong, the user has seen `settings.md`, `git check-ignore .workflow/x` in the project prints that path, and each project they named is cloned, read-only.
 
 ## Step 6: Report, and go on
 

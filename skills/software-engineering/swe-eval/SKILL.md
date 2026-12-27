@@ -124,7 +124,7 @@ Done when: every finding carries one of the four marks.
 ## Step 6: Clean up
 
 1. Close every space, session and pane that you or your agents opened, and stop any process still running from your projects.
-2. Make one dated folder in the system's trash, and move each project there, with its folders in `~/agents/worktrees`, `~/agents/references` and `~/agents/workflow`.
+2. Make one dated folder in the system's trash, and move each project there, with its folders in `~/agents/worktrees`, `~/agents/references` and `~/agents/workflow`. A clone in `references` is read-only and can't be moved until you run `chmod -R u+w` on it.
 3. For each agent you started, `references/EACH-AGENT.md` says where its records of your sessions are, how to tell them from the user's, and which settings it changed. Move the records, and put each settings file back.
 4. Search the machine for every name the run used: each project's folder, and what each project builds, as its own manifest names it. Give each name in every form a tool writes, such as `my-proj` and `my_proj`:
 
