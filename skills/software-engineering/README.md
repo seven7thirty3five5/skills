@@ -2,11 +2,11 @@
 
 A workflow that takes a piece of work from a rough idea to merged code. I talk to one agent, [Pi](https://pi.dev). It makes a clear small change by itself. For anything riskier or bigger it starts other vendors' coding agents in terminal panes beside it: one builds, and one from another vendor reviews.
 
-> **Status, 2026-12-26:** tried on more than forty live builds, none of them on a real git host yet. See [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-26:** tried on more than forty live builds, none of them on a real git host yet. See [Why it is built this way](#why-it-is-built-this-way) and [What has been tried](#what-has-been-tried).
 
 ## Commands
 
-I type `/skill:swe` and what I want, or nothing to pick up work that stopped. Each command offers the next one when it is done, so `swe` is the only one I have to remember.
+I type `/skill:swe` and what I want, or nothing to pick up work that stopped. Each command starts the next one, after asking me unless I have already said yes, so `swe` is the only one I have to remember.
 
 | Command | What it does |
 | --- | --- |
@@ -23,7 +23,7 @@ I type `/skill:swe` and what I want, or nothing to pick up work that stopped. Ea
 ```mermaid
 flowchart TD
     want(["I say what I want"]) --> swe["swe: chooses the steps"]
-    swe -- "clear and safe" --> alone["Pi builds it alone and shows me"]
+    swe -- "clear and safe" --> alone["A fresh Pi builds it alone and shows me"]
     swe -- "costly if it's wrong" --> yes{"I say yes to a written issue"}
     swe -- "something is open, or it's big" --> align["swe-align: we settle it, and it is written up"]
     align --> launch{"I say launch"}
@@ -32,30 +32,32 @@ flowchart TD
     build --> review["A reviewer from another vendor"]
     review -- "changes" --> build
     review -- "a spec, when all its tickets are in" --> final["Final check of the whole"]
-    final -- "fails" --> build
+    final -- "fails: a fix ticket" --> build
+    final -- "fails twice: with the failures shown" --> merge
     review -- "a single issue" --> merge{"I review and merge"}
     final -- "passes" --> merge
-    alone --> look{"I say merge"}
-    look --> next
+    alone --> look{"I look at it"}
+    look -- "review" --> build
+    look -- "merge" --> next
     merge -- "a single issue" --> next(["The next piece of work"])
     merge -- "a spec" --> retro["swe-retro: I pick what changes"]
     retro --> next
 ```
 
-Each step has a rule that says whether it runs. I can add or drop a talk or a review.
+Each step has a rule that says whether it runs. I can add or drop a talk or a review, and an issue whose review I dropped goes from the builder straight to me.
 
 | Step | It runs |
 | --- | --- |
 | Talk | When a choice is open that changes what gets built, and I couldn't simply judge it from a first version |
 | Review | When a fault would be costly, and neither the checks nor my own look would show it: sign-in, permissions, money, stored or personal data, deleting, things that run at once, names and formats others rely on, major upgrades, or more than about 300 lines of new logic |
-| Tickets and a final check | When it is too big for one reviewer, which is about 500 changed lines |
-| Retro | After a spec, after about ten smaller changes, or when I ask |
+| Tickets and a final check | When it is too big for one reviewer, which is about 500 changed lines without the tests |
+| Retro | After a spec, or when I ask. It is offered after about ten smaller changes |
 
 ## What I decide
 
-- **Before a build:** a clear small change starts without a question. Everything else waits for my yes, or for my "launch" after a talk.
-- **During a build:** it stops for me only when it has to, for example for a question the spec can't answer, a credential, anything live, or a ticket that failed twice.
-- **The merge:** always mine. For a small change I say "merge", and Pi merges exactly what it showed me.
+- **Before a build:** a clear small change starts without a question. A talk or a review waits for my yes, and what came out of a talk for my "launch".
+- **During a build:** it stops for me only when it has to, for example for a question the spec can't answer, a credential, anything live, a ticket on which two builders failed, or one that can't be undone.
+- **The merge:** always mine. For a small change I say "merge", and Pi merges exactly what it showed me. Where the host asks for my approval, I approve and merge there.
 
 ## Who does what
 
@@ -75,7 +77,7 @@ Pi is always the left pane, one per project. Up to six agents share the right si
 
 ## Where things are
 
-Specs, tickets and reviews are kept outside the project, so nothing in it shows this workflow.
+Specs, tickets and reviews are kept outside the project, so nothing that is committed shows this workflow.
 
 | Folder | What is in it |
 | --- | --- |
@@ -95,13 +97,77 @@ pi install git:github.com/seven7thirty3five5/skills
 
 Then run `/skill:swe-setup` in each project. After an update, run `pi update --extensions`, and the setup again in each project.
 
+## Why it is built this way
+
+It started from four conditions, and most decisions follow from them:
+
+- **It works with any vendor's agents.** All it assumes is a terminal multiplexer, where one agent can open a pane and start another, and a git host. No job depends on one vendor's sub-agents, hooks or plan mode.
+- **My attention is the scarce thing.** I decide what gets built and what gets merged, and am asked for little in between.
+- **I shouldn't have to remember the flow.** Each command knows what comes next.
+- **It improves itself,** from what happened in real builds and with my yes.
+
+Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026-12-26. The others come from papers and other projects' reports, and weren't reproduced.
+
+### The steps
+
+- **One line of steps with a rule for each, not a full, a light and a trivial path.** A path ties together questions that have nothing to do with each other. Five lines about who may delete something need a review and no talk, and a nicer page needs neither. The three paths existed until 25 December. Eight agents that didn't know the design ranked rules like these above them *(here)*.
+- **Small work stays with one agent.** Adding a full process to a strong model cut its solve rate from 65.5% to 54.8% at almost three times the cost (Olson's benchmark of superpowers).
+- **A clear small change starts without my yes.** I had just asked for it, so the yes decided nothing. The merge still needs my word.
+- **Review only what is risky.** Reviews found one real fault in 20 ordinary changes, and three in 8 risky ones *(here)*. An ordinary mistake is undone by a revert, and the retro counts such repairs to see whether the rule is too loose.
+- **Talk only about what I can't judge from a first version.** Showing me one version costs less of my time than asking what I mean by "nicer".
+- **A bug goes straight to a builder.** One builder alone fixed four of four planted bugs at the root. Starting a debugger first took more than three times as long for the same fix *(here)*. If the bug can't be brought about, the builder stops and asks, because agents otherwise fixed a guess and reviewers passed it.
+- **One change is an issue, and only bigger work is a spec.** A spec costs a final check and a retro. Its tickets are as few as one reviewer can read whole: two tiny tickets took 18 minutes where one agent took 74 seconds *(here)*. The 500 lines are a guess at what a reviewer can read. The builder isn't the limit: one wrote a thousand lines in under six minutes *(here)*.
+
+### The commands
+
+- **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
+- **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It is typed and not loaded into every session, which cost other projects tokens for no gain.
+- **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
+- **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because Herdr can't do that and I have already said yes.
+
+### The agents
+
+- **The reviewer comes from another vendor.** This is my rule, since working across vendors is the point. The evidence is mixed: one study found more planted errors that way, another saw correct work made worse. So a builder may decline a finding, and there are two reviews at most, because accuracy hardly rises after the second.
+- **One reviewer, and a second on request.** Of seven faults in risky changes Codex found five, and Codex with Antigravity all seven. On small changes one was enough *(here)*. That is also why Codex reviews and Antigravity does the final check.
+- **A finding has to matter.** Told to report everything, reviewers used up both rounds on cases nobody would meet *(here)*. The rest is passed on to me as notes.
+- **The main agent is Pi, because it belongs to no vendor and I control it.** One benchmark saw no loss from that: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI). The other jobs run each vendor's model in that vendor's own agent. That Claude Code builds is a default, and no builders were compared.
+- **In a build it only leads, and writes no code.** It reads its whole conversation again each time it wakes, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
+- **A script wakes it, and agents don't report to it.** Typed reports pressed Enter on what I had half written, and loops that the agent wrote itself missed crashes *(here)*.
+- **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID). Six panes fit beside Pi because three tickets can each have a builder and a reviewer open.
+- **Live sessions in panes, not one-shot runs.** I can watch them and type into them, and a builder answers its review with what it knows intact.
+- **One main agent and one build per project.** With two, I had to know which one a sentence of mine was for.
+- **Agents and models are named only in the settings file,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
+
+### Quality
+
+- **A test has to be seen failing without the change.** The builder writes one test at a time and sees it fail, never all of them up front, which tests what was only imagined. Test-first as a fixed ritual showed no gain in gstack's 183 fixes, so what counts is the proof. The reviewer checks that the tests could fail.
+- **A final check of the whole spec.** Each review sees only one ticket. The check counts only for the exact code it ran on, so it runs again when the default branch moves. After two failures I get the branch as it is, so that it doesn't go round for ever.
+- **What wasn't run is said, not passed.** A reviewer answers `unverified`, and that waits for me.
+- **One merge per spec, always by me.** Merging every ticket would interrupt me each time and make the others queue. Where the host's plan has merge rules, the pull request comes from an account of the agents' own, because a host can't require my approval of my own.
+- **Accepted risk:** agents run on my machine in their automatic mode and could reach my own login. The rules stop accidents, not an agent that goes looking. A container or a separate user on the machine would, and I haven't set one up.
+
+### The record
+
+- **State is in files, never in a session.** No multiplexer can tell a restarted session what was approved. Decisions in a talk are saved as I make them, too.
+- **Files, not GitHub issues.** Every agent can read them without a login, and my plans don't become public. The first version offered both, and its GitHub half was longer and never ran. What I give up is answering from GitHub, and others following the work.
+- **Outside the project.** Committed, a spec would differ on every branch. Ignored by git inside the project, npm and pnpm would have published it *(here)*, and deleting the project would lose it.
+- **Three states that say whose move it is:** `draft`, `ready-for-agent` and `needs-a-human`. Then a piece is `closed` or `dropped`. There is no state for "being built", because after a crash it would be wrong. The build notes show that.
+- **The project gets only what serves everybody:** `AGENTS.md`, `GLOSSARY.md`, lasting decisions in `docs/adr/`, and where they are missing a check script, a CI workflow and `CODEOWNERS`. A project with its own ways keeps them.
+- **Clones of other projects are outside mine and read-only.** Inside, Claude Code obeyed the instructions it found in them *(here)*. A feature is taken over only where the licence allows it.
+
+### The retro
+
+- **It proposes, and I pick.** Agents that edited their own setup foresaw only 11% of what they broke (AHE), and untested skills written by models did worse than none (SkillsBench).
+- **It prefers a check to more text,** and removing something to adding it.
+- **It also covers small changes,** and is offered after about ten of them. Most work has no review, and a later repair is the only sign that one was missing.
+
 ## What has been tried
 
 - **Worked:** more than forty builds between 2026-12-23 and 2026-12-26, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. A plain repository on the same machine stood in for the git host.
 - **Not tried yet:** GitHub or GitLab, a spec with several tickets since the record moved out of the project, and a look back over ten changes in real use.
-- **The limits are first guesses,** such as 300 and 500 lines. About thirty tickets are too few to tune them from.
+- **The limits are first guesses,** and only a retro should change them: 300 and 500 lines, four questions at a time, two failed builders, two final checks, three merged tickets for each main session, ten quiet minutes, ten changes before a retro. About thirty tickets are too few to tune them from.
 
-The reasons behind each decision and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.
+The full evidence and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.
 
 ## Credits
 
