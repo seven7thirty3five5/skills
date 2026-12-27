@@ -19,29 +19,11 @@ Use only the multiplexer you're in, even when the other one is installed.
 
 ## Wait for an agent
 
-An agent stops when its turn ends, when it asks something, when it fails, and when it or its pane is gone. To hear of it, stay in your turn and run one command that ends when that happens. Don't sleep, don't ask for its state in a loop, and don't have anything type into your pane: such a line gets sent together with what the user has half typed there.
+An agent stops when its turn ends, when it asks something, when it fails, and when it or its pane is gone. To hear of it, stay in your turn and run your multiplexer's own command for it, as it stands here. Write no script around it or in its place. Don't sleep, don't ask for its state in a loop, and don't have anything type into your pane: such a line gets sent together with what the user has half typed there.
 
 **Herdr:** `herdr-core wait --children any --timeout 600`. Every agent you started is a child of yours, in whatever pane it is. For one that you didn't start, `herdr-core wait TERMINAL --timeout 600`.
 
-**Rex** has no single command for it. `rex wait` waits for a program to exit, and an agent stays open after its turn. Run this, with the IDs of the agents that are at work and no others, because one that has stopped already ends it at once:
-
-```sh
-rex do - blocks="BLOCK BLOCK" --for 10m <<'LUA'
-local ids = {}
-local function look(id, state)
-  if ids[id] and state ~= "working" then print(id .. " " .. state); rex.stop(0) end
-end
-rex.on("terminal.program_status_changed", function(ctx, ev) look(ctx.block_id, ev.record.state) end)
-rex.on("terminal.child_exited", function(ctx) look(ctx.block_id, "exited") end)
-rex.on("block_closed", function(_, ev) look(ev.block_id, "closed") end)
-for id in rex.args.blocks:gmatch("%S+") do
-  ids[id] = true
-  local now = rex.block.call("com.superlogical.terminal", "program_status", { block_id = id })
-  if not now then look(id, "gone") end
-  for _, record in ipairs(now and now.records or {}) do look(id, record.state) end
-end
-LUA
-```
+**Rex:** `rex do -s "$REX_BLOCK" -e 'rex.wait("terminal.program_status_changed", function(e) return e.record.state ~= "working" end, 600)'`. It ends when any agent in your session stops working. It hears only what happens from then on, so ask for each agent's state right before it: `rex block call -b BLOCK program_status`. An agent whose pane is closed shows up when the ten minutes are over. `rex wait` is for a program that exits, and an agent stays open after its turn.
 
 In both:
 
