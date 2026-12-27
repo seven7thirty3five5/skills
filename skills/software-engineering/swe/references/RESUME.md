@@ -43,7 +43,7 @@ A worktree, a branch or a pane from step 1 that no row of item 1 accounts for wa
 
 An exploration is in the record as a `draft`, so look there first. If the user says that something was lost which has none, such as a plain conversation about an idea, find its session by its folder and its time, where the machine's settings say that sessions are found. Take what was decided in it, and what was still open. Hand over `swe-explore` with the user's request, then that, marked as taken from an earlier session and to be confirmed with the user before anything is built on it. If it isn't found, say that it can't be brought back, and that `swe-explore` starts from what they remember.
 
-If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of `.workflow/` is missing, or the machine's settings are, hand `swe-setup` over again, with the user's request behind it as the map says. It reports what is there before it does anything.
+If `swe-setup` stopped part-way, so that `settings.md` or another of the files at the top of the record's folder is missing, or the machine's settings are, hand `swe-setup` over again, with the user's request behind it as the map says. It reports what is there before it does anything.
 
 ## 5. Ask the user, and carry on
 

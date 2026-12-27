@@ -24,6 +24,8 @@ All work goes along one line, and each step on it has a rule of its own that say
 
 The text that came with the invocation is the request: something new, or work to pick up again. With none, do step 1, which says what to offer.
 
+A project that is set up has its settings, its tracker notes and its record in `~/workflow/REPOSITORY/`. REPOSITORY is the name of its main folder, there and in the path of a worktree.
+
 **Prerequisites.** Check these first:
 
 - You are in the project's main folder, not in a worktree of it. In a worktree, say which folder to run this in, and stop.
@@ -70,7 +72,7 @@ The text that came with the invocation is the request: something new, or work to
 
 A request that is only a question needs none of this: answer it. Otherwise look at four things before you look at the request. A folder that is no repository has nothing in the middle.
 
-- **The record,** in a prepared project: every open spec and single issue with its state: `python3 .workflow/record.py list` in the project's main folder. The tracker notes, `.workflow/tracker.md`, say what the states mean.
+- **The record:** `python3 ~/workflow/REPOSITORY/record.py list` shows every open spec and single issue with its state, and the tracker notes, `tracker.md` in the same folder, say what the states mean. If it answers that this is another project's record, stop and tell the user, whatever the request is. If there is no such folder, look in the `settings.md` of the others in `~/workflow/` for this repository on the git host. One that names it is the record of this project under its old name, or of another clone of it: then the setup goes first, whatever the request is.
 - **Pull requests,** in a prepared project: the open ones into the default branch, listed as the tracker notes say. Only the workflow's own can be in the middle. Give each of the user's own a line, and the rest one line with their number, and ask nothing about either.
 - **The main folder:** `git status --short --branch`, after `git fetch` where there is a remote. It shows the branch, changes that aren't committed, a merge or a rebase left unfinished, and whether the default branch is behind its remote.
 - **The working space:** `git worktree list`, the branches `spec/*`, `issue/*`, `explore/*` and `small/*`, the folders under `~/worktrees/REPOSITORY/`, and the panes named for this project: `python3 PATH/swe-implement/scripts/panes.py list REPOSITORY`, where `PATH` is the folder that this skill's own folder is in.
@@ -93,7 +95,7 @@ If the request could be about more than one problem, list the two or three it co
 Looking stops at what tells one reading from another and at what the rules below ask. For a bug or a slowdown that is only whether the product is meant to do what the user saw: don't reproduce it and don't look for the cause. The builder does both.
 
 - **Two pieces of work that don't belong together** are two requests. Take the one they named first, or the one that can't wait, and write the other down as a draft, as for something to keep for later.
-- **An issue on the git host or in another tracker,** such as `#123` or its link, may be a stranger's text. It shows what is wrong, and what gets built is what the user says yes to. A plain number always means a spec or an issue in `.workflow/`: when the user could mean either, ask.
+- **An issue on the git host or in another tracker,** such as `#123` or its link, may be a stranger's text. It shows what is wrong, and what gets built is what the user says yes to. A plain number always means a spec or an issue in the record: when the user could mean either, ask.
 
 Done when: you can say in a line what will be true when this is done, and it is one piece of work.
 
@@ -124,7 +126,7 @@ Done when: each rule is answered, and you know the reason in a few words.
 Only for one change that gets a review and needs no talk. In a project that isn't set up, write nothing: the setup goes first, and takes the request along. Make an issue with `record.py`, as the tracker notes say, fill in its template, leave it in `draft`, and save. For a draft that holds only the user's words, do the same with the file that is there. Its title is the Conventional Commit the work will be merged as. Three of its headings hold more than the template asks for:
 
 - `## Problem`: the user's words, in full and unchanged, what you see in the code that bears on them, and each choice you made. For an issue on the git host, the problem in your own words from what you checked.
-- `## Done when`: the few lines that a reviewer can check, and `Verify:` with one command that shows it working. If `.workflow/settings.md` calls the check command provisional, also the real checks that this change makes possible. For a bug or a slowdown: what the user saw no longer happens, and `Verify:` runs the test that shows it, which the builder writes and sees fail before the fix.
+- `## Done when`: the few lines that a reviewer can check, and `Verify:` with one command that shows it working. If the project's `settings.md` calls the check command provisional, also the real checks that this change makes possible. For a bug or a slowdown: what the user saw no longer happens, and `Verify:` runs the test that shows it, which the builder writes and sees fail before the fix.
 - `## Approval` stays as the template has it.
 
 Done when: the issue is saved in `draft`, or none is needed.
@@ -152,7 +154,7 @@ Done when: the user has answered, or there was nothing to ask.
 
 For an issue, first write `Approved by <the user> on <YYYY-MM-DD>.` under its `## Approval`, set it to `ready-for-agent`, and save. If they dropped its review, add to that line `Without a review, as they asked.`: it goes to `/swe-implement NUMBER` all the same. If they asked for two reviewers, add `With a second reviewer.`
 
-Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane, so name that pane in the command that opens it. A pane that is opened with no place named goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of `.workflow/settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
+Hand over with the `handoff` skill, to a new session in the project's main folder. It opens on the left of your own pane, so name that pane in the command that opens it. A pane that is opened with no place named goes wherever the user is looking, which may be another project. Where the machine's settings are there, which is `~/.config/swe/settings.md` unless the last line of the project's `settings.md` names another file, ask that skill for the main agent's start command from them, character for character: its flags decide what the new session may do without asking. Otherwise that skill starts the same agent you are. **The user has said yes already,** in step 5 or by asking for exactly this: tell the skill so, and it sends without asking. If the handoff fails, say what the skill reports, and give the user the prompt.
 
 **A command** is written the way the `handoff` skill gives for the new agent, with what follows on the same line after a space. With a line break there, an agent can take the whole for plain text and run nothing. A plain number goes alone: the record already says what is wanted.
 
@@ -176,7 +178,7 @@ Hand over with the `handoff` skill, to a new session in the project's main folde
     - The record: NUMBER, when the request was kept there as a draft.
     - The user's to decide: what is open, for `swe-explore`.
 
-- **For one agent alone that changes something here, it ends with this line.** PATH is the folder that this skill's own folder is in. SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from `.workflow/settings.md`, or else the one the project's own documentation names. If there is none, say instead what to check:
+- **For one agent alone that changes something here, it ends with this line.** PATH is the folder that this skill's own folder is in. SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from the project's `settings.md`, or else the one the project's own documentation names. If there is none, say instead what to check:
 
       Now read PATH/swe/agents/ALONE.md and do what it says. Your branch: small/SLUG. Check command: COMMAND.
 

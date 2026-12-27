@@ -21,6 +21,6 @@ Do the parts of `GITHUB.md` in order, with these in place of what it says about 
 | Nothing reaches the default branch unless the user approved the change | The rule that part 3 set, or agents' instructions only |
 | The checks passed | The host's rule, or the orchestrator, which runs the check command on the finished branch before it hands over |
 | Only the user presses merge | The role that may merge, or agents' instructions only |
-| A build starts only on a spec or issue the user approved | The state `ready-for-agent` in `.workflow/`, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The state `ready-for-agent` in the record, which is no lock |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 | Agents leave live data and services alone | Agents' instructions only |

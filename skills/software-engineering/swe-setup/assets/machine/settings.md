@@ -1,6 +1,6 @@
 # Workflow settings of this machine
 
-Written by /swe-setup on YYYY-MM-DD, for every project here whose `.workflow/settings.md` names this file. Edit it by hand: every command of the workflow reads it when it starts.
+Written by /swe-setup on YYYY-MM-DD, for every project here whose own `settings.md` in `~/workflow/` names this file. Edit it by hand: every command of the workflow reads it when it starts.
 
 - Sessions: atuin
 - The workflow's skills: OWNER/REPO, the user's own, developed in FOLDER

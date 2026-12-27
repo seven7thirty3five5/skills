@@ -11,11 +11,11 @@ Work has been merged. Make the next piece need less of the user's time and less 
 
 The text that came with the invocation is the number of a merged spec or single issue, or a bug that escaped. With none, it is a look back over everything that was merged since the last retro, and the record goes into `retros/`. If nothing has been merged here since the setup, say so, and hand `/swe` over. Given a bug, trace it to the change that let it through, and run the retro on the spec or the issue that this change was built for. If one agent alone made it, or the user, the record goes into `retros/`, and git and the session show how it came about. A single issue stands in here for both the spec and its one ticket.
 
-Read `.workflow/settings.md` in the project's main folder first, then `.workflow/tracker.md`, the tracker notes, and the machine's settings, which they name. Their section "The retro's record" says where the record of the build is and where the retro record goes.
+Read `settings.md` in `~/workflow/REPOSITORY/` first, where REPOSITORY is the name of the project's main folder, then `tracker.md` there, the tracker notes, and the machine's settings, which they name. Their section "The retro's record" says where the record of the build is and where the retro record goes.
 
 **Prerequisites.** Check these first, and stop and say which is missing:
 
-- A prepared project: `.workflow/settings.md` and `.workflow/tracker.md` exist. Without them there is no record of a build either.
+- A prepared project: both of these files are there. Without them there is no record of a build either.
 - A merged build: the work of its branch, `spec/NUMBER-SLUG` or `issue/NUMBER-SLUG`, is in the default branch. The branch itself is usually gone by then. If the work isn't there, say what is still open.
 - The record of its build is there to read. If the spec, its tickets or its build notes are missing, say which and stop: a retro without the record would be guesswork. A look back over everything needs neither of these two: what had no record is in git.
 
@@ -83,7 +83,7 @@ Five proposals at most. For each cause, pick the strongest form that fits, in th
 4. A CI check.
 5. A script that does the step for the agent.
 6. A line in one of these skills or their instruction files.
-7. A line in `AGENTS.md`, when it helps everybody who works in the repository, whatever they work with. Otherwise one in `.workflow/settings.md`. A word that agents mixed up goes into `GLOSSARY.md`, and a decision that agents ask about or argue with, though the user has made it, gets a file in `docs/adr/`.
+7. A line in `AGENTS.md`, when it helps everybody who works in the repository, whatever they work with. Otherwise one in the project's `settings.md`. A word that agents mixed up goes into `GLOSSARY.md`, and a decision that agents ask about or argue with, though the user has made it, gets a file in `docs/adr/`.
 
 Each proposal is a diff, with its evidence, what should be different next time and how the next retro would see it, and what it might break. Check each one against that sentence before you show it, and fix what is missing. Write them into the retro record, each still unanswered, with what you looked at and dropped, each with its reason in a line. Then show the user the proposals, and under them the dropped ones in a line each, so that they can bring one back. The numbers stay in the record.
 
@@ -91,7 +91,7 @@ Done when: every proposal passes that check and is in the record, or you have to
 
 ## Step 4: The user picks
 
-The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write each answer into the retro record, with the user's reason, before any issue is opened. What they say about how they want to work goes there too, or into `.workflow/settings.md` if it is to hold from now on, and never into your own memory, which no other agent reads.
+The user says accept, reject or later to each. A rejected one comes back only with new evidence. Write each answer into the retro record, with the user's reason, before any issue is opened. What they say about how they want to work goes there too, or into the project's `settings.md` if it is to hold from now on, and never into your own memory, which no other agent reads.
 
 Done when: the retro record shows the user's answer to every proposal.
 
@@ -102,9 +102,9 @@ Each accepted change gets its own issue, in the project it belongs to: this proj
 - **It is theirs.** That repository needs `/swe-setup` like any other. If it isn't set up, make the change a `draft` in this project that says where it belongs, so that `/swe` finds it again, and tell them what it waits for.
 - **It is somebody else's.** Offer the change to its owner, as an issue in their repository: show the user its exact text, with nothing in it of this project or this machine, and post it only on their yes. There is nothing to build here for it.
 
-Make each a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It carries the diff, and its title is a Conventional Commit. Under `## Approval` goes the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of NUMBER.`: their pick here is the approval a build asks for. If the review rule in step 3 of the `swe` skill wouldn't have it reviewed, such as a link in a README, `Without a review: REASON` goes behind that. Where that project's `.workflow/settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
+Make each a single issue in the project it belongs to, as the tracker notes there say, in the state `ready-for-agent`. It carries the diff, and its title is a Conventional Commit. Under `## Approval` goes the line `Accepted by <the user> on <YYYY-MM-DD>, in the retro of NUMBER.`: their pick here is the approval a build asks for. If the review rule in step 3 of the `swe` skill wouldn't have it reviewed, such as a link in a README, `Without a review: REASON` goes behind that. Where that project's `settings.md` names an agent account, a change to a CI workflow is the user's to make, because that account can't push one: write it out for them instead of opening an issue.
 
-Changes to `.workflow/settings.md` and to the machine's settings need no issue: the user edits those files, or says so and you do.
+Changes to the project's `settings.md` and to the machine's settings need no issue: the user edits those files, or says so and you do.
 
 Give the user one line for each issue: the project, its number and its title. Then `close` the spec, as the tracker notes say, or `save retros` for a record there. With that this piece of work is finished, also when nothing was accepted. Read "The next command" in the tracker notes again and go on as it says. The piece you offer is the first of these issues, even when an older piece is ready, so that the next build has the change already. Without any, it is the one that the notes name.
 

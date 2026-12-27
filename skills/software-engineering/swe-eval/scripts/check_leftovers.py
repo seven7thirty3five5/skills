@@ -32,13 +32,13 @@ EXIT_CLEAN, EXIT_FOUND, EXIT_USAGE, EXIT_NOT_CHECKED = 0, 1, 2, 3
 EPILOG = """\
 examples:
   check_leftovers.py record LOG/start --list ~/Projects --tree ~/worktrees \\
-      --tree ~/.pi/agent/sessions --sum ~/.codex/config.toml
+      --tree ~/workflow --tree ~/.pi/agent/sessions --sum ~/.codex/config.toml
   check_leftovers.py search LOG/start my-proj my_proj --skip LOG
   check_leftovers.py compare LOG/start
 
 record always lists the top level of the home folder, of the cache folders
-and of the temporary folders. Add the projects folder, the worktrees folder
-and each agent's records and settings.
+and of the temporary folders. Add the projects folder, the folders with
+worktrees and records, and each agent's sessions and settings.
 
 search prints one line for each thing found, tab-separated:
   name  PATH                the name holds one of the NAMEs (a folder is not opened)

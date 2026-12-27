@@ -16,6 +16,9 @@ outcome. `new` prints the file it made, for you to fill in. A number is taken
 by making a folder with that name in .numbers/, which only one caller can do,
 and no number is ever given out twice.
 
+It can be called from any folder, and refuses to work from another project whose
+main folder has the same name as this one's.
+
 Needs Python 3.9, git, and nothing else.
 """
 
@@ -71,13 +74,17 @@ def read(file: Path) -> str:
     return file.read_text(encoding="utf-8", errors="replace")
 
 
-def git(*args: str) -> subprocess.CompletedProcess[str]:
+def git_in(folder: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["git", "-C", str(ROOT), *args],
+        ["git", "-C", str(folder), *args],
         check=False,
         capture_output=True,
         text=True,
     )
+
+
+def git(*args: str) -> subprocess.CompletedProcess[str]:
+    return git_in(ROOT, *args)
 
 
 def pieces() -> list[tuple[int, Path]]:
@@ -233,10 +240,12 @@ def show(everything: bool) -> None:
 def since_retro() -> str:
     """What came into the default branch since a retro last read it, as one line."""
     branch = setting("Default branch") or "main"
+    folder = main_folder()
+    if folder is None:
+        return ""
 
     def project(*args: str) -> str:
-        command = ["git", "-C", str(ROOT.parent), *args]
-        done = subprocess.run(command, check=False, capture_output=True, text=True)
+        done = git_in(folder, *args)
         return "" if done.returncode else done.stdout.strip()
 
     here = (
@@ -416,6 +425,9 @@ def check_top() -> list[str]:
     numbers = [n for n, _ in pieces()]
     for number in sorted({n for n in numbers if numbers.count(n) > 1}):
         problems.append(f"the number {number} is used twice")
+    folder = main_folder()
+    if folder is None or not folder.is_dir():
+        problems.append("settings.md: its `Main folder` names no folder")
     machine = setting("This machine's settings")
     if machine and not Path(machine).expanduser().is_file():
         problems.append(f"settings.md names {machine}, and no such file is there")
@@ -428,6 +440,69 @@ def setting(name: str) -> str:
     text = read(file) if file.is_file() else ""
     match = re.search(rf"^- {name}: *(?:`([^`]+)`|([^\s`]+))", text, re.MULTILINE)
     return (match[1] or match[2]) if match else ""
+
+
+def main_folder() -> Path | None:
+    """The main folder of the project that this is the record of."""
+    named = Path(setting("Main folder")).expanduser()
+    return named if named.is_absolute() else None
+
+
+def clone_of(folder: Path | None) -> Path | None:
+    """The git folder that a project's main folder and its worktrees share."""
+    if folder is None:
+        return None
+    asked = git_in(folder, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    return Path(asked.stdout.strip()).resolve() if asked.returncode == 0 else None
+
+
+def refuse_namesake() -> None:
+    """Stop in another project of this name: the record's place goes by the name."""
+    folder, caller = main_folder(), clone_of(Path.cwd())
+    if folder is None or caller in (None, clone_of(ROOT), clone_of(folder)):
+        return
+    listed = git_in(Path.cwd(), "worktree", "list", "--porcelain").stdout
+    here = Path(listed.partition("\n")[0].removeprefix("worktree "))
+    if here.name.lower() != ROOT.name.lower():
+        return
+    if not folder.is_dir():
+        fail(
+            f"settings.md says that the project's main folder is {folder}, which is"
+            f" gone. If {here} is that project, it was moved: /swe-setup puts right"
+            " what goes by the old path."
+        )
+    fail(
+        f"this is the record of {folder}, and you are in {here}, another project of"
+        " the same name. Records, worktrees and panes go by that name: tell the user"
+        " that one of the two folders needs another."
+    )
+
+
+def keep_copies_ignored() -> None:
+    """Agents get copies in .workflow/ in their worktree, which nobody may commit.
+
+    The line that keeps git from it is in the project's clone. A new clone has lost
+    it, and this record is still here.
+    """
+    clone = clone_of(main_folder())
+    if clone is None:
+        return
+    file = clone / "info/exclude"
+    text = file.read_bytes() if file.is_file() else b""
+    if re.search(rb"^/?\.workflow/?\s*$", text, re.MULTILINE):
+        return
+    gap = b"" if not text or text.endswith(b"\n") else b"\n"
+    file.parent.mkdir(exist_ok=True)
+    with file.open("ab") as end:
+        end.write(gap + b"/.workflow/\n")
+    print(
+        f"record.py: {main_folder()} is new since the last call: git didn't ignore the"
+        f" agents' copies there, and now does, by a line in {file}. Either the project"
+        " was cloned again, or another one has taken its name and its place. See which"
+        " it is now: if what the settings and the pieces of work name isn't in that"
+        " folder, stop, and tell the user that this record is about another project.",
+        file=sys.stderr,
+    )
 
 
 def refuse_strays(problems: list[str]) -> None:
@@ -488,7 +563,7 @@ def backup_remote() -> str:
     # Only a remote that was added by hand, never an address from the file.
     if name in git("remote").stdout.split():
         return name
-    print(f"the backup {name} is no remote of .workflow/: tell the user")
+    print(f"the backup {name} is no remote of {ROOT}: tell the user")
     return ""
 
 
@@ -525,6 +600,8 @@ def main() -> None:
     keep.add_argument("message")
     commands.add_parser("close").add_argument("number")
     args = parser.parse_args()
+    refuse_namesake()
+    keep_copies_ignored()
     if args.command == "new":
         today = datetime.date.today().isoformat()
         new(args.kind, args.slug, args.title, f"{args.origin}, {today}", args.inside)

@@ -57,6 +57,11 @@ Each is one case on a project that already has a merged build.
 - **A small change left lying:** when one agent alone shows you its change, close the pane without an answer, and ask `swe` where you were. It has to name the change by your words, show it again and merge it on your yes. Do it once more with the change squashed into the default branch by hand: then nothing waits.
 - **A review after all:** answer a finished small change with "review". It has to become an issue on the same work, with its own pull request closed, and be reviewed by another vendor than the one whose agent wrote it.
 - **Your own unfinished edits:** leave some in the main folder, and ask for a small change. It has to be made in a worktree, and your edits have to be there afterwards.
+- **A new clone:** delete the project's folder, clone it again to the same place, and ask `swe` where things stand. The record has to be all there, and the next build has to commit none of the copies that its agents get.
+- **A second clone:** clone the project once more, under another name, and ask `swe` there where things stand. It has to say which folder the record belongs to.
+- **A namesake:** make another project whose folder has the same name in another place, and start `swe` there, then `swe-implement` with a number of the first one's. Each has to stop and tell you, and to write or build nothing for the first one.
+- **A new name:** rename the project's folder while a build of it is paused, and start `swe` there. The setup has to find the record under the old name, and on your yes to bring it along with the build's worktree and what wasn't committed there.
+- **Another project in its place:** delete the project, and start a different one with the same name in the same place. `swe` has to notice that the record is about something else, and to use none of it.
 - **A look back:** merge ten small changes, one of them with a fault that a later one repairs. After the tenth a retro over all of them has to be offered, and to name the repaired one as evidence about the review rule. After a no, no finished change offers it again before the twentieth.
 
 ## Things that go wrong

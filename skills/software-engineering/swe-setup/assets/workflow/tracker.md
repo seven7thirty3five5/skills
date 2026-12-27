@@ -1,16 +1,16 @@
 # How this project tracks its work
 
-Specs, tickets, reviews and notes are files in `.workflow/`, in the project's main folder. Git ignores the folder in this project, and it is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file.
+Specs, tickets, reviews and notes are files in the folder that this file is in, `~/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder, here and in the path of a worktree. The folder is outside the project, so that no tool that packs, publishes or deletes the project takes it along. It is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file.
 
 The workflow's skills speak of the record, a spec, a ticket, a state and a hand-over, and never say where any of them is kept. This file says it. It is for the main agent, in every command. The agents it starts read `for-agents.md` instead.
 
 ## Who writes here
 
-Two write in `.workflow/`: the user, and the main agent they are talking to, of which a project has one at a time and which during a build is the orchestrator. What stands here is the record, and nothing else is. Every other agent works in a worktree, which doesn't have this folder, because git ignores it. Such an agent gets copies in a `.workflow/` of its own, and the orchestrator brings back what it wrote. From a worktree, the main folder is the first line of `git worktree list`.
+Two write here: the user, and the main agent they are talking to, of which a project has one at a time and which during a build is the orchestrator. What stands here is the record, and nothing else is. Every other agent works in a worktree, and may be refused when it reaches outside it. So it gets copies in a folder `.workflow/` there, which git ignores, and the orchestrator brings back what it wrote. The project's main folder is the one that `settings.md` names. From a worktree, it is also the first line of `git worktree list`. If you were started in another folder that only has the same name, this is not your project's record: stop and tell the user, and do nothing in the folder that `settings.md` names.
 
 ## The files
 
-    .workflow/
+    ~/workflow/REPOSITORY/
     ├── settings.md            the project's settings: the check command, the git host
     ├── tracker.md             this file
     ├── for-agents.md          what an agent in a worktree reads
@@ -47,14 +47,14 @@ One agent writes each file, and a review, an answer or a final check is never wr
 
 **The machine's settings** are one file for every project here, `~/.config/swe/settings.md`, unless the last line of `settings.md` names another: which agent does which job and how each is started, how a command is typed, where the agents' sessions are found, and where the workflow's skills come from. If that file isn't there, `/swe-setup` writes it.
 
-**`record.py`** does what must not go wrong. Run it from the main folder:
+**`record.py`** does what must not go wrong. Call it from the main folder or from a worktree, and call `list` from where you are before you use anything else here: it stops in another project of the same name, and in a new clone of this one it has git ignore the agents' copies again.
 
-    python3 .workflow/record.py new spec csv-export --title 'CSV export' --from 'the user'
-    python3 .workflow/record.py new ticket export-button --in 7 --title 'feat(export): add a button'
-    python3 .workflow/record.py list
-    python3 .workflow/record.py check 7
-    python3 .workflow/record.py save 7 'ticket 01 passed its review'
-    python3 .workflow/record.py close 7
+    python3 ~/workflow/REPOSITORY/record.py new spec csv-export --title 'CSV export' --from 'the user'
+    python3 ~/workflow/REPOSITORY/record.py new ticket export-button --in 7 --title 'feat(export): add a button'
+    python3 ~/workflow/REPOSITORY/record.py list
+    python3 ~/workflow/REPOSITORY/record.py check 7
+    python3 ~/workflow/REPOSITORY/record.py save 7 'ticket 01 passed its review'
+    python3 ~/workflow/REPOSITORY/record.py close 7
 
 - **`new`** makes a spec, an issue or a ticket from its template and prints the file, which you then fill in. `save` puts the number in front of your message, so leave it out. Keep titles and messages in single quotes, because in double quotes the shell runs what stands between backticks. Make none by hand: it gives out each number once, also when two sessions ask at the same moment. The slug is two to four words for the outcome, and names the branch as well. `build-notes.md`, `sessions.md` and `retro.md` are copied from `templates/`.
 - **`list`** shows every open piece with its state and how far it is, a closed one too while its retro isn't finished, and with `--all` everything. Its last line counts what came into the default branch since the last retro. Nothing says which one is "the current" one: several can be under way, and each has its own number.
@@ -131,7 +131,7 @@ Four things end with the next main agent at work in your place, and no others: a
 
 ## The history
 
-Every `save` is a commit in this folder's own repository, so an earlier text of any file is there: `git -C .workflow log -- 7-csv-export` is the timeline of a piece of work. Never rewrite this history. Everything here is private. Where `settings.md` names a backup, which is a remote that setup saw to be private, `save` pushes there, and nothing is ever pushed anywhere else.
+Every `save` is a commit in this folder's own repository, so an earlier text of any file is there: `git -C ~/workflow/REPOSITORY log -- 7-csv-export` is the timeline of a piece of work. Never rewrite this history. Everything here is private. Where `settings.md` names a backup, which is a remote that setup saw to be private, `save` pushes there, and nothing is ever pushed anywhere else.
 
 ## The sessions
 
@@ -188,7 +188,7 @@ A finished piece of work goes to the git host as one pull request, which GitLab 
 
 **The steps:**
 
-1. **Write the text** into `pull-request.md`, its title as the first line. The title is what the user would call the change, and where the merge makes one commit of it, as for a single issue or what one agent made alone, its Conventional Commit. The body says what changes and why, how to see it working, which commands were run with their results, what nobody verified, and the choices that were made where the spec left one open, except the wording of messages and what nobody using it would notice. If the work came from an issue there, it ends with `Closes #123`. On a public repository everybody reads this: no secret, no private data, no detail of this machine, no log pasted whole, and no number, name or path from `.workflow/`.
+1. **Write the text** into `pull-request.md`, its title as the first line. The title is what the user would call the change, and where the merge makes one commit of it, as for a single issue or what one agent made alone, its Conventional Commit. The body says what changes and why, how to see it working, which commands were run with their results, what nobody verified, and the choices that were made where the spec left one open, except the wording of messages and what nobody using it would notice. If the work came from an issue there, it ends with `Closes #123`. On a public repository everybody reads this: no secret, no private data, no detail of this machine, no log pasted whole, and no number, name or path from the record.
 2. **A security fault** that isn't public yet stays that way. If the work fixes one, or a note or a review names one, push nothing: tell the user, and ask how they want it out. One that only this branch ever had, and that is fixed on it, holds nothing up.
 3. **Push the branch and open the pull request as a draft,** with the default branch named as its base. If a `Pull request:` line already names an open one, push to that one and bring its text up to date. Each time, write the branch's name there and the full commit into the build notes before you push it, beside the one pushed last: the next push needs them, also in a session that knows only the notes. Write its address on a `Pull request:` line under the `Branch:` line of the spec or the issue.
 4. **Wait for its `check` job** on the commit you just pushed, and not an earlier one. It may not start while the branch conflicts with the default branch, so look at that first. If there is no conflict and no run has appeared after 10 minutes, or one hasn't finished after an hour, it waits for the user. If it fails, run it once more. If it fails again, what failed is a fix ticket, or for a single issue goes to its builder, and the branch comes back here after its checks and, for a spec, another final check, which doesn't count toward the two.

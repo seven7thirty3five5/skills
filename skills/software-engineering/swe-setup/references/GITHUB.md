@@ -115,7 +115,7 @@ The table for step 6 of the skill, filled in for this repository. Where a rule o
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request the user has approved, unless the stricter rule is added |
 | A change to CI passes through the user's hands | The agent token's missing `workflow` scope: a branch that changes `.github/workflows/` can only be pushed by the user. Other files of CI are not covered |
 | A change that makes the checks require less gets seen | The reviewer's `STOP:` line and the user's own review |
-| A build starts only on a spec or issue the user approved | The state `ready-for-agent` in `.workflow/`, which is a record and not a lock |
+| A build starts only on a spec or issue the user approved | The state `ready-for-agent` in the record, which is no lock |
 | Agents can't act as the user | Nothing, while agents run on the user's machine as the user |
 | Agents leave live data and services alone | Agents' instructions only |
 

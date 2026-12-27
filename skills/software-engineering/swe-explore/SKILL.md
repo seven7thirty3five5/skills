@@ -13,7 +13,7 @@ The text that came with the invocation is the idea or the problem, or the number
 
 **Prerequisites.** Check these first:
 
-- A prepared project: `.workflow/settings.md` and the tracker notes, `.workflow/tracker.md`, are in its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
+- A prepared project: its `settings.md` and the tracker notes, `tracker.md`, are in `~/workflow/REPOSITORY/`, where REPOSITORY is the name of its main folder. Read the notes now. Without them the setup comes first, because the draft is kept there: hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - Something to explore, which is an idea or a problem with decisions still open, decided work that is too big for one reviewer, or a draft that holds more than the words it came with, whatever it is about. What the `swe` command handed over belongs here. If the user came here by themselves, two things don't: one clear change with nothing to decide, and a bug or a slowdown, even when nobody knows its cause, because its builder finds that. Say so, and hand `/swe` over with the user's words, or with the number of the draft that holds them, as the tracker notes say under "The next command". A bug belongs here only while it isn't clear what the product should do instead.
 - No build running: a project has one main agent at a time. If `record.py list` shows a build under way, and the panes named for its number show that its main agent is still there, write the idea down as a draft, as the tracker notes say under "Panes", and stop. One that only waits for the user is in nobody's way.
 
@@ -69,11 +69,11 @@ It stands at the end of the draft, under its own heading, with one line for each
     - Needed from the user: AN ACCOUNT OR A CREDENTIAL, BY NAME
     - Open: QUESTION. Waits for: the user, or the helper in worktree PATH
 
-An open point that is settled turns into the line it became. Save with `python3 .workflow/record.py save NUMBER 'WHAT CHANGED'` in the project's main folder.
+An open point that is settled turns into the line it became. Save with `python3 ~/workflow/REPOSITORY/record.py save NUMBER 'WHAT CHANGED'`.
 
 ## Step 1: Understand
 
-Read before you ask: `AGENTS.md`, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the idea, if they are there, the code and tests near the idea, and any issue named, with its comments. A plain number is one in this project's `.workflow/`, and `#123` or a link is one on the git host: the tracker notes say how to read each.
+Read before you ask: `AGENTS.md`, `GLOSSARY.md` and the decisions in `docs/adr/` that bear on the idea, if they are there, the code and tests near the idea, and any issue named, with its comments. A plain number is one in this project's record, and `#123` or a link is one on the git host: the tracker notes say how to read each.
 
 An idea gets its draft before your first question, unless you were given one: make an issue with `record.py new issue`, as the tracker notes say. Put the user's words under `## Problem`, in full and unchanged, start the list with the decisions you see are open, start `sessions.md`, and save. Tell the user the number, and name your pane for it, as the tracker notes say.
 

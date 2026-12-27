@@ -43,7 +43,7 @@ If the change makes most of the tickets wrong, say so, and ask whether to settle
 
 **A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out where the ticket stands again.
 
-**A file in `.workflow/` was lost or written over by mistake.** Its history has it: `git -C .workflow log -- FOLDER`, and bring back that one file.
+**A file of the record was lost or written over by mistake.** Its history has it: `git -C ~/workflow/REPOSITORY log -- FOLDER`, and bring back that one file.
 
 **You were started and the build notes name another pane.** See "One orchestrator per build" in the skill.
 
