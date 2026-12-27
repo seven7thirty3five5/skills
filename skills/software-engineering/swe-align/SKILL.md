@@ -80,7 +80,7 @@ An idea gets its draft before your first question, unless you were given one: ma
 
 Then say in a few lines what you take the idea to be and what you already see in the code, and correct the draft by what they answer.
 
-When a decision hangs on why something goes wrong, reproduce that before you decide. Where one command shows it and the cause is plain from there, do that yourself. Otherwise start a debugger, which finds the cause and fixes nothing. Reproduce on test data only: what would write to something live waits for the user's yes. Keep the reproduction, because it becomes the check that says the work is right.
+When a decision hangs on why something goes wrong, reproduce that before you decide. Where one command shows it and the cause is plain from there, do that yourself. Otherwise start a debugger, `agents/DEBUGGER.md`, which finds the cause and fixes nothing. Reproduce on test data only: what would write to something live waits for the user's yes. Keep the reproduction, because it becomes the check that says the work is right.
 
 Done when: the user confirmed your statement of the idea, and the draft holds it and the list.
 
@@ -88,12 +88,12 @@ Done when: the user confirmed your statement of the idea, and the draft holds it
 
 Work through every open decision:
 
-- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher: what a library or a service really does, how others solved the problem, starting with the projects whose clones are in `~/agents/references/REPOSITORY/`, or a question that takes wide reading of this codebase.
-- **Prototype** when a decision turns on whether something works, or on how it should look or feel: start a prototyper.
-- **Bring it over** when the user wants here what another open-source project has: start a porter. It reads the thing there, and reports the licence, how it behaves, and what this project has in the place of what it leans on. Then decide with the user, part by part, what is different here, and whether it is written new from the porter's rules or its code is taken over. Code comes over only under a licence that allows it, such as MIT, BSD or Apache-2.0, and its notices come along. If the licence doesn't allow it, tell the user, and settle what it should do here from its documentation and from what they want, or drop it. When it is only to look like the other one, a prototyper is enough.
+- **Look it up** when a decision turns on a fact. A few minutes of reading is yours: say what you read and how sure you are. Anything longer goes to a researcher, `agents/RESEARCHER.md`: what a library or a service really does, how others solved the problem, starting with the projects whose clones are in `~/agents/references/REPOSITORY/`, or a question that takes wide reading of this codebase.
+- **Prototype** when a decision turns on whether something works, or on how it should look or feel: start a prototyper, `agents/PROTOTYPER.md`.
+- **Bring it over** when the user wants here what another open-source project has: start a porter, `agents/PORTER.md`. It reads the thing there, and reports the licence, how it behaves, and what this project has in the place of what it leans on. Then decide with the user, part by part, what is different here, and whether it is written new from the porter's rules or its code is taken over. Code comes over only under a licence that allows it, such as MIT, BSD or Apache-2.0, and its notices come along. If the licence doesn't allow it, tell the user, and settle what it should do here from its documentation and from what they want, or drop it. When it is only to look like the other one, a prototyper is enough.
 - **Look for what would stop a build:** a credential or account it will need from the user, a file that defines the checks, anything that can't be undone, an interface that another ticket will depend on.
 
-Start a second helper on the same question, from another vendor, only if the user asks for a comparison. `references/HELPERS.md` says how a helper is started, watched and closed, and names the instructions in `agents/` for each kind.
+Start a second helper on the same question, from another vendor, only if the user asks for a comparison. `references/HELPERS.md` says how a helper is started, watched and closed.
 
 Done when: the list shows no open decision that changes what gets built, and every helper's worktree, branch and pane is gone.
 

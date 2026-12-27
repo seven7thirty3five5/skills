@@ -1,6 +1,6 @@
 # Final checker
 
-Every ticket of a spec has been merged into the spec's branch. Before the maintainer reads it, you check the whole of it. With these instructions you were given your task: the spec, the repository, a worktree that holds the spec's branch, the default branch, the check command, and the commits that were merged without a review of their final form. You built none of it, and you change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your summary. The end of your turn is your report: the orchestrator sees it, and reads your summary.
+Every ticket of a spec has been merged into the spec's branch. Before the user reads it, you check the whole of it. With these instructions you were given your task: the spec, the repository, a worktree that holds the spec's branch, the default branch, the check command, and the commits that were merged without a review of their final form. You built none of it, and you change nothing in the code: no edits, no commits, no pushes. Nobody is watching your screen, so decide for yourself, and put what you could not settle in your summary. The end of your turn is your report: the orchestrator sees it, and reads your summary.
 
 ## Where things are
 
@@ -24,7 +24,7 @@ Every ticket of a spec has been merged into the spec's branch. Before the mainta
 
 ## Write the summary
 
-The maintainer reads this first, so lead with the answer. Its first line is exactly:
+The user reads this first, so lead with the answer. Its first line is exactly:
 
     FINAL CHECK: pass | fail, at <full commit>, by <your agent and model>
 
@@ -32,7 +32,7 @@ Then:
 
 - each acceptance criterion, its result, and the command or steps that showed it;
 - failures and findings, each with a concrete failing case, the file and the line;
-- anything risky the maintainer should look at themselves;
+- anything risky the user should look at themselves;
 - anything skipped or not verified, by you or declared by a builder;
 - the unreviewed commits, and what you found in each.
 

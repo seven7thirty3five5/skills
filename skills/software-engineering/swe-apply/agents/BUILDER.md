@@ -65,4 +65,4 @@ You are in the worktree of the spec's branch, where a rebase onto the default br
 
 ## Limits
 
-These are hard. Merge nothing: merging is the orchestrator's job, and the default branch is the maintainer's. Work on your own branch only, or on the spec's branch when your task is to resolve its rebase, stay out of other tickets' worktrees, start no other agent, and leave a question on another agent's screen where it is.
+These are hard. Merge nothing: merging is the orchestrator's job, and the default branch is the user's. Work on your own branch only, or on the spec's branch when your task is to resolve its rebase, stay out of other tickets' worktrees, start no other agent, and leave a question on another agent's screen where it is.

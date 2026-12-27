@@ -182,7 +182,8 @@ def unsent_text(screen: str) -> str | None:
 
 
 def say(text: str) -> None:
-    print(datetime.datetime.now().strftime("%F %H:%M:%S"), text, flush=True)
+    now = datetime.datetime.now()  # noqa: DTZ005  # local time, for the user
+    print(now.strftime("%F %H:%M:%S"), text, flush=True)
 
 
 class Awake:
@@ -375,7 +376,7 @@ class Loop:
             say(f"the multiplexer didn't answer, trying again: {error}")
         while True:
             # The wall clock, because a machine that sleeps stops the other one.
-            if datetime.datetime.now() > moment:
+            if datetime.datetime.now() > moment:  # noqa: DTZ005  # both are local time
                 try:
                     main, _ = self.look()
                     if main is None:
@@ -441,7 +442,8 @@ def main() -> int:
     moment = None
     if options.at:
         try:
-            moment = datetime.datetime.strptime(options.at, "%Y-%m-%d %H:%M")
+            # Local time, as the user gives it.
+            moment = datetime.datetime.strptime(options.at, "%Y-%m-%d %H:%M")  # noqa: DTZ007
         except ValueError:
             parser.error("--at takes 'YYYY-MM-DD HH:MM', in local time")
     loop = Loop(multiplexer(options), options)

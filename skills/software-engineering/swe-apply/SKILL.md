@@ -18,7 +18,7 @@ First read `settings.md` and `tracker.md`, the tracker notes, in `~/agents/workf
 - A prepared project: all three files are there. Without them, hand `/swe-setup Next, once the setup is done:` over with the `handoff` skill, and below it this command with its text.
 - The folder of `swe` beside this skill's own, because this command reads its `SKILL.md`, and `python3`, 3.9 or later, for the scripts here.
 - Something to build: a spec or a single issue in the state `ready-for-agent`, and in no other. A `draft` waits for the user's yes, and is a request for the `swe` skill, as above. One that has build notes is carried on, in `ready-for-agent` and `needs-a-human`, and after the user's merge until its clean-up is done. A ticket of a spec is built only through its spec.
-- This session runs in a pane of a terminal multiplexer: `python3 PATH/scripts/panes.py check` says which. Load the `multiplex` skill now for how to read a pane and type into it, or without it the multiplexer's own. Don't guess there is none.
+- This session runs in a pane of a terminal multiplexer: `python3 PATH/scripts/panes.py check` says which, and PATH is this skill's own folder. Load the `multiplex` skill now for how to read a pane and type into it, or without it the multiplexer's own. Don't guess there is none.
 
 **Done.** The user has merged the spec's branch, nothing of the build is left running or on disk, and the retro is at work in your place. A build that ends waiting for the user says at which step, and what it needs from them.
 

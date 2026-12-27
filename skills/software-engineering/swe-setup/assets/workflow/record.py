@@ -603,7 +603,7 @@ def main() -> None:
     refuse_namesake()
     keep_copies_ignored()
     if args.command == "new":
-        today = datetime.date.today().isoformat()
+        today = datetime.date.today().isoformat()  # noqa: DTZ011  # the user's own day
         new(args.kind, args.slug, args.title, f"{args.origin}, {today}", args.inside)
     elif args.command == "list":
         show(args.all)

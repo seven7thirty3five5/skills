@@ -149,7 +149,7 @@ def do_record(args: argparse.Namespace) -> int:
         print(
             f"{kind}\t{path}\t{place['state']}\t{size if place['state'] == 'present' else 0}"
         )
-    now = datetime.now(timezone.utc)  # noqa: UP017  # Python 3.9 has no datetime.UTC
+    now = datetime.now(timezone.utc)  # Python 3.9 has no datetime.UTC
     record = {
         "made_at": now.isoformat(timespec="seconds"),
         "made_at_seconds": now.timestamp(),
@@ -300,7 +300,7 @@ def parse_since(text: str, record: dict) -> float:
         return 0.0
     try:
         # Before Python 3.11, fromisoformat can't read a time that ends in Z.
-        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))  # noqa: FURB162
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         print(
             f"error: --since takes `record`, `all` or a time such as 2026-01-31T18:00:00Z. "
@@ -309,7 +309,7 @@ def parse_since(text: str, record: dict) -> float:
         )
         sys.exit(EXIT_USAGE)
     if moment.tzinfo is None:
-        moment = moment.replace(tzinfo=timezone.utc)  # noqa: UP017  # as above
+        moment = moment.replace(tzinfo=timezone.utc)
     return moment.timestamp()
 
 

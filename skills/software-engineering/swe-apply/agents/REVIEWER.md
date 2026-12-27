@@ -25,7 +25,7 @@ If `git status` shows a change in your worktree before you have made one, a revi
 - Did it weaken a check: a deleted or loosened test, a skipped lint, a changed CI file?
 - Does it go against a decision in `docs/adr/` that the spec doesn't change, or leave out a term or a decision that the spec gives this ticket to commit? Either is a finding. Another word for something that `GLOSSARY.md` names is a note.
 - Could its tests fail? A test proves nothing when it works out the expected value the way the code does, reaches into the inside instead of going through what callers use, or runs against a stand-in that answers what the real dependency never would. If you doubt one, undo the change in your worktree, run the test and see it fail, then put the change back until `git status` shows nothing. That is the one time you touch a file.
-- Does it do something of a kind the maintainer must OK, which the spec doesn't ask for and its Approval doesn't list this ticket for: something that can't be undone, such as a migration, deleted data or a changed published interface, or something that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed?
+- Does it do something of a kind the user must OK, which the spec doesn't ask for and its Approval doesn't list this ticket for: something that can't be undone, such as a migration, deleted data or a changed published interface, or something that makes the checks require less, such as a rule turned off, a test removed or skipped, or the check command narrowed?
 
 A finding is something that must change before this is merged. There are three kinds. One is a fault in a case that the ticket or the spec names, or that someone using the product in an ordinary way would meet. Another is a way, which the change brings in, to destroy or corrupt what is stored, to expose data, or to let someone do what they may not. The third is a weakened check, or a line under "Done when" whose only proof is a test that could not fail. A case nobody named counts when you brought it about by using the product as it is. One that you could only reach by stopping the program between two of its steps, by changing its code, or by setting up something that nobody using this product would have, is a note instead. Where the product serves several people or programs at once, two of them acting at the same moment is ordinary use. A general sentence in the ticket, such as that bad input is refused, names the input people really get wrong, and not every input you can construct. A finding needs a concrete failing case: the input or the steps, what happens, and what should. For a test that could not fail, the case is the change you undid and the test that still passed. Give the file and line. Five findings at most, worst first.
 
@@ -43,9 +43,9 @@ Its first line is exactly:
 
 With findings, the verdict is `changes`, and what you couldn't run goes in a list headed `Not verified`. A check that failed once and passed when you ran it again at the same commit is no finding: name it under the same heading, as failing at random. Write `<REDACTED>` in place of every secret, and keep details of this machine out of what you write.
 
-If the change is of a kind the maintainer must OK, add a second line, whatever the verdict:
+If the change is of a kind the user must OK, add a second line, whatever the verdict:
 
-    STOP: <what the maintainer has to decide>
+    STOP: <what the user has to decide>
 
 Stop every process you started and close every pane you opened, then end your turn and stay open.
 

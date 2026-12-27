@@ -181,7 +181,7 @@ Hand over with the `handoff` skill, to a new session in the project's main folde
 
 - **For one agent alone that changes something here, it ends with this line.** PATH is the folder that this skill's own folder is in. SLUG is two to four words for the change: by this name a later `/swe` finds the branch. COMMAND is the check command from the project's `settings.md`, or else the one the project's own documentation names. If there is none, say instead what to check:
 
-      Now read PATH/swe/agents/ALONE.md and do what it says. Your branch: small/SLUG. Check command: COMMAND.
+      Now read PATH/swe/agents/SOLO-BUILDER.md and do what it says. Your branch: small/SLUG. Check command: COMMAND.
 
 - **For a review of somebody else's pull request, it ends with these:**
 
