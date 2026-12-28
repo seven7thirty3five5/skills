@@ -1,0 +1,75 @@
+# The settings of this project. Written by /swe-setup on YYYY-MM-DD.
+# Every command of the workflow reads this file when it starts. Edit it by hand.
+# No other file of the workflow names an agent, its command or its model.
+# A command stands between ''' and ''', so that it needs no escapes.
+
+main_folder = "~/PATH"
+default_branch = "main"
+backup = "none"                         # a private remote of this folder
+
+[checks]
+check = '''COMMAND'''
+provisional = false                     # true until the first ticket brings the real checks
+full_check = "none"                     # a longer check that runs once, on finished work
+full_check_takes = "none"
+prepare_worktree = "none"               # runs in each new worktree before anything else
+worktrees_share = "nothing"             # such as a database or a port
+
+[issues]
+come_from = "HOST, OWNER/REPO"
+read_with = "TOOL"
+
+[git_host]
+where = "HOST, OWNER/REPO, public"
+tool = "TOOL"
+maintainer = "LOGIN"
+commit_titles = "Conventional Commits"
+merge_with_tickets = "Rebase and merge"
+merge_without_tickets = "Squash and merge"
+push = '''COMMAND LINE'''
+hear_of_merge = '''COMMAND LINE'''      # ends by itself when somebody reviews or merges
+agents_get = '''VARIABLE=none'''        # makes the host's tool fail for the other agents
+
+[agent_account]                         # leave this part out if there is no such account
+login = "LOGIN"
+name = "NAME"
+email = "EMAIL"
+token_expires = "YYYY-MM-DD"
+run_as = '''COMMAND LINE'''
+
+[jobs]                                  # each names an entry under [agents] below
+main = "ENTRY"
+builder = "ENTRY"
+reviewer = "ENTRY"
+second_reviewer = "none"                # its vendor is neither the builder's nor the reviewer's
+final_checker = "ENTRY"
+backup = "ENTRY"                        # takes a job when that job's agent cannot work
+# A helper in a talk is the builder's agent. To choose another one, add a line:
+# researcher, debugger, prototyper, code_reader or spec_reader.
+
+[reviews]
+by_builders_vendor = "no"               # or "yes, NAME on DATE", if the user allowed it
+
+[sessions]                              # how to find an agent's sessions, for the retro
+list = '''COMMAND LINE'''
+show = '''COMMAND LINE'''
+
+[skills]                                # where this workflow's skills are developed
+repository = "OWNER/REPO"
+owner = "the user"
+folder = "FOLDER"
+
+# One entry for each agent and model. Copy the lines for each. Use a short name for ENTRY.
+[agents.ENTRY]
+agent = "AGENT, MODEL"
+vendor = "VENDOR"                       # the company that makes the model
+# sh runs it in the folder that the agent works in, so $PWD is that folder.
+start = '''START'''                     # complete. Only the first prompt is added, at the end
+takes_first_prompt = true               # false: start it without a prompt, then type the prompt
+may_answer_questions = false            # whether the main agent may answer the four questions
+writes_workflow_folder = true           # false: it shows its text, and the main agent saves it
+shows_state = true                      # false: say in notes how its screen shows that a turn ended
+skill_command = '''FORM'''              # only for an agent that can be the main agent
+notes = """
+What each flag in the start command is for. What the agent asks when it starts, and how often.
+"""

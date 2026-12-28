@@ -2,7 +2,7 @@
 
 Read this when the project's git host is GitHub. It is step 4 of the skill. Do its parts in order, then continue with step 5.
 
-Specs, tickets and reviews never go to GitHub. Each finished work item goes there as one pull request. The workflow makes one hard promise about it: nothing reaches the default branch unless the user approved the change. These parts make that true on GitHub where that is possible. The table at the end says where it is not.
+Specs, tickets and reviews never go to GitHub. Each finished spec goes there as one pull request. The workflow makes one hard promise about it: nothing reaches the default branch unless the user approved the change. These parts make that true on GitHub where that is possible. The table at the end says where it is not.
 
 `gh` and GitHub's REST API do everything here, and their own help and documentation say how. This file says what has to be true afterwards, and names what is easy to get wrong. Nobody applied it to a real repository yet. If GitHub refuses something, read the error, fix the call, and tell the user, so that somebody can fix this file.
 
@@ -27,7 +27,7 @@ Two things limit what GitHub can enforce. Where they apply, the final table has 
 
 Nobody can approve their own pull request on GitHub. If agents opened pull requests as the user, GitHub could not require the user's approval. So agents get an account of their own. It does one thing: it pushes a finished branch and opens its pull request.
 
-On a private repository on the free plan, nothing can require an approval, so the account gains little. Say so, and leave it out if the user agrees. The settings file then says `Agent account: none`, and agents open pull requests as the user.
+On a private repository on the free plan, nothing can require an approval, so the account gains little. Say so, and leave it out if the user agrees. The settings file then has no `[agent_account]`, and agents open pull requests as the user.
 
 Only the user handles the account, its password and its token, in their browser and their own terminal. Keep tokens out of this conversation: check that a token works without printing it. The user does these steps:
 
@@ -98,7 +98,7 @@ First look for rules that exist already, both rulesets and the older branch prot
 - A squash commit takes the pull request's title and description as its message.
 - GitHub deletes branches on merge, and auto-merge is off.
 
-The user merges a single issue's pull request with squash. They merge a spec's pull request with rebase, which keeps one commit per ticket. If they want a spec to be one commit too, leave rebase off. `Merge a spec with` in `settings.md` then also says squash.
+The user merges the pull request of a spec without tickets with squash. They merge that of a spec with tickets with rebase, which keeps one commit per ticket. If they want that to be one commit too, leave rebase off. `merge_with_tickets` in `settings.toml` then also says squash.
 
 **Two rulesets on the default branch,** both active. There are two because a bypass passes a whole ruleset. With only one, the user would skip the checks each time they merged a pull request of their own.
 
@@ -135,23 +135,23 @@ The rules that GitHub lists for a branch leave out the bypass list, so they are 
 
 ## Part 5: One trial of the agent account
 
-The settings file needs these lines, with the names filled in. With `Agent account: none`, it needs only the last three. They are written out here because a mistake in one acts on GitHub as the user, and nobody sees it.
+The settings file needs these commands, with the names filled in. Without an agent account, it needs only the last three. They are written out here because a mistake in one acts on GitHub as the user, and nobody sees it.
 
 For a repository on a company's own GitHub server, change three things. Put that server's name in place of `github.com`. Add `--hostname` with that name to `gh auth token`. Use `GH_ENTERPRISE_TOKEN` in place of `GH_TOKEN`, which `gh` does not read for such a server.
 
-- As the agent account:
+- `run_as`:
 
       ( GH_TOKEN="$(gh auth token --user LOGIN)" && [ -n "$GH_TOKEN" ] && export GH_TOKEN && COMMAND )
 
-- Push, which is a `COMMAND` for the line above. It names the address, because over SSH a push would use the user's own key:
+- `push`, which is a `COMMAND` for the line above. It names the address, because over SSH a push would use the user's own key:
 
       git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/OWNER/REPO.git COMMIT:refs/heads/BRANCH
 
   `references/HAND-OVER.md` says what to put in for `COMMIT` and `BRANCH`.
 
-- Agents get: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails and does not use the user's login.
+- `agents_get`: `GH_TOKEN=none`. GitHub refuses that token, so `gh` fails and does not use the user's login.
 
-- Hear of a review or a merge, where `URL` stands for the pull request's address:
+- `hear_of_merge`, where `URL` stands for the pull request's address:
 
       gh event listen --resource URL --event com.github.pull_request.review.submitted.v1,com.github.pull_request.comment.created.v1,com.github.pull_request.state.changed.v1
 
@@ -176,7 +176,7 @@ The table for step 6 of the skill, filled in for this repository. Where a rule o
 | Only the user presses merge | Agents' instructions. The agent account could merge a pull request that the user approved, unless the stricter rule is added |
 | A change to CI passes through the user's hands | The agent token's missing `workflow` scope: only the user can push a branch that changes `.github/workflows/`. This does not cover other files of CI |
 | Somebody sees a change that makes the checks require less | The reviewer's `STOP:` line and the user's own review |
-| A build starts only on a spec or issue that the user approved | The state `ready-for-agent` in the workflow folder, which is no lock |
+| A build starts only on a spec that the user approved | The state `ready-for-agent` in the workflow folder, which is no lock |
 | Agents cannot act as the user | Nothing, while agents run on the user's machine as the user |
 | Agents leave live data and services alone | Agents' instructions only |
 

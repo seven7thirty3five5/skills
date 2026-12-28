@@ -1,16 +1,13 @@
 ---
 name: swe-setup
-description: "Produces a project set up for the software-engineering workflow, and a report of what is enforced and what is not. The project gets a folder outside it for its settings, specs and tickets, and merge rules on its git host. The machine gets one settings file for its agents, each of them tried. Use for /swe-setup."
+description: "Produces a project set up for the software-engineering workflow, and a report of what is enforced and what is not. The project gets a folder outside it for its settings, specs and tickets, and merge rules on its git host. The settings name an agent for each job, each of them tried. Use for /swe-setup."
 compatibility: "Requires git, the workflow's other commands, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
 disable-model-invocation: true
 ---
 
 # Prepare a repository
 
-A run produces the two things that every other command of this workflow reads:
-
-- **The machine settings,** `~/.config/swe/settings.md`: one file for every project on this machine. It says which agent does which job, how each agent is started, and where their sessions are found. It also says where this workflow's skills come from. The first setup on a machine writes the file. A later setup reads it, so a change of agent or model is one edit.
-- **The workflow folder,** `~/agents/workflow/REPOSITORY/`, outside the project. REPOSITORY is the name of the project's main folder, its own checkout, as in the path of a worktree. The workflow folder is a small git repository of its own. It holds the project's settings, specs, tickets and reviews, and the rules and templates that every command follows.
+A run produces what every other command of this workflow reads: **the workflow folder,** `~/agents/workflow/REPOSITORY/`, outside the project. REPOSITORY is the name of the project's main folder, its own checkout, as in the path of a worktree. The workflow folder is a small git repository of its own. It holds the project's settings, with the agents that do each job. It also holds the specs, tickets and reviews, and the rules and templates that every command follows.
 
 The user gets finished work as one pull request on the project's git host. So a run also sets up an account for the agents there. It sets rules under which only the user merges, as far as the host can enforce them. It ends with a report of what enforces each promise. Run it as the user.
 
@@ -22,7 +19,7 @@ The words used here:
 
 **Input.** The text after the command names a step to do again, gives the user's answers in advance, or is empty.
 
-- **No step is named:** go through every step. If a step's "Done when" is true already, report that and skip the step. So it is safe to run the setup again. A new run also updates the files that step 5 copies, and proposes what is new in the machine settings' template.
+- **No step is named:** go through every step. If a step's "Done when" is true already, report that and skip the step. So it is safe to run the setup again. A new run also updates the files that step 5 copies, and proposes what is new in the settings' template.
 - **An answer given in advance** counts as the user's answer to that step's question.
 - **The words `Next, once the setup is done:`** stand above what the user wanted to do: a command with its text, or a request in their words. What stands below a line `To keep as a draft:` is not part of that. Both are for step 6. Do nothing of them before.
 
@@ -45,7 +42,7 @@ The words used here:
 - [ ] Prerequisites met
 - [ ] 1. Look: the user has the report of what is there and what you propose, and answered
 - [ ] 2. Check command: agreed, with what prepares a worktree, and it passes in a new worktree
-- [ ] 3. Agents: the machine settings are agreed and written, and every agent in them answered here
+- [ ] 3. Agents: the jobs and agents are agreed and written, and every agent answered here
 - [ ] 4. Git host: the account, the files and the rules are done and read back, and the pull request is merged
 - [ ] 5. The workflow folder: its files are written and committed in its repository
 - [ ] 6. Report: the user has the table and the list for before the first build, and said yes or no to the next command
@@ -75,12 +72,13 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 - the form of its commit messages, from its guide, its hooks and its history
 - what it tells people and agents about itself: `AGENTS.md` or another file of instructions for agents, a glossary, its decisions
 
-**The machine:** find the multiplexer, and the machine settings or another file that the user named for them. Only this file names an agent, its command or its model. Its template is `assets/machine-settings.md`.
+**The agents:** find the multiplexer, and what the project settings say about agents. No other file names an agent, its command or its model.
 
-- **The file is there:** check that what it names still exists. Propose each section or line that a newer template has and the file does not, and say what it is for. Keep what the user chose or added.
-- **The file is not there:** read `references/FIND-THE-AGENTS.md`, and find out what it asks about each coding agent here. Also find out from where the main agent installed this workflow's skills, and whether the user may push there. Find where a clone of it is on this machine.
+- **This project has settings already:** check that what they name still exists. Propose each line that a newer template has and the file does not, and say what it is for. Keep what the user chose or added.
+- **Only another project in `~/agents/workflow/` has them:** propose the same jobs and agents for this one, with this project's name in the start commands. Check that they still exist.
+- **No project has them:** read `references/FIND-THE-AGENTS.md`, and find out what it asks about each coding agent here. Also find out from where the main agent installed this workflow's skills, and whether the user may push there. Find where a clone of it is on this machine.
 
-**A workflow folder can exist already.** It has this project's name, or another name in `~/agents/workflow/` and a `settings.md` that names this repository on the git host. If there is one, read `references/EXISTING-FOLDER.md` before you propose anything. Then make `setup.md`.
+**A workflow folder can exist already.** It has this project's name, or another name in `~/agents/workflow/` and a `settings.toml` that names this repository on the git host. If there is one, read `references/EXISTING-FOLDER.md` before you propose anything. Then make `setup.md`.
 
 **A project keeps its own ways:** the form of its commit messages, and the name and place of its glossary and its decisions.
 
@@ -92,13 +90,13 @@ Then read steps 2, 3 and 5. Send the user one message with what you found and wh
 
 - the check command, and the full check if that is a different command
 - what prepares a worktree, and what worktrees share
-- the Agents table, and what the machine settings lack.
+- which agent gets which job.
 
 Below that, ask what only the user can say. Add the answer that you would give to each question:
 
 - Is what you found right, and may you continue with what you propose? A yes to this is the yes that those three steps need. Ask again there only about what turns out to be different.
 - Where do this project's issues come from? Specs and tickets stay in the workflow folder. This question is about where to read an issue that somebody else wrote. It is the git host, unless the user names another tracker, such as Linear or Jira. Then find the tool that reads it here, and read one issue with it.
-- On a new machine: which of the coding agents that you found may be used here? Which others are there, each by its command? Does a tool of the user's record the sessions of every agent? May the user change the workflow's skills, or do the skills belong to somebody else?
+- If no project here has settings yet: which of the coding agents that you found may be used here? Which others are there, each by its command? Does a tool of the user's record the sessions of every agent? May the user change the workflow's skills, or do the skills belong to somebody else?
 - Does the user want something from another open-source project in this one? Step 5 clones each project that they name. They can add one at any time: they name it in a talk, or use `git clone`.
 
 Done when: the user has the report with what you propose, and answered.
@@ -108,7 +106,7 @@ Done when: the user has the report with what you propose, and answered.
 The check command is one command that runs everything that a change must pass: formatting, lint, types, tests. Agents and people all run it, so "it passes" means one thing.
 
 - **The project has several commands:** put them into one.
-- **It has none:** propose the smallest honest one. In a project with no code yet, it may only check that the files are there. Say so, and write `(provisional: the first ticket brings the real checks)` after it in the settings file.
+- **It has none:** propose the smallest honest one. In a project with no code yet, it may only check that the files are there. Say so, and set `provisional` to `true` in the settings file.
 - **The command is more than one that the project has already:** make it a script and commit it, such as `scripts/check`. Then agents, people and CI all call the same thing, and a ticket can extend it.
 
 **If all of it takes more than about two minutes,** propose two commands, because each ticket runs the check command about four times. The check command is then the quick one. It runs the formatting, the lint, the types, and the tests that finish within that time. The **full check** runs everything. It runs once on finished work, before the user gets it, and in CI. Say what the quick one leaves out.
@@ -131,28 +129,28 @@ Done when: the check command, the full check, what prepares a worktree and what 
 
 ## Step 3: The agents
 
-The Agents table in the machine settings says which agent does which job, and gives the command that starts each. On a new machine, and for each new agent or start command, read `references/FIND-THE-AGENTS.md`. It says who may get which job, what to find out, and how to try it.
+The project settings say which agent does which job, and give the command that starts each. If no project here has settings yet, and for each new agent or start command, read `references/FIND-THE-AGENTS.md`. It says who may get which job, what to find out, and how to try it.
 
-The last column says whether the main agent may answer four questions on that agent's screen:
+In each agent's entry, `may_answer_questions` says whether the main agent may answer four questions on that agent's screen:
 
 - whether to trust the worktree in which it was just started
-- whether it may read a file in that worktree, in the work item's folder, or among the instructions of `swe-apply`
+- whether it may read a file in that worktree, in the spec's folder, or among the instructions of `swe-apply`
 - whether it may run the project's own checks or tests
 - whether to switch to another model. The main agent declines this.
 
-Every other question waits for the user. Show the user the whole table. They keep it or change it.
+Every other question waits for the user. Show the user all jobs and entries as one table. They keep them or change them.
 
 Only the user asks for a second reviewer. Write `none` until they do. It comes from a vendor that is neither the builder's nor the reviewer's. Then both reviewers review everything that gets a review. In trials, a second reviewer found faults in risky changes that one reviewer had missed, and nothing more in ordinary changes.
 
-**Then try the agents, in every project.** Only an answer shows that an agent is installed, signed in, and may use its model. Use the `multiplex` skill to open each different start command of the table, all at the same time. Each gets a tab of its own in the main folder, named `REPOSITORY-setup-JOB`. There, `sh -c` runs this line: `exec START 'What is 17 + 25? Reply with the number alone.'` Read each tab until it shows 42, then close it. Something else can appear instead of 42:
+**Then try the agents, in every project.** Only an answer shows that an agent is installed, signed in, and may use its model. Use the `multiplex` skill to open each different start command, all at the same time. Each gets a tab of its own in the main folder, named `REPOSITORY-setup-JOB`. There, `sh -c` runs this line: `exec START 'What is 17 + 25? Reply with the number alone.'` Read each tab until it shows 42, then close it. Something else can appear instead of 42:
 
-- **A question,** such as whether to trust this repository. Some agents ask that once for each repository. The main agent must not answer it, so the first build would stop there. Tell the user which tab it is in, and wait until they answered it.
-- **An empty input box, or a complaint about the argument:** this agent takes no prompt there. Start it without one, and type the question to it. Make sure that its entry in the machine settings says so.
+- **A question,** such as whether to trust this repository or its workflow folder. The main agent must not answer it, so every build would stop there. Tell the user which tab it is in, and wait until they answered it. Then start the agent once more. If it asks again, the answer holds for one session only. Its screen or its help says how the answer lasts, such as to start the agent once in the folder that it asks about. The user does that.
+- **An empty input box, or a complaint about the argument:** this agent takes no prompt there. Start it without one, and type the question to it. Set `takes_first_prompt` to `false` in its entry.
 - **Another error,** such as a sign-in, a model that the plan does not have, or no usage left. Tell the user what it says. They fix it, or another agent gets the job.
 
-Then try each new agent as `references/FIND-THE-AGENTS.md` describes. On the user's yes, write the machine settings from the template, filled in. In an existing file, change only what was agreed.
+Then try each new agent as `references/FIND-THE-AGENTS.md` describes. On the user's yes, write what was agreed into `settings.toml`, from the template `assets/settings.toml`. Step 5 fills in the rest.
 
-Done when: the user agreed to the table. Each agent in it answered in this project, or the user said to leave that agent out. Each new agent was tried as a build would use it. The machine settings hold what was agreed.
+Done when: the user agreed to the table. Each agent in it answered in this project, or the user said to leave that agent out. Each new agent was tried as a build would use it. `settings.toml` holds what was agreed.
 
 ## Step 4: The git host
 
@@ -170,35 +168,35 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
    | From this skill | To |
    | --- | --- |
-   | `references/TRACKER.md`, the rules for this folder, which every command reads | `tracker.md` |
-   | `references/FROM-AN-ISSUE.md` | `from-an-issue.md` |
-   | `references/HAND-OVER.md` | `hand-over.md` |
-   | `assets/spec.md`, `assets/ticket.md`, `assets/issue.md`, `assets/build-notes.md`, `assets/sessions.md`, `assets/retro.md` | `templates/` |
+   | `references/TRACKER.md`, the rules for this folder, which every command reads | `rules/tracker.md` |
+   | `references/FROM-AN-ISSUE.md` | `rules/from-an-issue.md` |
+   | `references/HAND-OVER.md` | `rules/hand-over.md` |
+   | `assets/spec.md`, `assets/ticket.md`, `assets/progress.md`, `assets/retro.md` | `rules/templates/`, with the same names. Only `progress.md` becomes `PROGRESS.md` |
 
-   Leave every word in capitals: the agent that uses that line fills it in then. Rewrite nothing for this project, because a later run updates these files. If the host has something other than a pull request, the `Git host` line of `settings.md` says what takes its place. Delete what an earlier version of this skill, or a script of it, put there and this version does not.
-3. Write the project settings, `settings.md`, from the template `assets/settings.md`, filled in. Show the file to the user. If there is one already, keep what the user changed in it, and show them what would be different.
+   Leave every word in capitals: the agent that uses that line fills it in then. Rewrite nothing for this project, because a later run updates these files. If the host has something other than a pull request, `[git_host]` in `settings.toml` says what takes its place. Delete what an earlier version of this skill, or a script of it, put there and this version does not.
+3. Fill in the rest of `settings.toml`, from the template `assets/settings.toml`. Show the file to the user. If there is one already, keep what the user changed in it, and show them what would be different.
 4. Commit everything except `setup.md`, with the message `setup: written by /swe-setup`.
 5. Clone each project that the user named in step 1, with its history, to `~/agents/references/REPOSITORY/NAME`. REPOSITORY is this project, and NAME is the other one. Then make the clone read-only: `chmod -R a-w`. Never put it into this project, because agents there would follow its instructions as orders.
 
-**How to fill in `settings.md`:**
+**How to fill in `settings.toml`:**
 
-- **Full check:** if it is a command of its own, give that command and how long it takes.
-- **Commit titles:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
+- **`full_check`:** if it is a command of its own, give that command and how long it takes.
+- **`commit_titles`:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
 - **The git host and its accounts:** take the values from step 4. The file that you used there gives the command lines.
-- **No agent account:** write `none` on the `Agent account` line. Leave out the lines for its token and for acting as it. Keep the push line.
-- **Issues from another tracker:** "Agents get" also holds what makes the sign-in of that tracker's tool fail.
+- **No agent account:** leave out `[agent_account]`. Keep `push`.
+- **Issues from another tracker:** `agents_get` also holds what makes the sign-in of that tracker's tool fail.
 
-Done when: the files are in the last commit of the workflow folder. The user saw `settings.md`. Each project that they named is cloned, read-only.
+Done when: the files are in the last commit of the workflow folder. The user saw `settings.toml`. Each project that they named is cloned, read-only.
 
 ## Step 6: Report, then continue
 
 1. **Show the table of what enforces each promise,** from the file that you used in step 4, filled in for this repository. Say directly what "only instructions" means: nothing on this machine stops an agent that ignores them. So the user has to read the work before they merge it.
-2. **Say that the specs, tickets and notes are on this machine alone.** A private repository of the user's can be the backup. If they name one, check that it is private, and add it as a remote of the workflow folder. Write the remote's name on the backup line of `settings.md`. Every command then pushes there. The repository must stay private, because the notes hold what a public page should not.
+2. **Say that the specs, tickets and reviews are on this machine alone.** A private repository of the user's can be the backup. If they name one, check that it is private, and add it as a remote of the workflow folder. Write the remote's name at `backup` in `settings.toml`. Every command then pushes there. The repository must stay private, because these files hold what a public page should not.
 3. **Say what the user has to do before the first build,** so that the build does not stop a minute after it starts:
    - Commit what is uncommitted and belongs in the project, because a build starts from the default branch's last commit.
    - Answer each agent that they left in step 3.
-4. **If there is text below `To keep as a draft:`,** write it now as an issue in `draft`, with the user's words in it. Tell the user its number.
-5. **Delete `setup.md`,** then continue as `tracker.md` says under "The next command":
+4. **If there is text below `To keep as a draft:`,** write it now as a spec in `draft`, with the user's words in it. Tell the user its number.
+5. **Delete `setup.md`,** then continue as `rules/tracker.md` says under "The next command":
    - A command came with the input: use the `handoff` skill to start it, with its text.
    - A request came with the input: send the request to its command, word for word.
    - A first setup, with neither: ask the user what they want done, and send that request to its command.

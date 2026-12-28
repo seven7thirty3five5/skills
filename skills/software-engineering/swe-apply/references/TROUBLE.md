@@ -1,10 +1,10 @@
 # When a build goes wrong
 
-For the main agent. Find the case, do what it says, and write one line in the build notes.
+For the main agent. Find the case, do what it says, and write one line in the progress file.
 
 **A wait ended, or an agent was quiet for 10 minutes.** Read the agent's screen.
 
-- **It still works.** Write in the build notes what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.md`.
+- **It still works.** Write in the progress file what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.toml`.
 - **It hangs.** The agent does the same thing as 10 minutes ago or longer, with no new commit, output or note. Interrupt its turn. Type to it to stop what hangs, and to continue in another way. The second time, treat the agent as gone.
 - **It shows a question.** Answer it if "Questions on an agent's screen" allows you to. Otherwise it waits for the user: say which pane it is and what it asks.
 - **Its turn ended.** Look at what it wrote, as `references/WORKTREES.md` says, and continue from what is there. If something that it had to deliver is missing, such as a verdict, a summary or a commit, type to it to finish. If that does not work, treat the agent as gone.
@@ -19,7 +19,7 @@ For the main agent. Find the case, do what it says, and write one line in the bu
 
 **A reviewer or the final checker is gone.** If its turn ended with a whole verdict or summary, continue from that. If not, what is there is unfinished. Treat it as `references/WORKTREES.md` says, and start another agent for the same job. The unfinished one does not count as a review.
 
-**A builder's notes say `failed`.** The builder could not make its checks pass in three attempts. Close it, and start a second builder in the same worktree, from another vendor if the rules allow it. The first builder's notes are part of its task. When the build notes show the second builder, the first one's `failed` no longer counts for the ticket's stage. After two failed builders, the ticket waits for the user.
+**A builder's notes say `failed`.** The builder could not make its checks pass in three attempts. Close it, and start a second builder in the same worktree, from another vendor if the rules allow it. The first builder's notes are part of its task. When the progress file shows the second builder, the first one's `failed` no longer counts for the ticket's stage. After two failed builders, the ticket waits for the user.
 
 **A builder's notes say `blocked`.**
 
@@ -38,15 +38,15 @@ For the main agent. Find the case, do what it says, and write one line in the bu
 
 **A check fails that passed before, or that has nothing to do with the change.** Run it once more at the same commit.
 
-- **It passes:** it fails at random. Continue, write no fix ticket, and count nothing as a failure. Name the check in the build notes and in the hand-over.
+- **It passes:** it fails at random. Continue, write no fix ticket, and count nothing as a failure. Name the check in the progress file and in the hand-over.
 - **It fails again:** it is a failure like any other. If it is on a ticket that its builder handed in already, type the failure to that builder.
 - Never run it a third time to get a pass.
 - Stop a check of your own that takes three times as long as it normally does. That is also a failure.
 
-**The checks fail before anything changed.** First check that the worktree was prepared. The command that `settings.md` gives for this must have run in that folder, and not in the folder that you are in. If the checks still fail, the fault is in the default branch and not in this build. It comes first:
+**The checks fail before anything changed.** First check that the worktree was prepared. The command that `settings.toml` gives for this must have run in that folder, and not in the folder that you are in. If the checks still fail, the fault is in the default branch and not in this build. It comes first:
 
 1. Tell the user what failed.
-2. Write into the build notes that the build waits for that fix.
+2. Write into the progress file that the build waits for that fix.
 3. Offer to pause the build and to have that failure fixed first.
 4. On the user's yes, pause the build as the next paragraph says. Then send the failure, in words, to the command that it needs, as `tracker.md` says under "The next command".
 5. Say that this build is offered again when the fix is merged.
@@ -79,20 +79,20 @@ If the change makes most of the tickets wrong, say so. Ask whether to decide the
 - Otherwise, "Who may do which job" says which agent may take the job.
 - If its rules cannot be met and no screen says when the usage returns, the job waits for the user.
 - If its rules cannot be met and a screen says when, the job waits for that time and not for the user. Do not mark it as waiting for them:
-  1. Write in the build notes what waits and until when, and tell the user.
+  1. Write in the progress file what waits and until when, and tell the user.
   2. Start the job in the first run after that time. While other agents work, look at the clock in every run.
   3. When no agent works, let one command wait until a minute after that time. Run it in the same place as any other wait, and keep the machine awake.
-  4. If it is the review of a single issue that waits, tell the user that they can also leave it out.
+  4. If it is the review of a spec without tickets that waits, tell the user that they can also leave it out.
 - Never let a vendor review its own work where rule 1 of "Who may do which job" does not allow it.
 
-**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they do now, and what they write stays in the item folder and in their worktrees. When the usage is back, any word from the user starts the next run. A wait that ends in the background does this too. That run continues from what is in the workflow folder.
+**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they do now, and what they write stays in the spec folder and in their worktrees. When the usage is back, any word from the user starts the next run. A wait that ends in the background does this too. That run continues from what is in the workflow folder.
 
 **There is work or a comment that you do not recognise.** Leave it alone. Merge only what your own builders did, and count only what is in the workflow folder.
 
 **A ticket's latest commit changed between the verdict and your merge.** The merge names the commit that you checked, so it is refused. Find the ticket's stage again.
 
-**A file in the workflow folder was lost or replaced by mistake.** The folder's history has it: `git -C ~/agents/workflow/REPOSITORY log -- FOLDER`. Restore only that file.
+**A file in the workflow folder was lost or replaced by mistake.** The folder's history has it: `git -C ~/agents/workflow/REPOSITORY log -- FILE`. Restore only that file.
 
-**You were started, and the build notes name another pane.** Read "One main agent per build" in `SKILL.md`.
+**You were started, and the progress file names another pane.** Read "One main agent per build" in `SKILL.md`.
 
 **The user answered somewhere that you did not look.** Nothing looks for their reply for you. Read it on your next run, whatever started that run.

@@ -12,7 +12,7 @@ I type `/swe` with what I want. If I type it alone, it continues work that stopp
 | --- | --- |
 | [`swe`](swe/SKILL.md) | Looks for unfinished work first. Then it says what will be true when my request is done, chooses the steps, and starts them |
 | [`swe-setup`](swe-setup/SKILL.md) | Prepares a project, once: the check command, the agents, the git host. I run it again after an update |
-| [`swe-align`](swe-align/SKILL.md) | Decides with me what to build. Then it writes one issue, or a spec with tickets |
+| [`swe-align`](swe-align/SKILL.md) | Decides with me what to build. Then it writes a spec, and splits it into tickets if it is big |
 | [`swe-apply`](swe-apply/SKILL.md) | Builds what I approved, gets it reviewed, and gives me one pull request |
 | [`swe-retro`](swe-retro/SKILL.md) | Looks at what was merged, and proposes better checks, instructions and skills |
 
@@ -27,14 +27,14 @@ The skills use one word for one thing. These are the words that a new reader nee
 | Main agent | The agent that I talk to. During a build it also starts the other agents |
 | Pane | One terminal in a terminal multiplexer, the program that shows several terminals side by side |
 | Worktree | A second folder of the same repository, with its own branch. Each agent that has to change code or test it works in one |
-| Work item | A spec or a single issue. Each has a number and a folder |
-| Single issue | One change, written down so that a reviewer can check the result against it |
-| Spec | Work that is too big for one reviewer. It is divided into tickets |
-| Ticket | One part of a spec, with its own builder and review |
-| Small change | A change that one agent makes alone. It has no work item |
-| Draft | A work item that I did not approve yet |
-| Workflow folder | `~/agents/workflow/<repo>/`, with a project's settings and work items |
-| Ticket folder | The folder of one ticket in its spec's item folder |
+| Spec | A change, written down so that a reviewer can check the result against it. Each has a number and a folder |
+| Ticket | One part of a spec that is too big for one reviewer. It has its own builder and review |
+| Small change | A change that one agent makes alone. It has no spec |
+| Draft | A spec that I did not approve yet |
+| Issue | Only an issue on the git host or in another tracker |
+| Workflow folder | `~/agents/workflow/<repo>/`, with a project's settings and specs |
+| Progress file | `PROGRESS.md`, in which the main agent keeps how far a build is |
+| Review file | `review.md`, in which the builder and the reviewer write to each other |
 | Talk | The conversation in `swe-align` in which I decide what to build |
 | Launch | The word that I say to approve what a talk wrote, and to start its build |
 | Finding | A fault that a reviewer wants fixed |
@@ -48,34 +48,34 @@ The skills use one word for one thing. These are the words that a new reader nee
 flowchart TD
     want(["I say what I want"]) --> swe["swe: chooses the steps"]
     swe -- "clear and safe" --> alone["A new agent builds it alone and shows me"]
-    swe -- "a fault would cost much" --> yes{"I say yes to a written issue"}
+    swe -- "a fault would cost much" --> yes{"I say yes to a written spec"}
     swe -- "a decision is open, or it is big" --> align["swe-align: I decide, and it writes the result down"]
     align --> launch{"I say launch"}
     yes --> build
     launch --> build["swe-apply: a builder for each ticket"]
     build --> review["A reviewer from another vendor"]
     review -- "changes" --> build
-    review -- "a spec, when all its tickets are merged" --> final["Final check of the whole"]
+    review -- "with tickets, when all are merged" --> final["Final check of the whole"]
     final -- "fails: a fix ticket" --> build
     final -- "fails twice: with the failures shown" --> merge
-    review -- "a single issue" --> merge{"I review and merge"}
+    review -- "without tickets" --> merge{"I review and merge"}
     final -- "passes" --> merge
     alone --> look{"I look at it"}
     look -- "review" --> build
     look -- "merge" --> next
-    merge -- "a single issue" --> next(["The next work"])
-    merge -- "a spec" --> retro["swe-retro: I pick what changes"]
+    merge -- "without tickets" --> next(["The next work"])
+    merge -- "with tickets" --> retro["swe-retro: I pick what changes"]
     retro --> next
 ```
 
-Each step has a rule that says whether it runs. `swe` applies the rules, and I can change the result. I can add or remove a talk or a review. If I refuse the review of an issue, the builder's work comes directly to me.
+Each step has a rule that says whether it runs. `swe` applies the rules, and I can change the result. I can add or remove a talk or a review. If I refuse the review of a spec without tickets, the builder's work comes directly to me.
 
 | Step | It runs |
 | --- | --- |
 | Talk | When an open choice changes what gets built, and I could not simply judge it from a first version |
 | Review | When a fault would cost much, and neither the checks nor my own look would show it. Examples: sign-in, permissions, money, stored or personal data, deletion, and things that run at once. More examples: names and formats that others use, major upgrades, and more than about 300 lines of new logic |
 | Tickets and a final check | When the change is too big for one reviewer. That is more than about 500 changed lines without the tests |
-| Retro | After a spec, or when I ask. The workflow also offers one after about ten smaller changes |
+| Retro | After a spec with tickets, or when I ask. The workflow also offers one after about ten smaller changes |
 
 ## What I decide
 
@@ -94,7 +94,7 @@ Each step has a rule that says whether it runs. `swe` applies the rules, and I c
 | Final checker | An agent from another vendor than the builder. If there is a third vendor, it comes from there |
 | Backup agent, when another agent has no usage left | Any agent that fits the rule about vendors |
 
-The first setup on a machine looks for its agents and asks me which ones to use. It reads each agent's own help to learn how to start it, and then tries it. It writes the result into one file, `~/.config/swe/settings.md`, which I can change later. One agent that runs models from several vendors can have every job. If there is only one vendor, the setup asks me whether that vendor may review its own work.
+The first setup looks for the agents on the machine and asks me which ones to use. It reads each agent's own help to learn how to start it, and then tries it. It writes the result into the project's `settings.toml`, which I can change later. The setup of the next project proposes the same agents. One agent that runs models from several vendors can have every job. If there is only one vendor, the setup asks me whether that vendor may review its own work.
 
 The main agent always has the left pane, and each project has one. Its agents open on the right. If there is no room, they open in tabs of their own.
 
@@ -104,32 +104,37 @@ Specs, tickets and reviews are outside the project, so no commit in the project 
 
 | Folder | What is in it |
 | --- | --- |
-| `~/agents/workflow/<repo>/` | The workflow folder: settings, specs, issues, reviews and retros. There is no other copy, unless I give it a private remote |
+| `~/agents/workflow/<repo>/` | The workflow folder: settings, specs, reviews and retros. There is no other copy, unless I give it a private remote |
 | `~/agents/worktrees/<repo>/` | The worktrees of the agents |
 | `~/agents/references/<repo>/` | Read-only clones of other projects from which I want something. Before I update, move or delete one, I run `chmod -R u+w` on it |
 
-A worktree holds only the project's code. Everything else that has to last has one place in the work item's folder:
+A worktree holds only the project's code. Everything else that has to last has one place in the workflow folder:
 
-    7-csv-export/
-    ├── spec.md
-    ├── research/              what helpers found out before the build
-    │   └── csv-libraries/     one folder for each question, with its report.md
-    ├── tickets/
-    │   └── 01-export-button/
-    │       ├── ticket.md
-    │       ├── notes.md       the builder writes it
-    │       ├── review-1.md    the reviewer writes it
-    │       ├── answer-1.md    the builder's answer to it
-    │       └── evidence/      logs and screenshots that these files name
-    ├── final-check-1.md
-    ├── build-notes.md, sessions.md, pull-request.md
-    └── retro.md
+    ~/agents/workflow/<repo>/
+    ├── settings.toml
+    ├── rules/                       the rules for this folder, and the templates
+    ├── open/
+    │   ├── 007-csv-export/          a spec with tickets
+    │   │   ├── spec.md
+    │   │   ├── PROGRESS.md          how far the build is. Only the main agent writes it
+    │   │   ├── review.md            the review of the whole
+    │   │   └── 01-export-button/
+    │   │       ├── ticket.md
+    │   │       └── review.md        the builder and the reviewer, in turns
+    │   └── 008-keep-header-row/     a spec without tickets
+    │       ├── spec.md
+    │       ├── PROGRESS.md
+    │       └── review.md
+    ├── closed/                      the same folders, when the work is done or dropped
+    └── retros/                      retros over more than one spec
+
+If there is something to put in them, a spec also has `research/`, `evidence/` and `retro.md`.
 
 [`TRACKER.md`](swe-setup/references/TRACKER.md) has the whole list and the rules. What does not have to last, agents say in their panes.
 
 Tools such as mise should trust `~/agents/worktrees` and not all of `~/agents`, because `references` holds other people's code.
 
-**Numbers.** Each project has one count for specs and single issues, and a number is never used again. `7` is a work item, `7/02` is a ticket of spec 7, and `#123` is an issue or a pull request on the git host.
+**Numbers.** Each project counts its specs, and never uses a number again. `7` is a spec, `7/02` is its second ticket, and `#123` is an issue or a pull request on the git host.
 
 ## Install
 
@@ -156,12 +161,12 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **Only risky changes get a review.** Reviews found one real fault in 20 ordinary changes, and three in 8 risky ones *(here)*. A revert undoes an ordinary mistake. The retro counts such fixes, to show whether the rule is too loose.
 - **A talk covers only what I cannot judge from a first version.** One version costs less of my time than a question about what I mean by "nicer".
 - **A bug goes directly to a builder.** One builder alone fixed the cause of four out of four planted bugs. With a debugger first, the same fix took more than three times as long *(here)*. If the builder cannot reproduce the bug, it stops and asks. Without that rule, agents fixed a guess, and reviewers passed it.
-- **One change is an issue, and only bigger work is a spec.** A spec costs a final check and a retro. It has as few tickets as one reviewer can read whole. Two very small tickets took 18 minutes, and one agent did the same in 74 seconds *(here)*. The 500 lines are a guess about what a reviewer can read. The builder is not the limit: one wrote a thousand lines in less than six minutes *(here)*.
+- **Every written change is a spec, and only a big one gets tickets.** Tickets cost a final check and a retro. There are as few as one reviewer can read whole. Two very small tickets took 18 minutes, and one agent did the same in 74 seconds *(here)*. The 500 lines are a guess about what a reviewer can read. The builder is not the limit: one wrote a thousand lines in less than six minutes *(here)*.
 
 ### The commands
 
 - **Five commands, one for each phase.** Debugging, review, prototypes and the writing of the spec are steps inside them. Seven agents from three vendors, which did not know the design, mostly divided the work the same way *(here)*. Until 25 December, a separate command, `swe-spec`, wrote the spec. Runs with it and without it were equally reliable *(here)*, so I removed it.
-- **The four working commands start with the same three tables.** These are `swe`, `swe-align`, `swe-apply` and `swe-retro`. The tables say what the command does with every input, what it needs, and every way in which it can end. The rows and their order are the same in all four, and only the answers differ. Before, each command said this in its own prose, and I often found a condition that one of them did not cover. A new condition gets a row in all four. `swe-setup` and `swe-eval` do not receive work items, so they have no such tables.
+- **The four working commands start with the same three tables.** These are `swe`, `swe-align`, `swe-apply` and `swe-retro`. The tables say what the command does with every input, what it needs, and every way in which it can end. The rows and their order are the same in all four, and only the answers differ. Before, each command said this in its own prose, and I often found a condition that one of them did not cover. A new condition gets a row in all four. `swe-setup` and `swe-eval` do not receive specs, so they have no such tables.
 - **`swe` is the one place to start and to continue.** It looks for unfinished work before anything new, so nobody forgets work or does it twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it. No step starts a session with it, because such a session would only start another one. A step that has to choose a command for a request reads the same file and does it itself. Agents do not load `swe` in every session, because that cost other projects tokens and gained nothing.
 - **Instructions, and no script.** Until 27 December, three scripts with 1,600 lines wrote the workflow folder, opened the panes, and looked for what a test run left behind. Plain instructions of the same length did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22. They also found slightly more planted leftovers, 84 of 84 against 83 *(here)*. A fourth script woke the main agent when another agent stopped. The multiplexer's own command does that now.
 - **Simplified Technical English.** On 27 December I read the skills for the first time and could not follow them. The sentences were long, and one thing had several names. All skills now follow [a skill for that standard](https://github.com/danyuchn/asd-ste100-skill): short sentences, one instruction in each, and one word for one thing. Its checker finds long sentences and semicolons. It does not find a rule that a rewrite lost, so somebody has to compare the old and the new text.
@@ -181,11 +186,11 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **A new builder for each ticket, at most three agents at work, and only on separate code.** On tasks that conflict, agents side by side passed 16%, and agents one after the other passed 54% (ParallACT). In another study two to four agents did best, and eight did worse (CAID).
 - **Live sessions in panes, and not commands that print one answer.** I can watch the agents and type to them. A builder still knows its work when it answers its review.
 - **One main agent and one build for each project.** With two, I had to know which of them should hear what I said.
-- **Only the machine settings name agents and models,** so a new plan or vendor is one edit. At first, every project had such a table.
+- **Only the project's `settings.toml` names agents and models.** For a while, one file did this for the whole machine. I prefer one file for each project, with everything in it. The cost is that a new plan or vendor is one edit in each project. The file is TOML, because it is data. A start command stands there exactly as it is typed. Everything that this workflow keeps on a machine is under `~/agents`.
 
 ### Quality
 
-- **On trial: a spec reader for each spec.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get the open questions once, and never a second time. The idea comes from [superpowers](https://github.com/obra/superpowers), and the evidence is thin. There, it made one clear catch, and an earlier, more general reviewer brought nothing. I will remove it unless `swe-eval` shows that it prevents stopped or wrong builds. I tried it on three finished specs. It found questions at which their builders had guessed. It did not find what stopped the one build that did stop, because only the code showed that *(here)*.
+- **On trial: a spec reader for each spec with tickets.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get the open questions once, and never a second time. The idea comes from [superpowers](https://github.com/obra/superpowers), and the evidence is thin. There, it made one clear catch, and an earlier, more general reviewer brought nothing. I will remove it unless `swe-eval` shows that it prevents stopped or wrong builds. I tried it on three finished specs. It found questions at which their builders had guessed. It did not find what stopped the one build that did stop, because only the code showed that *(here)*.
 - **A test has to fail without the change.** The builder writes one test at a time and sees it fail. It never writes all of them first, because that tests what it only imagined. Test-first as a fixed ritual showed no gain in 183 fixes of gstack, so only the proof counts. The reviewer checks that the tests can fail.
 - **A final check of the whole spec.** Each review sees only one ticket. The final check counts only for the exact code on which it ran, so it runs again when the default branch moves. After two failures I get the branch as it is, so that the loop ends.
 - **The agents say what they did not run.** A reviewer then answers `unverified`, and that waits for me.
@@ -198,8 +203,9 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **Files, and not GitHub issues.** Every agent can read files without a login, and my plans stay private. The first version offered both, and its GitHub half was longer and never ran. The cost is that I cannot answer from GitHub, and others cannot follow the work.
 - **Outside the project.** A committed spec would differ on every branch. If git ignored it inside the project, npm and pnpm would publish it *(here)*, and it would go when somebody deletes the project.
 - **No workflow file in a worktree.** Everything that has to last goes straight to its place in the workflow folder, written by the agent that it comes from. Everything else is said in the pane. Until 2026-12-27, each agent worked on copies in its worktree, because I assumed that it could not reach further. The agents that I tried can. Some need an option for one more folder, which the setup finds. Agents could now change each other's files. So only the main agent saves, and it undoes what was not an agent's to change.
-- **Three states that say who acts next:** `draft`, `ready-for-agent` and `needs-a-human`. A finished work item is `closed` or `dropped`. There is no state for "somebody builds this now", because it would be wrong after a crash. The build notes show it.
+- **Three states that say who acts next:** `draft`, `ready-for-agent` and `needs-a-human`. A finished spec is `closed` or `dropped`. There is no state for "somebody builds this now", because it would be wrong after a crash. The progress file shows it.
 - **A worktree only for work that changes or tests code.** A researcher, a code reader and a spec reader only read, so they work in the main folder. A debugger and a prototyper get a worktree. Until 2026-12-27, every helper got one, and each had to be prepared and removed for nothing. The cost is that only the instructions keep a reader from changing my files. So the main agent compares `git status` before and after.
+- **Few files, and the same ones for every spec.** Until 2026-12-27, a build could leave more than ten kinds of file, and a small change had other files than a big one. I could not find my way in them. Now there is the spec, the progress file in capitals, and one review file in which the builder and the reviewer take turns. Tickets are the only difference. The cost is that two agents write in one file. So the main agent compares it with the last save after each turn.
 - **The project gets only what helps everybody:** `AGENTS.md`, `GLOSSARY.md`, and lasting decisions in `docs/adr/`. If they are missing, it also gets a check script, a CI workflow and `CODEOWNERS`. A project that has its own ways keeps them.
 - **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions that it found in them *(here)*. The workflow takes over a feature only if the licence allows it.
 
@@ -211,11 +217,13 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 
 ## What has been tried
 
+- **Worked with the few files:** three builds in the evening of 2026-12-27, one after the other. The first was a build without tickets that had stopped, with a fault that I had put into it. The reviewer found the fault, another builder fixed it, and the second review passed, all in one `review.md`. The second had two tickets. The default branch moved with a conflict, so a rebase, its review and the final check went into one file too. The third was a small change of a text, and all its agents started from `settings.toml`. I had filled in that file by hand.
 - **Worked:** more than forty builds between 2026-12-23 and 2026-12-27. Two of them were whole projects, from an idea to merged code. Three of four SWE-bench Verified tasks also passed. Pi or Claude Code led the builds, and Claude Code, Codex and Antigravity had the other jobs. A plain repository on the same machine took the place of the git host. The last four builds ran without the workflow's scripts, three in one multiplexer and one in another. In the second one, the wait is a shorter command now, which ran only in short tests. The wait in the background ran only with a replacement for the real tool. The spec reader ran once in a real talk.
 - **Worked with agents that no skill can know:** two invented ones, each with its own command, flags and rules. One of them takes no prompt when it starts, shows no state, and has no list of its sessions. The setup learned that from their help and its trials, and asked me twice. Then a change with a review went from one sentence to merged code. On a machine with one vendor, the build started nothing until I allowed that vendor to review its own work. For the real agents, Pi led one setup. It found start commands much like those that I had used for days.
-- **Worked without a workflow file in a worktree:** the newest build, on 2026-12-27, and the first one with the text in Simplified Technical English. It was a spec with two tickets, from the start of the build to the retro. The builder, the reviewer and the final checker each wrote straight into the workflow folder, and no worktree held a file of the workflow. A researcher did the same, and a spec reader gave its questions on its screen. A reviewer that was not allowed to write there showed its verdict on its screen. Later, two researchers worked in a main folder with unsaved changes. Both measured what they had to, and left the folder as it was.
+- **Worked without a workflow file in a worktree:** an earlier build of 2026-12-27, and the first one with the text in Simplified Technical English. It was a spec with two tickets, from the start of the build to the retro. The builder, the reviewer and the final checker each wrote straight into the workflow folder, and no worktree held a file of the workflow. A researcher did the same, and a spec reader gave its questions on its screen. A reviewer that was not allowed to write there showed its verdict on its screen. Later, two researchers worked in a main folder with unsaved changes. Both measured what they had to, and left the folder as it was.
 - **Rehearsed, not built:** more than a hundred inputs to the four working commands, on a practice folder with a replacement for GitHub. New agents said what they would do with each input. In ten cases they also wrote the files. The first rounds found an approved spec that would start without my new words. They also found another person's issue that could start without my yes. After the rewrite in Simplified Technical English, new agents went through 64 inputs again, and each ended as intended.
 - **Not tried yet:**
+  - Claude Code as a builder with the workflow folder opened to it. It asks whether to trust that folder, in every new session. The setup now finds this question and tells me how the answer lasts
   - GitHub or GitLab
   - any other real agent
   - a message from the host about a merge

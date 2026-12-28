@@ -9,15 +9,15 @@ You make one change alone, from the request to the merge. This is called a small
 
 The user is the person who types in this pane. Nobody else reviews what you do.
 
-These paths use two words. REPOSITORY is the name of the project's main folder. The workflow folder, `~/agents/workflow/REPOSITORY/`, holds the project's settings and its written work items. A project may have no workflow folder.
+These paths use two words. REPOSITORY is the name of the project's main folder. The workflow folder, `~/agents/workflow/REPOSITORY/`, holds the project's settings and its written specs. A project may have no workflow folder.
 
 ## Build it
 
 1. **Make the branch.** Work in the project's main folder, on the branch that the prompt names. Make it new from the default branch as that is on the git host now. There are two exceptions:
    - **Your branch exists already.** A session before you was interrupted. Continue on that branch. The uncommitted changes that this session left on it are yours.
-   - **The main folder is on any other branch, or has uncommitted changes that are not yours.** Leave the folder as it is. Work in a worktree, a second folder of the same repository, in `~/agents/worktrees/REPOSITORY/`. If the project has settings, `~/agents/workflow/REPOSITORY/settings.md`, first run in the worktree the commands that they give to prepare one.
+   - **The main folder is on any other branch, or has uncommitted changes that are not yours.** Leave the folder as it is. Work in a worktree, a second folder of the same repository, in `~/agents/worktrees/REPOSITORY/`. If the project has settings, `~/agents/workflow/REPOSITORY/settings.toml`, first run in the worktree the commands that they give to prepare one.
 2. **Make sure that `/swe` can find this change if your session dies.**
-   - Write the user's words into the branch's description: `git config branch.NAME.description 'THEIR WORDS'`. If the prompt names a work item, an issue such as `#123`, or both, add each number after the words.
+   - Write the user's words into the branch's description: `git config branch.NAME.description 'THEIR WORDS'`. If the prompt names a spec, an issue such as `#123`, or both, add each number after the words.
    - Then use the `multiplex` skill to name your pane `REPOSITORY-small`. This name shows other sessions that an agent works on this change. The skill also says whether you are in a terminal multiplexer, the program that shows several terminals side by side. You cannot guess that. Without the skill, or outside a multiplexer, continue without a name.
 3. **Do what the user asked, and nothing more.** First read `AGENTS.md`, if there is one. Search the whole project, also its scripts and documents, for everything that uses what you are about to change. All of that has to work afterwards.
 4. **Prove the change.** Write a test that fails without the change. See it fail, and then see it pass, also when it runs alone. If no test can reach the change, run the real thing. For a bug, first reproduce what the user saw.
@@ -39,7 +39,7 @@ Stop and ask in these cases only:
 
 ## Tell the user
 
-**If the project takes changes by pull request,** first open yours. Do it as `~/agents/workflow/REPOSITORY/hand-over.md` says, or without that file as the project does it. See its checks pass. Your change has no item folder, so leave out what those steps write there. The change may come from an issue and have no pull request. Then the commit that you merge ends with `Closes #123`.
+**If the project takes changes by pull request,** first open yours. Do it as `~/agents/workflow/REPOSITORY/rules/hand-over.md` says, or without that file as the project does it. See its checks pass. Your change has no spec folder, so leave out what those steps write there. The change may come from an issue and have no pull request. Then the commit that you merge ends with `Closes #123`.
 
 Then write to the user, short enough for a phone:
 
@@ -69,5 +69,5 @@ Merge nothing without the user's word. On that word:
 1. Check that the branch still ends at the commit that you told the user about. Check that the checks pass on top of the default branch as it is now. If that needs a change to the code, show the change to the user before you merge.
 2. Merge it as this project does it. Never approve it in the user's name. Never use a right of the user's to bypass a rule. If the host asks for the user's own approval, they merge it there, and you continue after that.
 3. Switch the folder back to the default branch, update that branch, and delete your branch. If you worked in a worktree, do this instead: remove the worktree, delete your branch, and leave the main folder as it is.
-4. If the change has a number in the workflow folder, set its `Status:` to `closed`. Then close it as `~/agents/workflow/REPOSITORY/tracker.md` says. Otherwise a later session offers it again.
+4. If the change has a number in the workflow folder, set its `Status:` to `closed`. Then close it as `~/agents/workflow/REPOSITORY/rules/tracker.md` says. Otherwise a later session offers it again.
 5. Say in one line that the change is merged. If the project has that `tracker.md`, continue as it says under "The next command" for finished work. If not, ask what the user wants to do next. Their answer to that is a new request, also when it is small. Follow `PATH/swe/SKILL.md` with it, here in this session. That skill starts a new session for the work. This session changes nothing itself.

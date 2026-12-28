@@ -1,6 +1,6 @@
 # When a workflow folder exists already
 
-For step 1 of `SKILL.md`. The `settings.md` of a workflow folder names the main folder that it belongs to.
+For step 1 of `SKILL.md`. The `settings.toml` of a workflow folder names the main folder that it belongs to.
 
 **The workflow folder has this project's name:**
 
@@ -11,6 +11,6 @@ For step 1 of `SKILL.md`. The `settings.md` of a workflow folder names the main 
 
 **In both cases, if the main folder was moved or renamed,** propose these steps:
 
-1. Fix the main folder's line in `settings.md`, and the paths in the build notes of open builds.
+1. Fix `main_folder` in `settings.toml`, and the paths in the progress files of open builds.
 2. Give the project's folders in `~/agents/workflow/`, `~/agents/worktrees/` and `~/agents/references/` its new name.
 3. Then run `git worktree repair` with the path of each worktree.
