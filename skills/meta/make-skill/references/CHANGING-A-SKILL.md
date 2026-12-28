@@ -1,10 +1,43 @@
 # Changing a skill
 
-A change to a skill the owner already has, finished or draft, goes through the same five steps, each cut down to the change.
+This file is for a change to a skill that the owner already has, finished or draft. Such a change goes through the same five steps. In each step, do only what the change needs.
 
-- **Step 1.** Before anything else, read all of that skill, from the folder the owner gives, and the owner's skills that call on it or that it relies on. Then do item 6 for the skill as it stands. Items 1 and 2 are for what came from a conversation, and one thing in them applies here: ask what the owner has had to put right when the skill was used. The examples in item 3 are requests to the skill. Item 4 asks whether the skill should change at all, and "no change" is an answer. Where the owner named no change, compare the skill with the house rules and, for a procedure, with "Write it" in `references/PROCEDURE.md`, propose what would change, and have the owner confirm that as the idea.
-- **Step 2** starts with item 4, the subject's own sources, and researches only what they and the owner's tests leave open. Each researcher gets a question in place of an angle, with what would count as an answer, so that it can stop there. Show the owner the questions before you send anyone: they may cut the list or skip the research. One wave, and a second only for leads on the change. Report a defect you find in the skill itself with the findings; one found in a skill beside it is reported too, and named for a later run. The step ends when the owner has decided to go on changing their skill or to replace it with one that was found.
-- **Step 3** asks the questions the change touches. For a skill that never went through the questions, show your answer to each of the others in one list, for the owner to confirm together.
-- **Step 4** first copies the skill's folder to a temporary one: step 5 needs the version before the change, and there may be no git history to take it from. Then it edits the skill in place, under its name, and puts each correction where the house rule on gotchas says. Give the owner the line count before and after, and the reason if the skill grew.
-- **Step 5** gives that copy to the fresh agent that would otherwise go without the skill.
-- **"Check"** covers what was changed: the lines written or reworded in this run. Tell the owner what else in the skill fails it, and fix that only if they ask.
+## Step 1
+
+The item numbers below are those of step 1 in SKILL.md.
+
+- Before anything else, read all of that skill, in the folder that the owner gives. Also read the owner's skills that call it, and those that it relies on.
+- Then do item 6 for the skill as it is now.
+- Items 1 and 2 are for what came from a conversation. One thing in them applies here too: ask what the owner had to correct in earlier runs of the skill.
+- The examples in item 3 are requests to the skill.
+- Item 4 asks whether the skill should change at all. "No change" is an answer.
+- If the owner named no change, compare the skill with the house rules. For a procedure, also compare it with "Write it" in `references/PROCEDURE.md`. Propose what would change, and ask the owner to approve that as the idea.
+
+## Step 2
+
+Start with item 4 of that step in SKILL.md, the subject's own sources. Research only what those sources and the owner's tests leave open.
+
+- Each researcher gets a question in place of an angle, what counts as an answer, and the instruction to stop at that answer.
+- Show the owner the questions before you start any researcher. The owner may delete questions or skip the research.
+- Start one wave. Start a second one only for leads that are about the change.
+- If you find a fault in the skill itself, report it with the findings. If you find one in a skill beside it, report that too, and name it for a later run.
+- The step ends when the owner decided to change their skill, or to replace it with one that you found.
+
+## Step 3
+
+Ask the questions that the change affects. If the skill never went through the questions, show the owner your answers to all the others in one list, to approve together.
+
+## Step 4
+
+1. First copy the skill's folder to a temporary folder. Step 5 needs the version from before the change, and git may not have it.
+2. Before the first edit, load the `asd-ste100` skill to write all new and changed text in Simplified Technical English, strict mode.
+3. Edit the skill where it is, under its name. Put each correction where the house rule on gotchas says.
+4. Give the owner the number of lines before and after. If the skill grew, give the reason.
+
+## Step 5
+
+SKILL.md gives the request to one fresh agent without the skill. Here, give that agent the copy from step 4.
+
+## "Check"
+
+It covers only the lines that this run wrote or changed. Tell the owner what else in the skill fails it. Correct that only if they ask.
