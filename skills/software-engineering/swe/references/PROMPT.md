@@ -19,7 +19,7 @@ The reader is an agent that knows nothing of this conversation. Use only the lin
     - Worth checking: what an expert in this would look at and the request does not mention, as a question.
     - Not asked for: what a reader might add and the user did not ask for.
     - Chosen for the user: each choice that you made. Your last message names it, because the user may not have seen it.
-    - Work item: NUMBER, if the request was kept as a draft in the workflow folder.
+    - Spec: NUMBER, if the request was kept as a draft in the workflow folder.
     - The user decides: what is open, for `swe-align`.
 
 - **For one agent alone that changes something here, end the prompt with the line below.**

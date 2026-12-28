@@ -1,6 +1,6 @@
 # Start a helper
 
-A helper is another agent in its own pane. It is a new session with a fresh context. It answers one question, and puts nothing into the project. Its report goes straight into the draft's item folder, to `research/SLUG/report.md`. SLUG is two to four words for the question.
+A helper is another agent in its own pane. It is a new session with a fresh context. It answers one question, and puts nothing into the project. Its report goes straight into the draft's spec folder, to `research/SLUG/report.md`. SLUG is two to four words for the question.
 
 | Helper | Answers | Works in | Its instructions |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ A prototyper that has to make something look like another project gets its clone
 ## Start it and watch it
 
 1. Prepare the folder that the helper works in:
-   - **A worktree:** make it at `~/agents/worktrees/REPOSITORY/align-SLUG/1`, on a branch `align/SLUG`. Make the branch from the default branch, or from the commit that the question is about. If the project's `settings.md` gives a command that prepares a worktree, run it there.
+   - **A worktree:** make it at `~/agents/worktrees/REPOSITORY/align-SLUG/1`, on a branch `align/SLUG`. Make the branch from the default branch, or from the commit that the question is about. If the project's `settings.toml` gives a command that prepares a worktree, run it there.
    - **The main folder:** run `git status --short` there, and keep the result. You compare it when the helper is finished.
 2. The helper's pane gets the name `REPOSITORY-align-SLUG-1`. Write that name on the question's `Open` line, and save.
 3. Write the helper's prompt. It holds:
@@ -46,9 +46,9 @@ A prototyper that has to make something look like another project gets its clone
    - the one question
    - what is already known that matters for the question
    - the folder that it works in
-   - the report folder, `research/SLUG/` in the draft's item folder, with its full path. A second helper on the same question gets `research/SLUG-2/`
+   - the report folder, `research/SLUG/` in the draft's spec folder, with its full path. A second helper on the same question gets `research/SLUG-2/`
    - for a researcher that has to find out how others do it: the folders of the clones in `~/agents/references/REPOSITORY/`, to read first. Add these lines: name each clone's commit and licence, copy no code, and run nothing of theirs. The clones are read-only and stay read-only.
-4. `tracker.md` has a line under "The start command of an agent". Its `START` is the start command that the machine settings give for this helper, character for character. If they name none, use the builder's.
+4. `tracker.md` has a line under "The start command of an agent". Its `START` is the start command of the agent that `[jobs]` in the project settings names for this helper, character for character. If it names none, use the builder's.
 5. Open a pane in the helper's folder that runs that line, with the name from step 2.
 6. Read its screen until it has started on its task. Check that the whole prompt arrived. If its screen shows a question, the user has to answer it. Tell the user which pane it is.
 7. If another decision does not depend on the answer, continue with that one. Look at the helper's pane each time after the user answers. If you have a tool that waits in the background, as the `multiplex` skill says, start that wait at once. If you have none, wait in your turn when nothing else is left to discuss, and tell the user so.
@@ -59,7 +59,7 @@ Leave the helper's question to the helper. If you read for it yourself, you fill
 
 **If the helper stopped at a question or an error, or its report is missing or not finished,** remove nothing. Tell the user which pane it is and what it shows, or type to the helper that it has to finish.
 
-**If the project's `settings.md` says that worktrees share something,** run one helper with a worktree at a time.
+**If the project's `settings.toml` says that worktrees share something,** run one helper with a worktree at a time.
 
 **If the decision list names a helper that an earlier session started,** that helper is yours now:
 

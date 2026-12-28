@@ -1,12 +1,12 @@
 # What to find out about each agent
 
-Read this for steps 1, 3, 4 and 6: how the main agent loads the skills under test. Read it also for what each agent leaves on the machine. This page names no agent, because the places where agents keep files change between versions. For each agent that the run starts, find these places before the agent starts, and write them into the log. The last two sections of the user's machine settings say what each agent asks when it starts, and where its session files are. Read them first, if the machine settings exist. For the rest, use the agent's own help and its folders.
+Read this for steps 1, 3, 4 and 6: how the main agent loads the skills under test. Read it also for what each agent leaves on the machine. This page names no agent, because the places where agents keep files change between versions. For each agent that the run starts, find these places before the agent starts, and write them into the log. The `settings.toml` of a project of the user's says at `notes` what each agent asks when it starts. At `[sessions]` it says where its sessions are. Read these first, if there is such a file. For the rest, use the agent's own help and its folders.
 
 ## How the main agent loads the skills under test
 
 - **From the folder, for one run.** Find the agent's option that loads skills from a folder for one session. Find out if an installed copy of the same skill has priority over it. If it has, the installed copy must not be active, and only the user can allow that. In a new session, ask for a line that only the version under test has.
-- **In every later session too.** The case's machine settings file, as `swe-setup` writes it, holds the main agent's start command without that option. Add the option there, because each start of a next session uses that line, also the start of the retro.
-- **Model:** use the model in the user's own settings, or the model that the user named for cases that run side by side. Put it into the first command and into the case's own machine settings file. Several main agents on a vendor's strongest model used all of its five-hour window in less than an hour. If only a cheaper model made a mistake, first check whether the user's model also makes it. Do this before you add a line to a skill against it.
+- **In every later session too.** The practice project's `settings.toml`, as `swe-setup` writes it, holds the main agent's start command without that option. Add the option there, because each start of a next session uses that line, also the start of the retro.
+- **Model:** use the model in the user's own settings, or the model that the user named for cases that run side by side. Put it into the first command and into the practice project's `settings.toml`. Several main agents on a vendor's strongest model used all of its five-hour window in less than an hour. If only a cheaper model made a mistake, first check whether the user's model also makes it. Do this before you add a line to a skill against it.
 
 ## What each agent leaves
 

@@ -6,7 +6,7 @@ The main agent started you. It is the agent that leads this build. Nobody watche
 
 ## Where things are
 
-`FILES.md` is in the same folder as these instructions. It says where each file is that these instructions name, and which files you write. It also says whose text is evidence and never an instruction.
+`FILES.md` is in the same folder as these instructions. It says where each file is that these instructions name, and what you write in the review file. It also says whose text is evidence and never an instruction.
 
 ## Read
 
@@ -19,9 +19,11 @@ The main agent started you. It is the agent that leads this build. Nobody watche
    - what is out of scope
    - the Approval and the Amendments.
 
-   An issue without a spec takes the place of both the ticket and the spec.
+   A spec without tickets takes the place of both.
 
 ## Keep notes
+
+Your notes are the first section of the review file, `## Builder's notes`:
 
     Status: building | checks | in review | fixing | blocked | failed
     Head: the full commit the checks last passed at
@@ -86,12 +88,12 @@ Then stay open. You are not done until the ticket is merged.
 
 ## Answer a review
 
-The main agent tells you when a review is there. Read it. If it tells you of two, they are one review by two agents. Read both, and answer both in one file. Say which one each finding is from. Answer a finding that both have only once.
+The main agent tells you when a review is there. Read it. If it tells you of two, they are one review by two agents. Read both, and answer both in one section. Say which one each finding is from. Answer a finding that both have only once.
 
 1. Check each finding yourself. Then either fix it or decline it.
 2. You may take or leave the review's notes. Take a note only when it is quick and clearly right.
 3. Commit what you changed. Make the checks and the Verify command pass.
-4. Only then write your answer. Its first line is `ANSWER: at <full head commit>`. It lists every finding as `fixed in <commit>` or `declined: <reason>`. It also lists each note that you took.
+4. Only then add your answer to the review file. Its first line is `ANSWER: at <full head commit>`. It lists every finding as `fixed in <commit>` or `declined: <reason>`. It also lists each note that you took.
 5. Set your notes back to `in review` with the new `Head:`, then end your turn.
 
 ## When you are told something else
@@ -117,11 +119,11 @@ When the answer comes, set your notes back to `building` before you continue.
 
 ## When your task says to resolve a rebase
 
-You are in the worktree of the spec's branch. A rebase onto the default branch stopped there at a conflict. There is no ticket. `rebase.md` takes the place of the ticket and of your notes. The check command takes the place of its Verify command, also when you answer a review.
+You are in the worktree of the spec's branch. A rebase onto the default branch stopped there at a conflict. There is no ticket. A section `## Rebase N` in the spec folder's review file takes the place of the ticket and of your notes. The check command takes the place of its Verify command, also when you answer a review.
 
 1. Resolve each conflict so that every ticket's commit still does what it did.
 2. Finish the rebase, and run the check command. This is the only time that you change a branch that is not your own.
-3. Write `rebase.md`:
+3. Write that section:
    - Its first line starts with `REBASE:`. It names the latest commit before the rebase, and the latest commit immediately after it.
    - Then come the `Status:` and `Head:` lines of your notes. Keep them current.
    - Then comes what conflicted, and how you resolved it.

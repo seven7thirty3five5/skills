@@ -1,6 +1,6 @@
-# A spec
+# A spec with tickets
 
-Steps 2 to 5 of `SKILL.md`, for a spec and its tickets.
+Steps 2 to 5 of `SKILL.md`, for a spec that was split.
 
 ## Step 2: Build the tickets
 
@@ -16,7 +16,7 @@ Steps 2 to 5 of `SKILL.md`, for a spec and its tickets.
 - the branches
 - the builders' notes
 - the verdicts and the answers
-- the build notes. They say what you started already, and whom you told already, so that no run does the same thing twice. They name commits by their titles, because a rebase gives every commit a new ID.
+- the progress file. It says what you started already, and whom you told already, so that no run does the same thing twice. It names commits by their titles, because a rebase gives every commit a new ID.
 
 What "the checks pass" means:
 
@@ -26,15 +26,15 @@ What "the checks pass" means:
 | Stage | How you know | What you do |
 | --- | --- | --- |
 | Waiting | A ticket that blocks it is not merged | Nothing |
-| Free to start | Nothing blocks it, and the build notes show no builder | Start a builder |
-| Being built | The build notes show a builder, and its checks do not pass yet | Nothing, unless the builder was quiet too long or its notes say `blocked` or `failed` |
-| Under review | The build notes show that a review started, and there is no verdict since then | Nothing |
+| Free to start | Nothing blocks it, and the progress file shows no builder | Start a builder |
+| Being built | The progress file shows a builder, and its checks do not pass yet | Nothing, unless the builder was quiet too long or its notes say `blocked` or `failed` |
+| Under review | The progress file shows that a review started, and there is no verdict since then | Nothing |
 | To review | Its checks pass, a review is left, and no review runs. One of these is also true: there is no verdict yet. Or an `ANSWER:` to the last verdict names the latest commit. Or the latest commit changed since a `pass` | Start its reviewer. For its second review, type to that reviewer |
 | To fix | The latest verdict says `changes`, and no `ANSWER:` follows it yet | Tell its builder once that the review is there |
 | Not verified | The latest verdict says `unverified`. Or it lists something under `Not verified` that nobody ran since then | If the verdict also names something to fix, first tell its builder to fix it. Then the ticket waits for the user, even if reviews are left. Either the user gives what is missing, and the same review is finished. Or they say to merge without it |
 | To merge | Its checks pass. A `pass` verdict, or the user's word to merge without one, names the latest commit. When no review is left, the rules below the table can also allow it | Merge it into the spec's branch |
-| Merged | Its line says `merged`, or a commit with its title is in the spec's branch | Nothing, if the build notes say how the checks went after the merge. Otherwise, run the checks first |
-| Waiting for the user | The build notes say so, and no answer follows | Nothing until the user answers |
+| Merged | Its line says `merged`, or a commit with its title is in the spec's branch | Nothing, if the progress file says how the checks went after the merge. Otherwise, run the checks first |
+| Waiting for the user | The progress file says so, and no answer follows | Nothing until the user answers |
 
 **A ticket needs the user's OK** if the spec's approval lists it, or if a verdict on it has a `STOP:` line. Never merge such a ticket without the user's answer. When it would otherwise be merged, it waits for the user.
 
@@ -43,16 +43,16 @@ What "the checks pass" means:
 - A `changes` verdict without an answer is still "To fix".
 - A second answer that declines a finding waits for the user.
 - A ticket that is "Not verified" stays so.
-- In every other case, merge the ticket when its checks pass at its latest commit, also without a `pass` verdict for that commit. Examples are a second answer that fixed everything, and a rebase after a pass. List the commit in the build notes, so that the final checker looks at it first.
+- In every other case, merge the ticket when its checks pass at its latest commit, also without a `pass` verdict for that commit. Examples are a second answer that fixed everything, and a rebase after a pass. List the commit in the progress file, so that the final checker looks at it first.
 
 **Start a builder.**
 
 1. Name its branch for what the ticket delivers: a short slug from its title without the Conventional Commit prefix, such as `export-button`. If that name exists already, add the ticket's number to the end.
 2. Create the branch from the latest commit of the spec's branch. Its worktree is `~/agents/worktrees/REPOSITORY/NUMBER/SLICE`: the spec's number, then the branch.
-3. Write the builder and its branch into the build notes.
+3. Write the builder and its branch into the progress file.
 4. Start the builder's agent there with `agents/BUILDER.md`.
 
-Build tickets at the same time only if they do not touch the same code. `settings.md` can say that worktrees share something, such as a database or a port. Then only one agent works at a time.
+Build tickets at the same time only if they do not touch the same code. `settings.toml` can say that worktrees share something, such as a database or a port. Then only one agent works at a time.
 
 **Review.** Make a detached worktree of the ticket's latest commit, at the builder's path with `-review` added. Start the reviewer there with `agents/REVIEWER.md`. A second review is the same reviewer's second turn: move its worktree to the new latest commit, then type to it. A ticket gets at most two reviews.
 
@@ -62,7 +62,7 @@ Build tickets at the same time only if they do not touch the same code. `setting
 2. Merge the ticket as one squashed commit in the worktree of the spec's branch, with the ticket's title. Give the title to `git commit` from a file, with `-F`.
 3. If the merge conflicts, undo it with `git reset --merge`. After a squash, `git merge --abort` has nothing to abort. Then type to the builder to rebase onto the spec's branch.
 4. After the commit, set the ticket's `Status:` to `merged`.
-5. Tell the user once which choices the builder's notes list as left open by the ticket. Keep these choices in the build notes. The build does not wait for the user here. If the user wants a choice changed, that becomes a fix ticket.
+5. Tell the user once which choices the builder's notes list as left open by the ticket. Keep these choices in the progress file. The build does not wait for the user here. If the user wants a choice changed, that becomes a fix ticket.
 6. Close the ticket's panes. Remove its worktrees and delete its branch, as `references/WORKTREES.md` says.
 7. Run the check command on the spec's branch at its new commit. If it fails twice, write a fix ticket under the spec that names what failed. Start a builder on it.
 8. If the default branch moved and no agent works, rebase as step 3 says before the next builder starts.
@@ -73,7 +73,7 @@ Build tickets at the same time only if they do not touch the same code. `setting
 - no agent of the build is open
 - nothing waits for the user.
 
-Do this before you start anything else, also before the final check. Write it into the build notes. Then open the main agent on this command with the spec's number, as `tracker.md` says under "Open the main agent".
+Do this before you start anything else, also before the final check. Write it into the progress file. Then open the main agent on this command with the spec's number, as `tracker.md` says under "Open the main agent".
 
 Done when: every ticket is merged or dropped, and the checks pass at the latest commit of the spec's branch.
 
@@ -88,7 +88,7 @@ Start this step when every ticket is merged or dropped and the spec's branch pas
 3. Treat the two like the builder and the reviewer of a ticket. A `changes` verdict goes back to that builder. A `STOP:` line waits for the user. There are at most two reviews.
 4. At the point where a ticket would be merged, close both and continue.
 
-**Then start the final checker** there with `agents/FINAL-CHECKER.md`. Its check command is the full check from `settings.md`. Its task lists the commits that were merged without a review of their final form, by the IDs that they have now.
+**Then start the final checker** there with `agents/FINAL-CHECKER.md`. Its check command is the full check from `settings.toml`. Its task lists the commits that were merged without a review of their final form, by the IDs that they have now.
 
 **Read the whole summary.** The final check failed if the summary shows one of these, whatever its first line says:
 
@@ -103,11 +103,11 @@ Start this step when every ticket is merged or dropped and the spec's branch pas
 - After a second failure, start nothing more. Hand over the branch, and show the failures.
 - A final check that you repeat only because of a rebase does not count toward the two.
 
-Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest commit of the spec's branch. Or a second final check failed, and the build notes say so.
+Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest commit of the spec's branch. Or a second final check failed, and the progress file says so.
 
 ## Step 4: Hand over the branch
 
-Hand over the spec's branch to the user, as `hand-over.md` in the workflow folder says. Include:
+Hand over the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, include:
 
 - what nobody verified
 - the checks that failed at random

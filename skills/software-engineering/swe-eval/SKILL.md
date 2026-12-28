@@ -36,7 +36,7 @@ The steps decide what the assignment leaves open. The assignment may name the lo
 - The user said that this session may open panes in their multiplexer, start their agents and create projects. The assignment contains their words. If it does not, ask.
 - A folder for projects and a folder for the log, both from the assignment or the user. The log folder is outside every project.
 - This session's shell can open a pane in the multiplexer, type into it, read it and ask its state. Load the `multiplex` skill now to check this. Use that skill for every pane of the run. Without that skill, the multiplexer's own guide has the commands.
-- The agents that the cases need are installed and signed in. The user's machine settings, `~/.config/swe/settings.md`, say which agent does which job. If there are no machine settings, ask the user.
+- The agents that the cases need are installed and signed in. The settings of one of the user's projects, `~/agents/workflow/*/settings.toml`, say which agent does which job. If there are none, ask the user.
 
 **Done.** All of these are true:
 
@@ -107,7 +107,7 @@ Done when: `start` holds `look.sh`, `before.txt` and those three files, and the 
 A case is one thing that a user does with the workflow, with a way to tell if it went right. Take the cases from the assignment. If the assignment leaves cases open, read `references/CASES.md` and "What has been tried" in the README. Choose what was not tried, or what went wrong last time. Spread the cases over:
 
 - kinds of project
-- the steps that a work item or small change can have
+- the steps that a spec or small change can have
 - the things that happen to a project after its first merge.
 
 Write each case in the log before you run it:
@@ -134,16 +134,15 @@ Without that permission, give the project a bare repository in the projects fold
 
 - Tell the setup so.
 - Let the setup write plain `git push` in the settings file, and skip the account and the rules.
-- At a hand-over, read `pull-request.md` as the pull request. Merge the pushed branch into the bare repository yourself.
+- At a hand-over, read the section `## Pull request` of `PROGRESS.md` as the pull request. Merge the pushed branch into the bare repository yourself.
 
-Then run `swe-setup` in the project as its user. That run is also a case: the setup is the first thing that a user sees. In the text after the command, name a machine settings file for this case only, in the log folder. Otherwise the setup reads or writes the user's own. Before the setup, make that file a copy of the user's file, because it takes a while to learn about every agent. Do not copy it if the case is a machine without settings. After the setup, change the main agent's start command in that file as `references/EACH-AGENT.md` says. The command must load the skills under test and name the model of this case. The workflow starts each later main agent from that line. Without the change, those agents get the user's own model, and an installed copy of the skills or none.
+Then run `swe-setup` in the project as its user. That run is also a case: the setup is the first thing that a user sees. The setup proposes the agents of another project that has settings, because it takes a while to learn about every agent. If the case is a machine without settings, say so in the text after the command. Then the setup finds out about the agents from the start. After the setup, change the main agent's start command in the project's `settings.toml` as `references/EACH-AGENT.md` says. The command must load the skills under test and name the model of this case. The workflow starts each later main agent from that line. Without the change, those agents get the user's own model, and an installed copy of the skills or none.
 
 Done when, for each project:
 
 - nothing is uncommitted
 - its check command passes on the default branch
-- the last line of its settings names the case's own machine settings file
-- the main agent's start command in that file loads the skills under test, on the model of its case.
+- the main agent's start command in its `settings.toml` loads the skills under test, on the model of its case.
 
 ## Step 4: Run and judge the cases
 

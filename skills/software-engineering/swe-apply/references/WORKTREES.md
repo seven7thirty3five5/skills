@@ -5,18 +5,20 @@ For the main agent. Use this page:
 - when an agent's turn ended
 - before you remove a worktree.
 
-A worktree holds the project's code and nothing of this workflow. Agents read their files in the item folder and write their own files there, as `agents/FILES.md` says.
+A worktree holds the project's code and nothing of this workflow. Agents read their files in the spec folder and write their own files there, as `agents/FILES.md` says.
 
 ## When an agent's turn ended
 
-1. **Look at what changed** in the item folder: `git status --short --untracked-files=all` there. You saved before you started the agent, so what is new comes from an agent or from you.
-   - An agent writes only the files that `agents/FILES.md` gives to its job. If it changed another file, restore that file from the last save. If it added another file, take it out. Write this into the build notes.
-   - The machine settings may say that an agent cannot write there. Then read its text from its pane, and save it word for word in its place.
-2. **Check that the file is finished.** A review or a final check is unfinished if one of these is true:
+1. **Look at what changed** in the spec folder: `git status --short --untracked-files=all` and `git diff` there. You saved before you started the agent, so what is new comes from an agent or from you.
+   - An agent writes only what `agents/FILES.md` gives to its job. If it changed another file, restore that file from the last save. If it added another file, take it out.
+   - In a review file, it only adds its own section. The builder also changes its own notes, and the `Status:` and `Head:` lines of its rebase. If the diff takes away or changes any other line, put that line back as it was. Keep the new section.
+   - Write both into the progress file.
+   - If `writes_workflow_folder` is `false` in the agent's entry, it cannot write there. Then read its text from its pane, and save it word for word in its place.
+2. **Check that the section is finished.** A review or a final check is unfinished if one of these is true:
    - its first line, the verdict, is missing
    - its agent stopped before the end of its turn, whatever the first line says.
 
-   An unfinished one counts as nothing. If its agent is gone, delete the file before you start another agent for the job. The next agent uses the same number.
+   An unfinished one counts as nothing. If its agent is gone, delete the section before you start another agent for the job. The next agent uses the same number.
 3. **Save,** as `tracker.md` says.
 
 ## Removing a worktree
