@@ -225,10 +225,7 @@ The spec goes into the project that the change belongs to. A change to checks or
 - **It is the user's.** That repository needs `/swe-setup` like any other. If it is not set up, make the change a `draft` in this project that says where it belongs. Tell the user what it waits for.
 - **It is another person's.** Offer the change to its owner, as an issue in their repository. Show the user the exact text, with nothing in it about this project or this machine. Post it only on the user's yes. There is nothing to build here for it.
 
-Two kinds of change get no spec:
-
-- **A change to the project's `settings.toml`.** The user edits that file, or tells you to do it.
-- **A change to a CI workflow, if that project's `settings.toml` names an agent account.** That account cannot push one, so the user has to make the change. Write it out for them.
+A change to the project's `settings.toml` gets no spec. The user edits that file, or tells you to do it.
 
 ### Write the spec
 

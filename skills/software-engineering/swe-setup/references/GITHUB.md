@@ -4,8 +4,6 @@ Read this when the project's git host is GitHub. It is step 4 of the skill. Do i
 
 Specs, tickets and reviews never go to GitHub. Each finished spec goes there as one pull request. Agents push the branch and open the pull request with the user's own login. Their instructions say that only the user merges. The table at the end says what enforces each promise.
 
-If the user asks for more, a second account for the agents lets GitHub require the user's approval. Only then read `references/AGENT-ACCOUNT.md`. Do not propose it.
-
 `gh` and GitHub's REST API do everything here, and their own help and documentation say how. This file says what has to be true afterwards, and names what is easy to get wrong. Nobody applied it to a real repository yet. If GitHub refuses something, read the error, fix the call, and tell the user, so that somebody can fix this file.
 
 ## First, look

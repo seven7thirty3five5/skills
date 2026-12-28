@@ -268,8 +268,6 @@ The line is:
 
 If `takes_first_prompt` is `false` in the agent's entry, the line ends with `START`. Leave out a `--` or a flag at its end that only introduces the prompt. When the agent waits for input, type the prompt to it, on one line.
 
-If `settings.toml` has an `[agent_account]`, commits carry its name. Put `GIT_AUTHOR_NAME="NAME" GIT_AUTHOR_EMAIL="EMAIL" GIT_COMMITTER_NAME="NAME" GIT_COMMITTER_EMAIL="EMAIL"` after `AGENTS_GET`. Put the same before each commit of your own to the spec's branch.
-
 ## The history
 
 Everything that you save is a commit in this folder's own repository. So the history holds an earlier text of any file. For example, `git -C ~/agents/workflow/REPOSITORY log -- '*/007-csv-export/*'` shows what happened to one spec, in order of time. Never rewrite this history.

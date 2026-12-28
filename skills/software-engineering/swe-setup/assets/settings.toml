@@ -30,13 +30,6 @@ push = '''COMMAND LINE'''
 hear_of_merge = '''COMMAND LINE'''      # ends by itself when somebody reviews or merges
 agents_get = '''VARIABLE=none'''        # makes the host's tool fail for the other agents
 
-[agent_account]                         # only if the user asked for a second account for agents
-login = "LOGIN"
-name = "NAME"
-email = "EMAIL"
-token_expires = "YYYY-MM-DD"
-run_as = '''COMMAND LINE'''
-
 [jobs]                                  # each names an entry under [agents] below
 main = "ENTRY"
 builder = "ENTRY"

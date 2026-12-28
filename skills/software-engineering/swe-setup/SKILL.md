@@ -184,7 +184,6 @@ Done when: every part is done and read back from the host, or skipped for a reas
 - **`full_check`:** if it is a command of its own, give that command and how long it takes.
 - **`commit_titles`:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
 - **The git host:** take the values from step 4. The file that you used there gives the command lines.
-- **`[agent_account]`:** leave it out, unless the user asked for a second account.
 - **Issues from another tracker:** `agents_get` also holds what makes the sign-in of that tracker's tool fail.
 
 Done when: the files are in the last commit of the workflow folder. The user saw `settings.toml`. Each project that they named is cloned, read-only.

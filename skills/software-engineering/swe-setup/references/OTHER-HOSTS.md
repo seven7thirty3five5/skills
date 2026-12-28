@@ -24,8 +24,6 @@ Do the parts of `references/GITHUB.md` in order. Use these in place of what it s
 
 **Any other host, such as Bitbucket.** First look whether an official tool can open a pull request. If there is none, use the host's web API.
 
-Only if the user asks for a second account for the agents, read `references/AGENT-ACCOUNT.md`.
-
 ## What to report
 
 | Promise | Held by |

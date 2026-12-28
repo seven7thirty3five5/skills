@@ -11,11 +11,6 @@ Do all of this with the user's own login, and push with the line at `push` in `s
 - After a rebase, which gives the commits new IDs, add `--force-with-lease=refs/heads/BRANCH:OLD` to the push. `OLD` is the commit that you pushed last. Never force a push without it. If the host refuses this push, somebody else pushed. Then stop, and tell the user.
 - The host may refuse a push because the branch changes a CI file. Then tell the user what the branch changes there. Give them the push as a command for their own terminal. Everything after the push continues as this file says.
 
-**If `settings.toml` has an `[agent_account]`,** the host requires the user's approval. Then push, open the pull request, change it and run a check again as that account. Put each command in place of `COMMAND` in `run_as`, also the push. Only read with the user's login.
-
-- Keep the token out of every file and every line that you print. Never switch the account that the host's tool is signed in with, because that changes the whole machine.
-- If the host refuses the token, it may have expired. `settings.toml` has the date. Tell the user, and do not use their login in its place.
-
 **The steps:**
 
 1. **Write the text** into the progress file, under `## Pull request`, with the title as the first line. Give the host's tool exactly this text.
@@ -39,7 +34,6 @@ Do all of this with the user's own login, and push with the line at `push` in `s
    - If the job fails, run it once more.
    - If it fails again, the next step depends on the spec. If it has tickets, make a fix ticket for what failed. If it has none, make no ticket, and send what failed to its builder. The branch returns to this step after its checks pass. A spec with tickets also needs another final check first, which does not count toward the limit of two.
 5. **Mark the pull request as ready.** Then:
-   - With an agent account, ask for the user's review on the host.
    - Set the state to `needs-a-human`.
    - Tell the user in your pane, with the way to merge that `settings.toml` gives. Unless `settings.toml` says something else, a spec with tickets keeps one commit per ticket, and a spec without tickets becomes one commit.
    - The host may tell the user that the branch is out of date. Say that they then tell you, and press no button that updates it. Such a button adds a commit that nobody checked.

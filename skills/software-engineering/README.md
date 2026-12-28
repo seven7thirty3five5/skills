@@ -196,7 +196,7 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **A test has to fail without the change.** The builder writes one test at a time and sees it fail. It never writes all of them first, because that tests what it only imagined. Test-first as a fixed ritual showed no gain in 183 fixes of gstack, so only the proof counts. The reviewer checks that the tests can fail.
 - **A final check of the whole spec.** Each review sees only one ticket. It runs again after a rebase with a conflict. After a rebase without one, the full check is enough. Otherwise a busy repository would need a new final check for each merge of somebody else. After two failures I get the branch as it is, so that the loop ends.
 - **The agents say what they did not run.** A reviewer then answers `unverified`, and that waits for me.
-- **One merge for each spec, always by me.** A merge for every ticket would interrupt me each time, and the other tickets would wait. Agents open the pull request with my login, and only their instructions stop them from merging. A second account would let the host require my approval. It is optional, because it costs an account and a token that expires. On a free private repository it gains nothing.
+- **One merge for each spec, always by me.** A merge for every ticket would interrupt me each time, and the other tickets would wait. Agents open the pull request with my login, and only their instructions stop them from merging. The host cannot require my approval, because nobody can approve their own pull request.
 - **Accepted risk:** agents run on my machine in their automatic mode, and could reach my own login. The rules stop accidents. They do not stop an agent that looks for a way. A container or a separate user on the machine would do that, and I did not set one up.
 
 ### The workflow folder
@@ -229,7 +229,7 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **Rehearsed, not built:** more than a hundred inputs to the four working commands, on a practice folder with a replacement for GitHub. New agents said what they would do with each input. In ten cases they also wrote the files. The first rounds found an approved spec that would start without my new words. They also found another person's issue that could start without my yes. After the rewrite in Simplified Technical English, new agents went through 64 inputs again, and each ended as intended.
 - **Not tried yet:**
   - Claude Code as a builder with the workflow folder opened to it. It asks whether to trust that folder, in every new session. The setup now finds this question and tells me how the answer lasts
-  - GitHub or GitLab. The setup of both changed on 2026-12-27, and now does without a second account
+  - GitHub or GitLab. The setup of both changed on 2026-12-27
   - agents that stack the panes of their helpers without being told by me
   - any other real agent
   - a message from the host about a merge
@@ -238,6 +238,10 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **The limits are first guesses,** and only a retro should change them. They are 300 and 500 lines, four questions at a time, two failed builders, and two final checks. The others are three merged tickets for each main session, ten quiet minutes, and ten changes before a retro. About thirty tickets are not enough to tune them.
 
 [The long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md) has the full evidence and the results of every run. It still uses the old names `swe-explore` and `swe-implement`.
+
+## TODO
+
+- A second GitHub account for the agents, so that GitHub itself requires my approval before a merge.
 
 ## Credits
 
