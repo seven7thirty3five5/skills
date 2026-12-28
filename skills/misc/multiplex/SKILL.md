@@ -33,7 +33,7 @@ An agent stops in these cases: its turn ends, it asks something, it fails, or it
 
 **Herdr:** `herdr-core wait --children any --timeout 540`. It reports every agent that is a child of yours.
 
-- An agent that `herdr-app` opened is not your child. So start an agent that you will wait for with `herdr-core run --bg --no-notify --outlive-parent`. Give it the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. Without the second label, the agent gets a new tab. `herdr-app` can move its pane afterwards.
+- An agent that `herdr-app` opened is not your child. So start an agent that you will wait for with `herdr-core run --bg --no-notify --outlive-parent`. Give it the `herdr.space` and `herdr.tab` labels of your own terminal, which `herdr-core get "$HC_TERMINAL_ID"` shows. Without the second label, the agent gets a new tab. Its pane opens at the right side of the tab. "What the guides leave out" says how to put it below another.
 - For an agent that is not your child, use `herdr-core wait TERMINAL --timeout 540`.
 - A message to you also ends this wait. Then start the wait again.
 
@@ -65,6 +65,12 @@ In both cases:
 ## What the guides leave out
 
 **The name of a pane.** When a skill gives a pane a name, use the block's label in Rex. In Herdr, use a label called `name`, and set it with `herdr-core label TERMINAL name=NAME`. Do this even if the pane got a name when it was started, because that name cannot be changed. `herdr-core ls --label name=NAME` finds the pane again. `ls` alone does not show labels, and `herdr-core get TERMINAL` does.
+
+**One agent below another, in Herdr.** A second agent from `herdr-core run` opens beside the first one, and both get half the width. No command moves a pane below another, so use a placeholder. `herdr-app ls` shows the ID of each pane.
+
+1. Split the pane that is to be above: `herdr-app do pane.split '{"direction":"down","pane":"ABOVE","argv":["cat"]}'`. The answer names the placeholder's pane.
+2. Trade places: `herdr-app do pane.swap '{"pane":"NEW AGENT","target":"PLACEHOLDER"}'`.
+3. Close the placeholder: `herdr-app do pane.close '{"pane":"PLACEHOLDER"}'`.
 
 **Herdr without `herdr-app`.** `herdr-app` splits and arranges panes. If a machine does not have it, start the program with `herdr-core run` and the two labels that "Wait for an agent" names. The program opens in your tab, and you cannot choose the side.
 

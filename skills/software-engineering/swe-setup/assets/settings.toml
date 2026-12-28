@@ -30,7 +30,7 @@ push = '''COMMAND LINE'''
 hear_of_merge = '''COMMAND LINE'''      # ends by itself when somebody reviews or merges
 agents_get = '''VARIABLE=none'''        # makes the host's tool fail for the other agents
 
-[agent_account]                         # leave this part out if there is no such account
+[agent_account]                         # only if the user asked for a second account for agents
 login = "LOGIN"
 name = "NAME"
 email = "EMAIL"

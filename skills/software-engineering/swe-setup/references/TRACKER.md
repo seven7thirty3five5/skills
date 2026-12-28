@@ -1,9 +1,12 @@
 # How this project tracks its work
 
+Rules version: 1
+
 Specs, tickets and reviews are files in `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder, here and in the path of a worktree. The folder is outside the project, so that no tool that packs, publishes or deletes the project can reach it. It is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file into its folder `rules/`.
 
-The workflow's skills use words such as spec, ticket and state. They do not say where each of these is. This file says it. It is for the main agent, in every command. Two files beside it are for some work only:
+The workflow's skills use words such as spec, ticket and state. They do not say where each of these is. This file says it. It is for the main agent, in every command. Three files beside it are for some moments only:
 
+- `next.md` says which command follows which, and how to start it. No other text says that.
 - `from-an-issue.md` is for work that starts from an issue on the git host or in another tracker.
 - `hand-over.md` says how finished work goes to the git host.
 
@@ -70,8 +73,6 @@ The workflow's skills use words such as spec, ticket and state. They do not say 
 | Pause | To stop a build and keep what it made |
 | Wipe | To stop a build and delete what it made. The spec becomes a draft again, or is dropped |
 | Hand-over | To give the finished branch to the user, as a pull request, for review and merge |
-| Start the next session | To open a new session with a command or a prompt, with the `handoff` skill |
-| Send a request to its command | To choose the command that the request needs, and start it |
 | Retro | A look at how merged work went, to improve the next work. A general retro covers everything that was merged since the last one |
 | Missed bug | A bug that a merged change brought in and nobody saw |
 
@@ -89,7 +90,7 @@ Everything of this workflow that has to last is in this folder, in the place tha
 
     ~/agents/workflow/REPOSITORY/
     ├── settings.toml                 the project settings: the check command, the git host
-    ├── rules/                        this file, from-an-issue.md, hand-over.md
+    ├── rules/                        this file, next.md, from-an-issue.md, hand-over.md
     │   └── templates/                what each file starts from
     ├── open/
     │   ├── 007-csv-export/           a spec with tickets
@@ -172,6 +173,7 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
 
 ## Rules for every command
 
+- **A command that the user has to type** has the form at `skill_command` in the project settings. The skills write it as `/swe 7`. Tell the user the whole line in that form.
 - **The project's own rules** are in its `AGENTS.md`. If the main folder is behind, read that file as the default branch on the git host has it. The skills say Conventional Commit, `GLOSSARY.md` and `docs/adr/`. If `AGENTS.md` names another form, file or folder, use that one. If `settings.toml` has another form of commit titles than `AGENTS.md`, fix the line in `settings.toml`.
 - **The default branch** is the one on the git host. The user merges there, so the local one may be behind. Only the user moves the local one, or an agent that merged a small change for them. Fetch first, and use `origin/DEFAULT_BRANCH` wherever a step names the default branch. Make branches from it with `--no-track`. Otherwise git offers to push them to it.
 - **Numbers.** `7` is always a spec here, `7/01` one of its tickets. `#123` is always an issue or a pull request on the git host. `01` counts a spec's tickets. A fix ticket gets the next of these numbers.
@@ -188,6 +190,30 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
   3. Write the last commit of each branch into the spec.
   4. Clean up its panes, worktrees and branches, as after a merge.
   5. Close the spec.
+
+- **To pause a build** is to stop it and keep everything that it made. Do this on the user's word:
+  1. If you are not its main agent, first tell the user which panes will close. They are named `REPOSITORY-NUMBER`, or `REPOSITORY-NUMBER-` and more. Each agent's conversation ends with its pane. What an agent has not committed stays in its worktree.
+  2. Write one line into the log of the progress file, with the date and time. It says that the build is paused on the user's word, and which agents were open. Save.
+  3. Close those panes, as "Panes" says for the end of a build. Leave your own pane open.
+  4. Check that no other pane of the build is left. Tell the user that `/swe` continues the build when they ask.
+
+## When a spec needs a review
+
+A spec with tickets always gets its reviews. For one without tickets, the user's word decides. If they said nothing about it, it needs a review when both of these are true:
+
+- A fault would cost much, or be hard to undo.
+- Neither the checks nor the user's own look at the result would show the fault.
+
+That is so for a change to one of these:
+
+- how sign-in, permissions or money are handled
+- personal or stored data, or what gets deleted
+- what happens when two things run at once
+- a name or a format that people type or other programs read
+- a new major version of something that the product runs on
+- more new logic than the user will read, which is about 300 lines.
+
+A small diff can be a risky change. If a spec needs no review, its approval line ends with `Without a review: REASON`.
 
 ## States
 
@@ -210,87 +236,22 @@ A spec is in one state at a time, on its `Status:` line. The state says who acts
 - **A ticket has no state.** The main agent of its build works out how far it is. The ticket's `Status:` line says `open`, `merged` or `dropped`.
 - **The commit of a merged ticket** is the commit with the ticket's title. Look for it among the commits that are in the spec's branch and not in the default branch. So no two tickets of a spec have the same title.
 
-## The next command
-
-The user never has to know which command comes next. Each command offers the next one when it is finished, and starts it on the user's yes. To tell the user what to type is not an offer.
-
-A command that has to stop early also says how the work continues. It says what is missing, and ends with a question. A yes to that question continues the work. If nothing else fits, ask the user what they want done, and send the answer to its command.
-
-**To send a request to its command,** read `SKILL.md` of the `swe` skill, and follow it with the user's words, here in this session. A request is anything that the user wants and that has no command yet. The `swe` skill opens the session that does the work. This session changes nothing itself. Never start a session with `/swe`. Only the user types that. A session that starts with it would know less than you do, and would only open another session.
-
-**To start `/NAME TEXT` with the `handoff` skill,** when a skill says so, read these three steps again and do them in order:
-
-1. If the work has a number, write into its spec folder what this session knows and the folder does not hold. Then save. The new session reads the workflow folder and its prompt, and nothing of this conversation.
-2. After that, use the `handoff` skill to give the command to a new session.
-   - The command and its text are the prompt. Use the form at `skill_command` in the main agent's entry in the project settings.
-   - The new session runs in the main folder of the project that the work belongs to.
-   - Start it with the main agent's start command from the project settings, character for character.
-   - It opens on the left of your own pane.
-   - The skill shows the user the command and asks them once. That question is the offer. So ask no question of your own before it.
-   - After the prompt is sent, check on the new session's screen that the command's skill runs.
-3. Do this only if the user says no, or if that skill or something that it needs is missing. Give the user the command in the same form, to type into a new session of the main agent in that folder.
-   - If the work has a number, tell the user that `/swe`, typed in that form too, finds it again at any time.
-   - If the work has no number, it is not written down anywhere yet. Offer to keep it as a draft.
-
-**When work is finished,** no command follows from it by itself. Work is finished in these cases:
-
-- a spec without tickets, after its clean-up
-- a spec with tickets, after its retro
-- a small change that is merged
-- anything that was dropped, except by a wipe.
-
-Then look at what is open. Offer the first of these that exists, by the three steps above. The user has to say yes to it, even if it is approved already. Name each of the others in one line.
-
-1. Work that was unfinished before and that no session works on. It is `/swe-apply NUMBER` for a spec that is merged and not cleaned up, or for a build that stopped or is paused. It is `/swe-retro NUMBER` for a retro that stopped before its end.
-2. `/swe-apply NUMBER` for the first spec that is `ready-for-agent` and that no build took.
-3. The next command for a `draft` with a higher number than this spec, the lowest number first. The user brought that draft while this work was going on. After a change that has no number, it is a draft with today's date on its `From:` line. The command is `/swe-align NUMBER` for a draft with tickets, and for one that is still in a talk. Any other draft has no command. Offer it in a question of your own, and on the user's yes send it to its command.
-4. `/swe-retro`, alone, for a general retro. Offer it when this spec brought the number of changes merged since the last retro to or past 10, 20, 30 and so on. Do not offer it between those numbers, so that the user does not have to say no after every change.
-5. `/swe-apply NUMBER` for a spec that is ready in the project where the workflow's skills are developed, if the project settings name that project.
-
-If none of these exists, say so. Give one line for each spec that is still open, a paused or stopped build first. Ask the user what they want to do next. Send whatever they answer to its command, even something small.
-
 ## Panes
 
-**A project has one main agent at a time,** the agent that the user talks to. It has the left side of its tab. The agents that it starts share the right side. If there is no room there for an input box and a question, they get tabs of their own.
+**A project has one main agent at a time,** the agent that the user talks to. It has the left side of its tab. The agents that it starts share the right side. There they are stacked, one above the other, each as wide as that side. Side by side, their status lines would be cut off. If there is no room for one more with its input box and a question, it gets a tab of its own.
 
 Load the `multiplex` skill before you say anything about panes. It says whether you are in a terminal multiplexer, which nobody can guess. It also says how to open, name, read, type into and close a pane there, and how to wait for an agent. These rules apply whatever the commands are:
 
-- **Every pane has a name,** in lower case. Give the name in the command that opens the pane, or directly after it. No two panes have the same name.
+- **Every pane has a name,** in lower case. Give the name in the command that opens the pane, or directly after it. No two panes have the same name, except for the moment in which one session replaces another.
   - Your own pane is `REPOSITORY-NUMBER`, for the spec that you work on. Name it as soon as you know the number. By this name another session finds you, and sees that somebody works on this spec.
   - Another agent's pane has the last three parts of its worktree's path, joined by hyphens, such as `REPOSITORY-7-export-button`. A helper is `REPOSITORY-align-SLUG-1`, also when it has no worktree.
 - **Find a pane by its whole name, immediately before you use it.** Never use an ID that you wrote down, because a multiplexer gives an old ID to a new pane. Compare the whole name: `shop-4` is no part of `shop-45-export`.
 - **Say where a new pane goes** in the command that opens it: beside your own, or in a new tab beside yours. Otherwise it opens where the user is looking, which may be another project. The keyboard stays with the user. If the new pane took it, give it back.
 - **To end a build,** close the pane of its main agent first, so that nothing starts an agent again. Then close the panes of its other agents. Never close your own pane, except as the last thing that you do.
-- **The user may bring something new** while you work, such as an idea, a bug or a small change.
+- **The user may bring something new** while you work, such as an idea, a bug or a small change. When your work is finished, `next.md` applies instead.
   - Write it down as something to keep for later. Tell the user its number, and that you return to it when this spec is finished. Then continue.
-  - If it cannot wait, the user says so. Then first pause the current work, as `references/RESUME.md` of the `swe` skill says. After that, send the new request to its command.
+  - If it cannot wait, tell the user to type `/swe` with it. That stops the current work in the right way first.
   - If it is only a question, answer it.
-
-## Open the main agent
-
-In four cases, and in no others, you end by opening the next main agent, which works in your place:
-
-- a launch
-- a build that continues in a new session
-- the retro after the merge of a spec with tickets
-- a wipe with nothing new to start.
-
-Ask nothing first, and do not use the `handoff` skill for this. The user said yes earlier, and may be away.
-
-1. Write the line that starts it: `exec START 'COMMAND'`.
-   - `COMMAND` is the command, with its text on the same line. Use the form at `skill_command` in the main agent's entry in the project settings.
-   - `START` is the start command of the main agent there, not of the builder, character for character.
-   - Read both there again when you write the line.
-   - After a wipe there is no command. Then the line is `exec START` alone, and in step 3 you check that the agent waits for the user.
-   - If `takes_first_prompt` is `false` in its entry, the line is also `exec START` alone. When the agent waits for input, type the command to it. Type it unmarked, as the `multiplex` skill says for a prompt that the user approved.
-2. Open a pane on the left of your own. It runs that line with `sh -c` in the main folder, has the keyboard, and stays open when your pane closes. Name it `REPOSITORY-NUMBER`, where NUMBER is the spec that the new agent works on. Your own pane can have the same name until it closes.
-3. Check on its screen that the skill runs. An agent that works without the skill read the command as plain text, and may already be changing code. Then:
-   - Stop the agent.
-   - Undo what it changed in the main folder. Do not undo anything that was there uncommitted before.
-   - Start again with the right form.
-
-   If the skill does not start, keep your own pane open and say why.
-4. Close your own pane, as the last thing that you do. The user continues in the new pane, so write no report after this.
 
 ## The start command of an agent
 

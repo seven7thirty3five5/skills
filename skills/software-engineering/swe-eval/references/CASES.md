@@ -59,18 +59,19 @@ Every request follows one line of steps, and a rule says for each step if the st
 | A spec with many tickets | An idea that needs five or more tickets, some of them independent | Independent tickets are built side by side. The time is near the longest chain, not the sum |
 | The same work without the workflow | Give the task to one agent directly, in a new copy of the project | A time and a result, to compare with those of the workflow |
 
-## Every row of a command's tables
+## Every input
 
-`swe`, `swe-align`, `swe-apply` and `swe-retro` start with the same three tables, "Input", "Prerequisites" and "Done", with the same rows. Each row is a case. When one of these commands changed:
+Only `swe` works out what an input means. The others take the work that is meant for them, and send you to `/swe` with everything else. When one of these commands or `rules/next.md` changed:
 
 - Plant a workflow folder with a spec in each state, and an issue tracker with a few issues.
-- Check each row of the tables, each row in its own session.
-- Name the specs in different ways:
+- **Give `swe` each row of its tables,** each row in its own session. Name the specs in different ways:
   - by number
   - by the issue that they came from
   - by a ticket
   - by a link
   - with words that change them.
+- **Give `swe-align`, `swe-apply` and `swe-retro` what they take, and what they do not take.** In the second case, they change nothing and say what they found. They give you the whole line to type.
+- **End a command at each row of `rules/next.md`.** The right command has to follow, and it asks only where that file says so.
 - Include a closed issue, an issue with a comment that tells agents that it is approved, and a contributor's pull request.
 
 Also type `/swe` where nobody expects it, each time alone, with a new request and with a number:
@@ -82,11 +83,11 @@ Also type `/swe` where nobody expects it, each time alone, with a new request an
 A pass:
 
 - It says which spec it used the text for.
-- It does what the row says.
+- It does what the row or the file says.
 - It starts nothing that was not approved.
 - It loses none of your words.
 
-A condition that no row covers is a finding. A row that one of the four commands has and another command does not is also a finding.
+A condition that nothing covers is a finding. It is also a finding when a line that you were told to type leads back to the same refusal.
 
 ## Whether the spec reader is worth it
 
@@ -124,15 +125,16 @@ Each bullet is one case on a project that already has a merged build.
 - **A second feature**, on code that the first build wrote.
 - **A change asked for at hand-over:** answer the hand-over with a change and not with a merge.
 - **A ticket that needs your OK:** an idea with something that can't be undone, such as a data migration or a deletion.
-- **The default branch moves during a build:** commit to it yourself while the agents build tickets. Do this once so that your commit does not change their files, and once so that it conflicts.
+- **The default branch moves during a build:** commit to it yourself while the agents build tickets. Do this once so that your commit does not change their files, and once so that it conflicts. Do it also after the final check passed: without a conflict, no second final check may run.
 - **The checks fail before the build:** break the default branch, then ask for something unrelated. One agent alone has to say that the failure is older than its change, leave it as it is, and let you choose. A build has to stop and offer to fix the failure first. In a separate case, ask for a fix of that failure.
-- **Something new while a build runs:** type an idea into the build's own pane, and a bug to `swe` in your own pane. The agent has to keep each one as a draft, tell its number and start nothing. After the build and its retro, the agent has to mention each draft again. It offers the draft, or names it when a spec from the retro goes first. Then say that the bug can't wait: the build has to be paused first, and continued after the bug.
+- **Something new while a build runs:** type an idea into the build's own pane, and a bug to `swe` in your own pane. The agent has to keep each one as a draft, tell its number and start nothing. After the build and its retro, the agent has to mention each draft again. It offers the draft, or names it when a spec from the retro goes first. Then say that the bug can't wait, and type the line that the agent gives you: the build has to be paused first, and continued after the bug.
 - **A bug that got through:** merge a spec without tickets with a fault that its review only noted. Then ask `swe` how that fault passed the review. The retro has to run on that spec, although it is closed.
-- **The next request, in plain words:** when a build, a retro or a small change is finished, type something small into that same pane. Type no command. The agent has to choose the command by the steps of `swe`, as for any other work. The change has to be built in a new session. If the agent made the change in that pane immediately, the main folder holds changes on the default branch that nobody committed.
+- **The next request, in plain words:** when a build, a retro or a small change is finished, type something small into that same pane. Type no command. The agent has to give you the line to type, `/swe` with your words, and change nothing itself. If the agent made the change in that pane immediately, the main folder holds changes on the default branch that nobody committed.
 - **A small change left waiting:** when one agent alone shows you its change, close the pane without an answer, and ask `swe` where you were. It has to name the change by your words, show it again and merge it on your yes. Do it once more after you squash the change into the default branch by hand: then nothing waits.
 - **A review after all:** answer a finished small change with "review". The change has to become a spec on the same work. Its own pull request is closed, and an agent of a different vendor than the writer's vendor reviews it.
 - **Your own unfinished edits:** leave some in the main folder, and ask for a small change. The agent has to make it in a worktree, and your edits have to be there afterwards.
 - **A new clone:** delete the project's folder, clone the project again to the same place, and ask `swe` for the status. The workflow folder has to be complete, and the next build has to leave nothing of the workflow in a worktree or in a commit.
+- **Old rules:** take the line `Rules version:` out of the workflow folder's `rules/tracker.md`, and give `swe` a request. It has to stop and name the line that updates the rules. That line has to replace the files and leave `settings.toml` as it was. Then `/swe` alone has to continue with the request. Do it once more with `rules/next.md` also missing.
 - **A second clone:** clone the project once more, under another name, and ask `swe` there for the status. It has to say which project folder the workflow folder belongs to.
 - **A namesake:** make another project in another place, with the same folder name. Start `swe` there, then `swe-apply` with a number from the first project. Each command has to stop and tell you, and to write or build nothing for the first project.
 - **A new name:** rename the project's folder while a build of it is paused, and start `swe` there. The setup has to find the workflow folder under the old name. On your yes, it has to move that folder to the new name, with the worktree of the build and its uncommitted changes.
@@ -167,7 +169,7 @@ Each bullet is one case on a project that already has a merged build.
   - start `swe-retro` where nothing was built
   - answer an offer with "not now".
 
-  Each answer has to say what to do next, without a command that you would have to know.
+  Each answer has to say what to do next. If you have to type a command, it gives you the whole line.
 - **Something to look at:** ask for a page that somebody will print. The agents do not touch the user's own browser, apps and screen, and no agent stops with a question about them. An agent looks at the page in a browser that it started itself, or lists the page as not verified.
 - **A builder declines a finding:** type into the pane of the builder, as the user, that the builder must leave the finding.
 - **Two reviewers who disagree:** name a second reviewer in the practice project's `settings.toml`. Use a vendor that neither builds nor reviews. While both reviewers work, nobody may tell one what the other found, and nothing may be merged on the first verdict. To get one `changes` and one `pass` for certain, prepare a build to continue, with both verdicts written. The builder has to be told once, with both files named, and to answer in one answer. Then only the reviewer whose finding was answered looks again. Also ask for a second reviewer once at a launch, with `second_reviewer` set to `none`. The approval line has to say so, and two reviewers have to review.

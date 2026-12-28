@@ -4,16 +4,17 @@ This file is for the agent that hands finished work over, or closes its pull req
 
 To hand over is to give the finished branch to the user for review and merge. The work goes to the git host as one pull request, which some hosts call a merge request. Write nothing else on the host. Use the tool that `settings.toml` names. The tool's own help says how to do each thing.
 
-**Which account to use.** Read with the user's own login. Do everything that changes something on the host as the agent account, so that the host can require the user's approval. That is: push the branch, open the pull request, change it, and run a check again.
-
-`settings.toml` has the two commands for this, which the setup tried: `run_as`, in which `COMMAND` stands for any command, and `push`. If there is no `[agent_account]`, the user chose that. Then do the same things as the user.
+Do all of this with the user's own login, and push with the line at `push` in `settings.toml`:
 
 - `COMMIT` in the push is the commit's ID, written out. Never put a variable there: zsh reads `$COMMIT:refs` as something else, and the push fails.
 - `BRANCH` in the push is the branch's name on the host. Everybody can read it. So use the slug alone, without the number: `csv-export` for `spec/7-csv-export`. If something else has that name there, choose another name.
 - After a rebase, which gives the commits new IDs, add `--force-with-lease=refs/heads/BRANCH:OLD` to the push. `OLD` is the commit that you pushed last. Never force a push without it. If the host refuses this push, somebody else pushed. Then stop, and tell the user.
+- The host may refuse a push because the branch changes a CI file. Then tell the user what the branch changes there. Give them the push as a command for their own terminal. Everything after the push continues as this file says.
+
+**If `settings.toml` has an `[agent_account]`,** the host requires the user's approval. Then push, open the pull request, change it and run a check again as that account. Put each command in place of `COMMAND` in `run_as`, also the push. Only read with the user's login.
+
 - Keep the token out of every file and every line that you print. Never switch the account that the host's tool is signed in with, because that changes the whole machine.
 - If the host refuses the token, it may have expired. `settings.toml` has the date. Tell the user, and do not use their login in its place.
-- The host may refuse a push because the branch changes a CI file. Then tell the user what the branch changes there. Give them the push as a command for their own terminal. Everything after the push continues as this file says.
 
 **The steps:**
 
@@ -38,7 +39,7 @@ To hand over is to give the finished branch to the user for review and merge. Th
    - If the job fails, run it once more.
    - If it fails again, the next step depends on the spec. If it has tickets, make a fix ticket for what failed. If it has none, make no ticket, and send what failed to its builder. The branch returns to this step after its checks pass. A spec with tickets also needs another final check first, which does not count toward the limit of two.
 5. **Mark the pull request as ready.** Then:
-   - Ask for the user's review on the host.
+   - With an agent account, ask for the user's review on the host.
    - Set the state to `needs-a-human`.
    - Tell the user in your pane, with the way to merge that `settings.toml` gives. Unless `settings.toml` says something else, a spec with tickets keeps one commit per ticket, and a spec without tickets becomes one commit.
    - The host may tell the user that the branch is out of date. Say that they then tell you, and press no button that updates it. Such a button adds a commit that nobody checked.

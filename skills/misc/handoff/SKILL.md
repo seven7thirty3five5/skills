@@ -28,8 +28,8 @@ Keep this order. Your pane stays open until the new agent works. So if a handoff
    - The same command, or the status line of the pane, shows the model and the level. If neither shows them, ask the user.
 2. **Get it ready.** Wait until it is ready for a prompt. It may stop at a question first, such as whether to trust the folder. Answer the question so that the agent starts. If you cannot answer it for the user, such as a sign-in, tell the user what it asks, and wait.
 3. **Type the prompt in without sending it,** so that the user can see it in the new pane. Some multiplexers can type text only together with Enter. Then show the user the prompt instead, and do not type it before step 5.
-4. **Ask the user to confirm.** Say that on their yes you send the prompt and close your pane. Say that this ends your session and anything that still runs in it. If the new agent's model or reasoning level is not yours, say that also.
-5. **Send, then close.** On the user's yes, send the prompt. Check that the new agent works on it. Only then close your own pane.
+4. **Ask the user to confirm.** Skip this if the skill that sent you here says that the user already said yes to this handoff. Then tell the user in one line what you send, and that your pane closes. Otherwise say that on their yes you send the prompt and close your pane. Say that this ends your session and anything that still runs in it. If the new agent's model or reasoning level is not yours, say that also.
+5. **Send, then close.** With the user's yes, send the prompt. Check that the new agent works on it. Only then close your own pane.
 
 ## A prompt that runs a skill
 
@@ -56,4 +56,4 @@ If you cannot fix it, or the new agent never starts to work on the prompt, stop.
 
 ## Gotchas
 
-- Some agents take a long prompt as a pasted block, and run no command inside such a block. In Claude Code, that happens at about 1,000 characters when the text is typed, and at more than two lines when it is pasted. Type the command by itself, then the rest after it. If text can only go in whole, wait for the user's yes. Then close the waiting agent, and start one with the prompt as its start argument.
+- Some agents take a long prompt as a pasted block, and run no command inside such a block. In Claude Code, that happens at about 1,000 characters when the text is typed, and at more than two lines when it is pasted. Type the command by itself, then the rest after it. If text can only go in whole, first make sure that you have the user's yes. Then close the waiting agent, and start one with the prompt as its start argument.

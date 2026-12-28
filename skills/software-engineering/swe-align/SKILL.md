@@ -1,7 +1,7 @@
 ---
 name: swe-align
-description: "Produces a spec that the user approved, split into tickets if it is big, and starts its build. Use for /swe-align."
-compatibility: "Requires git, the workflow's other commands, a project that /swe-setup set up, and the handoff and multiplex skills. Helpers, and the start of the build, also need a terminal multiplexer whose panes agents can open."
+description: "Produces a spec that the user approved, split into tickets if it is big, and starts what comes next. Use for /swe-align."
+compatibility: "Requires git, a project that /swe-setup set up, and the handoff and multiplex skills. Helpers, and the start of the next session, also need a terminal multiplexer whose panes agents can open."
 disable-model-invocation: true
 ---
 
@@ -11,13 +11,13 @@ Turn an idea into work that is ready to build, together with the user:
 
 1. Decide with the user everything that matters.
 2. Write the decisions up as a spec. Split it into tickets if it is too big for one reviewer.
-3. When the user says "launch", start the build.
+3. When the user says "launch", start what comes next.
 
 From the first question on, everything is in one draft in the workflow folder. A run writes no production code.
 
 The words used here:
 
-- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules file `rules/tracker.md`, and its specs. REPOSITORY is the name of the project's main folder, here and in the path of a worktree.
+- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules in `rules/`, and its specs. REPOSITORY is the name of the project's main folder, here and in the path of a worktree.
 - **Spec:** the description of a change, in its own folder in the workflow folder, the spec folder. Each has a number. A big one is split into tickets. It is a draft until the user approves it.
 - **Talk:** the conversation in this command, in which the user decides.
 - **Launch:** the user's word that approves what the talk wrote.
@@ -25,54 +25,30 @@ The words used here:
 - **Pane:** one terminal in a terminal multiplexer, the program that shows several terminals side by side.
 - **Worktree:** a second folder of the same repository, with its own branch.
 
-## Input
+## Before you start
 
-The input is the text after the command. If it names a spec or an issue, by a number, `#123`, a link or an issue's text, read `references/NAMED-WORK.md` of the `swe` skill first. It says which row applies, and what to do with other words in the text.
+You start from one of these:
 
-| Input | What this run does |
-| --- | --- |
-| Nothing | The idea is what you and the user just discussed. If there was no such discussion, ask which draft in the workflow folder the user means, or what else they want to discuss |
-| The user's own words | They are the idea. If there is something to align on, start with step 1 |
-| An issue or a pull request that is new here | An issue is the idea. If there is something to align on, start with step 1. For a pull request, ask what the user wants with it |
-| A draft | It continues where its text says. Use the table under "Where to continue a draft" |
-| Approved, not started | The user wants it different, or does not know that it is ready. Ask what should be different. Name the other choice too: start its build with `/swe-apply NUMBER` |
-| Unfinished | It belongs to its build. `references/RESUME.md` of the `swe` skill says how that continues |
-| Merged | It is finished. Ask what the user wants to change about it. That is a new idea, and its draft names the old spec |
-| Dropped | Say why it was dropped, and ask whether that changed. On the user's yes, make it a draft again |
+- **The user's request, in words.** It usually comes in a prompt that `/swe` wrote. If the prompt names a spec, that draft is the one to use. If no text came with the command, it is what you and the user just discussed.
+- **The number of a spec in the state `draft`.** "Where to continue a draft" says with which step you continue.
 
-## Prerequisites
+You also need these:
 
-These apply when the matching row under "Input" has work for this command. What you send to another command, or start for the user, needs what that command needs.
+- **A project that is set up.** Its workflow folder has `settings.toml`, `rules/tracker.md` and `rules/next.md`. Read `tracker.md` now.
+- **The `handoff` and `multiplex` skills.** Load the `multiplex` skill to find out whether this session runs in a pane of a terminal multiplexer. If it does not, continue without helpers. Tell the user when a decision depends on something that nobody tried.
 
-| Needed | If it is missing |
-| --- | --- |
-| The folders of `swe` and `swe-apply` beside this one. This command uses their files | Say which one is missing, and stop |
-| A project that is set up: `settings.toml` and `rules/tracker.md` are in the workflow folder. Read `tracker.md` now | The setup comes first, because the draft is kept in that folder. Use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session. Below that line, put this command with its text |
-| The `handoff` and `multiplex` skills | Say which one is missing, and continue as without a pane |
-| A pane of a terminal multiplexer. Load the `multiplex` skill to check this | Continue without helpers, also without the spec reader. If a decision then depends on something that nobody tried, tell the user. At the launch, the user gets the command that starts the build |
-| No other unfinished work: no build whose main agent is still there. If the workflow folder shows a build, load the `multiplex` skill. Check whether the build's main agent is in the pane named for its number. A build that only waits for the user does not count | Write the idea down as something to keep for later, as `tracker.md` says. Tell the user its number, and that its turn comes when that build is finished. Then stop |
-| Something to align on, for new words, a new issue and a draft. That is a decision that is still open, or decided work that is too big for one reviewer. It is also a draft that holds more than the words it came with, or a request that the `swe` command sent here | One clear change needs no talk. A bug or a slowdown needs none either, even when nobody knows its cause, because its builder finds the cause. Say so, and send the request to the right command, as `tracker.md` says under "The next command". A bug belongs here only while it is not clear what the product should do instead |
+**In every other case, change nothing and stop.** Examples are a spec in another state, an issue such as `#123`, or a project that is not set up. Say in one line what you found. Then tell the user to type `/swe`, followed by the same text. Write it in the form in which this command was typed. That command finds out how to continue.
 
-## Done
-
-The build reads what you wrote, and nothing from this conversation. So everything that the build needs is in that text.
-
-| Ending | What is true then | What comes next |
-| --- | --- | --- |
-| Finished | The spec has the user's approval and is `ready-for-agent` | The build, which runs in your place. Or the user has the command that starts it |
-| Waiting for the user | If there is a draft yet, it holds what is decided and what is open | The user's answer |
-| Sent to another command | The user knows why there is no talk now, and nothing that they said is lost | The command that you sent it to, or the build that goes first |
-| Dropped | The draft is `dropped`, with the reason in it | What `tracker.md` names for a finished spec |
-| Interrupted | The draft is as it was after the user's last answer | `/swe`, which finds the draft, or `/swe-align NUMBER` |
+**You are finished** when the spec has the user's approval and the state `ready-for-agent`, and `rules/next.md` was followed. The build reads what you wrote, and nothing from this conversation. So everything that the build needs is in that text.
 
 **Progress.** Work down this list. Tick an item only when it is true. At the end of each message, show the user one line: the current step, and what it waits for.
 
-- [ ] Input and prerequisites: you know which row applies, and nothing that is missing stops this run
+- [ ] Before you start: you have a request or a draft, and what you need
 - [ ] 1. Understand: the idea has a draft, and the user confirmed what the idea is
 - [ ] 2. Decide: no decision that matters is open
 - [ ] 3. Show the decision list: the user has it, and it is saved
 - [ ] 4. Write up: the spec, with its tickets if it has any, is written and passes the check
-- [ ] 5. Launch: the user said "launch", and the build runs, or the user has its command
+- [ ] 5. Launch: the user said "launch", and you did what `rules/next.md` says
 
 ## Rules
 
@@ -102,7 +78,7 @@ The draft's text says how far it is, as `tracker.md` says under "How far a `draf
 
 If your session knows only the draft, first read what step 1 names. For step 5, also read `references/WRITE-UP.md`.
 
-If an agent still works on the draft in another pane that is named for its number, send the user to that pane, and stop. A spec whose build was started, or that is in another state than `draft`, belongs to its build. `references/RESUME.md` of the `swe` skill says how it continues.
+If an agent still works on the draft in another pane that is named for its number, send the user to that pane, and stop.
 
 **"Write it up" ends the questions.** The user can say it in any words, with the command or at any point after it. Then ask nothing more, with one exception. Something from another project still gets its code reader first, and the user still has to confirm an address that you looked up for it. Then:
 
@@ -151,6 +127,8 @@ Then do this for every draft:
 4. Say in a few lines what you think the idea is, and what you already see in the code.
 5. Change the draft to match the user's answer.
 
+If no decision is open, say so in the same message as the idea. When the user confirms the idea, continue with step 3. A bug whose cause nobody knows is no open decision, because its builder finds the cause.
+
 **If a decision depends on why something goes wrong,** reproduce the fault before you decide. If one command shows it and the cause is then plain, do that yourself. Otherwise start a debugger, `agents/DEBUGGER.md`, which finds the cause and fixes nothing. Reproduce on test data only. Anything that would write to something live waits for the user's yes. Keep the reproduction, because it becomes the check that shows that the work is right.
 
 Done when: the user confirmed your statement of the idea, and the draft holds it and the decision list.
@@ -194,7 +172,7 @@ When nothing is open, ask no more questions. Then:
 3. Say that you write it up now, and that the user can change any of it at any time.
 4. Continue with step 4 in this same turn.
 
-If the user decides that it is not worth building, drop the draft, as `tracker.md` says, with the reason in it.
+If the user decides that it is not worth building, drop the draft, as `tracker.md` says, with the reason in it. Then do what `rules/next.md` says for finished work.
 
 Done when: the list is saved and shown, or the draft is dropped.
 
@@ -228,7 +206,7 @@ Show the user one page, the launch page. For a spec with tickets, it holds:
 - what the build will need from the user
 - where to read the spec.
 
-For a spec without tickets, show the spec itself, and name those choices. Only now is it clear what it will change. So decide now whether it needs a review, by the rule in step 3 of the `swe` skill, whose folder is beside this one. If it needs none, say that on the page, with the reason.
+For a spec without tickets, show the spec itself, and name those choices. Only now is it clear what it will change. So decide now whether it needs a review, as `tracker.md` says under "When a spec needs a review". If it needs none, say that on the page, with the reason.
 
 Then wait for the user. When the user says "launch":
 
@@ -237,11 +215,9 @@ Then wait for the user. When the user says "launch":
    - Without tickets and without a review, put `Without a review: REASON` behind the line.
    - If the user asked for a second reviewer, add `With a second reviewer.` after that.
 2. Finish or stop everything that you started and that still runs.
-3. Start the main agent with `/swe-apply NUMBER`, as `tracker.md` says under "Open the main agent". Ask nothing more, because the user's "launch" was the yes for this too. At the end of it you close your own pane, and the user continues in the build's pane.
-
-Item 3 needs this session to run in a pane of a terminal multiplexer. Load the `multiplex` skill to check this. If there is none, do only item 1. Then give the user the command `/swe-apply NUMBER`, in the form that the project settings give. The user types it into a new session of the main agent, in the project's main folder.
+3. Do what `rules/next.md` says. Ask nothing more, because the user's "launch" was the yes for the build too.
 
 Done when: both of these are true:
 
 - the approval line is there, and the state is `ready-for-agent`
-- the build runs and you only have to close your own pane, or the user has that command.
+- the next session runs and you only have to close your own pane, or the user has the command that starts it.
