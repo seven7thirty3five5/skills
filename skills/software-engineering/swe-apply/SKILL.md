@@ -1,7 +1,7 @@
 ---
 name: swe-apply
 description: "Produces one reviewed branch for an approved spec, built and checked by different agents, for the user to merge. Use for /swe-apply."
-compatibility: "Requires git, the workflow's other commands, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff and multiplex skills."
+compatibility: "Requires git, a terminal multiplexer whose panes agents can open, a project set up by /swe-setup, and the handoff and multiplex skills."
 disable-model-invocation: true
 ---
 
@@ -11,46 +11,31 @@ You are the main agent, the agent that the user talks to. You lead one build. Yo
 
 The words used here:
 
-- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules file `rules/tracker.md`, and its specs. REPOSITORY is the name of the project's main folder.
+- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules in `rules/`, and its specs. REPOSITORY is the name of the project's main folder.
 - **Spec:** the description of a change, in its own folder in the workflow folder. Each has a number. A big one is split into tickets.
 - **Pane:** one terminal in a terminal multiplexer, the program that shows several terminals side by side.
 - **Worktree:** a second folder of the same repository, with its own branch.
 - **Rebase:** to move a branch's commits onto a newer commit of another branch.
 - **Latest commit:** the newest commit of a branch.
 
-## Input
+## Before you start
 
-The input is the text that came with the command. If it is the number of a spec in the workflow folder, the state of that spec is the row. In these cases, read `references/NAMED-WORK.md` of the `swe` skill first:
+You start from the number of a spec, and one of these is true:
 
-- the workflow folder has no such number
-- the text names a spec in another way: by a ticket, `#123`, a link or an issue's text
-- more words came with a number.
+- **Its state is `ready-for-agent`.** The user approved it. Build it. If its progress file shows that a build started, continue that build.
+- **Its build started, and its state is `needs-a-human`.** Continue it. It waits for the user's answer, or for their merge.
+- **The user merged it, and its clean-up is not finished.** Finish the clean-up.
 
-That file says which row applies, and what to do with the words.
+Before you call a spec unfinished that waited for its merge, look whether the default branch has the work already.
 
-| Input | What this run does |
-| --- | --- |
-| Nothing | List the open specs, and ask the user which one they mean |
-| The user's own words | Nothing is approved yet. Follow `SKILL.md` of the `swe` skill here, with these words as the request |
-| An issue or a pull request that is new here | The same. For a pull request, ask what the user wants with it |
-| A draft | The same |
-| Approved, not started | Build it: step 1 |
-| Unfinished | Continue it, and start at the top. Step 1 says which session leads it |
-| Merged | If its clean-up is not done, finish the clean-up. Otherwise the work is finished: ask what the user wants to change about it. That is a new request. Follow `SKILL.md` of the `swe` skill with it |
-| Dropped | Say why it was dropped, and ask whether that changed. On the user's yes, make it a draft again. Then the row "A draft" applies |
+You also need these:
 
-## Prerequisites
+- **A project that is set up.** Its workflow folder has `settings.toml`, `rules/tracker.md` and `rules/next.md`.
+- **The `handoff` and `multiplex` skills, and a pane of a terminal multiplexer.** Every agent of a build works in a pane. Load the `multiplex` skill now, for every pane and every wait of this build. If the skill says that you are in no pane, tell the user to start this command in one, and stop.
 
-Check these on every run. They apply when the matching row under "Input" has work for this command here. What you send to another command, or start for the user, needs what that command needs.
+**In every other case, change nothing and stop.** Examples are a draft, a finished spec, no number, or more words beside the number. An issue such as `#123` and a project that is not set up are others. Never build what is not approved. Say in one line what you found. Then tell the user to type `/swe`, followed by the same text. Write it in the form in which this command was typed. That command finds out how to continue.
 
-| Needed | If it is missing |
-| --- | --- |
-| The folder of `swe` beside this one | Say that it is missing, and stop |
-| A project that is set up. The workflow folder has `settings.toml` and `rules/tracker.md` | Use the `handoff` skill to start `/swe-setup Next, once the setup is done:` in a new session. Below that line, put this command with its text |
-| The `handoff` and `multiplex` skills. Load the `multiplex` skill now, for every pane and every wait of this build | Say which one is missing, and stop |
-| A pane of a terminal multiplexer. The `multiplex` skill tells you whether you are in one | Every agent of a build works in a pane. Give the user the command to type into a session that runs in a pane, and stop |
-| No other build runs. A project has one build at a time | Step 1 says what to ask |
-| A spec in the state `ready-for-agent`. If its build was started, you also continue it in `needs-a-human`. You also continue it after the user's merge, until its clean-up is done. A ticket of a spec is built only through its spec | The table above says what to do |
+**You are finished** when the user merged the branch, nothing of the build runs or is on disk, and `rules/next.md` was followed. If the user drops the spec, the same is true without the merge.
 
 **What to read:**
 
@@ -60,26 +45,16 @@ Check these on every run. They apply when the matching row under "Input" has wor
 - **`references/SECOND-REVIEWER.md`,** if the project settings name a second reviewer or the Approval asks for one. It changes what counts as a verdict.
 - **`references/WORKTREES.md`.** It says what to do with what an agent wrote, and how to remove a worktree. Read it before the first agent's turn ends.
 
-## Done
-
-| Ending | What is true then | What comes next |
-| --- | --- | --- |
-| Finished | The user merged the branch. Nothing of the build still runs or is on disk | After a spec with tickets, its retro, whose session takes your place. After a spec without tickets, the next spec, to which the user said yes or no |
-| Waiting for the user | The user knows what you need from them. If the build started, they also know at which step it waits, and the state is `needs-a-human` | The user's answer, in this pane |
-| Sent to another command | This session built nothing | The command that got the request. Or the pane of the build's main agent. Or the new session that continues the build |
-| Dropped | The state is `dropped`. Nothing of the build still runs or is on disk | What `tracker.md` names for a finished spec |
-| Interrupted, or paused | The workflow folder shows how far the build is. The worktrees and branches are there | `/swe-apply NUMBER`, which `/swe` offers |
-
 **Progress.** At the top of the progress file, below `Build started:`, write one line. It names this skill, the page for this kind of spec, and `references/WORKTREES.md`. It says to read them again in full when a session no longer has their text.
 
 Under `## Steps` comes this list. For a spec without tickets, use the list on its page. On every run, find out from the workflow folder which items are true, and tick only those:
 
-- [ ] Input and prerequisites: you know which row applies, and nothing that is missing stops this run
+- [ ] Before you start: the spec may be built, and you have what you need
 - [ ] 1. Start or continue the build: the progress file names your pane
 - [ ] 2. Build the tickets: every ticket is merged into the spec's branch
-- [ ] 3. Final check: it passed at the latest commit of the spec's branch
+- [ ] 3. Final check: it passed at the latest commit of the spec's branch, or before a rebase without a conflict
 - [ ] 4. Hand over the branch: the user merged it
-- [ ] 5. After the merge: everything is cleaned up, and the retro has started
+- [ ] 5. After the merge: everything is cleaned up, and you did what `rules/next.md` says
 
 ## Rules
 
@@ -108,7 +83,7 @@ Under `## Steps` comes this list. For a spec without tickets, use the list on it
    - If the progress file names another pane and the main agent still runs there, send the user to it. Then stop. This does not apply when the file gives the build to a new session.
    - If the main agent is gone from that pane, you lead the build now. This is also true when the file says that it gives the build to a new session. Close that pane, and write this into the file.
 2. **One build at a time.** Look for another pane named `REPOSITORY-` and a number. Check if a main agent there still builds another spec of this project. If it does, start nothing. Tell the user which build it is, and ask them to choose:
-   - Pause that build, as `references/RESUME.md` of the `swe` skill says.
+   - Pause that build, as `tracker.md` says.
    - Leave this spec until that build is finished.
 
    A build that is paused, or that only waits for the user, does not stop this one.

@@ -1,22 +1,22 @@
 # When the user names a spec or an issue
 
-This page is for `swe`, `swe-align`, `swe-apply` and `swe-retro`. It applies when the text after the command contains one of these:
+Read this page when the text after `/swe` contains one of these:
 
 - a number, or `#123`
 - the ID of an issue in another tracker
 - a link
 - the pasted text of an issue.
 
-Read this page before you check the command's prerequisites. Find out what the user named, and read it. Then find its row in the table under "Input" of the command.
+Find out what the user named, and read it. Then find its row in the table under "Input" of `SKILL.md`.
 
-The workflow folder is `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder. Its `rules/tracker.md` says how to read it. If there is no such folder, first look for one under an old name. Step 1 of the `swe` skill says how. If there is none, no spec exists here, and the rest of this page still applies.
+The workflow folder is `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder. Its `rules/tracker.md` says how to read it. If there is no such folder, first look for one under an old name. Step 1 of `SKILL.md` says how. If there is none, no spec exists here, and the rest of this page still applies.
 
 ## 1. What it is
 
 | The user wrote | It is |
 | --- | --- |
 | `7`, or `007` as in its folder's name | The spec with that number in the workflow folder, also in `closed/`. If there is none, check whether the git host has a `#7`. Then ask whether the user means that one. Say in the same question what it is about, and what a yes starts |
-| `7/02`, or `02` with one zero | A ticket of a spec. `02` is the ticket of the one open spec that has such a ticket. Agents build, change or look back on a ticket only as part of its spec. So use the spec in every table, and say so. Ask when the user could mean more than one |
+| `7/02`, or `02` with one zero | A ticket of a spec. `02` is the ticket of the one open spec that has such a ticket. Agents build, change or look back on a ticket only as part of its spec. So use the spec, and say so. Ask when the user could mean more than one |
 | `#123`, `ENG-42`, or a link | An issue or a pull request, on the git host or in the tracker that the project settings name. Check what has it already. That can be a spec whose `From:` or `Pull request:` line names it, also in `closed/`. It can also be a branch `small/*` whose description names it (`git config branch.NAME.description`). Then it is that spec or that small change. Write nothing new, and tell the user which it is. Otherwise it is new here |
 | A pasted issue | The same, when it is clear who wrote the text |
 
@@ -24,7 +24,7 @@ The workflow folder is `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name o
 - **An issue that you cannot open,** because no tool here reads that tracker or nothing has that number. Say what you tried, and ask for its text or the right number. Never work from a title or a guess.
 - **More than one.** If one change solves them all, they are one spec, and its `From:` line names each. Otherwise continue with one, and tell the user which. Take the one that cannot wait, or else the first. Keep each of the others that has no number here as a draft.
 
-**Other words in the text** are the user's. They count for more than anything that the issue says. Pass them on together with the issue everywhere.
+**Other words in the text,** or in the conversation before it, are the user's. They count for more than anything that the issue says. Pass them on together with the issue everywhere.
 
 ## 2. Read it
 
@@ -48,24 +48,18 @@ For an issue or a pull request that is new here, two things change what you do:
 
 In a project that is set up, `rules/from-an-issue.md` in the workflow folder says how to keep the issue with a spec.
 
-## 3. Which row of the command's Input it is
+## 3. Which row of the Input it is
 
 | Row | What the workflow folder shows |
 | --- | --- |
 | An issue or a pull request that is new here | No spec and no `small/*` branch has it |
 | A draft | `Status: draft`, and no unmerged `small/*` branch names it in its description |
 | Approved, not started | `ready-for-agent`, and no build was started. The spec's `PROGRESS.md` says `Build started: no`, or there is no such file |
-| Unfinished | A build was started, and `ready-for-agent` or `needs-a-human`. A `small/*` branch that is not merged is unfinished too. But one agent alone works on it, and it is not a build: section 7 of `RESUME.md` says how it continues |
+| Unfinished | A build was started, and `ready-for-agent` or `needs-a-human`. A `small/*` branch that is not merged is unfinished too. But one agent alone works on it, and it is not a build: section 6 of `RESUME.md` says how it continues |
 | Merged | `closed`. Or a build was started and the state is another one, but the work is in the default branch. Then the user merged it, and no agent was there to write that down. So before you call a spec that waited for its merge "unfinished", look at the default branch or ask the git host |
 | Dropped | `dropped` |
 
-This run does what that row says:
-
-- **The row says that this command does the work.** Continue here, also when the user named the spec by its issue.
-- **The row sends the work somewhere else.** That is no error of the user. Say in one line what the status of the spec is. End with one question about how to continue, which a yes answers where that is possible.
-- **The user named an approved spec that has no build yet to `swe` or `swe-apply`,** also by its ticket or its issue. That is already the yes to its build. Say what gets built, and continue. If `swe` finds other unfinished work, it still asks about that first, unless the user said that this one goes first.
-
-To send a request to the command that it needs, follow `SKILL.md` of the `swe` skill with it. Do that here in this session. Do that before you check this command's prerequisites, because then only those of the other command count.
+**The user named an approved spec that has no build yet,** also by its ticket or its issue. That is already the yes to its build. Say what gets built, and continue. If section 5 of `RESUME.md` tells you to ask about other work, ask about that first. Do not ask if the user said that this one goes first.
 
 **To bring back a dropped spec,** on the user's yes:
 
@@ -78,15 +72,15 @@ To send a request to the command that it needs, follow `SKILL.md` of the `swe` s
 
 `7, but refunds over 100 need a manager's code` changes what was written. Write such words into the spec folder before you give the number to a new session or build it. The next session reads only the workflow folder, so the words would be lost. Words that say only how to do the work, such as which ticket to look at first, change nothing. Pass them on with the number.
 
-Below, "continue with" names a command. If it is this command, do that here. If it is another, first save the spec folder. Then use the `handoff` skill to start that command with the number in a new session.
+Below, "continue with" names a command. First save the spec folder. Then start that command with the number, as step 6 of `SKILL.md` says.
 
 - **A draft:** write the words under its `## Problem`, as the user's, and continue with it. If the draft is fully written, first change its other lines to agree with the words. If the words open a decision, continue with `swe-align NUMBER`, which starts the decision list again.
 - **Approved, and no build started:** the approval was for something else.
   - **A spec without tickets, and the words leave no decision open:**
-    1. Apply the review rule in step 3 of the `swe` skill's `SKILL.md` again.
+    1. Apply the review rule in step 3 of `SKILL.md` again.
     2. Show the user the lines of the spec as they would be now, in one question. Their yes approves them.
-    3. On the yes, write their words under its `## Problem`, the new lines, and a new approval line. If the review rule asks for no review, add `Without a review: REASON` to the approval line.
-    4. Save, and continue with `swe-apply NUMBER`.
+    3. On the yes, write their words under its `## Problem`, and the new lines. Change the title and everything else that is no longer true.
+    4. Continue with `swe-apply NUMBER`. Step 6 of `SKILL.md` writes the new approval. If the review rule asks for no review, add `Without a review: REASON` to it.
   - **A spec with tickets, or words that open a decision:**
     1. Say so, and ask whether to take the approval back and talk about the change.
     2. On the yes, write the user's words under its `## Problem`.

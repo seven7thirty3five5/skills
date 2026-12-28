@@ -1,7 +1,7 @@
 ---
 name: swe-retro
-description: "Produces proposals for improving checks, instructions and skills after a merged build, and a spec for each one the user picks. Use for /swe-retro."
-compatibility: "Requires git, the workflow's other commands, and a project set up by /swe-setup. Starting the first accepted change also needs the handoff skill."
+description: "Produces proposals for improving checks, instructions and skills after a merged build, and specs for the ones the user picks. Use for /swe-retro."
+compatibility: "Requires git, and a project set up by /swe-setup. Starting the first accepted change also needs the handoff skill."
 disable-model-invocation: true
 ---
 
@@ -9,53 +9,44 @@ disable-model-invocation: true
 
 Work was merged. Now make the next work need less of the user's time and less rework. To do that, change what agents work with: checks, tools, these skills and, last of all, written instructions.
 
-A run produces a retro file, and a spec for each change that the user picked. It then offers to start the build of the first of those specs. Not every build teaches something. "Change nothing" is a valid result.
+A run produces a retro file, and specs for the changes that the user picked. Not every build teaches something. "Change nothing" is a valid result.
 
 The words used here:
 
-- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules file `rules/tracker.md`, and its specs. REPOSITORY is the name of the project's main folder.
+- **Workflow folder:** `~/agents/workflow/REPOSITORY/`. It holds the project's settings, its rules in `rules/`, and its specs. REPOSITORY is the name of the project's main folder.
 - **Spec:** the description of a change, in its own folder in the workflow folder, the spec folder. Each has a number. A big one is split into tickets. In this skill, a spec without tickets counts as both the spec and its one ticket.
 - **Small change:** a change that one agent made alone, on a branch `small/SLUG`.
 - **Retro file:** `retro.md` in the spec folder, or a dated file in `retros/`.
 - **General retro:** a retro over everything that was merged since the last one.
 - **Missed bug:** a bug that a merged change brought in and nobody saw.
 
-## Input
+## Before you start
 
-The input is the text after the command. It can name work by a number, `#123`, a link or an issue's text. Then first read `references/NAMED-WORK.md` of the `swe` skill. It says which row applies, and what to do with other words in the text.
+You look back on one of these:
 
-| Input | What this run does |
-| --- | --- |
-| Nothing | A general retro, with its file in `retros/`. If nothing was merged here since the setup, say so. Ask what the user wants done instead, and send that request to the command that it needs |
-| The user's own words | A missed bug, or something to look into: see below. If the user wants something built or changed, there is nothing to look back on. Say so, and send the request to the command that it needs |
-| An issue or a pull request that is new here | If the issue says that something is wrong with the product, it is a missed bug. If it asks for something new, there is nothing to look back on. Say so, and send the request to the command that it needs. A merged pull request is a change without a spec folder. Run the retro on that one, with the file in `retros/` |
-| A draft | If it is a bug in something that was merged, it is a missed bug. Otherwise it is not built. Say so, and offer the way to continue it that `references/RESUME.md` of the `swe` skill gives |
-| Approved, not started | The same |
-| Unfinished | The same. Also say what is still open |
-| Merged | The retro of that spec. If its state is not `closed` yet, the clean-up goes first. Offer `/swe-apply NUMBER`, which cleans up and then starts the retro. If it has a finished retro, say so, and ask what else the user wants to look at |
-| Dropped | Nothing of it was merged. Say so, and offer the general retro |
+- **A spec, by its number.** It was merged, and its state is `closed`. If its retro stopped before its end, continue that one.
+- **Everything that was merged since the last retro,** if no text came with the command. This is a general retro, with its file in `retros/`. If nothing was merged since then, say so, and stop.
+- **A missed bug, in the user's words.** See below.
+- **A merged pull request that has no spec folder.** The retro is about that change, with its file in `retros/`.
+
+You also need a project that is set up. Its workflow folder has `settings.toml`, `rules/tracker.md` and `rules/next.md`. The retro of a spec also needs its spec, its tickets and its progress file. If one of these three is missing, say which, and stop, because the retro would be guesswork.
+
+**In every other case, change nothing and stop.** Examples are a spec that is not merged or not cleaned up, and a retro that is finished. A wish for something new and a project that is not set up are others. Say in one line what you found. Then tell the user to type `/swe`, followed by the same text. Write it in the form in which this command was typed. That command finds out how to continue.
+
+**You are finished** when all of this is true:
+
+- The retro file shows the user's answer to every proposal. A retro with nothing accepted is finished too.
+- Each accepted change is in a spec, or the retro file says why it is not.
+- The spec of this retro is in `closed/`, and you did what `rules/next.md` says.
+
+If the user wants no retro, write that into the retro file, and tick its list as dropped. Then close the spec, and do what `rules/next.md` says.
 
 **A missed bug.** Find the change that brought it in. Run the retro on the spec that this change was built for. Two cases differ:
 
 - A general retro that finds a missed bug keeps its own file.
 - If one agent alone or the user made the change, and it has no spec folder, the retro file goes into `retros/`. Git and the session show how the change was made.
 
-A retro does not fix the bug. If the bug is still there, make sure that the workflow folder has it as a draft, with its `From:` line. Do this before you start the retro, and tell the user the draft's number.
-
-## Prerequisites
-
-These apply when the matching row under "Input" has work for this command. A request that you send to another command needs what that command needs.
-
-| Needed | If it is missing |
-| --- | --- |
-| The folder of `swe` beside this one. Steps 3 and 5 use its review rule | Say that it is missing, and stop |
-| A project that is set up: `settings.toml` and `rules/tracker.md` are in the workflow folder | Then no build has a spec folder either: say so. If the user named a bug or an issue, offer to have it dealt with. On their yes, send the request to the command that it needs |
-| The `handoff` and `multiplex` skills | Continue. At the end, give the user the next command to type |
-| A pane of a terminal multiplexer, the program that shows several terminals side by side. Load the `multiplex` skill to check this | The same |
-| No other build whose main agent is still there. A build that only waits for the user does not block the retro | Say which build it is. Say that the retro can run when that build is finished or paused. Ask which the user wants |
-| The spec folder: the spec, its tickets and its progress file. A general retro needs none. A change that never had a spec folder, or that one agent alone made, needs none either. Git shows those | Say which file is missing, and stop. Without these files a retro would be guesswork |
-
-To send a request to the command that it needs, follow `SKILL.md` of the `swe` skill with it. Do that here in this session.
+If the retro of that spec is finished already, rule 3 says what to do. A retro does not fix the bug. If the bug is still there, make sure that the workflow folder has it as a draft, with its `From:` line. Do this before you start the retro, and tell the user the draft's number.
 
 **What to read first,** in this order:
 
@@ -67,26 +58,16 @@ To send a request to the command that it needs, follow `SKILL.md` of the `swe` s
 - **The build:** its spec folder, the history of that folder, and the commits that it brought into the default branch. The progress file names those commits after the user's merge.
 - **The retro file:** `retro.md` in the spec folder, also when that folder is in `closed/` already. A retro that belongs to no single spec has the file `retros/YYYY-MM-DD.md` instead. Both start from the template `retro.md`. The line `Read up to:` at the top names the last commit on the default branch that the retro read.
 
-## Done
-
 The next retro reads the retro file. It checks these changes by the signals that the file names.
-
-| Ending | What is true then | What comes next |
-| --- | --- | --- |
-| Finished | The retro file shows every proposal with its status. Each accepted change has a spec that can be built. The spec of this retro, if any, is in `closed/`. A retro with nothing accepted is finished too | The bug of this retro, or the first of those specs, or other work. The user said yes or no to it, or knows that nothing waits |
-| Waiting for the user | When there are proposals, the retro file holds each one, and shows which have no answer yet | The user's answer |
-| Sent to another command | The user knows why there is nothing to look back on | The command that the request needs, on the user's yes |
-| Dropped | The user wants no retro. The retro file says so, and its list is ticked as dropped. The spec of this retro, if any, is in `closed/` | What `tracker.md` names for finished work |
-| Interrupted | The list in the retro file says how far it is | `/swe-retro NUMBER`, or `/swe-retro` alone, which `/swe` offers |
 
 **Progress.** Keep this list at the top of the retro file. Tick an item only when it is true. At the end of each reply, show the user one line: the current step, and what it waits for.
 
-- [ ] Input and prerequisites: you know which row applies, and nothing that is missing stops this run
+- [ ] Before you start: you know what you look back on, and have what you need
 - [ ] 1. Check: each change from the last retro has its result
 - [ ] 2. Collect: the numbers for this build are in the retro file
 - [ ] 3. Propose: five proposals at most, each a diff that passes the check
 - [ ] 4. Pick: the user answered each one, and the retro file shows it
-- [ ] 5. Specs: every accepted change has a spec, the spec of this retro is closed, and the user said yes or no to the next command
+- [ ] 5. Specs: every accepted change is in a spec, the spec of this retro is closed, and you did what `rules/next.md` says
 
 ## Rules
 
@@ -102,7 +83,7 @@ The next retro reads the retro file. It checks these changes by the signals that
    - If the bug is in a spec whose retro is finished, add a section for the bug to that file. Give the section its own progress list. Keep what is there.
 4. **Keep secrets, private data and details of this machine out of the retro file and out of every spec and issue.** The text of a session can hold all three. Write what happened in your own words, and write `<REDACTED>` where a quote has one.
 5. **Prefer a check to a sentence.** A check works every time. An instruction costs tokens on every run. When a check replaces a sentence, delete the sentence.
-6. **Build nothing here.** Each accepted change goes through `/swe-apply` like any other work. Then one agent builds it, and another reviews it.
+6. **Build nothing here.** Accepted changes are built like any other work. Then one agent builds it, and another reviews it.
 
 ## Step 1: Check the last retro's changes
 
@@ -191,7 +172,7 @@ Look hardest at what the user had to do by hand, and for these:
 
 Three things are evidence about the workflow's own rules:
 
-- **A change without a review that was fixed later.** It is evidence that the review rule in step 3 of the `swe` skill leaves out a kind of change that it should name. It is no such evidence if the change's `## Approval` says that the user refused the review.
+- **A change without a review that was fixed later.** It is evidence that the review rule leaves out a kind of change that it should name. The rule is in `tracker.md`, under "When a spec needs a review". `/swe` and an agent that works alone have the same list, so a proposal changes all three. It is no such evidence if the change's `## Approval` says that the user refused the review.
 - **A reviewer's note, or a risk from the final check, that was a bug after all.** It is evidence that the reviewers' rule counts too little as a finding.
 - **A review finding that was wrong.** It cost a builder a round.
 
@@ -208,12 +189,12 @@ Make five proposals at most. For each cause, pick the strongest form that fits, 
 3. A lint rule or a test, with the fix written into its message.
 4. A CI check.
 5. A script that does the step for the agent.
-6. A line in one of these skills or their instruction files.
-7. A line in a file of the project:
+6. A line in a file of the project:
    - `AGENTS.md`, if the line helps everybody who works in the repository, whatever they work with
    - otherwise the project's `settings.toml`
    - `GLOSSARY.md`, for a word that agents mixed up
    - a file in `docs/adr/`, for a decision that the user made already and that agents still ask about or argue with.
+7. A change to one of these skills or their instruction files. Every project gets it. So propose it only if it would have helped as much in a project of another kind, in another language. A rule about file permissions, payments or one framework belongs to this project, also when it is worded in general terms.
 
 ### Write and show them
 
@@ -233,27 +214,26 @@ Write each answer into the retro file, with the user's reason, before you write 
 
 Done when: the retro file shows the user's answer to every proposal.
 
-## Step 5: A spec for each accepted change
+## Step 5: Specs for the accepted changes
 
 ### Where it goes
 
-Each accepted change gets its own spec, in the project that it belongs to. A change to checks or to `AGENTS.md` belongs to this project. A change to these skills belongs to the repository where they are developed, not to a copy that an agent installed. The project settings say where that repository is, and whether it is the user's.
+**The changes for one project go into one spec together.** A change gets its own spec only if it is too big to be read with the others. It also gets one if the user may want to undo it alone. Examples are a new tool, and a new rule that makes much existing code fail.
 
-- **It is the user's.** That repository needs `/swe-setup` like any other. If it is not set up, make the change a `draft` in this project that says where it belongs. Then `/swe` finds it again. Tell the user what it waits for.
+The spec goes into the project that the change belongs to. A change to checks or to `AGENTS.md` belongs to this project. A change to these skills belongs to the repository where they are developed, not to a copy that an agent installed. The project settings say where that repository is, and whether it is the user's.
+
+- **It is the user's.** That repository needs `/swe-setup` like any other. If it is not set up, make the change a `draft` in this project that says where it belongs. Tell the user what it waits for.
 - **It is another person's.** Offer the change to its owner, as an issue in their repository. Show the user the exact text, with nothing in it about this project or this machine. Post it only on the user's yes. There is nothing to build here for it.
 
-Two kinds of change get no spec:
-
-- **A change to the project's `settings.toml`.** The user edits that file, or tells you to do it.
-- **A change to a CI workflow, if that project's `settings.toml` names an agent account.** That account cannot push one, so the user has to make the change. Write it out for them.
+A change to the project's `settings.toml` gets no spec. The user edits that file, or tells you to do it.
 
 ### Write the spec
 
 Make a spec without tickets, as the `tracker.md` of that project says, in the state `ready-for-agent`:
 
-- It holds the diff. Its title is a Conventional Commit.
+- It holds the diff of each change, under a heading of its own, with the number of its proposal. Its title is a Conventional Commit.
 - Under `## Approval`, write `Accepted by <the user> on <YYYY-MM-DD>, in the retro of NUMBER.` The user's pick here is the approval that a build needs.
-- The review rule in step 3 of the `swe` skill may ask for no review, for example for a link in a README. Then add `Without a review: REASON` to that line.
+- The review rule in `tracker.md` may ask for no review for any of the changes, for example for a link in a README. Then add `Without a review: REASON` to that line.
 
 Give the user one line for each spec: the project, its number and its title.
 
@@ -261,15 +241,11 @@ Give the user one line for each spec: the project, its number and its title.
 
 Close the spec of this retro, as `tracker.md` says, or save the file in `retros/`. Then this work is finished, also when nothing was accepted.
 
-Read "The next command" in `tracker.md` again, and continue as it says. Offer the first of these that exists:
-
-1. the bug that this retro was about, if it is not fixed yet
-2. the first of these specs, even when an older spec is ready. Then the next build has the change already
-3. the one that `tracker.md` names.
+If this retro was about a bug that is not fixed yet, tell the user to type `/swe` with the number of its draft. That goes first. Otherwise do what `rules/next.md` says for finished work.
 
 Done when all of these are true:
 
-- every accepted change has a spec, or a written reason why it has none
+- every accepted change is in a spec, or has a written reason why it is not
 - the retro file lists each one
 - the spec of this retro is in `closed/`
-- the user said yes or no to the next command, or knows that nothing waits.
+- you did what `rules/next.md` says, or the user has the line to type for the bug.

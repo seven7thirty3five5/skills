@@ -73,7 +73,7 @@ Build tickets at the same time only if they do not touch the same code. `setting
 - no agent of the build is open
 - nothing waits for the user.
 
-Do this before you start anything else, also before the final check. Write it into the progress file. Then open the main agent on this command with the spec's number, as `tracker.md` says under "Open the main agent".
+Do this before you start anything else, also before the final check. Write it into the progress file. Then do what `rules/next.md` says for a build that continues in a new session.
 
 Done when: every ticket is merged or dropped, and the checks pass at the latest commit of the spec's branch.
 
@@ -81,7 +81,12 @@ Done when: every ticket is merged or dropped, and the checks pass at the latest 
 
 Start this step when every ticket is merged or dropped and the spec's branch passes its checks. Work in its worktree.
 
-**If the default branch moved,** rebase onto it there, and run the checks again. A final check from before a rebase no longer counts, with or without a conflict. If the rebase conflicts:
+**If the default branch moved,** rebase onto it there, and run the checks again.
+
+- **It had no conflict, and the commit immediately before it had its final check:** that final check still counts, if it passed or the user accepted what it found. Run the full check from `settings.toml` and the spec's Verify commands at the new latest commit. If all of them pass, write the two commits and the results into the progress file, and continue with step 4. If one fails, write a fix ticket for it, as after any merge that breaks the checks. Then a new final check is needed.
+- **It had a conflict,** or the branch changed since the final check: that final check does not count any more. Write this into the progress file.
+
+If the rebase stops at a conflict:
 
 1. Leave the rebase stopped there.
 2. Start a builder to resolve the conflict, and then a reviewer to check the result. Say so in each task, because their instructions have a section for it.
@@ -103,7 +108,7 @@ Start this step when every ticket is merged or dropped and the spec's branch pas
 - After a second failure, start nothing more. Hand over the branch, and show the failures.
 - A final check that you repeat only because of a rebase does not count toward the two.
 
-Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest commit of the spec's branch. Or a second final check failed, and the progress file says so.
+Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest commit of the spec's branch. It may also name the commit before a rebase without a conflict. Or a second final check failed, and the progress file says so.
 
 ## Step 4: Hand over the branch
 
@@ -123,9 +128,10 @@ Done when: the user merged the spec's branch.
 
 ## Step 5: After the merge
 
-1. Remove every worktree and delete every branch of this build, as `references/WORKTREES.md` says.
-2. Delete the folder `~/agents/worktrees/REPOSITORY/NUMBER`.
-3. Close every pane of the build except yours.
-4. Open the main agent on `/swe-retro NUMBER`, as `tracker.md` says under "Open the main agent".
+1. Do what `rules/hand-over.md` says under "When it is merged". It sets the state, and records the commits.
+2. Remove every worktree and delete every branch of this build, as `references/WORKTREES.md` says.
+3. Delete the folder `~/agents/worktrees/REPOSITORY/NUMBER`.
+4. Close every pane of the build except yours.
+5. Do what `rules/next.md` says.
 
-Done when: `git worktree list` and the multiplexer show nothing of this build except your own pane, and the retro has started.
+Done when: `git worktree list` and the multiplexer show nothing of this build except your own pane, and the next session has started.

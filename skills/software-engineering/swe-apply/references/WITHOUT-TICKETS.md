@@ -10,7 +10,7 @@ The list of steps in the progress file has five items here:
 - the spec is built and reviewed
 - the user merged the branch
 - everything is cleaned up
-- the user answered the offer of the next command.
+- you did what `rules/next.md` says.
 
 ## Step 2: Build
 
@@ -54,19 +54,17 @@ After that:
 
 ## Step 5: After the merge
 
-1. Remove the worktrees and delete the branch, as `references/WORKTREES.md` says. Then delete their folder.
-2. Close every pane of the build except yours.
-3. No retro follows. Continue as `tracker.md` says for a finished spec, under "The next command".
+1. Do what `rules/hand-over.md` says under "When it is merged". It sets the state, and records the commits.
+2. Remove the worktrees and delete the branch, as `references/WORKTREES.md` says. Then delete their folder.
+3. Close every pane of the build except yours.
+4. Do what `rules/next.md` says.
 
 ## If the user answers a question or drops the spec
 
 A question whose answer changes what the product does waits for the user, as for a ticket. Write the answer into `spec.md`.
 
-The answer can make this more work than one change. Then say so, and ask whether to decide the whole first. Say that this wipes the build. On the user's yes:
+The answer can make this more work than one change. Then say so, and ask whether to decide the whole first. Say that this wipes the build. On the user's yes, tell them to type `/swe wipe NUMBER` here. That command shows what would be deleted, and asks once. The user's answer is in the spec already, so the next talk has it.
 
-1. Wipe the build, as `references/TROUBLE.md` says for a build that the user throws away.
-2. Use the `handoff` skill to start `/swe-align` with the spec's number and the user's answer, as `tracker.md` says under "The next command".
-
-If the user drops the spec, do what `tracker.md` says for that. Then continue as for a finished spec.
+If the user drops the spec, do what `tracker.md` says for that. Then do what `rules/next.md` says.
 
 This page is done when: the user merged the spec's branch or dropped the spec. Nothing of the build still runs or is on disk.

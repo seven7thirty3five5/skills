@@ -48,10 +48,12 @@ For the main agent. Find the case, do what it says, and write one line in the pr
 1. Tell the user what failed.
 2. Write into the progress file that the build waits for that fix.
 3. Offer to pause the build and to have that failure fixed first.
-4. On the user's yes, pause the build as the next paragraph says. Then send the failure, in words, to the command that it needs, as `tracker.md` says under "The next command".
-5. Say that this build is offered again when the fix is merged.
+4. On the user's yes, write the failure down as something to keep for later, and pause the build. `tracker.md` says how to do both.
+5. Tell the user to type `/swe` with the number of that draft. Say that this build is offered again when the fix is merged.
 
-**The user wants to pause, abort or throw away the build.** `references/RESUME.md` of the `swe` skill says how, under "Pausing" and "Wiping". For a pause, the user's request is already the yes. Your own pane stays open, and you start nothing until the user says to continue. There is one exception: the user paused the build for something that cannot wait. Then send that, in the user's words, to the command that it needs, as `tracker.md` says under "The next command".
+**The user wants to pause the build.** That request is already the yes. Do what `tracker.md` says for a pause. Then start nothing until the user says to continue.
+
+**The user wants to abort the build, or to throw it away.** Remove nothing yourself. Pause the build as `tracker.md` says, so that no agent continues. Then tell the user to type `/swe wipe NUMBER` here. That command shows what would be deleted, and asks once.
 
 **The user wants something else built than the spec says.** A small correction to one ticket is an answer like any other. Otherwise:
 
@@ -65,7 +67,7 @@ For the main agent. Find the case, do what it says, and write one line in the pr
    - If a ticket's text changed, a verdict from before the change no longer counts, even if the commit is the same. That ticket is reviewed again, and its two reviews start again.
 5. On a no, the builders continue with the old text.
 
-If the change makes most of the tickets wrong, say so. Ask whether to decide the whole again instead, and say that this wipes the build as above. On the user's yes, wipe it. Then use the `handoff` skill to start `/swe-align` with the spec's number and what the user wants, as `tracker.md` says under "The next command".
+If the change makes most of the tickets wrong, say so. Ask whether to decide the whole again instead, and say that this wipes the build. On the user's yes, write what they want as a comment into the spec, and save. Then do what the paragraph above says.
 
 **The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again:
 

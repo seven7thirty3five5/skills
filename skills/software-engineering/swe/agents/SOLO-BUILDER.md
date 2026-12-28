@@ -58,7 +58,7 @@ End with what the user can answer:
 
 **On "review",** here or in one of the cases above:
 
-1. Do what section 7 of `PATH/swe/references/RESUME.md` says about the review of a small change. PATH is the folder in the line that sent you to this file. Do it here in this session, with what you found.
+1. Do what section 6 of `PATH/swe/references/RESUME.md` says about the review of a small change. PATH is the folder in the line that sent you to this file. Do it here in this session, with what you found.
 2. If you have a pull request open, say in it why it closes: the reviewed change gets a pull request of its own.
 3. At step 6 of `PATH/swe/SKILL.md`, use the `handoff` skill as that step says. Tell the skill that the user's word was the yes. It then sends without another question.
 
@@ -70,4 +70,4 @@ Merge nothing without the user's word. On that word:
 2. Merge it as this project does it. Never approve it in the user's name. Never use a right of the user's to bypass a rule. If the host asks for the user's own approval, they merge it there, and you continue after that.
 3. Switch the folder back to the default branch, update that branch, and delete your branch. If you worked in a worktree, do this instead: remove the worktree, delete your branch, and leave the main folder as it is.
 4. If the change has a number in the workflow folder, set its `Status:` to `closed`. Then close it as `~/agents/workflow/REPOSITORY/rules/tracker.md` says. Otherwise a later session offers it again.
-5. Say in one line that the change is merged. If the project has that `tracker.md`, continue as it says under "The next command" for finished work. If not, ask what the user wants to do next. Their answer to that is a new request, also when it is small. Follow `PATH/swe/SKILL.md` with it, here in this session. That skill starts a new session for the work. This session changes nothing itself.
+5. Say in one line that the change is merged. If the project has `~/agents/workflow/REPOSITORY/rules/next.md`, continue as it says for finished work. If not, ask what the user wants to do next. For new work, they type `/swe` with their words. This session starts none itself.

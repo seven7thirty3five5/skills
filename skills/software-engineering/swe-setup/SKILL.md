@@ -1,7 +1,7 @@
 ---
 name: swe-setup
 description: "Produces a project set up for the software-engineering workflow, and a report of what is enforced and what is not. The project gets a folder outside it for its settings, specs and tickets, and merge rules on its git host. The settings name an agent for each job, each of them tried. Use for /swe-setup."
-compatibility: "Requires git, the workflow's other commands, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
+compatibility: "Requires git, a terminal multiplexer whose panes agents can open, the handoff and multiplex skills, a remote on a git host such as GitHub or GitLab, and the host's command line tool signed in with admin rights on the repository."
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A run produces what every other command of this workflow reads: **the workflow folder,** `~/agents/workflow/REPOSITORY/`, outside the project. REPOSITORY is the name of the project's main folder, its own checkout, as in the path of a worktree. The workflow folder is a small git repository of its own. It holds the project's settings, with the agents that do each job. It also holds the specs, tickets and reviews, and the rules and templates that every command follows.
 
-The user gets finished work as one pull request on the project's git host. So a run also sets up an account for the agents there. It sets rules under which only the user merges, as far as the host can enforce them. It ends with a report of what enforces each promise. Run it as the user.
+The user gets finished work as one pull request on the project's git host. So a run also sets the merge rules there, as far as the host has them. It ends with a report of what enforces each promise. Run it as the user.
 
 The words used here:
 
@@ -20,14 +20,15 @@ The words used here:
 **Input.** The text after the command names a step to do again, gives the user's answers in advance, or is empty.
 
 - **No step is named:** go through every step. If a step's "Done when" is true already, report that and skip the step. So it is safe to run the setup again. A new run also updates the files that step 5 copies, and proposes what is new in the settings' template.
+- **The user wants only the rules updated:** do items 2 and 4 of step 5, and nothing else. This needs a workflow folder that is set up and has no `setup.md`, and none of the prerequisites below. The request is the yes for the files that are new. At the end, say which files changed. If an agent of a build works now, tell the user to do this after the build, and stop. If a new rule needs something that this folder or its settings do not have, name it, and do the step that adds it.
 - **An answer given in advance** counts as the user's answer to that step's question.
-- **The words `Next, once the setup is done:`** stand above what the user wanted to do: a command with its text, or a request in their words. What stands below a line `To keep as a draft:` is not part of that. Both are for step 6. Do nothing of them before.
+- **The words `To keep as drafts:`** stand above requests of the user, one in each point. They are for step 6. Do nothing of them before.
 
 **Prerequisites.** Check these first. If one is missing, say which, and stop:
 
 - You are in the main folder of a git repository, not in a worktree of it. The repository has at least one commit, because git cannot make a worktree without one. If the repository or its first commit is missing, offer to make it, the commit with a README. Do it on the user's yes.
 - This session runs in a pane of a terminal multiplexer, because every agent of this workflow works in one. Load the `multiplex` skill now to check this. Never guess that there is no multiplexer.
-- You have the `handoff` and `multiplex` skills. With them, each step starts the next session and reads what an agent shows. They come from the same place as this skill.
+- You have the `handoff` and `multiplex` skills. The workflow opens each session with them, and reads what an agent shows. They come from the same place as this skill.
 - The repository's remote is on a git host. The host's command line tool, such as `gh` or `glab`, is installed, and signed in as the user with admin rights on the repository. If there is no remote, give the user the whole command that makes the repository on their host and pushes to it. Make it private, unless the user wants it public. Continue when the user says that it is there.
 
 **Done.** All of this is true:
@@ -35,7 +36,7 @@ The words used here:
 - The workflow folder holds the files of step 5, committed in its own repository.
 - The pull request from step 4 is merged.
 - The user has the report from step 6.
-- The next command is started, or the user has it.
+- The user knows what to type next.
 
 **Progress.** Keep this list in `setup.md`, as rule 4 says. Tick an item only when it is true. At the end of each reply, show the user one line: the current step, and what it waits for.
 
@@ -43,9 +44,9 @@ The words used here:
 - [ ] 1. Look: the user has the report of what is there and what you propose, and answered
 - [ ] 2. Check command: agreed, with what prepares a worktree, and it passes in a new worktree
 - [ ] 3. Agents: the jobs and agents are agreed and written, and every agent answered here
-- [ ] 4. Git host: the account, the files and the rules are done and read back, and the pull request is merged
+- [ ] 4. Git host: the files and the rules are done and read back, and the pull request is merged
 - [ ] 5. The workflow folder: its files are written and committed in its repository
-- [ ] 6. Report: the user has the table and the list for before the first build, and said yes or no to the next command
+- [ ] 6. Report: the user has the table and the list for before the first build, and knows what to type next
 
 ## Rules
 
@@ -54,7 +55,6 @@ The words used here:
 3. **Put nothing of the workflow into the project.** All of it is in the workflow folder, where no tool that packs, publishes or deletes the project can reach it. The project gets only what helps everyone who works on it:
    - a check script, if step 2 needs one
    - a CI workflow
-   - the file that names who approves changes
    - a few lines in `AGENTS.md`. They name nothing of this workflow, because others may work here in another way.
 
    These go in with the one pull request of step 4, which the user merges.
@@ -134,7 +134,7 @@ The project settings say which agent does which job, and give the command that s
 In each agent's entry, `may_answer_questions` says whether the main agent may answer four questions on that agent's screen:
 
 - whether to trust the worktree in which it was just started
-- whether it may read a file in that worktree, in the spec's folder, or among the instructions of `swe-apply`
+- whether it may read a file in that worktree, in the spec's folder, or in the folder with the builder's and the reviewer's instructions
 - whether it may run the project's own checks or tests
 - whether to switch to another model. The main agent declines this.
 
@@ -169,6 +169,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
    | From this skill | To |
    | --- | --- |
    | `references/TRACKER.md`, the rules for this folder, which every command reads | `rules/tracker.md` |
+   | `references/NEXT.md`, which says which command follows which | `rules/next.md` |
    | `references/FROM-AN-ISSUE.md` | `rules/from-an-issue.md` |
    | `references/HAND-OVER.md` | `rules/hand-over.md` |
    | `assets/spec.md`, `assets/ticket.md`, `assets/progress.md`, `assets/retro.md` | `rules/templates/`, with the same names. Only `progress.md` becomes `PROGRESS.md` |
@@ -182,8 +183,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
 - **`full_check`:** if it is a command of its own, give that command and how long it takes.
 - **`commit_titles`:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
-- **The git host and its accounts:** take the values from step 4. The file that you used there gives the command lines.
-- **No agent account:** leave out `[agent_account]`. Keep `push`.
+- **The git host:** take the values from step 4. The file that you used there gives the command lines.
 - **Issues from another tracker:** `agents_get` also holds what makes the sign-in of that tracker's tool fail.
 
 Done when: the files are in the last commit of the workflow folder. The user saw `settings.toml`. Each project that they named is cloned, read-only.
@@ -195,11 +195,10 @@ Done when: the files are in the last commit of the workflow folder. The user saw
 3. **Say what the user has to do before the first build,** so that the build does not stop a minute after it starts:
    - Commit what is uncommitted and belongs in the project, because a build starts from the default branch's last commit.
    - Answer each agent that they left in step 3.
-4. **If there is text below `To keep as a draft:`,** write it now as a spec in `draft`, with the user's words in it. Tell the user its number.
-5. **Delete `setup.md`,** then continue as `rules/tracker.md` says under "The next command":
-   - A command came with the input: use the `handoff` skill to start it, with its text.
-   - A request came with the input: send the request to its command, word for word.
-   - A first setup, with neither: ask the user what they want done, and send that request to its command.
-   - You only did one step again: nothing follows.
+4. **Write each request from below `To keep as drafts:`** now as a spec in `draft`, with the user's words and what they decided since. Tell the user its number.
+5. **Delete `setup.md`,** then tell the user what to type next:
+   - `/swe NUMBER`, with the number of the first of these drafts
+   - otherwise `/swe` with what they want done
+   - nothing, if you only did one step again.
 
-Done when: the user has the table and that list. If there is a next command, the user said yes or no to it.
+Done when: the user has the table and that list, and knows what to type next.
