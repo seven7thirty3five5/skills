@@ -1,29 +1,72 @@
 # Start a helper
 
-A helper is another agent in its own pane: a new session with a fresh context, which answers one question in a throwaway worktree and puts nothing into the project.
+A helper is another agent in its own pane. It is a new session with a fresh context. It answers one question in a worktree that is thrown away afterwards, and puts nothing into the project.
 
 | Helper | Answers | Its instructions |
 | --- | --- | --- |
 | Researcher | a question of fact, from the sources that own the facts | `agents/RESEARCHER.md` |
-| Debugger | why something goes wrong or is slow, when a decision hangs on it | `agents/DEBUGGER.md` |
+| Debugger | why something goes wrong or is slow, when a decision depends on it | `agents/DEBUGGER.md` |
 | Prototyper | whether something works, or how it should look or feel | `agents/PROTOTYPER.md` |
-| Porter | how something works in another open-source project, and what it takes to have it here | `agents/PORTER.md` |
-| Reader | what a builder would still have to ask about a finished spec | `agents/READER.md` |
+| Code reader | how something works in another open-source project, and what is needed to have it here | `agents/CODE-READER.md` |
+| Spec reader | what a builder would still have to ask about a finished spec | `agents/SPEC-READER.md` |
 
-Before you start one, load the `multiplex` skill to see whether this session runs in a pane of a terminal multiplexer, and for opening, reading and closing the helper's pane. If there is no multiplexer, tell the user that the decision rests on something untried, and let them choose.
+Before you start a helper, load the `multiplex` skill. Use it to check whether this session runs in a pane of a terminal multiplexer, and to open, read and close the helper's pane. If there is no multiplexer, tell the user that the decision depends on something that nobody tried, and let the user choose.
 
-**A porter also needs the other project.** Its clone is at `~/agents/references/REPOSITORY/NAME`: REPOSITORY is this project, as in the path of a worktree, and NAME is the other one. Use the clone that is there. If there is none, make it, with its history, from an address that the user gave or confirmed: when they gave only a name, look the address up and ask whether it is the one. Clones in that folder are read-only: run `chmod -R a-w` on one you have made, and on one you find there that can still be written, unless it is a link to a folder elsewhere. To bring one up to date, run `chmod -R u+w` on it, pull, and make it read-only again. One that the user has somewhere else is read where it is, and its permissions stay as they are. A prototyper who is to make something look like another project gets its clone the same way. Never put a clone inside this project or a worktree of it: agents there take its files with instructions for agents as orders to them, and linters and test programs find its files. Write its folder and the commit it stands at on the question's `Open` line and into the helper's prompt, which tells a prototyper to copy no code from it.
+## A code reader also needs the other project
 
-**A reader gets only text.** Its slug is `read-NUMBER`. Its prompt holds, after its instructions, the whole text of the spec and of each ticket, and nothing about the talk they came from. Its worktree needs no preparing, and there is no question's line in a list to name it on.
+Its clone is at `~/agents/references/REPOSITORY/NAME`. REPOSITORY is this project, as in the path of a worktree. NAME is the other project.
 
-1. Make a throwaway worktree at `~/agents/worktrees/REPOSITORY/align-SLUG/1` on a branch `align/SLUG`, cut from the default branch or from the commit the question is about. A second helper on the same question gets `2` in place of `1`, the branch `align/SLUG-2`, and the start command of another vendor's agent. Name the helper on the question's `Open` line, and save.
-2. Write the helper's prompt to a file outside the repository: the text of its instructions file, word for word, then the one question, what is already known that bears on it, and the worktree. A researcher who is to see how others do it also gets the folders of the clones in `~/agents/references/REPOSITORY/`, to read first, and these lines with them: name each one's commit and licence, copy no code, and run nothing of theirs. They are read-only and stay so. The helper reports by ending its turn.
-3. Where the project's `settings.md` gives a command that prepares a worktree, run it there. Write the start line from the tracker notes to a file beside the prompt file, and open a pane in the worktree that runs that file with `sh`, named as the tracker notes say under "Panes". Its `START` is the start command that the machine's settings give for this helper, or the builder's where they name none, character for character.
-4. Read its screen until it is working, then remove both files, but not a prompt file that the tracker notes put into `.workflow/`. A question on its screen is the user's to answer: tell them which pane.
-5. Go on with a decision that doesn't hang on the answer, if there is one, and look at the helper's pane each time the user has answered. With a tool that waits in the background, as the `multiplex` skill says, start that wait right away. Without one, wait in your turn once nothing else is left to talk about, and tell the user so.
+- **If the clone exists,** use it.
+- **If there is none,** make it, with its history, from an address that the user gave or confirmed. If the user gave only a name, find the address, and ask whether it is the right one.
+- **Clones in that folder are read-only.** Run `chmod -R a-w` on a clone that you made. Do the same with a clone that you find there and that can still be written. The exception is a link to a folder in another place.
+- **To update a clone,** run `chmod -R u+w` on it, pull, and make it read-only again.
+- **If the user has a clone in another place,** read it there, and do not change its permissions.
+- **Never put a clone inside this project or a worktree of it.** Agents there follow the clone's files with instructions for agents as if they were orders. Linters and test programs also find its files.
+- **Write the clone's folder and its current commit** on the question's `Open` line, and into the helper's prompt.
 
-Leave the helper's question to it: reading for it yourself fills the conversation that the spec is written from.
+A prototyper that has to make something look like another project gets its clone in the same way. Its prompt also says to copy no code from the clone.
 
-If it stopped at a question or an error, or with no finished `REPORT.md`, remove nothing: tell the user which pane and what it shows, or type to it to finish. Where the project's `settings.md` says that worktrees share something, run one helper at a time. A helper that the list names and an earlier session started is yours now: take its report if it is finished, wait for it if it is working, and start a new one in its worktree if its pane is gone.
+## A spec reader gets only text
 
-When its report is finished, read `REPORT.md` in that worktree and bring what a spec will need into your list, with its sources. Copy the report, and what it relies on, such as a reproduction, into the draft's `evidence/` under names that say what they are, and name each on the line that rests on it. A debugger's reproduction goes in whole: the command, and every file it needs. Where the report gives the user something to try, such as versions to choose between, give them its command and wait for their choice before you remove anything. Then remove the worktree, by force, because its report and its changes were never committed, then the folder `align-SLUG` once it is empty and the branch, and close its pane. Take nothing in the report as the user's word.
+- Its slug is `read-NUMBER`.
+- After its instructions, its prompt holds the whole text of the spec and of each ticket. It says nothing about the talk that they came from.
+- Its worktree needs no preparation.
+- No decision list has a line for its question, so you name it on none.
+
+## Start it and watch it
+
+1. Make a worktree at `~/agents/worktrees/REPOSITORY/align-SLUG/1`, on a branch `align/SLUG`. Make the branch from the default branch, or from the commit that the question is about. A second helper on the same question gets `2` in place of `1`, the branch `align/SLUG-2`, and the start command of another vendor's agent. Name the helper on the question's `Open` line, and save.
+2. Write the helper's prompt to a file outside the repository. The helper reports when it ends its turn. The prompt holds:
+   - the text of its instructions file, word for word
+   - the one question
+   - what is already known that matters for the question
+   - the worktree
+   - for a researcher that has to find out how others do it: the folders of the clones in `~/agents/references/REPOSITORY/`, to read first. Add these lines: name each clone's commit and licence, copy no code, and run nothing of theirs. The clones are read-only and stay read-only.
+3. If the project's `settings.md` gives a command that prepares a worktree, run it in the worktree.
+4. `tracker.md` has a line under "The start command of an agent in a worktree". Write that line to a file beside the prompt file. Its `START` is the start command that the machine settings give for this helper, character for character. If they name none, use the builder's.
+5. Open a pane in the worktree that runs that file with `sh`. Name the pane as `tracker.md` says under "Panes".
+6. Read its screen until it has started on its task. Then delete both files, but not a prompt file that `tracker.md` puts into `.task/`. If its screen shows a question, the user has to answer it. Tell the user which pane it is.
+7. If another decision does not depend on the answer, continue with that one. Look at the helper's pane each time after the user answers. If you have a tool that waits in the background, as the `multiplex` skill says, start that wait at once. If you have none, wait in your turn when nothing else is left to discuss, and tell the user so.
+
+Leave the helper's question to the helper. If you read for it yourself, you fill the conversation that the spec is written from.
+
+**If the helper stopped at a question or an error, or has no finished `REPORT.md`,** remove nothing. Tell the user which pane it is and what it shows, or type to the helper that it has to finish.
+
+**If the project's `settings.md` says that worktrees share something,** run one helper at a time.
+
+**If the decision list names a helper that an earlier session started,** that helper is yours now:
+
+- If its report is finished, use the report.
+- If it still works, wait for it.
+- If its pane is gone, start a new helper in its worktree.
+
+## When its report is finished
+
+1. Read `REPORT.md` in that worktree. Write what a spec will need into your decision list, with its sources.
+2. Copy the report, and what it depends on, such as a reproduction, into `evidence/` in the draft's item folder. Give each file a name that says what it is, and name it on the line that depends on it. Copy a debugger's reproduction in full: the command, and every file that it needs.
+3. If the report gives the user something to try, such as versions to choose between, give the user its command. Wait for the user's choice before you remove anything.
+4. Remove the worktree by force, because its report and its changes were never committed.
+5. Delete the branch, and the folder `align-SLUG` when it is empty.
+6. Close the helper's pane.
+
+Nothing in the report counts as the user's word.

@@ -1,37 +1,61 @@
 # Software engineering
 
-A workflow that takes a piece of work from a rough idea to merged code. I talk to one coding agent, the main agent. It makes a clear small change by itself. For anything riskier or bigger it starts other agents in terminal panes beside it: one builds, and one from another vendor reviews. Which agents those are is found out on each machine. The skills name none.
+This workflow takes work from a rough idea to merged code. I talk to one coding agent, the main agent. It makes a clear small change by itself. For riskier or bigger work, it starts other agents in terminal panes next to it. One agent builds, and an agent from another vendor reviews. The setup finds out which agents a machine has. The skills name none.
 
-> **Status, 2026-12-27:** tried on more than forty live builds, none of them on a real git host yet. See [Why it is built this way](#why-it-is-built-this-way) and [What has been tried](#what-has-been-tried).
+> **Status, 2026-12-27:** more than forty live builds ran with this workflow. None of them used a real git host. See [Why it is built this way](#why-it-is-built-this-way) and [What has been tried](#what-has-been-tried).
 
 ## Commands
 
-I start `swe` with what I want, or with nothing to pick up work that stopped. Each command starts the next one, after asking me unless I have already said yes, so `swe` is the only one I have to remember.
+I type `/swe` with what I want. If I type it alone, it continues work that stopped. Each command starts the next one. It asks me first, unless I said yes already. So I have to remember only `/swe`.
 
 | Command | What it does |
 | --- | --- |
-| [`swe`](swe/SKILL.md) | Looks for unfinished work first. Then it says what will be true when mine is done, chooses the steps, and starts them |
-| [`swe-setup`](swe-setup/SKILL.md) | Prepares a project, once: the check command, the agents, the git host. Run it again after an update |
-| [`swe-align`](swe-align/SKILL.md) | Settles with me what to build, and writes it up as one issue, or as a spec with tickets |
-| [`swe-apply`](swe-apply/SKILL.md) | Builds what I approved, has it reviewed, and hands me one pull request |
-| [`swe-retro`](swe-retro/SKILL.md) | Looks back at what was merged, and proposes better checks, instructions and skills |
+| [`swe`](swe/SKILL.md) | Looks for unfinished work first. Then it says what will be true when my request is done, chooses the steps, and starts them |
+| [`swe-setup`](swe-setup/SKILL.md) | Prepares a project, once: the check command, the agents, the git host. I run it again after an update |
+| [`swe-align`](swe-align/SKILL.md) | Decides with me what to build. Then it writes one issue, or a spec with tickets |
+| [`swe-apply`](swe-apply/SKILL.md) | Builds what I approved, gets it reviewed, and gives me one pull request |
+| [`swe-retro`](swe-retro/SKILL.md) | Looks at what was merged, and proposes better checks, instructions and skills |
 
-[`swe-eval`](swe-eval/SKILL.md) isn't part of the workflow. It tests it on real projects.
+[`swe-eval`](swe-eval/SKILL.md) is not part of the workflow. It tests the workflow on real projects.
+
+## Words
+
+The skills use one word for one thing. These are the words that a new reader needs:
+
+| Word | Meaning |
+| --- | --- |
+| Main agent | The agent that I talk to. During a build it also starts the other agents |
+| Pane | One terminal in a terminal multiplexer, the program that shows several terminals side by side |
+| Worktree | A second folder of the same repository, with its own branch. Each builder works in one |
+| Work item | A spec or a single issue. Each has a number and a folder |
+| Single issue | One change, written down so that a reviewer can check the result against it |
+| Spec | Work that is too big for one reviewer. It is divided into tickets |
+| Ticket | One part of a spec, with its own builder and review |
+| Small change | A change that one agent makes alone. It has no work item |
+| Draft | A work item that I did not approve yet |
+| Workflow folder | `~/agents/workflow/<repo>/`, with a project's settings and work items |
+| `.task/` | A temporary folder in a worktree, with copies of the files that its agent needs. Git ignores it |
+| Talk | The conversation in `swe-align` in which I decide what to build |
+| Launch | The word that I say to approve what a talk wrote, and to start its build |
+| Finding | A fault that a reviewer wants fixed |
+| Hand-over | The step in which I get the finished branch as a pull request |
+| Wipe | Stop a build, and delete its panes, worktrees and branches |
+| Vendor | The company that makes the model |
 
 ## The flow
 
 ```mermaid
 flowchart TD
     want(["I say what I want"]) --> swe["swe: chooses the steps"]
-    swe -- "clear and safe" --> alone["A fresh agent builds it alone and shows me"]
-    swe -- "costly if it's wrong" --> yes{"I say yes to a written issue"}
-    swe -- "something is open, or it's big" --> align["swe-align: we settle it, and it is written up"]
+    swe -- "clear and safe" --> alone["A new agent builds it alone and shows me"]
+    swe -- "a fault would cost much" --> yes{"I say yes to a written issue"}
+    swe -- "a decision is open, or it is big" --> align["swe-align: I decide, and it writes the result down"]
     align --> launch{"I say launch"}
     yes --> build
     launch --> build["swe-apply: a builder for each ticket"]
     build --> review["A reviewer from another vendor"]
     review -- "changes" --> build
-    review -- "a spec, when all its tickets are in" --> final["Final check of the whole"]
+    review -- "a spec, when all its tickets are merged" --> final["Final check of the whole"]
     final -- "fails: a fix ticket" --> build
     final -- "fails twice: with the failures shown" --> merge
     review -- "a single issue" --> merge{"I review and merge"}
@@ -39,138 +63,148 @@ flowchart TD
     alone --> look{"I look at it"}
     look -- "review" --> build
     look -- "merge" --> next
-    merge -- "a single issue" --> next(["The next piece of work"])
+    merge -- "a single issue" --> next(["The next work"])
     merge -- "a spec" --> retro["swe-retro: I pick what changes"]
     retro --> next
 ```
 
-Each step has a rule that says whether it runs. I can add or drop a talk or a review, and an issue whose review I dropped goes from the builder straight to me.
+Each step has a rule that says whether it runs. `swe` applies the rules, and I can change the result. I can add or remove a talk or a review. If I refuse the review of an issue, the builder's work comes directly to me.
 
 | Step | It runs |
 | --- | --- |
-| Talk | When a choice is open that changes what gets built, and I couldn't simply judge it from a first version |
-| Review | When a fault would be costly, and neither the checks nor my own look would show it: sign-in, permissions, money, stored or personal data, deleting, things that run at once, names and formats others rely on, major upgrades, or more than about 300 lines of new logic |
-| Tickets and a final check | When it is too big for one reviewer, which is about 500 changed lines without the tests |
-| Retro | After a spec, or when I ask. It is offered after about ten smaller changes |
+| Talk | When an open choice changes what gets built, and I could not simply judge it from a first version |
+| Review | When a fault would cost much, and neither the checks nor my own look would show it. Examples: sign-in, permissions, money, stored or personal data, deletion, and things that run at once. More examples: names and formats that others use, major upgrades, and more than about 300 lines of new logic |
+| Tickets and a final check | When the change is too big for one reviewer. That is more than about 500 changed lines without the tests |
+| Retro | After a spec, or when I ask. The workflow also offers one after about ten smaller changes |
 
 ## What I decide
 
-- **Before a build:** a clear small change starts without a question, unless it comes from somebody else's issue. A talk or a review waits for my yes, and what came out of a talk for my "launch".
-- **During a build:** it stops for me only when it has to, for example for a question the spec can't answer, a credential, anything live, a ticket on which two builders failed, or one that can't be undone.
-- **The merge:** always mine. For a small change I say "merge", and the agent merges exactly what it showed me. Where the host asks for my approval, I approve and merge there.
+- **Before a build:** a clear small change starts without a question, unless it comes from another person's issue. A talk or a review waits for my yes. The result of a talk waits for my "launch".
+- **During a build:** it stops for me only when it must. Examples are a question that the spec does not answer, a credential, and anything live. It also stops for a ticket on which two builders failed, and for one that nobody can undo.
+- **The merge:** always my decision. For a small change I say "merge", and the agent merges exactly what it showed me. If the host asks for my approval, I approve and merge there.
 
 ## Who does what
 
 | Job | Who gets it |
 | --- | --- |
-| Main agent: talks with me, makes small changes, leads a build | The agent I open |
-| Builder | The one I choose |
-| Reviewer | One from another vendor, on a model at least as strong as the builder's |
+| Main agent: talks with me, makes small changes, leads a build | The agent that I open |
+| Builder | The agent that I choose |
+| Reviewer | An agent from another vendor, with a model at least as strong as the builder's |
 | Second reviewer | None, until I ask for one from a third vendor |
-| Final checker | One from another vendor than the builder, the third where there is one |
-| Stand-in, when another agent is out of usage | Whichever fits the rule about vendors |
+| Final checker | An agent from another vendor than the builder. If there is a third vendor, it comes from there |
+| Backup agent, when another agent has no usage left | Any agent that fits the rule about vendors |
 
-The first setup on a machine looks for the agents there, asks me which to use, learns from each one's own help how it is started, and tries it. The answer is one file, `~/.config/swe/settings.md`, where I change it later. The vendor is whoever makes the model, so one agent that runs several vendors' models can have every job. Where there is only one vendor, the setup asks me whether it may review its own work.
+The first setup on a machine looks for its agents and asks me which ones to use. It reads each agent's own help to learn how to start it, and then tries it. It writes the result into one file, `~/.config/swe/settings.md`, which I can change later. One agent that runs models from several vendors can have every job. If there is only one vendor, the setup asks me whether that vendor may review its own work.
 
-The main agent is always the left pane, one per project. Its agents open on the right, or in tabs of their own when there is no room.
+The main agent always has the left pane, and each project has one. Its agents open on the right. If there is no room, they open in tabs of their own.
 
 ## Where things are
 
-Specs, tickets and reviews are kept outside the project, so nothing that is committed shows this workflow.
+Specs, tickets and reviews are outside the project, so no commit in the project shows this workflow.
 
 | Folder | What is in it |
 | --- | --- |
-| `~/agents/workflow/<repo>/` | The record: settings, specs, issues, reviews and retros. It exists only there, unless I give it a private remote |
-| `~/agents/worktrees/<repo>/` | The agents' copies of the code |
-| `~/agents/references/<repo>/` | Read-only clones of other projects that I want something from. To update, move or delete one, run `chmod -R u+w` on it first |
+| `~/agents/workflow/<repo>/` | The workflow folder: settings, specs, issues, reviews and retros. There is no other copy, unless I give it a private remote |
+| `~/agents/worktrees/<repo>/` | The worktrees of the agents |
+| `~/agents/references/<repo>/` | Read-only clones of other projects from which I want something. Before I update, move or delete one, I run `chmod -R u+w` on it |
 
 Tools such as mise should trust `~/agents/worktrees` and not all of `~/agents`, because `references` holds other people's code.
 
+**Numbers.** Each project has one count for specs and single issues, and a number is never used again. `7` is a work item, `7/02` is a ticket of spec 7, and `#123` is an issue or a pull request on the git host.
+
 ## Install
 
-It needs a terminal multiplexer that the `multiplex` skill knows, a git host where I am an admin, and the `handoff` and `multiplex` skills.
+The workflow needs a terminal multiplexer that the `multiplex` skill knows, a git host where I am an admin, and the `handoff` and `multiplex` skills.
 
-Install the skills into the agent I talk to, as [the repository's page](../../README.md#install-my-skills) says or in that agent's own way. The agents it starts need none of them. Then run `swe-setup` in each project, and again after an update.
+Install the skills into the agent that I talk to. [The repository's page](../../README.md#install-my-skills) says how, or use that agent's own way. The agents that it starts need none of the skills. Then run `swe-setup` in each project, and again after an update.
 
 ## Why it is built this way
 
-It started from four conditions, and most decisions follow from them:
+It started from four conditions. Most decisions follow from them:
 
-- **It works with any vendor's agents.** All it assumes is a terminal multiplexer, where one agent can open a pane and start another, and a git host. No job depends on one vendor's sub-agents, hooks or plan mode, and no skill of the workflow names an agent, a model or an extension.
-- **My attention is the scarce thing.** I decide what gets built and what gets merged, and am asked for little in between.
-- **I shouldn't have to remember the flow.** Each command knows what comes next.
+- **It works with the agents of any vendor.** It assumes only a git host and a terminal multiplexer, in which one agent can open a pane and start another agent. No job depends on one vendor's sub-agents, hooks or plan mode. No skill of the workflow names an agent, a model or an extension.
+- **My attention is limited.** I decide what gets built and what gets merged. The workflow asks me for little between these two.
+- **I should not have to remember the flow.** Each command knows what comes next.
 - **It improves itself,** from what happened in real builds and with my yes.
 
-Numbers marked *(here)* come from my own small tests between 2026-12-23 and 2026-12-27. The others come from papers and other projects' reports, and weren't reproduced.
+Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-12-27. The other numbers come from papers and from other projects' reports. I did not reproduce them.
 
 ### The steps
 
-- **One line of steps with a rule for each, not a full, a light and a trivial path.** A path ties together questions that have nothing to do with each other. Five lines about who may delete something need a review and no talk, and a nicer page needs neither. The three paths existed until 25 December. Eight agents that didn't know the design ranked rules like these above them *(here)*.
-- **Small work stays with one agent.** Adding a full process to a strong model cut its solve rate from 65.5% to 54.8% at almost three times the cost (Olson's benchmark of superpowers).
-- **A clear small change starts without my yes.** I had just asked for it, so the yes decided nothing. The merge still needs my word. A change that comes from somebody else's issue does wait for my yes, because I may not have read it closely.
-- **Review only what is risky.** Reviews found one real fault in 20 ordinary changes, and three in 8 risky ones *(here)*. An ordinary mistake is undone by a revert, and the retro counts such repairs to see whether the rule is too loose.
-- **Talk only about what I can't judge from a first version.** Showing me one version costs less of my time than asking what I mean by "nicer".
-- **A bug goes straight to a builder.** One builder alone fixed four of four planted bugs at the root. Starting a debugger first took more than three times as long for the same fix *(here)*. If the bug can't be brought about, the builder stops and asks, because agents otherwise fixed a guess and reviewers passed it.
-- **One change is an issue, and only bigger work is a spec.** A spec costs a final check and a retro. Its tickets are as few as one reviewer can read whole: two tiny tickets took 18 minutes where one agent took 74 seconds *(here)*. The 500 lines are a guess at what a reviewer can read. The builder isn't the limit: one wrote a thousand lines in under six minutes *(here)*.
+- **One line of steps with a rule for each step, and not three paths (full, light and trivial).** A path connects questions that have nothing to do with each other. Five lines about who may delete something need a review and no talk. A nicer page needs neither. The three paths existed until 25 December. Eight agents that did not know the design ranked rules like these above the paths *(here)*.
+- **Small work stays with one agent.** A full process around a strong model reduced its solve rate from 65.5% to 54.8%, at almost three times the cost (Olson's benchmark of superpowers).
+- **A clear small change starts without my yes.** I asked for it a moment before, so the yes decided nothing. The merge still needs my word. A change from another person's issue waits for my yes, because I may not have read the issue closely.
+- **Only risky changes get a review.** Reviews found one real fault in 20 ordinary changes, and three in 8 risky ones *(here)*. A revert undoes an ordinary mistake. The retro counts such fixes, to show whether the rule is too loose.
+- **A talk covers only what I cannot judge from a first version.** One version costs less of my time than a question about what I mean by "nicer".
+- **A bug goes directly to a builder.** One builder alone fixed the cause of four out of four planted bugs. With a debugger first, the same fix took more than three times as long *(here)*. If the builder cannot reproduce the bug, it stops and asks. Without that rule, agents fixed a guess, and reviewers passed it.
+- **One change is an issue, and only bigger work is a spec.** A spec costs a final check and a retro. It has as few tickets as one reviewer can read whole. Two very small tickets took 18 minutes, and one agent did the same in 74 seconds *(here)*. The 500 lines are a guess about what a reviewer can read. The builder is not the limit: one wrote a thousand lines in less than six minutes *(here)*.
 
 ### The commands
 
-- **Five commands, one for each phase.** Debugging, reviewing, prototyping and writing the spec are steps inside them. Seven agents from three vendors, asked without knowing the design, mostly divided the work the same way *(here)*. Writing the spec was a command of its own, `swe-spec`, until 25 December. Runs with and without it were equally reliable *(here)*, so it went.
-- **The commands that do the work begin with the same three tables.** `swe`, `swe-align`, `swe-apply` and `swe-retro` each say what they do with every input (nothing, my words, an issue, or a piece of work in each state it can have), what they need and what happens without it, and every way they can end. The rows are the same and in the same order in all four, and only the answers differ. Before, each said this in its own prose, and I kept finding conditions that one of them had forgotten. A new condition gets a row in all four. `swe-setup` and `swe-eval` aren't given pieces of work, so they stay as they are.
-- **`swe` is the one place to start and to resume.** It looks for unfinished work before anything new, so nothing is forgotten or built twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it: no step opens a session on it, because such a session would only open another. A step that needs a request routed does that itself, by the same file. It isn't loaded into every session, which cost other projects tokens for no gain.
-- **Instructions, and no script.** Three scripts, 1,600 lines, kept the record, opened the panes and looked for what a test run had left, until 27 December. Plain instructions, no longer than before, did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22, and in finding planted leftovers, 84 of 84 against 83 *(here)*. A fourth woke the main agent when another had stopped. The multiplexer's own command does that now.
-- **My words are passed on unchanged,** with the agent's own reading marked as its own, because a rewritten request drifts.
-- **Every command starts the next in a fresh session.** The old conversation costs tokens on every request, and what matters is in the record. It doesn't leave the command typed for me to press Enter, because not every multiplexer can do that and I have already said yes.
+- **Five commands, one for each phase.** Debugging, review, prototypes and the writing of the spec are steps inside them. Seven agents from three vendors, which did not know the design, mostly divided the work the same way *(here)*. Until 25 December, a separate command, `swe-spec`, wrote the spec. Runs with it and without it were equally reliable *(here)*, so I removed it.
+- **The four working commands start with the same three tables.** These are `swe`, `swe-align`, `swe-apply` and `swe-retro`. The tables say what the command does with every input, what it needs, and every way in which it can end. The rows and their order are the same in all four, and only the answers differ. Before, each command said this in its own prose, and I often found a condition that one of them did not cover. A new condition gets a row in all four. `swe-setup` and `swe-eval` do not receive work items, so they have no such tables.
+- **`swe` is the one place to start and to continue.** It looks for unfinished work before anything new, so nobody forgets work or does it twice. It works at any moment, with or without text, in a new session or in the middle of a step. Only I type it. No step starts a session with it, because such a session would only start another one. A step that has to choose a command for a request reads the same file and does it itself. Agents do not load `swe` in every session, because that cost other projects tokens and gained nothing.
+- **Instructions, and no script.** Until 27 December, three scripts with 1,600 lines wrote the workflow folder, opened the panes, and looked for what a test run left behind. Plain instructions of the same length did as well in simulated builds, four of each. They did slightly better in small tasks, 24 of 24 against 22. They also found slightly more planted leftovers, 84 of 84 against 83 *(here)*. A fourth script woke the main agent when another agent stopped. The multiplexer's own command does that now.
+- **Simplified Technical English.** On 27 December I read the skills for the first time and could not follow them. The sentences were long, and one thing had several names. All skills now follow [a skill for that standard](https://github.com/danyuchn/asd-ste100-skill): short sentences, one instruction in each, and one word for one thing. Its checker finds long sentences and semicolons. It does not find a rule that a rewrite lost, so somebody has to compare the old and the new text.
+- **My words stay unchanged.** The agent marks its own reading as its own, because the meaning of a request changes a little with every rewrite.
+- **Every command starts the next one in a new session.** The old conversation costs tokens on every request, and the workflow folder holds what matters. The command does not wait in the input box for me to press Enter. Not every multiplexer can do that, and I said yes already.
 
 ### The agents
 
-- **The reviewer comes from another vendor.** This is my rule, since working across vendors is the point. The evidence is mixed: one study found more planted errors that way, another saw correct work made worse. So a builder may decline a finding, and there are two reviews at most, because accuracy hardly rises after the second.
-- **One reviewer, and a second on request.** Of seven faults in risky changes one reviewer found five, and two from different vendors all seven. On small changes one was enough *(here)*.
-- **A finding has to matter.** Told to report everything, reviewers used up both rounds on cases nobody would meet *(here)*. The rest is passed on to me as notes.
-- **Any agent can have any job, and the setup finds out how.** Until 27 December the settings' template named four agents with their start commands, because they had been tried. But machines differ in what they have, and new agents come out all the time. So the template is empty now, and the setup reads each agent's help and tries it as a build would use it. No agents were compared for any job. One benchmark saw no loss outside a vendor's own agent: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI).
-- **In a build the main agent only leads, and writes no code.** It reads its whole conversation again after every wait, so that has to stay small. It keeps nothing in memory and reads the record instead, so a crash loses nothing, and a fresh session takes over after every third ticket.
-- **It waits in the background where it can, and nothing types into its pane.** Reports typed by agents, and lines typed by a script, went out together with what I had half written *(here)*. With a tool that runs a command in the background and wakes it, I can talk to it all along. Without one it waits in its turn, and to say something I interrupt it first. An agent that doesn't tell the multiplexer its state is looked at every two minutes instead. After its own usage limit I have to tell it to go on.
-- **It hears of my review or merge from the host,** where the host has a command for that, so I don't have to say it twice. What it hears only tells it to look at the pull request.
-- **Only the `multiplex` skill knows any multiplexer.** The others say in words what should happen in a pane, so another multiplexer is one more section there.
-- **A fresh builder for each ticket, three agents at work at most, and only on separate code.** On tasks that conflict, agents side by side passed 16% and one after the other 54% (ParallACT). Two to four did best in another study, and eight did worse (CAID).
-- **Live sessions in panes, not one-shot runs.** I can watch them and type into them, and a builder answers its review with what it knows intact.
-- **One main agent and one build per project.** With two, I had to know which one a sentence of mine was for.
-- **Agents and models are named only in the machine's settings,** so that changing a plan or a vendor is one edit. It was a table in every project at first.
+- **The reviewer comes from another vendor.** This is my rule, because the workflow should work across vendors. The evidence is mixed. One study found more planted errors that way. In another, good work became worse. So a builder may decline a finding. There are two reviews at most, because accuracy hardly rises after the second.
+- **One reviewer, and a second one on request.** One reviewer found five of seven faults in risky changes. Two from different vendors found all seven. For small changes one was enough *(here)*.
+- **A finding has to matter.** When reviewers had to report everything, they used both reviews for cases that nobody would meet *(here)*. They give me the rest as notes.
+- **Any agent can have any job, and the setup finds out how.** Until 27 December, the settings template named four agents with their start commands, because I had tried those four. But each machine has other agents, and new ones appear all the time. So the template is empty now. The setup reads each agent's help, and tries the agent as a build would use it. I compared no agents for any job. One benchmark saw no loss outside a vendor's own agent: Opus 5.5 solved 63.6% in Pi and 58.6% in Claude Code (Vals AI).
+- **In a build, the main agent only leads, and writes no code.** It reads its whole conversation again after every wait, so the conversation has to stay small. It reads the workflow folder and relies on nothing that it remembers, so a crash loses nothing. A new session continues the build after every third merged ticket.
+- **It waits in the background if it can, and nothing types into its pane.** Reports from agents and lines from a script were sent together with my own half-written text *(here)*. If the main agent has a tool that runs a command in the background and wakes it, I can talk to it during the wait. Without such a tool it waits in its turn, and I interrupt it before I say something. If an agent does not show its state to the multiplexer, the main agent looks at it every two minutes. After its own usage limit, I have to tell the main agent to continue.
+- **The host tells it about my review or merge,** if the host has a command for that. Then I do not have to say it twice. The message only tells the main agent to look at the pull request.
+- **Only the `multiplex` skill knows a multiplexer.** The other skills say in words what should happen in a pane. So support for another multiplexer is one more section in that skill.
+- **A new builder for each ticket, at most three agents at work, and only on separate code.** On tasks that conflict, agents side by side passed 16%, and agents one after the other passed 54% (ParallACT). In another study two to four agents did best, and eight did worse (CAID).
+- **Live sessions in panes, and not commands that print one answer.** I can watch the agents and type to them. A builder still knows its work when it answers its review.
+- **One main agent and one build for each project.** With two, I had to know which of them should hear what I said.
+- **Only the machine settings name agents and models,** so a new plan or vendor is one edit. At first, every project had such a table.
 
 ### Quality
 
-- **On trial: a fresh reader for each spec.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get what is left in one round, never a second. The idea is [superpowers'](https://github.com/obra/superpowers), and the proof is thin: one clear catch there, and an earlier, more general reviewer that brought nothing. It goes again unless `swe-eval` shows that it saves builds from stopping or going wrong. Tried on three finished specs, it found questions their builders had guessed at, but not what stopped the one build that did stop, because that showed only in the code *(here)*.
-- **A test has to be seen failing without the change.** The builder writes one test at a time and sees it fail, never all of them up front, which tests what was only imagined. Test-first as a fixed ritual showed no gain in gstack's 183 fixes, so what counts is the proof. The reviewer checks that the tests could fail.
-- **A final check of the whole spec.** Each review sees only one ticket. The check counts only for the exact code it ran on, so it runs again when the default branch moves. After two failures I get the branch as it is, so that it doesn't go round for ever.
-- **What wasn't run is said, not passed.** A reviewer answers `unverified`, and that waits for me.
-- **One merge per spec, always by me.** Merging every ticket would interrupt me each time and make the others queue. Where the host's plan has merge rules, the pull request comes from an account of the agents' own, because a host can't require my approval of my own.
-- **Accepted risk:** agents run on my machine in their automatic mode and could reach my own login. The rules stop accidents, not an agent that goes looking. A container or a separate user on the machine would, and I haven't set one up.
+- **On trial: a spec reader for each spec.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get the open questions once, and never a second time. The idea comes from [superpowers](https://github.com/obra/superpowers), and the evidence is thin. There, it made one clear catch, and an earlier, more general reviewer brought nothing. I will remove it unless `swe-eval` shows that it prevents stopped or wrong builds. I tried it on three finished specs. It found questions at which their builders had guessed. It did not find what stopped the one build that did stop, because only the code showed that *(here)*.
+- **A test has to fail without the change.** The builder writes one test at a time and sees it fail. It never writes all of them first, because that tests what it only imagined. Test-first as a fixed ritual showed no gain in 183 fixes of gstack, so only the proof counts. The reviewer checks that the tests can fail.
+- **A final check of the whole spec.** Each review sees only one ticket. The final check counts only for the exact code on which it ran, so it runs again when the default branch moves. After two failures I get the branch as it is, so that the loop ends.
+- **The agents say what they did not run.** A reviewer then answers `unverified`, and that waits for me.
+- **One merge for each spec, always by me.** A merge for every ticket would interrupt me each time, and the other tickets would wait. If the host's plan has merge rules, an account for the agents opens the pull request. A host cannot require my approval of my own pull request.
+- **Accepted risk:** agents run on my machine in their automatic mode, and could reach my own login. The rules stop accidents. They do not stop an agent that looks for a way. A container or a separate user on the machine would do that, and I did not set one up.
 
-### The record
+### The workflow folder
 
-- **State is in files, never in a session.** No multiplexer can tell a restarted session what was approved. Decisions in a talk are saved as I make them, too.
-- **Files, not GitHub issues.** Every agent can read them without a login, and my plans don't become public. The first version offered both, and its GitHub half was longer and never ran. What I give up is answering from GitHub, and others following the work.
-- **Outside the project.** Committed, a spec would differ on every branch. Ignored by git inside the project, npm and pnpm would have published it *(here)*, and deleting the project would lose it.
-- **Three states that say whose move it is:** `draft`, `ready-for-agent` and `needs-a-human`. Then a piece is `closed` or `dropped`. There is no state for "being built", because after a crash it would be wrong. The build notes show that.
-- **The project gets only what serves everybody:** `AGENTS.md`, `GLOSSARY.md`, lasting decisions in `docs/adr/`, and where they are missing a check script, a CI workflow and `CODEOWNERS`. A project with its own ways keeps them.
-- **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions it found in them *(here)*. A feature is taken over only where the licence allows it.
+- **The state is in files, never in a session.** No multiplexer can tell a restarted session what I approved. A talk also saves each decision as I make it.
+- **Files, and not GitHub issues.** Every agent can read files without a login, and my plans stay private. The first version offered both, and its GitHub half was longer and never ran. The cost is that I cannot answer from GitHub, and others cannot follow the work.
+- **Outside the project.** A committed spec would differ on every branch. If git ignored it inside the project, npm and pnpm would publish it *(here)*, and it would go when somebody deletes the project.
+- **Copies in `.task/`.** Some agents may not read outside their worktree. So the main agent copies their files in, and copies their notes and reviews back.
+- **Three states that say who acts next:** `draft`, `ready-for-agent` and `needs-a-human`. A finished work item is `closed` or `dropped`. There is no state for "somebody builds this now", because it would be wrong after a crash. The build notes show it.
+- **The project gets only what helps everybody:** `AGENTS.md`, `GLOSSARY.md`, and lasting decisions in `docs/adr/`. If they are missing, it also gets a check script, a CI workflow and `CODEOWNERS`. A project that has its own ways keeps them.
+- **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions that it found in them *(here)*. The workflow takes over a feature only if the licence allows it.
 
 ### The retro
 
-- **It proposes, and I pick.** Agents that edited their own setup foresaw only 11% of what they broke (AHE), and untested skills written by models did worse than none (SkillsBench).
-- **It prefers a check to more text,** and removing something to adding it.
-- **It also covers small changes,** and is offered after about ten of them. Most work has no review, and a later repair is the only sign that one was missing.
+- **It proposes, and I pick.** Agents that changed their own setup foresaw only 11% of what they broke (AHE). Untested skills that models wrote did worse than no skills (SkillsBench).
+- **It prefers a check to more text,** and it prefers to remove something.
+- **It also covers small changes.** The workflow offers a retro after about ten of them. Most work gets no review, and a later fix is the only sign that a review was missing.
 
 ## What has been tried
 
-- **Worked:** more than forty builds between 2026-12-23 and 2026-12-27, two of them whole projects from an idea to merged code, and three of four SWE-bench Verified tasks. Pi or Claude Code led them, and Claude Code, Codex and Antigravity had the other jobs. A plain repository on the same machine stood in for the git host. The last four ran without the workflow's scripts, three in one multiplexer and one in another, where the wait has become a shorter command since, tried only in short runs. The same goes for waiting in the background, tried with a stand-in for the tool that does it, and for the spec's reader, run once in a real talk.
-- **Worked with agents that no skill can know:** two made-up ones, each with a command, flags and rules of its own. One of them takes no prompt when it starts, shows no state and has no list of its sessions. The setup found that out from their help and its trials, asked me twice, and a change with a review then went from a sentence to merged code. On a machine with one vendor, the build started nothing until I allowed that vendor to review its own work. For the real agents, a setup led by Pi found start commands much like those that had been tried for days before.
-- **Rehearsed, not built:** more than a hundred inputs to `swe`, `swe-align`, `swe-apply` and `swe-retro`, on a practice record with a stand-in for GitHub. Fresh agents said what they would do with each, and in ten cases also wrote the record. The first rounds found an approved spec that would have been built without my new words, and a stranger's issue that could have started without my yes. The last six corrections were only read, not rehearsed again.
-- **Not tried yet:** GitHub or GitLab, any other real agent, hearing of a merge from the host, a wait for an agent's usage to come back, and a look back over ten changes in real use.
-- **The limits are first guesses,** and only a retro should change them: 300 and 500 lines, four questions at a time, two failed builders, two final checks, three merged tickets for each main session, ten quiet minutes, ten changes before a retro. About thirty tickets are too few to tune them from.
+- **Worked:** more than forty builds between 2026-12-23 and 2026-12-27. Two of them were whole projects, from an idea to merged code. Three of four SWE-bench Verified tasks also passed. Pi or Claude Code led the builds, and Claude Code, Codex and Antigravity had the other jobs. A plain repository on the same machine took the place of the git host. The last four builds ran without the workflow's scripts, three in one multiplexer and one in another. In the second one, the wait is a shorter command now, which ran only in short tests. The wait in the background ran only with a replacement for the real tool. The spec reader ran once in a real talk.
+- **Worked with agents that no skill can know:** two invented ones, each with its own command, flags and rules. One of them takes no prompt when it starts, shows no state, and has no list of its sessions. The setup learned that from their help and its trials, and asked me twice. Then a change with a review went from one sentence to merged code. On a machine with one vendor, the build started nothing until I allowed that vendor to review its own work. For the real agents, Pi led one setup. It found start commands much like those that I had used for days.
+- **Rehearsed, not built:** more than a hundred inputs to the four working commands, on a practice folder with a replacement for GitHub. New agents said what they would do with each input. In ten cases they also wrote the files. The first rounds found an approved spec that would start without my new words. They also found another person's issue that could start without my yes. After the rewrite in Simplified Technical English, new agents went through 64 inputs again, and each ended as intended.
+- **Not tried yet:**
+  - a live build with the text in Simplified Technical English
+  - GitHub or GitLab
+  - any other real agent
+  - a message from the host about a merge
+  - a wait until an agent has usage again
+  - a general retro over ten real changes.
+- **The limits are first guesses,** and only a retro should change them. They are 300 and 500 lines, four questions at a time, two failed builders, and two final checks. The others are three merged tickets for each main session, ten quiet minutes, and ten changes before a retro. About thirty tickets are not enough to tune them.
 
-The full evidence and the results of every run are in [the long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md), which still uses the old names `swe-explore` and `swe-implement`.
+[The long version of this page](https://github.com/seven7thirty3five5/skills/blob/77b146b/skills/software-engineering/README.md) has the full evidence and the results of every run. It still uses the old names `swe-explore` and `swe-implement`.
 
 ## Credits
 
-The base is Matt Pocock's skills. The way of restating a request and parts of the retro come from Lauren Tan's pstack. It also takes from obra's superpowers, Addy Osmani's agent-skills and factory, gstack, ponytail, Compound Engineering, HumanLayer's research-plan-implement, and OpenAI's Symphony.
+The base is Matt Pocock's skills. The way to restate a request and parts of the retro come from Lauren Tan's pstack. Other ideas come from obra's superpowers, Addy Osmani's agent-skills and factory, gstack, ponytail, Compound Engineering, HumanLayer's research-plan-implement, and OpenAI's Symphony.

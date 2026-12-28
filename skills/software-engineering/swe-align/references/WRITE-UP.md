@@ -1,32 +1,130 @@
 # Write the decisions up
 
-For step 4 of `SKILL.md`. The confirmed list of the draft becomes a spec with its tickets, or one single issue. Everything the build needs has to be in there: it reads what you write and nothing from this conversation. What you write holds decisions, not code. Keep the headings of the templates as they are, because the build finds things by them. If the draft has tickets already, first change or remove what the list no longer agrees with, then go on from what is missing.
+For step 4 of `SKILL.md`. The draft's confirmed decision list becomes a spec with its tickets, or one single issue. The build reads what you write, and nothing from this conversation. So everything that the build needs has to be in the text.
 
-Write over the draft instead of beside it, any tickets it has included: it keeps its number, as the single issue or as the spec, and the user's own words stay in its problem. Make each ticket's file as the tracker notes say, and fill in what the templates ask for. The draft's list, `## Decisions`, stays at the end until you have checked your work. If the work came from an issue on the git host or in another tracker, `from-an-issue.md` in the record's folder says how it is named and kept.
+- What you write holds decisions, not code.
+- Keep the headings of the templates as they are, because the build finds things by them.
+- If the draft has tickets already, first change or remove what the list no longer agrees with. Then continue with what is missing.
+- Write over the draft, and over any tickets that it has. Do not write beside it. The draft keeps its number, as the single issue or as the spec. The user's own words stay in its problem.
+- Make each ticket's file as `tracker.md` says, and fill in what the templates ask for.
+- Keep the decision list, `## Decisions`, at the end until the check below is finished.
+- The work can come from an issue on the git host or in another tracker. Then `from-an-issue.md` in the workflow folder says how to name and keep that issue.
+- The helpers' reports and reproductions are in the draft's `evidence/`. Name each one where the text depends on it.
+- If the draft has no `sessions.md` yet, copy that from its template. Give it the rows that `tracker.md` says.
 
-The helpers' reports and reproductions are in its `evidence/`: name each where the text relies on it. If it has no `sessions.md` yet, copy that from its template, and give it the rows that the tracker notes say.
+## A single issue or a spec
 
-**A single issue or a spec.** First estimate the whole change in changed lines without the tests. Write a single issue when the decisions come to one change: one builder can make it and one reviewer can read it whole, which is up to about 500 of those lines, and no other piece of work waits on it. It holds the problem, with what was decided about it and why, what done means with the command that shows it, the scope, and what the build needs from the user. Write no more than that. What stands below about real checks, terms and another project goes for it as well. Anything bigger is a spec with tickets:
+First estimate the whole change in changed lines, without the tests. Write a single issue if all of these are true:
 
-**The spec** holds the problem, the outcome, the acceptance criteria with how each is checked, the design decisions with their reasons, what is out of scope, the risks, and what the build needs from the user. A stack trace goes in as evidence for a bug. A call tree goes in only where the flow of control changes. Give each criterion a Verify that shows the behaviour from outside where one command can: run the built thing and say what it prints. A page, also a printed one, is looked at in a browser that the agent starts itself. What only the user can try, such as their own printer, is no criterion, because the final check fails on one that no agent can run: name it under the Risks of a spec or the Review focus of an issue, as theirs to try before the merge. A Verify that only names the tests leaves the final check running again what the builders wrote. Where the project's `settings.md` names a whole check beside the check command, no ticket and no single issue asks for it: the build runs it once, on the finished work.
+- the decisions come to one change
+- one builder can make it
+- one reviewer can read it whole, which is up to about 500 of those lines
+- no other work item waits for it.
 
-**Tickets** belong to the spec, and each records which tickets must be merged before it. Each is one vertical slice that leaves the product working, with its own checks, and no bigger than a single issue. Make as few as that allows: a ticket costs a review, a merge and a check, four or five minutes in trials however small it was, and one agent built a thousand lines with their tests in under six. Split further only where the pieces can be built side by side. Two tickets that touch the same code, tests or documentation are ordered, so that they are never built side by side, so if together they stay inside that size, they are one ticket. A ticket asserts nothing about what a later ticket builds, or that ticket has to undo its tests. A spec that comes to one ticket is a single issue. Where one ticket relies on another's interface, write the same contract into both.
+A single issue holds these things, and no more:
 
-**Real checks first.** If the project's `settings.md` calls the check command provisional, the first ticket, or the single issue, also brings the real checks and extends that command to run them.
+- the problem, with what was decided about it and why
+- what done means, with the command that shows it
+- the scope
+- what the build needs from the user.
 
-**Terms and decisions.** The spec stays private, so what everybody who works on the code has to know goes into two files that are committed. The spec holds their text word for word and names the ticket that commits it, whose scope names the file, so that the user sees it now and again in the pull request. A single issue has it in its "Done when". Most work needs neither: say "none".
+The parts below about real checks, terms and another project also apply to a single issue. Anything bigger is a spec with tickets.
 
-- `GLOSSARY.md` holds the words this project uses for its own things: a term, what it means here in a line or two, and which other words not to use for it. Nothing in it is about how something is built, and a word that means what it means everywhere stays out. The first term makes the file.
-- `docs/adr/` holds one short file for a decision that is all three of these: hard to undo, surprising to someone who wasn't there, and taken over a real alternative. It says what was decided, why, what was turned down and what follows from it, in under a page. The form of a file or of data that users will keep is one of these when another form was turned down. Its name is `YYYY-MM-DD-SLUG.md`, unless the project names them another way already. A decision that no longer holds gets a new file, and the old one a line that names it.
+## The spec
 
-**What came from another project.** The problem names it: the project, its address, the commit and the licence. The rules of how it behaves go into the criteria and the tickets as this project's own, with their test cases, because the builder doesn't see the other project. A part that is written new says so. For a part whose code is taken over, put those files into `evidence/` as they are at that commit, with the licence and the `NOTICE` if it has one. Its ticket names them, and says of each thing they lean on whether it comes along, what takes its place, or that it is left out. Three things are part of the ticket's "Done when" and of the spec's criteria: the notices at the top of those files are still there, a line beside them says where the code came from and that it was changed, and the licence's whole text with its copyright line, and the `NOTICE`, are where this project keeps such texts, or else in `THIRD_PARTY_NOTICES.md`, under a heading that names the code they belong to, and are part of what its users get.
+The spec holds:
 
-**Tickets that need the user's OK.** Propose which tickets must wait for the user's OK before they are merged: anything that can't be undone, such as a migration, deleted data or a published interface, and anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow. Adding a dependency, a script or an entry point to a file that also holds check settings doesn't count. Each such ticket stops the build until the user answers, so propose only the ones that need it.
+- the problem
+- the outcome
+- the acceptance criteria, with how each is checked
+- the design decisions, with their reasons
+- what is out of scope
+- the risks
+- what the build needs from the user.
+
+For a bug, a stack trace goes in as evidence. A call tree goes in only where the flow of control changes.
+
+**Give each criterion a Verify.** Where one command can do it, the Verify shows the behaviour from outside: run the built thing, and say what it prints.
+
+- An agent looks at a page, also a printed one, in a browser that it starts itself.
+- Something that only the user can try, such as their own printer, is not a criterion. The final check fails on a criterion that no agent can run. Name it under the Risks of a spec or the Review focus of an issue, as something for the user to try before the merge.
+- Do not write a Verify that only names the tests. With it, the final check only repeats what the builders wrote.
+- The project's `settings.md` can name a full check beside the check command. Then no ticket and no single issue asks for the full check, because the build runs it once, on the finished work.
+
+## Tickets
+
+Tickets belong to the spec. Each ticket names the tickets that must be merged before it. Each ticket is one vertical slice: it leaves the product working, and has its own checks. It is no bigger than a single issue.
+
+- **Make as few as that allows.** Each ticket costs a review, a merge and a check. In trials that took four or five minutes, however small the ticket was. One agent built a thousand lines with their tests in less than six minutes. Split further only where agents can build the parts side by side.
+- **Two tickets that touch the same code, tests or documentation have an order,** so that nobody builds them side by side. So if both together stay inside that size, make them one ticket.
+- **A ticket asserts nothing about what a later ticket builds.** Otherwise the later ticket has to undo its tests.
+- **A spec that comes to one ticket is a single issue.**
+- **If one ticket depends on another's interface,** write the same contract into both.
+
+## Real checks first
+
+If the project's `settings.md` calls the check command provisional, the first ticket, or the single issue, also adds the real checks. It extends that command to run them.
+
+## Terms and decisions
+
+The spec stays private. So what everybody who works on the code has to know goes into two files that are committed.
+
+- The spec holds their text word for word, and names the ticket that commits it. The scope of that ticket names the file. The user then sees the text now, and again in the pull request.
+- A single issue has the text in its "Done when".
+- Most work needs neither file. Then say "none".
+
+**`GLOSSARY.md`** holds the words that this project uses for its own things. Each entry has a term, what it means here in a line or two, and which other words not to use for it. It says nothing about how something is built. Leave out a word that means here what it means everywhere. The first term makes the file.
+
+**`docs/adr/`** holds one short file for each decision that is all three of these:
+
+- hard to undo
+- surprising to someone who was not there
+- made against a real alternative.
+
+The form of a file, or of data that users will keep, is such a decision if another form was rejected. The file has less than a page. It says:
+
+- what was decided, and why
+- what was rejected
+- what follows from the decision.
+
+Its name is `YYYY-MM-DD-SLUG.md`, unless the project already names these files another way. A decision that no longer applies gets a new file, and the old file gets a line that names the new one.
+
+## What came from another project
+
+The problem names it: the project, its address, the commit and the licence. The builder does not see the other project. So write the rules of how it behaves into the criteria and the tickets, as this project's own, with their test cases. If the builder writes a part new, say so.
+
+If the builder copies the code of a part:
+
+1. Put those files into `evidence/` as they are at that commit, with the licence, and the `NOTICE` if there is one.
+2. In the ticket, name those files.
+3. In the ticket, say for each thing that they depend on whether it is copied too, what replaces it, or that it is left out.
+4. Put these three things into the ticket's "Done when" and into the spec's criteria:
+   - The notices at the top of those files are still there.
+   - A line beside them says where the code came from, and that it was changed.
+   - The licence's whole text with its copyright line, and the `NOTICE`, are where this project keeps such texts. If it has no such place, they are in `THIRD_PARTY_NOTICES.md`, under a heading that names the code they belong to. They are part of what the project's users get.
+
+## Tickets that need the user's OK
+
+Propose which tickets must wait for the user's OK before they are merged:
+
+- anything that cannot be undone, such as a migration, deleted data or a published interface
+- anything that changes what the checks require: the check command, a lint or type rule, which tests run, a CI workflow.
+
+It does not count if a ticket adds a dependency, a script or an entry point to a file that also holds check settings. Each ticket that needs an OK stops the build until the user answers. So propose only the ones that need it.
 
 ## Check
 
-Check your work. The piece holds together as the tracker notes say. No text of a template is left, apart from the Approval's, which you put back if a wipe took its place. Every acceptance criterion has its Verify, every criterion is covered by a ticket, and every ticket says what blocks it and has its Verify command. Check the sizes as well: a ticket and one that blocks it, which together fit one ticket's size, are one ticket, and a spec left with one ticket is a single issue. Fix what fails and check again. Last, go through the draft's list point by point: once the text and its tickets say all of it, and still say which choices were yours and not the user's, take the list out and save.
+Check that all of this is true:
+
+- The work item is complete, as `tracker.md` says.
+- No text of a template is left, except in the Approval. If a wipe replaced the Approval's template text, put that text back.
+- Every acceptance criterion has its Verify, and a ticket covers it.
+- Every ticket says what blocks it, and has its Verify command.
+- If a ticket and the ticket that blocks it are together small enough for one ticket, make them one ticket.
+- The spec has more than one ticket. If one is left, make it a single issue.
+
+Fix what fails, and check again. Last, read the draft's decision list point by point. The text and its tickets must say all of it, and still say which choices were yours and not the user's. When they do, remove the list, and save.
 
 ## Titles
 
-The title of a spec names the outcome in plain words. The title of a ticket or a single issue is the Conventional Commit its work will be merged as, such as `feat(auth): rotate refresh tokens`. A slug is two to four words of it.
+The title of a spec names the outcome in plain words. The title of a ticket or a single issue is the Conventional Commit that its work will be merged as, such as `feat(auth): rotate refresh tokens`. A slug is two to four words of the title.

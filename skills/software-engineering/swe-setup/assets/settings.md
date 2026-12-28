@@ -5,7 +5,7 @@ Written by /swe-setup on YYYY-MM-DD. Edit it by hand: every command of the workf
 - Main folder: `~/PATH`
 - Default branch: main
 - Check command: `COMMAND`
-- Whole check: the check command
+- Full check: the check command
 - Prepare a new worktree: none
 - Shared by all worktrees: nothing
 - Issues come from: HOST, OWNER/REPO, read with `TOOL`

@@ -1,9 +1,28 @@
 # Two reviewers
 
-For the orchestrator, when the Agents table names a second reviewer, or the user asked for one on this piece of work, as its Approval says. In that case, with none in the table, it is another agent from there, the main agent aside, of a vendor that is neither the builder's nor the reviewer's. If there is none, tell the user, and one reviews. Two agents then do the first review of every ticket and single issue, and the second as said below. For each of them everything holds that holds for one reviewer, with these differences:
+For the main agent. Read this page in two cases:
 
-- **Both start at the same commit,** with `agents/REVIEWER.md`. The second has a worktree of its own, with `-second-review` or `second-review` where the first one's says `review`, and its task says one thing more: "You are the second reviewer." Neither gets the other's verdict, or a word of it, before both are in: leave it, and what its reviewer added to `evidence/`, out of what you copy to them. Where worktrees share something, they go one after the other. For the limit on agents at work, the two count as one.
-- **The two are one review.** It is in when both verdicts are, and until then nothing is done with the first. What one couldn't run and the other did is verified. The review says `changes` when either of them does, `unverified` when one left something open that the other didn't show either, and `pass` otherwise. A `STOP:` line in either counts.
-- **The builder answers both at once,** in one file. Tell it once, when both are in, and name both reviews.
-- **The second review** is done by each one whose findings were answered, and the other's `pass` stands. When the review passed and the head has moved since, the first reviewer looks again, alone, or the one that had reviewed alone. In any second review, the other looks again too if it ran something that this one couldn't. A resolved rebase is checked by the first one alone, too.
-- **When one of them can't work,** because it is out of usage, can't start or comes from a vendor that built this, the other does its part as well, and no stand-in is looked for. In a second review that means the missing one's findings too: name that review in the task. Say in the build notes and in the hand-over that one reviewed alone.
+- the Agents table names a second reviewer
+- the user asked for one on this work item, as its Approval says.
+
+If the user asked and the table names none, take another agent from the table, but not the main agent. Its vendor is neither the builder's nor the reviewer's. If there is no such agent, tell the user, and one reviewer does the review.
+
+Two agents then do the first review of every ticket and single issue. They do the second review as this page says below. Everything that applies to one reviewer applies to each of them, with these differences:
+
+- **Both start at the same commit,** with `agents/REVIEWER.md`.
+  - The second reviewer has its own worktree, with `-second-review` or `second-review` where the first one's path says `review`. Its task has one more sentence: "You are the second reviewer."
+  - Neither reviewer gets the other's verdict, or a word of it, before both verdicts are there. When you copy files to a reviewer, leave out the other's verdict and what the other added to `evidence/`.
+  - Where worktrees share something, the two work one after the other.
+  - The two count as one agent for the limit on agents that work at the same time.
+- **The two are one review.** It is finished when both verdicts are there. Until then, do nothing with the first verdict.
+  - What one could not run and the other did run is verified.
+  - The review says `changes` if either of them does.
+  - It says `unverified` if one left something open that the other did not show either.
+  - Otherwise it says `pass`.
+  - A `STOP:` line in either verdict counts.
+- **The builder answers both at once,** in one file. Tell the builder once, when both verdicts are there, and name both reviews.
+- **The second review** is done by each reviewer whose findings were answered. The other's `pass` stays valid.
+  - If the review passed and the latest commit changed since then, only the first reviewer looks again. If one reviewer worked alone, that one looks again.
+  - In any second review, the other reviewer also looks again if it ran something that this one could not run.
+  - A resolved rebase is also checked by the first reviewer alone.
+- **When one of them cannot work,** the other does its part too, and you look for no backup agent. This is so when an agent is out of usage, cannot start, or comes from a vendor that built this. In a second review, that part includes the missing reviewer's findings: name that review in the task. Say in the build notes and in the hand-over that one reviewer worked alone.

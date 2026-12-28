@@ -1,14 +1,18 @@
 # Workflow eval report: RUN
 
 <!--
-How to fill this in. Remove this comment when you are done.
+How to fill in this template. Remove this comment when you are done.
 
-- Keep every heading, in this order, and every column. Where a section has nothing to say, write "None." so that a missing section is never taken for a clean one.
+- Keep every heading, in this order, and every column. If a section has nothing to say, write "None." Then nobody reads a missing section as a clean one.
 - Take every number from the log. Write a length of time as "18 min 31 s" and a clock time as "22:07 UTC".
 - Result is one of: pass, fail, unfinished, not run.
-- Mark is one of: seen fixed; fixed, not seen; handed over; left.
-- A table cell is a few words. What needs a sentence goes under the table.
-- Leave out private details: account names, tokens, anything an agent's screen showed about the user.
+- Mark is one of these four:
+  - seen fixed
+  - fixed, not seen
+  - handed over
+  - left
+- Write a few words in a table cell. Put text that needs a sentence below the table.
+- Leave out private details: account names, tokens, anything that an agent's screen showed about the user.
 -->
 
 **In one line:** N of N cases passed. N findings, N seen fixed. The machine is clean, or N things are left.
@@ -18,7 +22,7 @@ How to fill this in. Remove this comment when you are done.
 | Run | START to END, LENGTH, by SESSION |
 | Skills under test | REPOSITORY at COMMIT, and at COMMIT when the run ended |
 | Agents | Main: AGENT, MODEL. Builder: AGENT, MODEL. Reviewer: AGENT, MODEL. Second reviewer: AGENT, MODEL, or none. Final checker: AGENT, MODEL |
-| Git host | Which one, or none: a bare repository stood in for it |
+| Git host | Which one, or none: a bare repository replaced it |
 | Log | FOLDER |
 
 ## Cases
@@ -27,7 +31,7 @@ How to fill this in. Remove this comment when you are done.
 | --- | --- | --- | --- | --- | --- |
 | 1 | WHAT THE USER DID, in PROJECT | pass | TIME to hand-over | TIME, same result or not | N things |
 
-One short paragraph for each case that is not a pass: what happened, the evidence, and what it would have cost a user.
+For each case that is not a pass, write one short paragraph: what happened, the evidence, and the cost to a user.
 
 ## Reviews
 
@@ -35,7 +39,7 @@ One short paragraph for each case that is not a pass: what happened, the evidenc
 | --- | --- | --- | --- | --- |
 | 1 | N | N | N | TIME |
 
-One line for each finding a review raised that mattered, and one for each that was wrong.
+Write one line for each important finding of a review, and one for each wrong finding.
 
 ## Findings
 
@@ -49,7 +53,7 @@ One line for each finding a review raised that mattered, and one for each that w
 
 ## Usage
 
-Only where a tool on the machine records agents' sessions. Otherwise "Not recorded."
+Fill this in only if a tool on the machine saves agent sessions. Otherwise write "Not recorded."
 
 | Case | Job | Agent | Sessions | Time | Output tokens |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +71,7 @@ Only where a tool on the machine records agents' sessions. Otherwise "Not record
 | Search for the run's names | N found: N moved, N left |
 | Compared with the starting record | N places the same, N differ |
 
-Each thing left on the machine, with the reason:
+Each thing that is left on the machine, with the reason:
 
 - WHAT: why.
 

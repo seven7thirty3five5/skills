@@ -3,23 +3,23 @@ Status: draft
 From: ORIGIN
 
 ## Problem
-<The request in the user's own words, if it came from them. Then what is wrong or missing, and the evidence. For a bug, what was seen, and its reproduction and stack trace if there are any. Then each decision made about it, in a line, with its reason and what was turned down.>
+<First the request in the user's own words, if it came from the user. Then what is wrong or missing, and the evidence. For a bug: what was seen, and its reproduction and stack trace if there are any. Then one line for each decision about it, with the reason and what was rejected.>
 
 ## Done when
-- [ ] <something a reviewer can check>
+- [ ] <something that a reviewer can check>
 
-Verify: `<one command that shows it working>`
+Verify: `<one command that shows that it works>`
 
 ## Scope
-May touch: <paths or areas, with the documentation the change makes untrue>
+May touch: <paths or areas, with the documentation that the change makes untrue>
 Do not touch: <paths>
-Out of scope: <the tempting extras>
+Out of scope: <extra work that a builder may want to add>
 
 ## Review focus
-<Up to three ways this could be wrong that "Done when" doesn't spell out.>
+<Up to three ways in which this could be wrong and that "Done when" does not name.>
 
 ## Access
 <Credentials and services by name, scope and host, or "none". Never values.>
 
 ## Approval
-<Stays as it is until the user says yes. Then one line: "Approved by NAME on YYYY-MM-DD." With no review, "Without a review: REASON" behind it. If the user asked for two reviewers, "With a second reviewer.">
+<Leave this unchanged until the user says yes. Then write one line: "Approved by NAME on YYYY-MM-DD." If there is no review, add "Without a review: REASON" after it. If the user asked for two reviewers, add "With a second reviewer.">

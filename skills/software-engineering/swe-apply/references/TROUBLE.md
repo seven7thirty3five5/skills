@@ -1,50 +1,98 @@
 # When a build goes wrong
 
-For the orchestrator. Find the case, do what it says, and write one line in the build notes.
+For the main agent. Find the case, do what it says, and write one line in the build notes.
 
-**A wait has ended, or an agent has been quiet for 10 minutes.** Read the agent's screen. If it is still working, write in the build notes what it is doing, and leave it. A check that is running is no hang: leave it for three times what that one normally takes, which for a whole check stands in `settings.md`. If the agent is at the same thing as 10 minutes ago or longer, with no new commit, output or note, it hangs: interrupt its turn, and type to it to stop what hangs and go on another way. The second time, treat it as gone. If it sits at a question, answer it when "Questions on an agent's screen" lets you. Otherwise it waits for the user: say which pane and what it asks. If its turn has ended, bring in what it wrote in its worktree, and carry on from what is there. If what it owed isn't there, such as a verdict, a summary or a commit, type to it to finish. If that doesn't work, treat it as gone.
+**A wait ended, or an agent was quiet for 10 minutes.** Read the agent's screen.
 
-**The multiplexer itself tells you that a pane is blocked or has ended.** Treat it as the end of a wait. For a pane you closed yourself, do nothing.
+- **It still works.** Write in the build notes what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.md`.
+- **It hangs.** The agent does the same thing as 10 minutes ago or longer, with no new commit, output or note. Interrupt its turn. Type to it to stop what hangs, and to continue in another way. The second time, treat the agent as gone.
+- **It shows a question.** Answer it if "Questions on an agent's screen" allows you to. Otherwise it waits for the user: say which pane it is and what it asks.
+- **Its turn ended.** Copy back what it wrote in its worktree, and continue from what is there. If something that it had to deliver is missing, such as a verdict, a summary or a commit, type to it to finish. If that does not work, treat the agent as gone.
 
-**A builder's pane is gone, or its agent has exited.** If the pane is still there, read its last words, then close it. What it committed is on its branch. If its notes say `in review` and name the branch's head, nothing is owed yet: leave it so until something is asked of the builder. Otherwise, or then, start a new builder in the same worktree, and tell it in its task to read the builder's notes and carry on. One that went by itself before it had handed in its work counts as a failed builder. One that was closed or lost with the rest of the build, by a pause, a crash or somebody else's hand, doesn't.
+**The multiplexer itself tells you that a pane is blocked or has ended.** Treat this as the end of a wait. For a pane that you closed yourself, do nothing.
 
-**A reviewer or the final checker is gone.** If its turn had ended with a whole verdict or summary, carry on from that. If not, keep what there is as unfinished, as `references/WORKTREES.md` says, and start another for the same job. It doesn't count as a review.
+**A builder's pane is gone, or its agent exited.** If the pane is still there, read its last words, then close it. What the builder committed is on its branch.
 
-**A builder's notes say `failed`.** It couldn't get its checks to pass in three attempts. Close it and start a second builder in the same worktree, from another vendor if the rules allow, with the first one's notes as part of its task. Once the build notes show the second builder, the first one's `failed` no longer says where the ticket stands. Two failed builders on one ticket waits for the user.
+- If its notes say `in review` and name the branch's latest commit, the builder has nothing to deliver now. Do nothing until you need something from the builder.
+- Otherwise, or when you need something from it, start a new builder in the same worktree. Tell it in its task to read the builder's notes and continue.
+- A builder that stopped by itself before it handed in its work counts as a failed builder. A builder that was closed or lost with the rest of the build does not count. Causes of that are a pause, a crash, or another person who closed it.
 
-**A builder's notes say `blocked`.** If the spec answers the question, type the answer and where it is written to the builder. If it doesn't, and the answer changes what the product does, it waits for the user. So does a bug that the builder couldn't bring about: ask the user for what its notes name, and never tell it to fix a likely cause. Decide yourself only how to build, never what the product does.
+**A reviewer or the final checker is gone.** If its turn ended with a whole verdict or summary, continue from that. If not, keep what is there as unfinished, as `references/WORKTREES.md` says, and start another agent for the same job. The unfinished one does not count as a review.
 
-**The builder declined a finding.** Declined in its answer to the first review: the second review decides. Declined in its answer to the second: it waits for the user. Quote the finding and the builder's reason. If its reason is that the user told it so in its own pane, that is the builder's word and not yet the user's: ask the user in yours at once, before another review, and quote the finding and what the builder says they said.
+**A builder's notes say `failed`.** The builder could not make its checks pass in three attempts. Close it, and start a second builder in the same worktree, from another vendor if the rules allow it. The first builder's notes are part of its task. When the build notes show the second builder, the first one's `failed` no longer counts for the ticket's stage. After two failed builders, the ticket waits for the user.
 
-**A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new head is reviewed and merged like any other.
+**A builder's notes say `blocked`.**
 
-**A check fails that passed before, or that has nothing to do with the change.** Run it once more at the same commit. If it passes, it fails at random: go on, open no fix ticket and count nothing as a failure. Name it in the build notes and in the hand-over. If it fails again, it is a failure like any other: on a ticket whose builder had handed it in, type the failure to that builder. Never run it a third time to get a pass. Stop a check of your own that takes three times as long as it normally does: that is a failure too.
+- If the spec answers the question, type the answer to the builder, and say where it is written.
+- If the spec does not answer it, and the answer changes what the product does, it waits for the user.
+- A bug that the builder could not reproduce also waits for the user. Ask the user for what the builder's notes name. Never tell the builder to fix a likely cause.
+- Decide yourself only how to build, never what the product does.
 
-**The checks fail before anything has changed.** See first that the worktree was prepared: the command that `settings.md` gives for it has to have run in that folder, and not in the one you are in. If they fail all the same, the fault is in the default branch, not in this build, and it comes first. Tell the user what failed, write into the build notes that the build waits for that fix, and offer to pause the build and have that fixed first. On their yes, pause it as the next paragraph says, and route the failure, in words, as the tracker notes say under "The next command". Say that this build is offered again once the fix is merged.
+**The builder declined a finding.**
 
-**The user wants the build paused, aborted or thrown away.** `references/RESUME.md` of the `swe` skill says how, under "Pausing" and "Wiping". For a pause, asking is the yes: your own pane stays, and you start nothing until they say to carry on. Only when they paused it for something that can't wait, route that, in their words, as the tracker notes say under "The next command".
+- **In its answer to the first review:** the second review decides.
+- **In its answer to the second review:** it waits for the user. Quote the finding and the builder's reason.
+- **Its reason is that the user told it so in its own pane:** that is the builder's word, and not yet the user's. Ask the user in your pane at once, before another review. Quote the finding, and what the builder says that the user said.
+
+**A ticket's branch conflicts with the spec's branch.** Type to its builder to rebase onto the base branch. The new latest commit is reviewed and merged like any other.
+
+**A check fails that passed before, or that has nothing to do with the change.** Run it once more at the same commit.
+
+- **It passes:** it fails at random. Continue, write no fix ticket, and count nothing as a failure. Name the check in the build notes and in the hand-over.
+- **It fails again:** it is a failure like any other. If it is on a ticket that its builder handed in already, type the failure to that builder.
+- Never run it a third time to get a pass.
+- Stop a check of your own that takes three times as long as it normally does. That is also a failure.
+
+**The checks fail before anything changed.** First check that the worktree was prepared. The command that `settings.md` gives for this must have run in that folder, and not in the folder that you are in. If the checks still fail, the fault is in the default branch and not in this build. It comes first:
+
+1. Tell the user what failed.
+2. Write into the build notes that the build waits for that fix.
+3. Offer to pause the build and to have that failure fixed first.
+4. On the user's yes, pause the build as the next paragraph says. Then send the failure, in words, to the command that it needs, as `tracker.md` says under "The next command".
+5. Say that this build is offered again when the fix is merged.
+
+**The user wants to pause, abort or throw away the build.** `references/RESUME.md` of the `swe` skill says how, under "Pausing" and "Wiping". For a pause, the user's request is already the yes. Your own pane stays open, and you start nothing until the user says to continue. There is one exception: the user paused the build for something that cannot wait. Then send that, in the user's words, to the command that it needs, as `tracker.md` says under "The next command".
 
 **The user wants something else built than the spec says.** A small correction to one ticket is an answer like any other. Otherwise:
 
-1. Type to the builders whose tickets it touches to commit and stop, and use no verdict that a reviewer of them still gives. The others go on.
-2. Work out what changes in the spec and what follows from it: tickets to change, to add or to drop, and merged work that is no longer right, which gets a fix ticket.
+1. Type to the builders whose tickets it changes to commit and stop. If a reviewer of those tickets still gives a verdict, ignore it. The other builders continue.
+2. Find out what changes in the spec, and what follows from it: tickets to change, to add or to drop. Merged work that is no longer right gets a fix ticket.
 3. Show the user that list, and wait for their yes. Until then the spec is in `needs-a-human`.
-4. On their yes, write it into the spec's Amendments, change the tickets, add a line with the date under the spec's Approval, and give each agent that goes on the new text. A verdict from before the change no longer counts for a ticket whose text changed, also when its commit is the same: it is reviewed again, and its two reviews start anew. On a no, the builders go on with the old text.
+4. On the user's yes:
+   - Write the change into the spec's Amendments, and change the tickets.
+   - Add a line with the date under the spec's Approval.
+   - Give the new text to each agent that continues.
+   - If a ticket's text changed, a verdict from before the change no longer counts, even if the commit is the same. That ticket is reviewed again, and its two reviews start again.
+5. On a no, the builders continue with the old text.
 
-If the change makes most of the tickets wrong, say so, and ask whether to settle the whole anew instead, which wipes this build as above. On their yes, wipe it, and then use the `handoff` skill to start `/swe-align` with the spec's number and what they want, as the tracker notes say under "The next command".
+If the change makes most of the tickets wrong, say so. Ask whether to decide the whole again instead, and say that this wipes the build as above. On the user's yes, wipe it. Then use the `handoff` skill to start `/swe-align` with the spec's number and what the user wants, as `tracker.md` says under "The next command".
 
-**The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again, nothing else is merged, and no builder is started from that branch except the one that fixes it, until it passes. Open a fix ticket under the spec that names the failing check and what broke it, and start a builder. Three fix tickets that leave it failing wait for the user.
+**The spec's branch fails its checks after a merge or a rebase.** Run them once more, as above. If they fail again:
 
-**An agent is out of usage, or won't start.** Its screen may offer an upgrade, credits or another model: take none of them, and close its pane. With two reviewers, the one that is left reviews alone, as `references/SECOND-REVIEWER.md` says. Otherwise "Who may do which job" says who may take over. If its rules can't be met and no screen says when the usage comes back, it waits for the user. If a screen says when, the job waits for that time and not for the user, so don't mark it as waiting for them: write in the build notes what waits and until when, tell the user, and start the job in the first run after that time. While other agents work, every run looks at the clock. When none does, let one command wait until a minute after it, run in the same place as any other wait, and keep the machine awake. When it is a single issue's review that waits, tell them also that they can leave it out instead. Never let a vendor review its own work where rule 1 there doesn't allow it.
+- Until the branch passes, merge nothing else. Start no builder from that branch except the one that fixes it.
+- Write a fix ticket under the spec that names the failing check and what broke it. Start a builder.
+- If the branch still fails after three fix tickets, it waits for the user.
 
-**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they are at, and it stays in their worktrees. Once the usage is back, any word from the user starts the next run, or a wait that ends in the background, and that one goes on from the record.
+**An agent is out of usage, or does not start.** Its screen may offer an upgrade, credits or another model. Take none of them, and close its pane.
 
-**Work or a comment you don't recognise.** Leave it alone. Merge only what your own builders did, and count only the record.
+- With two reviewers, the other one reviews alone, as `references/SECOND-REVIEWER.md` says.
+- Otherwise, "Who may do which job" says which agent may take the job.
+- If its rules cannot be met and no screen says when the usage returns, the job waits for the user.
+- If its rules cannot be met and a screen says when, the job waits for that time and not for the user. Do not mark it as waiting for them:
+  1. Write in the build notes what waits and until when, and tell the user.
+  2. Start the job in the first run after that time. While other agents work, look at the clock in every run.
+  3. When no agent works, let one command wait until a minute after that time. Run it in the same place as any other wait, and keep the machine awake.
+  4. If it is the review of a single issue that waits, tell the user that they can also leave it out.
+- Never let a vendor review its own work where rule 1 of "Who may do which job" does not allow it.
 
-**A ticket's head changed between the verdict and your merge.** The merge names the commit you checked, so it is refused. Work out where the ticket stands again.
+**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they do now, and the result stays in their worktrees. When the usage is back, any word from the user starts the next run. A wait that ends in the background does this too. That run continues from what is in the workflow folder.
 
-**A file of the record was lost or written over by mistake.** Its history has it: `git -C ~/agents/workflow/REPOSITORY log -- FOLDER`, and bring back that one file.
+**There is work or a comment that you do not recognise.** Leave it alone. Merge only what your own builders did, and count only what is in the workflow folder.
 
-**You were started and the build notes name another pane.** See "One orchestrator per build" in the skill.
+**A ticket's latest commit changed between the verdict and your merge.** The merge names the commit that you checked, so it is refused. Find the ticket's stage again.
 
-**The user answered somewhere you weren't looking.** Nothing polls for their reply. Pick it up on your next run, whatever started it.
+**A file in the workflow folder was lost or replaced by mistake.** The folder's history has it: `git -C ~/agents/workflow/REPOSITORY log -- FOLDER`. Restore only that file.
+
+**You were started, and the build notes name another pane.** Read "One main agent per build" in `SKILL.md`.
+
+**The user answered somewhere that you did not look.** Nothing looks for their reply for you. Read it on your next run, whatever started that run.
