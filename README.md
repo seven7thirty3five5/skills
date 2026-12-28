@@ -12,7 +12,7 @@ My agent skills: the ones I write and maintain myself.
 
 | Domain | Skills |
 | --- | --- |
-| [`software-engineering`](skills/software-engineering/) | None yet |
+| [`software-engineering`](skills/software-engineering/) | [`swe-setup`](skills/software-engineering/swe-setup/SKILL.md), [`swe`](skills/software-engineering/swe/SKILL.md), [`swe-align`](skills/software-engineering/swe-align/SKILL.md), [`swe-apply`](skills/software-engineering/swe-apply/SKILL.md), [`swe-retro`](skills/software-engineering/swe-retro/SKILL.md). One workflow, described in its [README](skills/software-engineering/README.md). [`swe-eval`](skills/software-engineering/swe-eval/SKILL.md) tests it. |
 | [`deep-research`](skills/deep-research/) | [`research`](skills/deep-research/research/SKILL.md), [`publish`](skills/deep-research/publish/SKILL.md) |
 | [`meta`](skills/meta/) | [`create-skill`](skills/meta/create-skill/SKILL.md), [`evaluate-skill`](skills/meta/evaluate-skill/SKILL.md) |
 | [`misc`](skills/misc/) | [`multiplex`](skills/misc/multiplex/SKILL.md), [`handoff`](skills/misc/handoff/SKILL.md). For skills that belong to no domain or apply across domains. |
