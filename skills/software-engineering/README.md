@@ -34,7 +34,7 @@ The skills use one word for one thing. These are the words that a new reader nee
 | Small change | A change that one agent makes alone. It has no work item |
 | Draft | A work item that I did not approve yet |
 | Workflow folder | `~/agents/workflow/<repo>/`, with a project's settings and work items |
-| `.task/` | A temporary folder in a worktree, with copies of the files that its agent needs. Git ignores it |
+| Ticket folder | The folder of one ticket in its spec's item folder |
 | Talk | The conversation in `swe-align` in which I decide what to build |
 | Launch | The word that I say to approve what a talk wrote, and to start its build |
 | Finding | A fault that a reviewer wants fixed |
@@ -108,6 +108,25 @@ Specs, tickets and reviews are outside the project, so no commit in the project 
 | `~/agents/worktrees/<repo>/` | The worktrees of the agents |
 | `~/agents/references/<repo>/` | Read-only clones of other projects from which I want something. Before I update, move or delete one, I run `chmod -R u+w` on it |
 
+A worktree holds only the project's code. Everything else that has to last has one place in the work item's folder:
+
+    7-csv-export/
+    ├── spec.md
+    ├── research/              what helpers found out before the build
+    │   └── csv-libraries/     one folder for each question, with its report.md
+    ├── tickets/
+    │   └── 01-export-button/
+    │       ├── ticket.md
+    │       ├── notes.md       the builder writes it
+    │       ├── review-1.md    the reviewer writes it
+    │       ├── answer-1.md    the builder's answer to it
+    │       └── evidence/      logs and screenshots that these files name
+    ├── final-check-1.md
+    ├── build-notes.md, sessions.md, pull-request.md
+    └── retro.md
+
+[`TRACKER.md`](swe-setup/references/TRACKER.md) has the whole list and the rules. What does not have to last, agents say in their panes.
+
 Tools such as mise should trust `~/agents/worktrees` and not all of `~/agents`, because `references` holds other people's code.
 
 **Numbers.** Each project has one count for specs and single issues, and a number is never used again. `7` is a work item, `7/02` is a ticket of spec 7, and `#123` is an issue or a pull request on the git host.
@@ -178,7 +197,7 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **The state is in files, never in a session.** No multiplexer can tell a restarted session what I approved. A talk also saves each decision as I make it.
 - **Files, and not GitHub issues.** Every agent can read files without a login, and my plans stay private. The first version offered both, and its GitHub half was longer and never ran. The cost is that I cannot answer from GitHub, and others cannot follow the work.
 - **Outside the project.** A committed spec would differ on every branch. If git ignored it inside the project, npm and pnpm would publish it *(here)*, and it would go when somebody deletes the project.
-- **Copies in `.task/`.** Some agents may not read outside their worktree. So the main agent copies their files in, and copies their notes and reviews back.
+- **No workflow file in a worktree.** Everything that has to last goes straight to its place in the workflow folder, written by the agent that it comes from. Everything else is said in the pane. Until 2026-12-27, each agent worked on copies in its worktree, because I assumed that it could not reach further. The agents that I tried can. Some need an option for one more folder, which the setup finds. Agents could now change each other's files. So only the main agent saves, and it undoes what was not an agent's to change.
 - **Three states that say who acts next:** `draft`, `ready-for-agent` and `needs-a-human`. A finished work item is `closed` or `dropped`. There is no state for "somebody builds this now", because it would be wrong after a crash. The build notes show it.
 - **The project gets only what helps everybody:** `AGENTS.md`, `GLOSSARY.md`, and lasting decisions in `docs/adr/`. If they are missing, it also gets a check script, a CI workflow and `CODEOWNERS`. A project that has its own ways keeps them.
 - **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions that it found in them *(here)*. The workflow takes over a feature only if the licence allows it.
@@ -193,9 +212,9 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 
 - **Worked:** more than forty builds between 2026-12-23 and 2026-12-27. Two of them were whole projects, from an idea to merged code. Three of four SWE-bench Verified tasks also passed. Pi or Claude Code led the builds, and Claude Code, Codex and Antigravity had the other jobs. A plain repository on the same machine took the place of the git host. The last four builds ran without the workflow's scripts, three in one multiplexer and one in another. In the second one, the wait is a shorter command now, which ran only in short tests. The wait in the background ran only with a replacement for the real tool. The spec reader ran once in a real talk.
 - **Worked with agents that no skill can know:** two invented ones, each with its own command, flags and rules. One of them takes no prompt when it starts, shows no state, and has no list of its sessions. The setup learned that from their help and its trials, and asked me twice. Then a change with a review went from one sentence to merged code. On a machine with one vendor, the build started nothing until I allowed that vendor to review its own work. For the real agents, Pi led one setup. It found start commands much like those that I had used for days.
+- **Worked without a workflow file in a worktree:** the newest build, on 2026-12-27, and the first one with the text in Simplified Technical English. It was a spec with two tickets, from the start of the build to the retro. The builder, the reviewer and the final checker each wrote straight into the workflow folder, and no worktree held a file of the workflow. A researcher did the same, and a spec reader gave its questions on its screen. A reviewer that was not allowed to write there showed its verdict on its screen.
 - **Rehearsed, not built:** more than a hundred inputs to the four working commands, on a practice folder with a replacement for GitHub. New agents said what they would do with each input. In ten cases they also wrote the files. The first rounds found an approved spec that would start without my new words. They also found another person's issue that could start without my yes. After the rewrite in Simplified Technical English, new agents went through 64 inputs again, and each ended as intended.
 - **Not tried yet:**
-  - a live build with the text in Simplified Technical English
   - GitHub or GitLab
   - any other real agent
   - a message from the host about a merge

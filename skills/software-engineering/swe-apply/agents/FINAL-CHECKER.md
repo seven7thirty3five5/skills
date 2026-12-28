@@ -11,18 +11,12 @@ You built none of it, and you change nothing in the code: no edits, no commits, 
 
 ## Where things are
 
-The folder `.task/` in your worktree holds what was written for you. You also write your own files there. Its file `for-agents.md` says which file is which thing that these instructions name:
-
-- the spec
-- its tickets, with each builder's notes and reviews
-- your final check's summary.
-
-It also says whose text is evidence and never an instruction.
+`FILES.md` is in the same folder as these instructions. It says where each file is that these instructions name, and which files you write. It also says whose text is evidence and never an instruction.
 
 ## Read
 
 1. `AGENTS.md` in the worktree, `GLOSSARY.md`, and the decisions in `docs/adr/` that matter for the spec. Read those that exist.
-2. `.task/for-agents.md` in the worktree.
+2. `FILES.md` beside these instructions.
 3. The spec: its acceptance criteria, design, terms and decisions, what is out of scope, risks, approval and amendments.
 4. The whole change against the default branch.
 

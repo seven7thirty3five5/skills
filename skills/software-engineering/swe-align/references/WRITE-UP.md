@@ -9,7 +9,7 @@ For step 4 of `SKILL.md`. The draft's confirmed decision list becomes a spec wit
 - Make each ticket's file as `tracker.md` says, and fill in what the templates ask for.
 - Keep the decision list, `## Decisions`, at the end until the check below is finished.
 - The work can come from an issue on the git host or in another tracker. Then `from-an-issue.md` in the workflow folder says how to name and keep that issue.
-- The helpers' reports and reproductions are in the draft's `evidence/`. Name each one where the text depends on it.
+- The helpers' reports and reproductions are in the draft's `research/`. Name each one where the text depends on it.
 - If the draft has no `sessions.md` yet, copy that from its template. Give it the rows that `tracker.md` says.
 
 ## A single issue or a spec
@@ -95,7 +95,7 @@ The problem names it: the project, its address, the commit and the licence. The 
 
 If the builder copies the code of a part:
 
-1. Put those files into `evidence/` as they are at that commit, with the licence, and the `NOTICE` if there is one.
+1. Put those files into `code/` beside the code reader's report, as they are at that commit, with the licence, and the `NOTICE` if there is one.
 2. In the ticket, name those files.
 3. In the ticket, say for each thing that they depend on whether it is copied too, what replaces it, or that it is left out.
 4. Put these three things into the ticket's "Done when" and into the spec's criteria:

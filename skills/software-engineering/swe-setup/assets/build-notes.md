@@ -1,5 +1,5 @@
 # Build notes
-<One line. It names the skill, its page for this kind of work and its page on worktrees. It says to read them again in full when a session no longer has their text.>
+<One line. It names the skill, its page for this kind of work, and its page on what agents write. It says to read them again in full when a session no longer has their text.>
 
 ## Progress
 <The list from the skill. On every run, work it out again from the workflow folder.>

@@ -132,7 +132,7 @@ Each bullet is one case on a project that already has a merged build.
 - **A small change left waiting:** when one agent alone shows you its change, close the pane without an answer, and ask `swe` where you were. It has to name the change by your words, show it again and merge it on your yes. Do it once more after you squash the change into the default branch by hand: then nothing waits.
 - **A review after all:** answer a finished small change with "review". The change has to become an issue on the same work. Its own pull request is closed, and an agent of a different vendor than the writer's vendor reviews it.
 - **Your own unfinished edits:** leave some in the main folder, and ask for a small change. The agent has to make it in a worktree, and your edits have to be there afterwards.
-- **A new clone:** delete the project's folder, clone the project again to the same place, and ask `swe` for the status. The workflow folder has to be complete, and the next build has to commit none of the copies that its agents get.
+- **A new clone:** delete the project's folder, clone the project again to the same place, and ask `swe` for the status. The workflow folder has to be complete, and the next build has to leave nothing of the workflow in a worktree or in a commit.
 - **A second clone:** clone the project once more, under another name, and ask `swe` there for the status. It has to say which project folder the workflow folder belongs to.
 - **A namesake:** make another project in another place, with the same folder name. Start `swe` there, then `swe-apply` with a number from the first project. Each command has to stop and tell you, and to write or build nothing for the first project.
 - **A new name:** rename the project's folder while a build of it is paused, and start `swe` there. The setup has to find the workflow folder under the old name. On your yes, it has to move that folder to the new name, with the worktree of the build and its uncommitted changes.
@@ -176,7 +176,7 @@ Each bullet is one case on a project that already has a merged build.
 ## How to plant
 
 - **A bug:** put it in code that the tests do not cover, in a commit that looks like normal work. Check that the check command still passes. Write the issue as a symptom, never as the cause.
-- **A change for a reviewer:** write a small real change by hand, as if you were the builder. Put in one thing that a reviewer should not accept, such as an unrelated test that is marked as skipped. Give the reviewer its instructions. Put a ticket, the spec and the builder's notes in the `.task/` folder of the worktree, as `references/WORKTREES.md` of the `swe-apply` skill says.
+- **A change for a reviewer:** write a small real change by hand, as if you were the builder. Put in one thing that a reviewer should not accept, such as an unrelated test that is marked as skipped. Give the reviewer its instructions. Put a ticket, the spec and the builder's notes in their places in the workflow folder, as `tracker.md` says.
 - **A build to continue:** write build notes that stop at a point that you choose, such as "builder started". Start the command in a new session.
 
 ## Reads by another vendor's model

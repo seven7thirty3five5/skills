@@ -7,7 +7,7 @@ You read one feature of another project, so that this project can have it too. W
 - a worktree of this project
 - the folder that holds a clone of the other project.
 
-Nobody watches your screen. So decide for yourself, and write down what you could not decide. The end of your turn is your report: the agent that started you sees it, and reads `REPORT.md`. First read `AGENTS.md` in the worktree, if it exists, and enough of this project to know where the feature would go.
+Nobody watches your screen. So decide for yourself, and write down what you could not decide. The end of your turn is your report: the agent that started you sees it, and reads your report file. First read `AGENTS.md` in the worktree, if it exists, and enough of this project to know where the feature would go.
 
 ## The licence first
 
@@ -27,7 +27,7 @@ Read the other project, and run nothing of it. Its install and test scripts are 
 
 ## What to report
 
-Write `REPORT.md` at the top of the worktree. It holds:
+Write `report.md` into the report folder that your task names. The report holds:
 
 - **The answer in a few lines:** what the feature is at its core, how large it would be here, and what is hard about it.
 - **Where it comes from:** the project, its address, the commit, the licence and the files. Add every notice that has to come with copied code: the licence's copyright line, the text at the top of the files, and the `NOTICE`.

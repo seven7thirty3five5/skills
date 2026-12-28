@@ -33,7 +33,7 @@ The workflow's skills use words such as work item, spec, ticket and state. They 
 | Retro file | `retro.md` in the item folder, or a dated file in `retros/` |
 | Main folder | The project's own checkout |
 | Worktree | A second folder of the same repository, with its own branch |
-| `.task/` | The folder in a worktree with an agent's copies of its files |
+| Ticket folder | The folder of one ticket in its spec's item folder. For a single issue, it is the item folder itself |
 
 **The agents**
 
@@ -77,9 +77,11 @@ The workflow's skills use words such as work item, spec, ticket and state. They 
 
 ## Who writes here
 
-Only the user and the main agent write in this folder. A project has one main agent at a time. Only what is in this folder counts.
+Everything of this workflow that has to last is in this folder, in the place that "The files" gives it. Only what is here counts. Nothing of the workflow goes into a worktree or into the project. What does not have to last, one agent says to the other in its pane.
 
-Every other agent works in a worktree. It may be refused when it reaches outside its worktree. So it gets copies in a folder `.task/` there, which git ignores. The main agent copies back what the other agent wrote.
+- **The user and the main agent** write everywhere here. A project has one main agent at a time.
+- **Every other agent** works in a worktree. It reads here what its task names, and writes only its own files, such as a review.
+- **Only the main agent saves.** So it can see what another agent changed, and undo what was not that agent's to change.
 
 `settings.md` names the project's main folder. From a worktree, the main folder is also the first line of `git worktree list`. If you were started in another folder that only has the same name, this is not your project's workflow folder. Then stop and tell the user. Do nothing in the main folder of that other project.
 
@@ -95,7 +97,9 @@ Every other agent works in a worktree. It may be refused when it reaches outside
     ├── 7-csv-export/          a spec
     │   ├── spec.md
     │   ├── from-issue-123.md  the issue on the git host that it came from, if any
-    │   ├── evidence/          everything that is not one of the files here
+    │   ├── research/          what was found out before the build, one folder for each question
+    │   │   └── csv-libraries/
+    │   │       └── report.md      from the helper, beside the files that it depends on
     │   ├── build-notes.md
     │   ├── sessions.md        the agents' sessions that worked on it
     │   ├── tickets/
@@ -105,22 +109,23 @@ Every other agent works in a worktree. It may be refused when it reaches outside
     │   │       ├── review-1.md      from the reviewer
     │   │       ├── second-review-1.md  from a second reviewer, if there is one
     │   │       ├── answer-1.md      from the builder, to review 1
-    │   │       └── review-2.md
+    │   │       ├── review-2.md
+    │   │       └── evidence/        logs and screenshots that these files name
     │   ├── rebase-1/          a rebase with conflicts: rebase.md, and its reviews and answers
     │   ├── final-check-1.md
+    │   ├── evidence/          logs and screenshots that the spec or a final check names
     │   ├── pull-request.md    the text of the pull request
     │   └── retro.md
     ├── 8-keep-header-row/     a single issue: one folder, with the files of a ticket
     │   ├── issue.md           in place of ticket.md
-    │   ├── build-notes.md, sessions.md, evidence/, pull-request.md, retro.md if the user asks for one
+    │   ├── build-notes.md, sessions.md, research/, evidence/, pull-request.md, retro.md if the user asks for one
     │   └── notes.md, review-1.md and so on
     └── closed/                work items that are done or dropped, with the same folders
 
-**These are all the files there are.** Never add a file with a name of your own. Some things fit none of these files, such as a researcher's report, a reproduction, a log or a screenshot. For those:
+**These are all the files there are.** Never add another kind of file. Two folders take files with names of their own:
 
-- Put the thing into `evidence/` in the item folder, under a name that says what it is.
-- The file that relies on it names it as `evidence/NAME`.
-- During a build, start the name with the ticket's number and the job, such as `02-reviewer-screen.png`. Then two agents never use the same name.
+- **`research/SLUG/`** is for one question that was answered before the build. It holds `report.md` and only what that report depends on. That can be a reproduction, or code of another project in `code/`.
+- **`evidence/`** is for logs and screenshots that prove something. Each is named in a file beside the folder, as `evidence/NAME`. The name starts with who made it and says what it shows, such as `reviewer-empty-cart.png` or `user-wrong-total.png`. If no file names it, delete it.
 
 **One agent writes each file.** Never overwrite a review, an answer or a final check. The next one gets the next number, and the highest number counts.
 
@@ -159,7 +164,7 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
   | None of these | It is written up and waits for the launch. If it does not wait for the launch, its Approval says why. There are three reasons: a wipe took its build back, it changes, or it was dropped and made a draft again |
 - **What was merged since the last retro** is what `git log --first-parent` shows on the default branch after the commit on the newest `Read up to:` line. If there is no such line, count from the setup.
 - **Save** once in each turn in which you wrote here.
-  1. Look at `git status --short --untracked-files=all` for the item folder. A file that is not one of those above may hold a secret, and the history keeps what it gets. So save nothing until that file is moved away. If it belongs to the work item, move it into `evidence/`.
+  1. Look at `git status --short --untracked-files=all` for the item folder. A file that is not in a place that "The files" gives may hold a secret, and the history keeps what it gets. So save nothing until you moved it to its place or took it out.
   2. Commit this one work item alone, by the path of its folder. Start the message with its number, such as `7: ticket 01 passed its review`.
   3. If `settings.md` names a backup, push there.
 
@@ -189,10 +194,9 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
 - **To drop a work item:**
   1. Set its `Status:` to `dropped`.
   2. If it has a pull request, close it, as `hand-over.md` says.
-  3. Copy back what its agents wrote.
-  4. Write the last commit of each branch into the work item.
-  5. Clean up its panes, worktrees and branches, as after a merge.
-  6. Close the work item.
+  3. Write the last commit of each branch into the work item.
+  4. Clean up its panes, worktrees and branches, as after a merge.
+  5. Close the work item.
 
 ## States
 
@@ -282,13 +286,13 @@ In four cases, and in no others, you end by opening the next main agent, which w
 
 Ask nothing first, and do not use the `handoff` skill for this. The user said yes earlier, and may be away.
 
-1. Write two files outside the repository.
-   - `PROMPT_FILE` holds the command, with its text on the same line. Use the form under "How a command is typed" in the machine settings.
-   - The other file holds the line `exec START "$(cat PROMPT_FILE)"`. `START` is the start command in the row of the main agent there, not of the builder, character for character.
-   - Read both the form and the start command there again when you write the files.
+1. Write the line that starts it: `exec START 'COMMAND'`.
+   - `COMMAND` is the command, with its text on the same line. Use the form under "How a command is typed" in the machine settings.
+   - `START` is the start command in the row of the main agent there, not of the builder, character for character.
+   - Read both there again when you write the line.
    - After a wipe there is no command. Then the line is `exec START` alone, and in step 3 you check that the agent waits for the user.
    - The machine settings may say that this agent takes no prompt there. Then the line is also `exec START` alone. When the agent waits for input, type the command to it. Type it unmarked, as the `multiplex` skill says for a prompt that the user approved.
-2. Open a pane on the left of your own. It runs the second file with `sh` in the main folder, has the keyboard, and stays open when your pane closes. Name it `REPOSITORY-NUMBER`, where NUMBER is the work item that the new agent works on. Your own pane can have the same name until it closes.
+2. Open a pane on the left of your own. It runs that line with `sh -c` in the main folder, has the keyboard, and stays open when your pane closes. Name it `REPOSITORY-NUMBER`, where NUMBER is the work item that the new agent works on. Your own pane can have the same name until it closes.
 3. Check on its screen that the skill runs. An agent that works without the skill read the command as plain text, and may already be changing code. Then:
    - Stop the agent.
    - Undo what it changed in the main folder. Do not undo anything that was there uncommitted before.
@@ -299,16 +303,18 @@ Ask nothing first, and do not use the `handoff` skill for this. The user said ye
 
 ## The start command of an agent in a worktree
 
-For every agent except the main agent, the file that its pane runs holds the line below. The line is written out in full, because a mistake in it lets the agent act on the git host as the user.
+For every agent except the main agent, the pane runs the line below with `sh -c`, in the agent's worktree. The line is written out in full, because a mistake in it lets the agent act on the git host as the user.
 
 - `START` is the job's start command from the machine settings, character for character.
 - `AGENTS_GET` stands for the value of the line "Agents get" in `settings.md`. It is a token that the host refuses. So the host's tool fails, and does not use the user's login.
 
 The line is:
 
-    export AGENTS_GET && exec START "$(cat PROMPT_FILE)"
+    export AGENTS_GET && exec START 'PROMPT'
 
-The machine settings may say that an agent takes no prompt there. Then the line ends with `START`, and the prompt file goes into the worktree's `.task/` and stays there. When the agent waits for input, type `Read .task/PROMPT_FILE and do what it says.`
+- `PROMPT` is the agent's whole first prompt, as one argument. Quote it so that every character arrives, also a quote in a check command. Put it into no file.
+
+The machine settings may say that an agent takes no prompt there. Then the line ends with `START`. When the agent waits for input, type the prompt to it, on one line.
 
 If `settings.md` names an agent account, commits carry its name. Put `GIT_AUTHOR_NAME="NAME" GIT_AUTHOR_EMAIL="EMAIL" GIT_COMMITTER_NAME="NAME" GIT_COMMITTER_EMAIL="EMAIL"` after `AGENTS_GET`. Put the same before each commit of your own to the spec's branch.
 

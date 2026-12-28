@@ -36,7 +36,6 @@ The words used here:
 **Done.** All of this is true:
 
 - The workflow folder holds the files of step 5, committed in its own repository.
-- Git ignores `.task/` in the project's worktrees.
 - The pull request from step 4 is merged.
 - The user has the report from step 6.
 - The next command is started, or the user has it.
@@ -75,7 +74,6 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 - the commands that the project has for formatting, lint, types and tests, and how long they take
 - the form of its commit messages, from its guide, its hooks and its history
 - what it tells people and agents about itself: `AGENTS.md` or another file of instructions for agents, a glossary, its decisions
-- a `.task/` of its own. If there is one, stop and ask, because agents get their copies in a folder with that name.
 
 **The machine:** find the multiplexer, and the machine settings or another file that the user named for them. Only this file names an agent, its command or its model. Its template is `assets/machine-settings.md`.
 
@@ -94,8 +92,7 @@ Then read steps 2, 3 and 5. Send the user one message with what you found and wh
 
 - the check command, and the full check if that is a different command
 - what prepares a worktree, and what worktrees share
-- the Agents table, and what the machine settings lack
-- the line for the repository's exclude file.
+- the Agents table, and what the machine settings lack.
 
 Below that, ask what only the user can say. Add the answer that you would give to each question:
 
@@ -127,13 +124,10 @@ The checks must pass on the default branch as it is. A builder cannot make a bra
 
 **Try them** in a temporary worktree of the default branch's last commit. Remove it afterwards.
 
-1. Agents get their copies in a folder `.task/` in their worktree. Make git ignore it without a change to a file of the project: add the line `/.task/` to the repository's exclude file, unless it is there. That file is `info/exclude` in the common git folder, which every worktree shares.
-2. Put a `.task/` with an untidy Markdown file and an untidy source file into the worktree. Every agent's `.task/` will hold such files, and some formatters and linters do not know that git ignores them.
-3. Run the preparation, then the checks.
-   - If a check fails because of that folder, the project's own settings for that tool have to leave the folder out. Propose that change. Like a new script, it goes into step 4's pull request. Until the user merges that, try the change and the new script in the temporary worktree, uncommitted.
-   - If the checks leave files that `git status` shows, such as a cache folder, say so. The project should ignore them before a build starts.
+1. Run the preparation, then the checks. A new script goes into step 4's pull request. Until the user merges that, try the script in the temporary worktree, uncommitted.
+2. If the checks leave files that `git status` shows, such as a cache folder, say so. The project should ignore them before a build starts.
 
-Done when: the check command, the full check, what prepares a worktree and what worktrees share are agreed. The preparation ran and the checks passed in that worktree. `git check-ignore .task/x` in the project prints that path.
+Done when: the check command, the full check, what prepares a worktree and what worktrees share are agreed. The preparation ran and the checks passed in that worktree.
 
 ## Step 3: The agents
 
@@ -142,7 +136,7 @@ The Agents table in the machine settings says which agent does which job, and gi
 The last column says whether the main agent may answer four questions on that agent's screen:
 
 - whether to trust the worktree in which it was just started
-- whether it may read a file inside that worktree
+- whether it may read a file in that worktree, in the work item's folder, or among the instructions of `swe-apply`
 - whether it may run the project's own checks or tests
 - whether to switch to another model. The main agent declines this.
 
@@ -150,7 +144,7 @@ Every other question waits for the user. Show the user the whole table. They kee
 
 Only the user asks for a second reviewer. Write `none` until they do. It comes from a vendor that is neither the builder's nor the reviewer's. Then both reviewers review everything that gets a review. In trials, a second reviewer found faults in risky changes that one reviewer had missed, and nothing more in ordinary changes.
 
-**Then try the agents, in every project.** Only an answer shows that an agent is installed, signed in, and may use its model. Use the `multiplex` skill to open each different start command of the table, all at the same time. Each gets a tab of its own in the main folder, named `REPOSITORY-setup-JOB`. There, `sh` runs this line from a file: `exec START 'What is 17 + 25? Reply with the number alone.'` Read each tab until it shows 42, then close it. Something else can appear instead of 42:
+**Then try the agents, in every project.** Only an answer shows that an agent is installed, signed in, and may use its model. Use the `multiplex` skill to open each different start command of the table, all at the same time. Each gets a tab of its own in the main folder, named `REPOSITORY-setup-JOB`. There, `sh -c` runs this line: `exec START 'What is 17 + 25? Reply with the number alone.'` Read each tab until it shows 42, then close it. Something else can appear instead of 42:
 
 - **A question,** such as whether to trust this repository. Some agents ask that once for each repository. The main agent must not answer it, so the first build would stop there. Tell the user which tab it is in, and wait until they answered it.
 - **An empty input box, or a complaint about the argument:** this agent takes no prompt there. Start it without one, and type the question to it. Make sure that its entry in the machine settings says so.

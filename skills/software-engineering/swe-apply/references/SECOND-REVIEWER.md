@@ -10,8 +10,8 @@ If the user asked and the table names none, take another agent from the table, b
 Two agents then do the first review of every ticket and single issue. They do the second review as this page says below. Everything that applies to one reviewer applies to each of them, with these differences:
 
 - **Both start at the same commit,** with `agents/REVIEWER.md`.
-  - The second reviewer has its own worktree, with `-second-review` or `second-review` where the first one's path says `review`. Its task has one more sentence: "You are the second reviewer."
-  - Neither reviewer gets the other's verdict, or a word of it, before both verdicts are there. When you copy files to a reviewer, leave out the other's verdict and what the other added to `evidence/`.
+  - The second reviewer has its own worktree, with `-second-review` or `second-review` where the first one's path says `review`. Its task also says: "You are the second reviewer."
+  - Neither reviewer gets the other's verdict, or a word of it, before both verdicts are there. So the first task of each also says: "Another reviewer works at the same time. Do not read its review, or its files in `evidence/`."
   - Where worktrees share something, the two work one after the other.
   - The two count as one agent for the limit on agents that work at the same time.
 - **The two are one review.** It is finished when both verdicts are there. Until then, do nothing with the first verdict.

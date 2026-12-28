@@ -7,7 +7,7 @@ For the main agent. Find the case, do what it says, and write one line in the bu
 - **It still works.** Write in the build notes what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.md`.
 - **It hangs.** The agent does the same thing as 10 minutes ago or longer, with no new commit, output or note. Interrupt its turn. Type to it to stop what hangs, and to continue in another way. The second time, treat the agent as gone.
 - **It shows a question.** Answer it if "Questions on an agent's screen" allows you to. Otherwise it waits for the user: say which pane it is and what it asks.
-- **Its turn ended.** Copy back what it wrote in its worktree, and continue from what is there. If something that it had to deliver is missing, such as a verdict, a summary or a commit, type to it to finish. If that does not work, treat the agent as gone.
+- **Its turn ended.** Look at what it wrote, as `references/WORKTREES.md` says, and continue from what is there. If something that it had to deliver is missing, such as a verdict, a summary or a commit, type to it to finish. If that does not work, treat the agent as gone.
 
 **The multiplexer itself tells you that a pane is blocked or has ended.** Treat this as the end of a wait. For a pane that you closed yourself, do nothing.
 
@@ -17,7 +17,7 @@ For the main agent. Find the case, do what it says, and write one line in the bu
 - Otherwise, or when you need something from it, start a new builder in the same worktree. Tell it in its task to read the builder's notes and continue.
 - A builder that stopped by itself before it handed in its work counts as a failed builder. A builder that was closed or lost with the rest of the build does not count. Causes of that are a pause, a crash, or another person who closed it.
 
-**A reviewer or the final checker is gone.** If its turn ended with a whole verdict or summary, continue from that. If not, keep what is there as unfinished, as `references/WORKTREES.md` says, and start another agent for the same job. The unfinished one does not count as a review.
+**A reviewer or the final checker is gone.** If its turn ended with a whole verdict or summary, continue from that. If not, what is there is unfinished. Treat it as `references/WORKTREES.md` says, and start another agent for the same job. The unfinished one does not count as a review.
 
 **A builder's notes say `failed`.** The builder could not make its checks pass in three attempts. Close it, and start a second builder in the same worktree, from another vendor if the rules allow it. The first builder's notes are part of its task. When the build notes show the second builder, the first one's `failed` no longer counts for the ticket's stage. After two failed builders, the ticket waits for the user.
 
@@ -61,7 +61,7 @@ For the main agent. Find the case, do what it says, and write one line in the bu
 4. On the user's yes:
    - Write the change into the spec's Amendments, and change the tickets.
    - Add a line with the date under the spec's Approval.
-   - Give the new text to each agent that continues.
+   - Save. Tell each agent that continues to read the changed files again, and name them.
    - If a ticket's text changed, a verdict from before the change no longer counts, even if the commit is the same. That ticket is reviewed again, and its two reviews start again.
 5. On a no, the builders continue with the old text.
 
@@ -85,7 +85,7 @@ If the change makes most of the tickets wrong, say so. Ask whether to decide the
   4. If it is the review of a single issue that waits, tell the user that they can also leave it out.
 - Never let a vendor review its own work where rule 1 of "Who may do which job" does not allow it.
 
-**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they do now, and the result stays in their worktrees. When the usage is back, any word from the user starts the next run. A wait that ends in the background does this too. That run continues from what is in the workflow folder.
+**The main agent itself is out of usage.** Your turn ends with an error, and nothing starts you again by itself. Your agents finish what they do now, and what they write stays in the item folder and in their worktrees. When the usage is back, any word from the user starts the next run. A wait that ends in the background does this too. That run continues from what is in the workflow folder.
 
 **There is work or a comment that you do not recognise.** Leave it alone. Merge only what your own builders did, and count only what is in the workflow folder.
 

@@ -26,6 +26,7 @@ The skills write a command as `/NAME TEXT`. This is the main agent's own form fo
 - **Start command:** it is complete. Copy it character for character. Add only the agent's first prompt, as the last argument.
   - For an agent that starts without a prompt, leave out a `--` or a flag at the end that only introduces the prompt.
   - Every agent stays open as a live session. So no start command has a flag that prints one answer and exits.
+  - It lets the agent read this workflow's skills, and read and write in `~/agents/workflow/`. For some agents, that needs an option that names one more folder.
   - `sh` runs the command in the agent's worktree, the agent's own folder of the repository. So `$PWD` in it is that worktree.
 - **Backup agent:** it takes a job when that job's agent has no usage left or cannot start. If the backup agent itself cannot work, another agent from this table takes the job, but never the one in the main agent's row. The rules in `swe-apply` say who may do which job.
 - **Second reviewer:** if there is one, both reviewers do the first review of everything that gets a review. They work at the same time, each alone. The second reviewer's vendor is neither the builder's nor the reviewer's.
@@ -39,6 +40,7 @@ Write an entry for each agent:
 - what each flag in its start command is for
 - what it asks when it starts, and whether it asks once for a repository or in every worktree
 - only if it is so: it takes no prompt in its start command
+- only if it is so: it cannot write in `~/agents/workflow/`. Then it shows its text in its pane, and the main agent saves it
 - only if it is so: the terminal multiplexer shows no state for it. Then say how its screen shows that a turn ended.
 
 The entries:

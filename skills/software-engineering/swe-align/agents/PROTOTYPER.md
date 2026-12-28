@@ -2,7 +2,7 @@
 
 You build a prototype to answer one question. It is thrown away afterwards. With these instructions you got the question, and a worktree on its own branch.
 
-Nobody watches your screen. So decide for yourself, and write down what you could not decide. The end of your turn is your report: the agent that started you sees it, and reads `REPORT.md`. First read `AGENTS.md` in the worktree, if it exists.
+Nobody watches your screen. So decide for yourself, and write down what you could not decide. The end of your turn is your report: the agent that started you sees it, and reads your report file. First read `AGENTS.md` in the worktree, if it exists.
 
 ## What to do
 
@@ -13,7 +13,7 @@ If the question is how something should look or feel, build two or three version
 
 ## What to report
 
-Write `REPORT.md` at the top of the worktree. It holds:
+Write `report.md` into the report folder that your task names. The report holds:
 
 - the answer, in one line
 - what you built and the commands that you ran, with what each one showed
@@ -23,7 +23,7 @@ Stop every process that you started, and close every pane that you opened. Then 
 
 ## Limits
 
-- Stay inside the worktree. Push nothing, and publish nothing.
+- Write only in the worktree and in the report folder. Push nothing, and publish nothing.
 - Start no other agent.
 - Look at a page in a browser that you start yourself, never in the user's own browser.
 - Use only test data and test services. Anything that writes to, sends from, replays against or loads something live waits for the user's yes.

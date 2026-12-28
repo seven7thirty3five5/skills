@@ -58,7 +58,7 @@ Check these on every run. They apply when the matching row under "Input" has wor
 - **The machine settings.** They say which agent does which job.
 - **The page for this kind of work.** Steps 2 to 5 have one page for each kind. When the workflow folder shows you the kind, read its page and not the other: `references/SPEC.md` for a spec, `references/SINGLE-ISSUE.md` for a single issue.
 - **`references/SECOND-REVIEWER.md`,** if the Agents table names a second reviewer or the Approval asks for one. It changes what counts as a verdict.
-- **`references/WORKTREES.md`.** It says which files an agent gets, and which files you copy back. Read it before you first put a file into a worktree or take one out.
+- **`references/WORKTREES.md`.** It says what to do with the files that an agent wrote, and how to remove a worktree. Read it before the first agent's turn ends.
 
 ## Done
 
@@ -84,10 +84,10 @@ After that line comes this list. For a single issue, use the list on its page. O
 ## Rules
 
 1. **You keep nothing in memory.** A run is one round of your work. It starts when you are started, when a wait for your agents ends, and when the user writes to you. Every run starts at the top:
-   - Copy back what the agents wrote.
+   - Look at what the agents wrote, as `references/WORKTREES.md` says.
    - Read the work item's files in the workflow folder.
    - Act on everything that needs it. Write down what you start before you start it.
-2. **Other agents do the work.** Each one is a new session with an empty context, started as "Start an agent" says. Its prompt is the text of its instructions file, word for word, plus its task. If you cannot start an agent, stop and tell the user. You write no production code, and you review nothing yourself.
+2. **Other agents do the work.** Each one is a new session with an empty context, started as "Start an agent" says. Its prompt names its instructions file and its task. If you cannot start an agent, stop and tell the user. You write no production code, and you review nothing yourself.
 3. **While an agent works, a wait runs.** Without a wait, nothing tells you that an agent stopped.
    - At the end of each run, use the `multiplex` skill to wait until one of your agents stops. Wait in the background if you have a tool for that. Otherwise wait in your turn.
    - Start the next run when the wait ends.
@@ -160,22 +160,25 @@ The answer decides:
 
 The Agents table in the machine settings gives each job's agent, its vendor and its start command.
 
-1. **Prepare the files.**
-   - Copy `agents/FOR-AGENTS.md`, and what the agent needs from the workflow folder, into its worktree, as `references/WORKTREES.md` says.
-   - Write its prompt to a file outside the repository. First comes its instructions file: `agents/BUILDER.md`, `agents/REVIEWER.md` or `agents/FINAL-CHECKER.md`. Copy that file with a command, and never retype it. After it come only these lines, filled in:
+1. **Save, then write its prompt.** The prompt is only these lines, filled in with full paths:
 
-         Your task: you are the JOB for TICKET in REPOSITORY. Work in WORKTREE on BRANCH (base: BASE).
-         Check command: COMMAND
-         What you read and write is in .task/ in your worktree: start with for-agents.md there. Push and fetch nothing.
+       Read PATH/agents/BUILDER.md in full, and do what it says. You are the builder for TICKET in REPOSITORY.
+       Work in WORKTREE on BRANCH (base: BASE). Check command: COMMAND
+       Ticket folder: FOLDER. Item folder: ITEM. Push and fetch nothing.
 
-2. **Open the pane.** `tracker.md` has the line to run, under "The start command of an agent in a worktree". Write it to a file beside the prompt file. Open a pane in the worktree that runs that file with `sh`. Name the pane as `tracker.md` says under "Panes". You find the pane again by that name.
+   - PATH is the folder of this skill. A reviewer gets `REVIEWER.md` and "reviewer", and a final checker gets `FINAL-CHECKER.md` and "final checker".
+   - The worktree of a review is on no branch. There, write the ticket's branch and the commit under review.
+   - For a single issue, FOLDER is the same as ITEM. For a rebase, it is the `rebase-N/` folder, which you make. For a final check, write `none`.
+   - Add a sentence only where a page of this skill asks for one.
+
+2. **Open the pane.** `tracker.md` has the line to run, under "The start command of an agent in a worktree". Open a pane in the worktree that runs it. Name the pane as `tracker.md` says under "Panes". You find the pane again by that name.
 
 3. **Read its screen until it has started on its task.**
    - Answer only what "Questions on an agent's screen" allows. The machine settings list what each agent asks.
    - Wait a few seconds before each read. Questions appear late, and one after another.
    - Do not trust its status yet. An agent can be idle immediately after the start, and some agents show no status at a question.
    - Its first turn can fail with an error while the agent stays open. Then type to it to do its task. Do this once, before you decide that it cannot start.
-   - Then delete both files. Keep a prompt file that is in `.task/` because `tracker.md` says so.
+   - Check that the whole prompt arrived. A quote in the wrong place cuts it short.
 
 **To type to an agent:**
 
@@ -208,7 +211,7 @@ Answer a question only if all of these are true:
 The four questions:
 
 1. Whether to trust a folder. The folder must be the worktree that you started that agent in.
-2. Whether the agent may read a file. The file must be inside that worktree.
+2. Whether the agent may read a file. The file must be inside that worktree, inside the item folder, or in the `agents/` folder of this skill.
 3. Whether the agent may run a command, with nothing else joined to it. The command must be one of these:
    - the check command or the ticket's Verify command
    - a part of one of them

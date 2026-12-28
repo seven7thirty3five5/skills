@@ -176,21 +176,21 @@ Abort, cancel, throw away and start over all mean a wipe. A wipe takes a build b
    - its pull request, if it has one
    - what item 4 of this list removes from the workflow folder.
 
-   Run `git -C WORKTREE status --short` in each worktree. It does not show what an agent wrote in its `.task/`. For each branch, count the commits that are in no branch that stays.
+   Run `git -C WORKTREE status --short` in each worktree. For each branch, count the commits that are in no branch that stays.
 2. **Show the user the list,** and say what cannot be restored. Changes that are not committed are deleted with their worktree. The commits of a deleted branch stay in git only until git cleans up. Then ask one question. A plain yes to it is enough. The question says:
    - which build it is, and each worktree with changes that are not committed
    - that a new session then replaces this one
    - whether the work item becomes a draft again or is dropped. It is dropped after the wipe if the user no longer wants the work itself, as in "throw it away".
 3. **On the user's yes,** do this in order:
    1. Close those panes in the order that `tracker.md` gives under "Panes". Leave the pane that you are in, even if it is the build's own.
-   2. Copy back what each agent wrote in its worktree, as `references/WORKTREES.md` of the `swe-apply` skill says. Save, so that the history keeps everything.
+   2. Save, so that the history keeps everything that the agents wrote.
    3. Close the pull request, if there is one, as `hand-over.md` in the workflow folder says.
    4. Remove each worktree with `git worktree remove`. Use force only for a worktree that your question named.
    5. Write each branch's name and its last commit into a comment on the spec or the issue. Then delete the branch.
    6. Delete the folder `~/agents/worktrees/REPOSITORY/NUMBER` too.
 4. **Set the item folder back** to its content before the launch:
-   - Of a spec, keep `spec.md`, `from-issue-N.md`, `sessions.md`, and each ticket's `ticket.md`. Of `evidence/`, keep what one of these files names. Delete everything else, and every ticket that the build itself added. The build notes name those tickets. Set the tickets back to `open`, except a ticket that the user dropped.
-   - Of a single issue, keep `issue.md`, `from-issue-N.md` and `sessions.md`. Of `evidence/`, keep what these files name. Delete everything else.
+   - Of a spec, keep `spec.md`, `from-issue-N.md`, `sessions.md`, and each ticket's `ticket.md`. Of `research/` and `evidence/`, keep what one of these files names. Delete everything else, and every ticket that the build itself added. The build notes name those tickets. Set the tickets back to `open`, except a ticket that the user dropped.
+   - Of a single issue, keep `issue.md`, `from-issue-N.md` and `sessions.md`. Of `research/` and `evidence/`, keep what these files name. Delete everything else.
    - Delete every `Branch:` and `Pull request:` line, also those of the spec or the issue. Delete every OK of the user to merge something, because it was for work that is gone.
    - Replace everything under `## Approval` with `Taken back by a wipe on DATE.` The next approval replaces that line.
    - Set the state to `draft`, and save.
