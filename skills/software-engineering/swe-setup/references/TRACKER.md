@@ -80,7 +80,7 @@ The workflow's skills use words such as work item, spec, ticket and state. They 
 Everything of this workflow that has to last is in this folder, in the place that "The files" gives it. Only what is here counts. Nothing of the workflow goes into a worktree or into the project. What does not have to last, one agent says to the other in its pane.
 
 - **The user and the main agent** write everywhere here. A project has one main agent at a time.
-- **Every other agent** works in a worktree. It reads here what its task names, and writes only its own files, such as a review.
+- **Every other agent** works in a worktree, except a helper that only reads. That one works in the main folder and changes nothing there. Each of them reads here what its task names, and writes only its own files, such as a review.
 - **Only the main agent saves.** So it can see what another agent changed, and undo what was not that agent's to change.
 
 `settings.md` names the project's main folder. From a worktree, the main folder is also the first line of `git worktree list`. If you were started in another folder that only has the same name, this is not your project's workflow folder. Then stop and tell the user. Do nothing in the main folder of that other project.
@@ -266,7 +266,7 @@ Load the `multiplex` skill before you say anything about panes. It says whether 
 
 - **Every pane has a name,** in lower case. Give the name in the command that opens the pane, or directly after it. No two panes have the same name.
   - Your own pane is `REPOSITORY-NUMBER`, for the work item that you work on. Name it as soon as you know the number. By this name another session finds you, and sees that somebody works on this work item.
-  - Another agent's pane has the last three parts of its worktree's path, joined by hyphens, such as `REPOSITORY-7-export-button`.
+  - Another agent's pane has the last three parts of its worktree's path, joined by hyphens, such as `REPOSITORY-7-export-button`. A helper is `REPOSITORY-align-SLUG-1`, also when it has no worktree.
 - **Find a pane by its whole name, immediately before you use it.** Never use an ID that you wrote down, because a multiplexer gives an old ID to a new pane. Compare the whole name: `shop-4` is no part of `shop-45-export`.
 - **Say where a new pane goes** in the command that opens it: beside your own, or in a new tab beside yours. Otherwise it opens where the user is looking, which may be another project. The keyboard stays with the user. If the new pane took it, give it back.
 - **To end a build,** close the pane of its main agent first, so that nothing starts an agent again. Then close the panes of its other agents. Never close your own pane, except as the last thing that you do.
@@ -301,9 +301,9 @@ Ask nothing first, and do not use the `handoff` skill for this. The user said ye
    If the skill does not start, keep your own pane open and say why.
 4. Close your own pane, as the last thing that you do. The user continues in the new pane, so write no report after this.
 
-## The start command of an agent in a worktree
+## The start command of an agent
 
-For every agent except the main agent, the pane runs the line below with `sh -c`, in the agent's worktree. The line is written out in full, because a mistake in it lets the agent act on the git host as the user.
+For every agent except the main agent, the pane runs the line below with `sh -c`, in the folder that the agent works in. The line is written out in full, because a mistake in it lets the agent act on the git host as the user.
 
 - `START` is the job's start command from the machine settings, character for character.
 - `AGENTS_GET` stands for the value of the line "Agents get" in `settings.md`. It is a token that the host refuses. So the host's tool fails, and does not use the user's login.
@@ -332,5 +332,5 @@ Everything here is private. If `settings.md` names a backup, everything goes the
 - The main agent of a build adds itself when it takes the build. It adds each other agent when that agent's first turn has ended, because only then is the session sure to be stored.
 - **The ID** comes from the place where the machine settings say that sessions are found.
   - Look for the session by the folder that it ran in. A worktree finds its agent's session.
-  - The sessions of the main agent all share the main folder. So take the one that started when yours did and that holds this conversation.
+  - The sessions of the main agent and of the helpers that only read share the main folder. For your own, take the one that started when yours did and that holds this conversation. For a helper, take the one that starts with the helper's prompt.
   - If you cannot find an ID, write `unknown`. Do not stop anything for it.

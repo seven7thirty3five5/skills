@@ -171,7 +171,7 @@ The Agents table in the machine settings gives each job's agent, its vendor and 
    - For a single issue, FOLDER is the same as ITEM. For a rebase, it is the `rebase-N/` folder, which you make. For a final check, write `none`.
    - Add a sentence only where a page of this skill asks for one.
 
-2. **Open the pane.** `tracker.md` has the line to run, under "The start command of an agent in a worktree". Open a pane in the worktree that runs it. Name the pane as `tracker.md` says under "Panes". You find the pane again by that name.
+2. **Open the pane.** `tracker.md` has the line to run, under "The start command of an agent". Open a pane in the worktree that runs it. Name the pane as `tracker.md` says under "Panes". You find the pane again by that name.
 
 3. **Read its screen until it has started on its task.**
    - Answer only what "Questions on an agent's screen" allows. The machine settings list what each agent asks.

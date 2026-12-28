@@ -27,7 +27,7 @@ The skills write a command as `/NAME TEXT`. This is the main agent's own form fo
   - For an agent that starts without a prompt, leave out a `--` or a flag at the end that only introduces the prompt.
   - Every agent stays open as a live session. So no start command has a flag that prints one answer and exits.
   - It lets the agent read this workflow's skills, and read and write in `~/agents/workflow/`. For some agents, that needs an option that names one more folder.
-  - `sh` runs the command in the agent's worktree, the agent's own folder of the repository. So `$PWD` in it is that worktree.
+  - `sh` runs the command in the folder that the agent works in. So `$PWD` in it is that folder. It is the agent's own worktree, or the project's main folder for a helper that only reads.
 - **Backup agent:** it takes a job when that job's agent has no usage left or cannot start. If the backup agent itself cannot work, another agent from this table takes the job, but never the one in the main agent's row. The rules in `swe-apply` say who may do which job.
 - **Second reviewer:** if there is one, both reviewers do the first review of everything that gets a review. They work at the same time, each alone. The second reviewer's vendor is neither the builder's nor the reviewer's.
 - **Helpers:** the agents that a talk in `swe-align` starts, which are a researcher, a debugger, a prototyper, a code reader and a spec reader. A helper is the builder's agent. To give one of these jobs to another agent, add a row for it to the table.

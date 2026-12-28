@@ -126,7 +126,7 @@ The list is at the end of the draft, under its own heading, with one line for ea
     - Left out: WHAT THIS WORK WON'T DO
     - Risk: WHAT COULD GO WRONG
     - Needed from the user: AN ACCOUNT OR A CREDENTIAL, BY NAME
-    - Open: QUESTION. Waits for: the user, or the helper in worktree PATH
+    - Open: QUESTION. Waits for: the user, or the helper in pane NAME
 
 When an open point is decided, change its line into the kind of line that it became. Save as `tracker.md` says, with what changed as the message.
 
@@ -180,7 +180,7 @@ Start a second helper on the same question, from another vendor, only if the use
 
 Copy code only under a licence that allows it, such as MIT, BSD or Apache-2.0. Its notices come with it. If the licence does not allow it, tell the user. Then decide what the feature should do here, from its documentation and from what the user wants, or leave it out.
 
-Done when: the list shows no open decision that changes what gets built, and every helper's worktree, branch and pane is gone.
+Done when: the list shows no open decision that changes what gets built. No helper's pane, worktree or branch is left.
 
 ## Step 3: Show the decision list
 
