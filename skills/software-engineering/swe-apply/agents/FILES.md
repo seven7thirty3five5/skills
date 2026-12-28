@@ -24,6 +24,7 @@ Your task names three folders:
 
 - **Write only the files that this table gives to your job.** Change no other file in the item folder, and add none. The main agent leads this build and reads your files there. It undoes every other change.
 - **Read only what this table names.** The other files in the item folder are the main agent's own.
+- **The project's main folder** is the first line of `git worktree list`. You may read it. Change nothing there, and stay out of the other agents' worktrees.
 - **Write a review, an answer or a final check in one step,** when you decided all of it. A file that is there counts as finished.
 - **End your turn with one line on your screen.** It is the first line of your review, answer or summary, or the `Status:` line of your notes. If you are blocked, add the question.
 - **If you may not write in the item folder,** do not work around it, and write the file nowhere else. Show its whole text on your screen, and end your turn. The main agent saves it.

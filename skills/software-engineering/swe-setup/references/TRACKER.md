@@ -80,7 +80,7 @@ The workflow's skills use words such as work item, spec, ticket and state. They 
 Everything of this workflow that has to last is in this folder, in the place that "The files" gives it. Only what is here counts. Nothing of the workflow goes into a worktree or into the project. What does not have to last, one agent says to the other in its pane.
 
 - **The user and the main agent** write everywhere here. A project has one main agent at a time.
-- **Every other agent** works in a worktree, except a helper that only reads. That one works in the main folder and changes nothing there. Each of them reads here what its task names, and writes only its own files, such as a review.
+- **Every other agent** works in a worktree, except a helper that only reads. That one works in the main folder and changes nothing there. Each of them reads here what its task names, and writes only its own files, such as a review. It may also read the main folder and the clones in `~/agents/references/REPOSITORY/`. It stays out of the other agents' worktrees.
 - **Only the main agent saves.** So it can see what another agent changed, and undo what was not that agent's to change.
 
 `settings.md` names the project's main folder. From a worktree, the main folder is also the first line of `git worktree list`. If you were started in another folder that only has the same name, this is not your project's workflow folder. Then stop and tell the user. Do nothing in the main folder of that other project.
@@ -306,11 +306,12 @@ Ask nothing first, and do not use the `handoff` skill for this. The user said ye
 For every agent except the main agent, the pane runs the line below with `sh -c`, in the folder that the agent works in. The line is written out in full, because a mistake in it lets the agent act on the git host as the user.
 
 - `START` is the job's start command from the machine settings, character for character.
+- `PROJECT` is the name of the project's main folder. Some start commands use it to open only this project's folders.
 - `AGENTS_GET` stands for the value of the line "Agents get" in `settings.md`. It is a token that the host refuses. So the host's tool fails, and does not use the user's login.
 
 The line is:
 
-    export AGENTS_GET && exec START 'PROMPT'
+    export REPOSITORY=PROJECT AGENTS_GET && exec START 'PROMPT'
 
 - `PROMPT` is the agent's whole first prompt, as one argument. Quote it so that every character arrives, also a quote in a check command. Put it into no file.
 
