@@ -112,9 +112,9 @@ Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest 
 
 ## Step 4: Hand over the branch
 
-Hand over the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, include:
+Hand over the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, report the [acceptance evidence](ACCEPTANCE-EVIDENCE.md). Also include:
 
-- what nobody verified
+- any other checks with no conclusive result
 - the checks that failed at random
 - what the builders noted for a later ticket
 - the reviewers' notes that nobody acted on.
