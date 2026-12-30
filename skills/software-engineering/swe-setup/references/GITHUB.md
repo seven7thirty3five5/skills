@@ -25,7 +25,7 @@ Check which settings the repository's plan supports. For example, GitHub Free su
 
 If the project needs file changes, open one pull request as the user. It holds the CI and `AGENTS.md` changes and any files from step 2. Make a temporary worktree from the default branch as it is on GitHub. Leave the main folder as it is. Leave the pull request open until part 3. If no files need changes, skip the setup pull request.
 
-**CI.** A check must run on every eligible pull request into the default branch. Keep an existing check if it covers the full check from step 2. Keep its name.
+**CI.** Use the project's build, tests, and other checks from step 2. A check must run on every eligible pull request into the default branch. Keep an existing check if it covers the full check from step 2. Keep its name.
 
 - **Existing CI needs more coverage:** ask the user which jobs must pass. Add a job for any missing part of the full check. If several jobs in one workflow must pass, add a job named `check` that depends on them. Set `if: always()` on `check`. Fail it unless every required job succeeded. If the jobs run in different workflows, require their distinct checks instead.
 - **The project has no CI:** write a workflow with one job named `check`. It prepares the checkout and runs the full check. Give it read access to the repository and no secrets.
@@ -35,7 +35,7 @@ If the project needs file changes, open one pull request as the user. It holds t
 
 ## Part 2: The GitHub baseline
 
-Compare the current settings with the baseline below. Show the exact changes and their effects on existing automation and open pull requests. Wait for the user's yes. Apply only the approved changes to this repository. Leave settings that match as they are.
+Use this baseline for software projects. Compare it with the current settings. Show the exact proposed changes and their effects on existing automation and open pull requests. Wait for the user's yes. Apply only the approved changes to this repository. Leave settings that match as they are.
 
 GitHub applies rulesets and classic branch protection together. Report conflicts before you change anything. Keep existing protections unless the user explicitly approves a change to them. If a tool pushes directly to the default branch, wait for an approved migration or exception before you require pull requests.
 
@@ -56,12 +56,15 @@ GitHub applies rulesets and classic branch protection together. Report conflicts
 
 - Set the default `GITHUB_TOKEN` permissions to read-only (`default_workflow_permissions: read`). Turn off the option for Actions to create or approve pull requests (`can_approve_pull_request_reviews: false`). Report workflows that depend on the option before you turn it off.
 - Keep secret scanning and push protection on. Enable them if they are off and the repository supports them.
+- Enable Dependabot alerts where supported. Leave Dependabot security updates and the version-update configuration as they are.
 
-**Project choices:** Keep other settings as they are. This includes visibility, Issues, Wiki, Projects, and Pages. It also includes Actions allowlists, pinning, fork approvals, and retention. Leave settings for Dependabot, CodeQL, Code Quality, vulnerability reporting, deployments, and releases to the project.
+**Repository features:** Propose turning off Wiki and Projects (`has_wiki: false`, `has_projects: false`). If the project uses either feature, show the effect before asking for approval.
 
-Agree on the check to require and whether the branch must be up to date with the default branch before merge. That second option is strict mode. Keep an existing strict mode value unless the user approves a change. If the user enables strict mode, show which open pull requests are behind.
+**Required checks:** Agree on checks from this project. Add a required check only after it reports on a pull request to the default branch. Read the check run for its exact context and the GitHub Actions app ID. Require that context from that app. Preserve other checks. If the agreed check does not report, leave it out and report the gap.
 
-Add a required check only after it reports on a pull request to the default branch. Read the check run for its exact context and the GitHub Actions app ID. Require that context from that app. Preserve other checks. If the agreed check does not report, leave it out and report the gap.
+Propose strict mode for required checks (`strict_required_status_checks_policy: true`). It requires the pull request branch to be up to date with the default branch before merge. If you propose turning it on, show which open pull requests are behind. Do not create an empty required-check rule to turn on strict mode.
+
+**Project choices:** Keep other settings as they are. This includes visibility, Issues, Pages, Actions allowlists, pinning, fork approvals, and retention. Leave CodeQL, Code Quality, vulnerability reporting, deployments, and releases to the project.
 
 ## Part 3: Merge, and read back
 
