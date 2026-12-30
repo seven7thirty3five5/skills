@@ -34,7 +34,7 @@ The words used here:
 **Done.** All of this is true:
 
 - The workflow folder holds the files of step 5, committed in its own repository.
-- The pull request from step 4 is merged.
+- The pull request from step 4 is merged, or step 4 did not need one.
 - The user has the report from step 6.
 - The user knows what to type next.
 
@@ -44,7 +44,7 @@ The words used here:
 - [ ] 1. Look: the user has the report of what is there and what you propose, and answered
 - [ ] 2. Check command: agreed, with what prepares a worktree, and it passes in a new worktree
 - [ ] 3. Agents: the jobs and agents are agreed and written, and every agent answered here
-- [ ] 4. Git host: the files and the rules are done and read back, and the pull request is merged
+- [ ] 4. Git host: the files and rules are done and read back, and any setup pull request is merged
 - [ ] 5. The workflow folder: its files are written and committed in its repository
 - [ ] 6. Report: the user has the table and the list for before the first build, and knows what to type next
 
@@ -84,7 +84,7 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 
 - **Only some agents read its file of instructions for agents:** propose to move what applies to every agent into `AGENTS.md`. What only those agents can use stays in their file, below one line that points to `AGENTS.md`. Otherwise the other agents never see the rules, and the agents that read their own file may never see `AGENTS.md`.
 - **The host adds a number to a title when it merges,** such as `(#412)`: that is not part of the form. No agent writes one.
-- **Each pull request becomes one commit here:** ask whether a spec's pull request must do that too, or keep one commit for each ticket.
+- **The remote is not on GitHub and each pull request becomes one commit here:** ask whether a spec's pull request must do that too, or keep one commit for each ticket.
 
 Then read steps 2, 3 and 5. Send the user one message with what you found and what you propose from it:
 
@@ -154,12 +154,12 @@ Done when: the user agreed to the table. Each agent in it answered in this proje
 
 ## Step 4: The git host
 
-- **On GitHub,** read `references/GITHUB.md` now and do its parts in order.
-- **On any other host,** read `references/OTHER-HOSTS.md`. It says what to do in place of each part.
+- **The remote uses GitHub:** read `references/GITHUB.md` now. Use its baseline only for that repository.
+- **The remote uses another host:** read `references/OTHER-HOSTS.md`. Skip the GitHub baseline. Do not run `gh`.
 
 When the pull request is merged, update the main folder: run `git fetch`, then `git merge --ff-only` with the host's default branch. This keeps what is not committed, and refuses if it would touch any of it. If it refuses, or the folder is on another branch, tell the user and leave it to them.
 
-Done when: every part is done and read back from the host, or skipped for a reason that the file gives. The pull request is merged. The main folder has it, or the user knows why not.
+Done when: every part is done and read back from the host, or skipped for a reason that the file gives. If step 4 opened a pull request, it is merged. The main folder has it, or the user knows why not.
 
 ## Step 5: The workflow folder
 
