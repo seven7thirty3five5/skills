@@ -33,11 +33,10 @@ With a second reviewer, `references/SECOND-REVIEWER.md` says what is different.
 
 ## Step 4: Hand over the branch
 
-There is no final check, and you merge nothing.
+There is no separate final checker, and you merge nothing.
 
 1. **Rebase.** If the default branch moved since the spec's branch was created, type to the builder to rebase onto it first. The builder then runs the spec's Verify command and the check command at the new latest commit, even if nothing conflicted. If the rebase had conflicts and a review is left, have it reviewed.
-2. **Full check.** The project's `settings.toml` can name a full check that is not the check command. If it does, run it now in the builder's worktree, at the commit that you will hand over. Skip this if it passed at that commit already. What fails goes to the builder. If a review is left, have the fix reviewed.
-3. **Hand over** the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, report the [acceptance evidence](ACCEPTANCE-EVIDENCE.md). Also give each of these on its own line. Write `none` where there is none:
+2. **Hand over** the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, report the [acceptance evidence](ACCEPTANCE-EVIDENCE.md). Also give each of these on its own line. Write `none` where there is none:
    - what a `STOP:` line in a verdict says that the user has to decide
    - commits that no review saw
    - any other checks with no conclusive result, and any checks that failed at random

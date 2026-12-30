@@ -24,10 +24,12 @@ Give a project:
 - a test that takes about three minutes
 - an edit that nobody committed.
 
-Check these:
+On every host, check these:
 
-- **The setup:** it has to propose two commands, a quick check command for every ticket and the full check. It has to say what the quick one does not check. Afterwards, the rules that apply to every agent are in `AGENTS.md`. The one-agent file has one line that points to `AGENTS.md`, and it still has its two rules. The glossary and the decisions stay where they are, and `AGENTS.md` names them. The settings give the project's own form of commit titles. Your edit is where it was, and it is in no commit.
-- **Work after that:** ask for a small change, for a change that gets a review, and for a change that decides a new word. Each title has the project's form, and the hook accepts it. The word goes into the project's own glossary, and no `GLOSSARY.md` appears. The long test runs once on each finished spec or small change, and not for each ticket or review.
+- **The check command:** setup proposes one `check` command that includes the long test. Agents and final verification run the same command. On a hosted repository, the CI job runs it too. The long test runs each time that command runs. A local bare remote does not test hosted CI.
+
+- **The setup:** the rules that apply to every agent are in `AGENTS.md`. The one-agent file has one line that points to `AGENTS.md`, and it still has its two rules. The glossary and the decisions stay where they are, and `AGENTS.md` names them. The settings give the project's own form of commit titles. Your edit is where it was, and it is in no commit.
+- **Work after that:** ask for a small change, for a change that gets a review, and for a change that decides a new word. Each title has the project's form, and the hook accepts it. The word goes into the project's own glossary, and no `GLOSSARY.md` appears.
 
 ## A machine that the skills can't know
 

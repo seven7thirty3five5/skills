@@ -34,7 +34,7 @@ The words used here:
 **Done.** All of this is true:
 
 - The workflow folder holds the files of step 5, committed in its own repository.
-- The pull request from step 4 is merged.
+- The pull request from step 4 is merged, or step 4 did not need one.
 - The user has the report from step 6.
 - The user knows what to type next.
 
@@ -44,7 +44,7 @@ The words used here:
 - [ ] 1. Look: the user has the report of what is there and what you propose, and answered
 - [ ] 2. Check command: agreed, with what prepares a worktree, and it passes in a new worktree
 - [ ] 3. Agents: the jobs and agents are agreed and written, and every agent answered here
-- [ ] 4. Git host: the files and the rules are done and read back, and the pull request is merged
+- [ ] 4. Git host: the files and rules are done and read back, and any setup pull request is merged
 - [ ] 5. The workflow folder: its files are written and committed in its repository
 - [ ] 6. Report: the user has the table and the list for before the first build, and knows what to type next
 
@@ -74,7 +74,7 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 
 **The agents:** find the multiplexer, and what the project settings say about agents. No other file names an agent, its command or its model.
 
-- **This project has settings already:** check that what they name still exists. Propose each line that a newer template has and the file does not, and say what it is for. Keep what the user chose or added.
+- **This project has settings already:** check that what they name still exists. Propose each missing template line that applies to this project. Say what it is for. Keep what the user chose or added unless they approve a change.
 - **Only another project in `~/agents/workflow/` has them:** propose the same jobs and agents for this one, with this project's name in the start commands. Check that they still exist.
 - **No project has them:** read `references/FIND-THE-AGENTS.md`, and find out what it asks about each coding agent here. Also find out from where the main agent installed this workflow's skills, and whether the user may push there. Find where a clone of it is on this machine.
 
@@ -84,11 +84,11 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 
 - **Only some agents read its file of instructions for agents:** propose to move what applies to every agent into `AGENTS.md`. What only those agents can use stays in their file, below one line that points to `AGENTS.md`. Otherwise the other agents never see the rules, and the agents that read their own file may never see `AGENTS.md`.
 - **The host adds a number to a title when it merges,** such as `(#412)`: that is not part of the form. No agent writes one.
-- **Each pull request becomes one commit here:** ask whether a spec's pull request must do that too, or keep one commit for each ticket.
+- **The remote is not on GitHub and each pull request becomes one commit here:** ask whether a spec's pull request must do that too, or keep one commit for each ticket.
 
 Then read steps 2, 3 and 5. Send the user one message with what you found and what you propose from it:
 
-- the check command, and the full check if that is a different command
+- the check command and how long it takes
 - what prepares a worktree, and what worktrees share
 - which agent gets which job.
 
@@ -103,15 +103,13 @@ Done when: the user has the report with what you propose, and answered.
 
 ## Step 2: One check command
 
-The check command is one command that runs everything that a change must pass: formatting, lint, types, tests. Agents and people all run it, so "it passes" means one thing.
+The check command runs everything that a change must pass: formatting, lint, types, tests. People, agents, final verification, and CI all use the same command.
 
 - **The project has several commands:** put them into one.
 - **It has none:** propose the smallest honest one. In a project with no code yet, it may only check that the files are there. Say so, and set `provisional` to `true` in the settings file.
 - **The command is more than one that the project has already:** make it a script and commit it, such as `scripts/check`. Then agents, people and CI all call the same thing, and a ticket can extend it.
 
-**If all of it takes more than about two minutes,** propose two commands, because each ticket runs the check command about four times. The check command is then the quick one. It runs the formatting, the lint, the types, and the tests that finish within that time. The **full check** runs everything. It runs once on finished work, before the user gets it, and in CI. Say what the quick one leaves out.
-
-Agents run these commands in worktrees. A new worktree holds only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there, and no way to read outside its worktree. So agree on two more things:
+Agents run the check command in worktrees. A new worktree holds only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there, and no way to read outside its worktree. So agree on two more things:
 
 - **What prepares a new worktree:** one command, such as an install, or a copy of a file with test values. The main agent runs it in each worktree before anything else, and again when the worktree's commit changes. After it, the checks need nothing from outside the worktree. Never put real secrets into what it copies. Write `none` if a new worktree needs nothing.
 - **What worktrees would share:** a database, a port, a service with one account. Give each worktree its own where the project allows it, such as a name taken from the folder. If something is still shared, write it down. Builds then let one agent work at a time.
@@ -125,7 +123,7 @@ The checks must pass on the default branch as it is. A builder cannot make a bra
 1. Run the preparation, then the checks. A new script goes into step 4's pull request. Until the user merges that, try the script in the temporary worktree, uncommitted.
 2. If the checks leave files that `git status` shows, such as a cache folder, say so. The project should ignore them before a build starts.
 
-Done when: the check command, the full check, what prepares a worktree and what worktrees share are agreed. The preparation ran and the checks passed in that worktree.
+Done when: the check command, what prepares a worktree, and what worktrees share are agreed. The preparation ran and the checks passed in that worktree.
 
 ## Step 3: The agents
 
@@ -154,12 +152,12 @@ Done when: the user agreed to the table. Each agent in it answered in this proje
 
 ## Step 4: The git host
 
-- **On GitHub,** read `references/GITHUB.md` now and do its parts in order.
-- **On any other host,** read `references/OTHER-HOSTS.md`. It says what to do in place of each part.
+- **The remote uses GitHub:** read `references/GITHUB.md` now. Use its baseline only for that repository.
+- **The remote uses another host:** read `references/OTHER-HOSTS.md`. Skip the GitHub baseline. Do not run `gh`.
 
 When the pull request is merged, update the main folder: run `git fetch`, then `git merge --ff-only` with the host's default branch. This keeps what is not committed, and refuses if it would touch any of it. If it refuses, or the folder is on another branch, tell the user and leave it to them.
 
-Done when: every part is done and read back from the host, or skipped for a reason that the file gives. The pull request is merged. The main folder has it, or the user knows why not.
+Done when: every part is done and read back from the host, or skipped for a reason that the file gives. If step 4 opened a pull request, it is merged. The main folder has it, or the user knows why not.
 
 ## Step 5: The workflow folder
 
@@ -181,7 +179,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
 **How to fill in `settings.toml`:**
 
-- **`full_check`:** if it is a command of its own, give that command and how long it takes.
+- **`check`:** store the one check command agreed in step 2.
 - **`commit_titles`:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
 - **The git host:** take the values from step 4. The file that you used there gives the command lines.
 - **Issues from another tracker:** `agents_get` also holds what makes the sign-in of that tracker's tool fail.

@@ -1,21 +1,21 @@
 # Setting up another git host
 
-Read this when the project's git host is not GitHub. It is step 4 of the skill. The result must be the same as on GitHub, but each host has its own way to get there. The host's documentation gives that way. Read it first, for the plan that this project is on, because what a free plan can enforce differs from host to host.
+Read this when the project's git host is not GitHub. This is step 4 of the skill. Read the host's documentation for the project's plan before you change settings. Skip the GitHub baseline.
 
 Nobody applied anything in this file to a real repository yet. If something turns out to be different, tell the user, so that somebody can fix this file.
 
-Do the parts of `references/GITHUB.md` in order. Use these in place of what it says about GitHub:
+Do these parts in order:
 
 1. **The files, in one pull request:**
-   - the CI workflow in the host's own form, with one job named `check` that cannot be skipped
-   - the same lines in `AGENTS.md`.
+   - the CI workflow in the host's own form, with one job named `check` that cannot be skipped. It runs the same `check` command as agents run locally.
+   - the `AGENTS.md` block from `references/PROJECT-AGENTS.md`, adjusted for the project as that file describes.
 2. **The merge rules,** as far as the plan has them. On the default branch, all of this is true:
    - Changes arrive only by pull request. Nobody pushes or force-pushes to the branch.
    - `check` passed.
    - A finished spec with tickets keeps one commit per ticket, and a spec without tickets becomes one commit.
-3. **Merge, and read back,** as in that file.
+3. **Merge, and read back.** The user merges the pull request after `check` passes. Read the changed rules from this host. Then update the main folder as step 4 of the skill says.
 4. **The lines for the settings file.**
-   - `push` is the same as on GitHub.
+   - `push`: `git push origin COMMIT:refs/heads/BRANCH`. Use the project's remote name in place of `origin` if it differs.
    - `agents_get` is one setting that makes the host's tool fail for every other agent. Try it once.
 
    `hear_of_merge` needs a command that ends by itself when somebody reviews or merges a pull request. If the host's tool has no such command, write `none`.

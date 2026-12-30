@@ -2,9 +2,13 @@
 
 For the main agent. Find the case, do what it says, and write one line in the progress file.
 
+**Timeout for `check`:** use the measured runtime in `PROGRESS.md`. Apply this rule to both your checks and the checks that other agents run. Measure from the start of the check. If it still runs at three times the measured runtime, stop it and report a timeout as a failed check. If another agent runs it, interrupt that agent and tell it to stop the check and report the timeout.
+
+If the runtime or start time is unknown, inspect the running check at 10 minutes, or after 10 quiet minutes if you do not know when it started. Do not stop it or count it as failed just because 10 minutes passed. Act on a failure or a hang that you can confirm. This rule takes precedence over the timeout and quiet-agent rules below while `check` runs.
+
 **A wait ended, or an agent was quiet for 10 minutes.** Read the agent's screen.
 
-- **It still works.** Write in the progress file what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.toml`.
+- **It still works.** Write in the progress file what it does, and leave it. Use the timeout above for `check`.
 - **It hangs.** The agent does the same thing as 10 minutes ago or longer, with no new commit, output or note. Interrupt its turn. Type to it to stop what hangs, and to continue in another way. The second time, treat the agent as gone.
 - **It shows a question.** Answer it if "Questions on an agent's screen" allows you to. Otherwise it waits for the user: say which pane it is and what it asks.
 - **Its turn ended.** Look at what it wrote, as `references/WORKTREES.md` says, and continue from what is there. If something that it had to deliver is missing, such as a verdict, a summary or a commit, type to it to finish. If that does not work, treat the agent as gone.
@@ -41,7 +45,7 @@ For the main agent. Find the case, do what it says, and write one line in the pr
 - **It passes:** it fails at random. Continue, write no fix ticket, and count nothing as a failure. Name the check in the progress file and in the hand-over.
 - **It fails again:** it is a failure like any other. If it is on a ticket that its builder handed in already, type the failure to that builder.
 - Never run it a third time to get a pass.
-- Stop a check of your own that takes three times as long as it normally does. That is also a failure.
+- For another verification command with a known normal runtime, stop it at three times that runtime. Treat a timeout as a failure.
 
 **The checks fail before anything changed.** First check that the worktree was prepared. The command that `settings.toml` gives for this must have run in that folder, and not in the folder that you are in. If the checks still fail, the fault is in the default branch and not in this build. It comes first:
 

@@ -8,10 +8,8 @@ default_branch = "main"
 backup = "none"                         # a private remote of this folder
 
 [checks]
-check = '''COMMAND'''
+check = '''COMMAND'''                   # the same command for agents, final verification, and CI
 provisional = false                     # true until the first ticket brings the real checks
-full_check = "none"                     # a longer check that runs once, on finished work
-full_check_takes = "none"
 prepare_worktree = "none"               # runs in each new worktree before anything else
 worktrees_share = "nothing"             # such as a database or a port
 

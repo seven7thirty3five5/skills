@@ -206,6 +206,7 @@ The four questions:
 ## Progress file and limits
 
 - **Progress file:** `PROGRESS.md` in the spec's folder. Only you write it. Edit it in place. Each line of the log starts with the date and time from `date '+%F %H:%M'`.
+- **Check runtime:** time the initial `check` in the prepared worktree. Time the command only. If it passes, log the command and its elapsed seconds in `PROGRESS.md`. If it fails, use the first successful run you can time instead. Read this timing when the build continues in a new session.
 - **Limits:**
   - 2 reviews for each ticket
   - 2 failed builders for each ticket
