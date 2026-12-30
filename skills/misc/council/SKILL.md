@@ -15,6 +15,7 @@ Report where three independent agents agree, where they disagree, and what remai
 - If no text came with the invocation, use the question from the preceding discussion only if it is clear.
 - If there is no clear question, ask the user. Do not infer a task from workspace files.
 - If the user requests implementation, offer a question for the council instead.
+- If the user requests debate, read [Debate](references/DEBATE.md) before preparing a brief.
 
 ## Prerequisites and completion
 
@@ -93,19 +94,6 @@ Give the user a report in chat:
 
 Check that the report stays within the approved context. If the evidence does not support a choice, say so. Do not use a vote to decide which claim is true.
 
-Recommend stopping with this report or running the next debate round. Give the reason. Use the conditions in section 6 to decide whether another round can help.
+If a disagreement can change the recommendation, read [Debate](references/DEBATE.md) to check whether another round can help. Recommend stopping with this report or running the next debate round. Give the reason.
 
 Done when: the user has the report, the cleanup result, and the recommendation on debate.
-
-## 6. Debate on request
-
-Run at most two debate rounds for a council. Run the first only on user request, after three independent answers and successful cleanup. Use saved answers from a completed council if they cover the same question and scope.
-
-Before each round, name one disagreement that can change the recommendation. If a primary source settles it, report the finding and stop. If the workers differ only on a user preference or an unmeasured value, name it and stop.
-
-Use the complete [researcher instructions](agents/RESEARCHER.md) in each brief. Include the question, scope, criteria, and checked evidence with its limits. Omit names, vote counts, and full transcripts.
-
-1. Include the strongest argument for each position. Ask each worker to test the arguments, give a recommendation or decision rule, and name a result that would change it.
-2. Offer a second round only if the first leaves a disagreement that can change the recommendation. The first round must also produce a new critique or evidence that the workers can address. Include that material in the brief. Ask each worker to answer it directly and say what it changes.
-
-For each round, record the round number. Use sections 2 through 5 with fresh worker sessions and a separate nine-minute deadline. In each report, compare the new positions with the saved answers. State what changed in the recommendation, evidence, or proposed test. Report any remaining disagreement.
