@@ -15,7 +15,6 @@ Add these lines to `AGENTS.md`, for any agent that works in the repository, whoe
 
 Fit the lines to the project:
 
-- **The full check is a command of its own:** the first line names that command. Add one more line that names the quick check, for use during the work.
 - **Commit messages follow another form,** or a contributing guide gives one: write that form under `## Git` in place of the first line. Look at the history first.
 - **The project keeps a glossary or its decisions under another name:** name those in place of the two here.
 - **A file that only some agents read has rules that apply to every agent:** if the user agreed, move those rules in here. One line in that file points to this one.

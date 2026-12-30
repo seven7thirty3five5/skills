@@ -48,8 +48,7 @@ For a bug, a stack trace goes in as evidence. A call tree goes in only where the
 
 - An agent looks at a page, also a printed one, in a browser that it starts itself.
 - Something that only the user can try, such as their own printer, is not a criterion. The final check fails on a criterion that no agent can run. Name it under the Risks, or under the Review focus if there are no tickets, as something for the user to try before the merge.
-- Do not write a Verify that only names the tests. With it, the final check only repeats what the builders wrote.
-- The project's `settings.toml` can name a full check beside the check command. Then no ticket and no spec asks for the full check, because the build runs it once, on the finished work.
+- Use a Verify command or steps that show the criterion's behavior. The workflow already runs the project's `check` command. Do not use that command alone as Verify.
 
 ## Tickets
 

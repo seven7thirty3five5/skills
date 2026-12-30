@@ -25,7 +25,7 @@ Check which settings the repository's plan supports. For example, GitHub Free su
 
 If the project needs file changes, open one pull request as the user. It holds the CI and `AGENTS.md` changes and any files from step 2. Make a temporary worktree from the default branch as it is on GitHub. Leave the main folder as it is. Leave the pull request open until part 3. If no files need changes, skip the setup pull request.
 
-**CI.** If the user wants to keep the current gate, leave its CI, required checks, and strict mode unchanged. Do the same for a non-software repository with a gate, such as a dotfiles repository that requires `lint`. If a project still uses two check commands, leave its CI and gate alone until the user approves one command. Skip the remaining CI instructions for these exceptions.
+**CI.** If the user wants to keep the current gate, leave its CI, required checks, and strict mode unchanged. Do the same for a non-software repository with a gate, such as a dotfiles repository that requires `lint`. Skip the remaining CI instructions for these exceptions.
 
 For a software project, prepare one GitHub Actions job that reports the unique check name `check`. Prepare the checkout as agreed in step 2. Run the same `check` command that agents use locally, with the same coverage. Give the job read access to the repository and no secrets.
 

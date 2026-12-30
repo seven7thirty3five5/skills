@@ -7,7 +7,7 @@ Nobody applied anything in this file to a real repository yet. If something turn
 Do these parts in order:
 
 1. **The files, in one pull request:**
-   - the CI workflow in the host's own form, with one job named `check` that cannot be skipped
+   - the CI workflow in the host's own form, with one job named `check` that cannot be skipped. It runs the same `check` command as agents run locally.
    - the `AGENTS.md` block from `references/PROJECT-AGENTS.md`, adjusted for the project as that file describes.
 2. **The merge rules,** as far as the plan has them. On the default branch, all of this is true:
    - Changes arrive only by pull request. Nobody pushes or force-pushes to the branch.

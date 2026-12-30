@@ -88,7 +88,7 @@ Find all of this yourself. Ask the user nothing that a command can tell you.
 
 Then read steps 2, 3 and 5. Send the user one message with what you found and what you propose from it:
 
-- the check command, and the full check if that is a different command
+- the check command and how long it takes
 - what prepares a worktree, and what worktrees share
 - which agent gets which job.
 
@@ -103,16 +103,13 @@ Done when: the user has the report with what you propose, and answered.
 
 ## Step 2: One check command
 
-The check command is one command that runs everything that a change must pass: formatting, lint, types, tests. Agents and people all run it, so "it passes" means one thing.
+The check command runs everything that a change must pass: formatting, lint, types, tests. People, agents, final verification, and CI all use the same command.
 
 - **The project has several commands:** put them into one.
 - **It has none:** propose the smallest honest one. In a project with no code yet, it may only check that the files are there. Say so, and set `provisional` to `true` in the settings file.
 - **The command is more than one that the project has already:** make it a script and commit it, such as `scripts/check`. Then agents, people and CI all call the same thing, and a ticket can extend it.
 
-- **On GitHub:** use one command, even if it takes more than two minutes. Agents, final verification, and CI all run `check`. If the project has a separate full check, propose to combine its coverage with `check`. Keep the old commands until the user approves the change.
-- **On other hosts, if all of it takes more than about two minutes:** propose two commands, because each ticket runs the check command about four times. The check command is then the quick one. It runs the formatting, the lint, the types, and the tests that finish within that time. The **full check** runs everything. It runs once on finished work, before the user gets it, and in CI. Say what the quick one leaves out.
-
-Agents run these commands in worktrees. A new worktree holds only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there, and no way to read outside its worktree. So agree on two more things:
+Agents run the check command in worktrees. A new worktree holds only what is committed, without installed dependencies, a virtual environment or an `.env` file. An agent may also have no network there, and no way to read outside its worktree. So agree on two more things:
 
 - **What prepares a new worktree:** one command, such as an install, or a copy of a file with test values. The main agent runs it in each worktree before anything else, and again when the worktree's commit changes. After it, the checks need nothing from outside the worktree. Never put real secrets into what it copies. Write `none` if a new worktree needs nothing.
 - **What worktrees would share:** a database, a port, a service with one account. Give each worktree its own where the project allows it, such as a name taken from the folder. If something is still shared, write it down. Builds then let one agent work at a time.
@@ -126,7 +123,7 @@ The checks must pass on the default branch as it is. A builder cannot make a bra
 1. Run the preparation, then the checks. A new script goes into step 4's pull request. Until the user merges that, try the script in the temporary worktree, uncommitted.
 2. If the checks leave files that `git status` shows, such as a cache folder, say so. The project should ignore them before a build starts.
 
-Done when: the check command, any separate full check, what prepares a worktree and what worktrees share are agreed. The preparation ran and the checks passed in that worktree.
+Done when: the check command, what prepares a worktree, and what worktrees share are agreed. The preparation ran and the checks passed in that worktree.
 
 ## Step 3: The agents
 
@@ -182,8 +179,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
 **How to fill in `settings.toml`:**
 
-- **Checks on GitHub:** store the one command as `check`. Omit `full_check` and `full_check_takes` in a new settings file. Remove them from an existing file only after the user approves the switch to one command. Add this comment above `check`: `# Use check for every check, including final verification.`
-- **Checks on other hosts:** if `full_check` is a command of its own, give that command and how long it takes.
+- **`check`:** store the one check command agreed in step 2.
 - **`commit_titles`:** if commit messages have another form here, give that form with an example, such as `as AGENTS.md says, like "Add a button to the export"`. This is also true for a form that adds something to Conventional Commits.
 - **The git host:** take the values from step 4. The file that you used there gives the command lines.
 - **Issues from another tracker:** `agents_get` also holds what makes the sign-in of that tracker's tool fail.

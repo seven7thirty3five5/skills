@@ -81,11 +81,9 @@ Done when: every ticket is merged or dropped, and the checks pass at the latest 
 
 Start this step when every ticket is merged or dropped and the spec's branch passes its checks. Work in its worktree.
 
-**Final check command:** use `full_check` from `settings.toml`. On GitHub, if `full_check` is absent or `none`, use the project's `check` command instead. Use the same choice for the final checker and for the checks after a clean rebase.
-
 **If the default branch moved,** rebase onto it there, and run the checks again.
 
-- **It had no conflict, and the commit immediately before it had its final check:** that final check still counts, if it passed or the user accepted what it found. Run the final check command and the spec's Verify commands at the new latest commit. If all of them pass, write the two commits and the results into the progress file, and continue with step 4. If one fails, write a fix ticket for it, as after any merge that breaks the checks. Then a new final check is needed.
+- **It had no conflict, and the commit immediately before it had its final check:** that final check still counts, if it passed or the user accepted what it found. Run the project's `check` command and the spec's Verify commands at the new latest commit. If all of them pass, write the two commits and the results into the progress file, and continue with step 4. If one fails, write a fix ticket for it, as after any merge that breaks the checks. Then a new final check is needed.
 - **It had a conflict,** or the branch changed since the final check: that final check does not count any more. Write this into the progress file.
 
 If the rebase stops at a conflict:
@@ -95,7 +93,7 @@ If the rebase stops at a conflict:
 3. Treat the two like the builder and the reviewer of a ticket. A `changes` verdict goes back to that builder. A `STOP:` line waits for the user. There are at most two reviews.
 4. At the point where a ticket would be merged, close both and continue.
 
-**Then start the final checker** there with `agents/FINAL-CHECKER.md`. Give it the final check command. Its task lists the commits that were merged without a review of their final form, by the IDs that they have now.
+**Then start the final checker** there with `agents/FINAL-CHECKER.md`. Give it the project's `check` command. Its task lists the commits that were merged without a review of their final form, by the IDs that they have now.
 
 **Read the whole summary.** The final check failed if the summary shows one of these, whatever its first line says:
 

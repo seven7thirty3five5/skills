@@ -62,7 +62,7 @@ The workflow's skills use words such as spec, ticket and state. They do not say 
 | Approval | The user's yes to a spec |
 | The user's OK | The user's yes to merge one ticket |
 | Check command | The one command that runs the project's checks |
-| Full check | The check that runs on finished work, before the user gets it. It is a longer one, or the check command itself |
+| Final check | The final checker runs the check command and verifies the acceptance criteria on the finished spec branch |
 | Finding | A fault that a review names, with a case that shows it. The builder fixes it, or declines it with a reason |
 | Note | Something in a review that the builder may leave as it is. The user reads it before the merge |
 | Verdict | The first line of a review: `pass`, `changes` or `unverified` |

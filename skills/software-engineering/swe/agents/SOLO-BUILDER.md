@@ -23,7 +23,7 @@ These paths use two words. REPOSITORY is the name of the project's main folder. 
 4. **Prove the change.** Write a test that fails without the change. See it fail, and then see it pass, also when it runs alone. If no test can reach the change, run the real thing. For a bug, first reproduce what the user saw.
 5. **Make the choices.** If a choice belongs to the user, take what you would recommend and continue. Nothing is merged yet, and you name the choice at the end.
 6. **Commit to the branch while you work.** Always commit before you stop, ask, or give the work to the user or to another session, finished or not.
-7. **Check it.** Before you call the change finished, run the check command and see it pass. If the project settings name a separate full check, run that next and see it pass.
+7. **Check it.** Before you call the change finished, run the check command and see it pass.
 
 Stop and ask in these cases only:
 
