@@ -28,10 +28,12 @@ Do all of this with the user's own login, and push with the line at `push` in `s
    - If a `Pull request:` line already names an open pull request, push to that one and update its text.
    - Before each push, write the branch's name on the host and the full commit into the progress file, beside the commit that was pushed last. The next push needs them, even in a session that knows only the progress file.
    - Write the pull request's address on a `Pull request:` line, under the `Branch:` line of the spec.
-4. **Wait for its `check` job** on the commit that you just pushed, not on an earlier one.
+4. **Wait for CI** on the commit that you just pushed, not on an earlier one.
+   - **On GitHub:** read the required status checks in effect on the pull request's base branch. Include rulesets and classic branch protection. Wait for the required checks from GitHub Actions, such as a preserved `lint` gate. If none are required from GitHub Actions, wait for `check`. If you cannot determine the required checks or their source, tell the user and wait. Match each run by check name and the GitHub Actions app. Check that its `head_sha` equals the commit you just pushed. Continue only when all of those checks pass.
+   - **On any other host:** wait for its `check` job.
    - The job may not start while the branch conflicts with the default branch. So look for a conflict first.
-   - If there is no conflict and no run appeared after 10 minutes, the pull request waits for the user. It also waits for the user if a run did not finish after an hour.
-   - If the job fails, run it once more.
+   - If there is no conflict and a run you need has not appeared after 10 minutes, the pull request waits for the user. It also waits for the user if a run did not finish after an hour.
+   - If a job fails, run it once more.
    - If it fails again, the next step depends on the spec. If it has tickets, make a fix ticket for what failed. If it has none, make no ticket, and send what failed to its builder. The branch returns to this step after its checks pass. A spec with tickets also needs another final check first, which does not count toward the limit of two.
 5. **Mark the pull request as ready.** Then:
    - Set the state to `needs-a-human`.
