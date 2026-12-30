@@ -25,11 +25,15 @@ Check which settings the repository's plan supports. For example, GitHub Free su
 
 If the project needs file changes, open one pull request as the user. It holds the CI and `AGENTS.md` changes and any files from step 2. Make a temporary worktree from the default branch as it is on GitHub. Leave the main folder as it is. Leave the pull request open until part 3. If no files need changes, skip the setup pull request.
 
-**CI.** Use the project's build, tests, and other checks from step 2. A check must run on every eligible pull request into the default branch. Keep an existing check if it covers the full check from step 2. Keep its name.
+**CI.** If the user wants to keep the current gate, leave its CI, required checks, and strict mode unchanged. Do the same for a non-software repository with a gate, such as a dotfiles repository that requires `lint`. Skip the remaining CI instructions for these exceptions.
 
-- **Existing CI needs more coverage:** ask the user which jobs must pass. Add a job for any missing part of the full check. If several jobs in one workflow must pass, add a job named `check` that depends on them. Set `if: always()` on `check`. Fail it unless every required job succeeded. If the jobs run in different workflows, require their distinct checks instead.
-- **The project has no CI:** write a workflow with one job named `check`. It prepares the checkout and runs the full check. Give it read access to the repository and no secrets.
-- Use no path filter or job condition that can skip the gate on a pull request into the default branch. GitHub accepts a skipped job as passing. A workflow skipped by a filter can leave the check pending.
+For a software project, prepare one GitHub Actions job that reports the unique check name `check`. Prepare the checkout as agreed in step 2. Run `full_check` if it is configured and is not `none`. Otherwise run the same local `check` command that agents use. Give the job read access to the repository and no secrets.
+
+- **The project has a `check` job:** reuse it if it runs the agreed command on every eligible pull request into the default branch. Propose only the changes needed to meet that condition.
+- **The project has CI but no `check` job:** propose adding `check`. Keep the old jobs running while GitHub still requires them. If `check` depends on other jobs, use `if: always()` and fail `check` unless all those jobs succeeded.
+- **The project has no CI:** propose a workflow with one job named `check`.
+
+Use no path filter or job condition that can skip `check` on a pull request into the default branch. A skipped job can count as passing. A workflow skipped by a filter can leave the check pending.
 
 **`AGENTS.md`.** Read `references/PROJECT-AGENTS.md` for the lines to add and how to fit them to this project.
 
@@ -60,15 +64,17 @@ GitHub applies rulesets and classic branch protection together. Report conflicts
 
 **Repository features:** Propose turning off Wiki and Projects (`has_wiki: false`, `has_projects: false`). If the project uses either feature, show the effect before asking for approval.
 
-**Required checks:** Agree on checks from this project. Add a required check only after it reports on a pull request to the default branch. Read the check run for its exact context and the GitHub Actions app ID. Require that context from that app. Preserve other checks. If the agreed check does not report, leave it out and report the gap.
+**Required checks:** Skip this section for the exceptions in part 1. First verify that GitHub Actions reports `check` on a pull request to the default branch. Read the check run for its exact context and the GitHub Actions app ID. Until you have this evidence, do not propose a gate switch or add a required check. Keep any existing gate and report what is missing.
 
-Propose strict mode for required checks (`strict_required_status_checks_policy: true`). It requires the pull request branch to be up to date with the default branch before merge. If you propose turning it on, show which open pull requests are behind. Do not create an empty required-check rule to turn on strict mode.
+After you verify the run, propose `check` from that app as the single required CI check. Replace old requirements only if `check` covers their work and the user approves the switch. If coverage is missing, keep the old requirements and report the gap. Do not remove or rename an old job while GitHub still requires it.
+
+Propose strict mode for `check` (`strict_required_status_checks_policy: true`). It requires the pull request branch to be up to date with the default branch before merge. Show which open pull requests are behind before you propose turning it on. Do not create an empty required-check rule to turn on strict mode.
 
 **Project choices:** Keep other settings as they are. This includes visibility, Issues, Pages, Actions allowlists, pinning, fork approvals, and retention. Leave CodeQL, Code Quality, vulnerability reporting, deployments, and releases to the project.
 
 ## Part 3: Merge, and read back
 
-If part 1 opened a pull request, the user merges it after the agreed check passes. Then update the main folder as step 4 of the skill says.
+If part 1 opened a pull request, the user merges it after the agreed check passes. If that pull request adds or changes `check`, apply the approved gate switch after the workflow reaches the default branch. Then update the main folder as step 4 of the skill says.
 
 Read every changed setting from GitHub. Compare the result with the approved changes. For the ruleset, read its full definition and the rules in effect on the default branch. The definition gives the bypass list. The branch rules show what GitHub enforces. Ignore timestamps. Check that only the approved settings changed.
 
