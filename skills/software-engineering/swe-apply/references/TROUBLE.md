@@ -2,6 +2,10 @@
 
 For the main agent. Find the case, do what it says, and write one line in the progress file.
 
+**Timeout for `check` on GitHub without a separate `full_check`:** use the measured runtime in `PROGRESS.md`. Apply this rule to both your checks and the checks that other agents run. Measure from the start of the check. If it still runs at three times the measured runtime, stop it and report a timeout as a failed check. If another agent runs it, interrupt that agent and tell it to stop the check and report the timeout.
+
+If the runtime or start time is unknown, inspect the running check at 10 minutes, or after 10 quiet minutes if you do not know when it started. Do not stop it or count it as failed just because 10 minutes passed. Act on a failure or a hang that you can confirm. This rule takes precedence over the timeout and quiet-agent rules below while `check` runs.
+
 **A wait ended, or an agent was quiet for 10 minutes.** Read the agent's screen.
 
 - **It still works.** Write in the progress file what it does, and leave it. A check that runs is not a hang. Leave it for three times as long as that check normally takes. For a full check, that time is in `settings.toml`.
