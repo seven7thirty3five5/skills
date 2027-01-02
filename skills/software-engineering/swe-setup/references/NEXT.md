@@ -1,61 +1,45 @@
 # What comes next
 
-This file says which command follows which, and how to start it. `/swe-setup` wrote it, and "here" is the folder that it is in. It is for the main agent, in two cases:
-
-- A command finished its part, or has to continue in a new session. Do section 1 for its spec.
-- `/swe` looks for how a spec continues. Section 1 says it.
-
-No command names the command that follows it. Only this file does. Use its words as `tracker.md` explains them.
+This file sets the order of commands. Only `/swe` chooses the steps of a new request. Only the user types `/swe`.
 
 ## 1. How a spec continues
 
-Save first, because the next session reads only the workflow folder. Then use the first row that applies:
+Use the first applicable row. A command names a destination, not permission to start it.
 
-| The spec | What comes next |
+| State | Next step |
 | --- | --- |
-| `draft`, and it has a `## Decisions`, or tickets, or its Approval says that it changes or was brought back | `/swe-align NUMBER` |
-| Any other `draft` | The user types `/swe NUMBER`. Only `/swe` chooses the steps of new work |
-| `ready-for-agent` | `/swe-apply NUMBER`. It starts the build, or continues one that stopped |
-| `needs-a-human`, and its branch is not merged | The user acts. The progress file says what they have to do |
-| Merged, and its state is not `closed`, or a worktree, a branch or another agent's pane of the build is left | `/swe-apply NUMBER`. It cleans up |
-| Merged and `closed`, with tickets, and its retro is missing or not finished | `/swe-retro NUMBER` |
-| Anything else that is merged, or `dropped` | Nothing. The work is finished: section 3 |
+| Merged, but the spec is open or cleanup remains | `/swe-apply NUMBER` for cleanup only |
+| `draft` with `## Decisions`, tickets, or an Approval that says it changes or was brought back | `/swe-align NUMBER` |
+| Other `draft` | Give the user `/swe NUMBER` |
+| `ready-for-agent` | `/swe-apply NUMBER` to start or continue the build |
+| `needs-a-human` | The progress file says what the user must do |
+| Interrupted retro, including a periodic one | Offer `/swe-retro` with the focus and saved record when requested or selected in section 3 |
+| Other closed or dropped work | Nothing remains. Looking up finished work does not repeat an invitation |
 
-Before you start a command, make sure that no session except yours works on the spec. Its pane would be named `REPOSITORY-NUMBER`.
+**After a confirmed merge and cleanup**, including a small change or a spec with or without tickets, offer **Start retro / Skip** once. This is the handoff question in section 2. It never delays closure.
 
-**You may start it without a question** in these cases only, because the user said yes already and may be away:
+- **Start retro:** Start `/swe-retro NUMBER` for a spec. For a small change, use `/swe-retro` with the merged pull request or commit range instead. Include the reference to any interrupted periodic retro so the session can continue it.
+- **Skip:** End here. A short list of available work is optional. Ask nothing else.
+- **Silence:** Leave the offer unanswered. Do not repeat it or block other work.
 
-- They said "launch", and the build follows.
-- They merged a spec with tickets, and its retro follows.
-- Your build continues in a new session.
+Only acceptance starts or resumes the retro. The invitation creates no pane, session, file or background job. The retro decides how much to examine. If the user explicitly requests this retro now, that request counts as acceptance.
 
-In every other case, the `handoff` skill asks the user once. Do section 2 in both cases.
+## 2. Hand off once
 
-**The user wants something else,** such as new work, or an end to a build with everything that it made. Then they type `/swe` with their words. Tell them the whole line to type, in the form at `skill_command`. Choose no command for it yourself, and never start a session with `/swe`.
+A handoff replaces the main session. Starting a worker for approved work is not a handoff.
 
-## 2. Open the next session
+1. Save any facts the next session needs. Check that no other session owns the work.
+2. Get consent **before** you invoke `handoff`, open even an idle pane, or start or resume a session. Name the work, the destination and the effect of closing this session. Ask once unless the user explicitly requested this transition now or accepted this offer. “Launch” covers the displayed spec's build only. A request for an outcome, approval alone, a merge or silence gives no consent. If the scope or destination changes, confirm the difference. Without consent, stop.
+3. Use `handoff`. Tell it the user already agreed to this transition. Use the main agent's exact start command and `skill_command` from the project settings. Give the command and its argument together. Use the project's main folder and a pane on your left. For numbered work name it `REPOSITORY-NUMBER`.
+4. Verify that the intended skill runs before your pane closes. If it read the prompt as plain text, stop it. Undo only its unintended edits. If the handoff fails or is unavailable, keep your pane open. Give the user the exact command for a fresh main session.
 
-1. If the work has a number, write into its spec folder what this session knows and the folder does not hold. Then save.
-2. Use the `handoff` skill to give the command to a new session.
-   - The command and its number are the prompt. Use the form at `skill_command` in the main agent's entry in the project settings.
-   - Start it with the start command of the main agent there, not of the builder, character for character. Read both again when you do this.
-   - It runs in the main folder of the project that the work belongs to. It opens on the left of your own pane, with the name `REPOSITORY-NUMBER`. Your own pane can have the same name until it closes.
-   - If section 1 lets you start without a question, tell the skill that the user said yes already. If not, the skill asks. So ask no question of your own before it.
-3. Check on the new session's screen that the command's skill runs, before your pane closes. An agent that works without the skill read the command as plain text, and may already be changing code. Then:
-   - Stop the agent.
-   - Undo what it changed in the main folder. Do not undo anything that was there uncommitted before.
-   - Start again with the right form.
-4. If the user says no, or if you are in no pane or have no such skill, give them the command in the same form. They type it into a new session of the main agent, in the main folder. Say that `/swe` finds the work again at any time.
+## 3. Recommend work
 
-## 3. When the work is finished
+After the user ends a retro, after a drop, or when `/swe` asks what is next, inspect open work. Honor explicit direction and urgent bugs first. Otherwise recommend the first applicable item:
 
-No command follows from finished work by itself. Look at what is open, as `tracker.md` says. Offer the first of these that exists, as section 2 says. Let the skill ask, even if the user approved the work already:
+1. Resolve or pause unfinished work: merge cleanup, stopped builds, interrupted retros or setup, then unfinished small changes. Leave paused work alone unless requested.
+2. An approved retro improvement. Check the recorded origin in `From:` or `## Approval`, also after a restart or declined handoff.
+3. Other approved work.
+4. A draft, with written drafts before requests saved for later. Leave wiped builds for an explicit request.
 
-1. After a retro: the first spec that it made. Then the next work has the change already.
-2. Work that stopped before its end, and that no session works on. Take what is merged first, then a build, also a paused one, then a retro. A retro that never ran after a spec with tickets counts too.
-3. The first spec that is `ready-for-agent` and that no build took.
-4. A `draft` that the user brought while this work was going on. It has a higher number than this work. After work without a number, it has today's date on its `From:` line. If section 1 names `/swe` for it, do not start it. Tell the user the line to type.
-5. `/swe-retro` alone, for a general retro. Offer it when this work brought the number of changes merged since the last retro to or past 10, 20, 30 and so on. Do not offer it between those numbers, so that the user does not have to say no after every change.
-6. A spec that is ready in the project where the workflow's skills are developed, if the project settings name that project.
-
-Name each of the others in one line. If none of these exists, say so, and give one line for each spec that is still open. Then say that the user types `/swe` with what they want next.
+Name other available work briefly. If nothing remains, say so. For a new request give the user `/swe` with their words. A recommendation never starts work. Use section 2 for any handoff.

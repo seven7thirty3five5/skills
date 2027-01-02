@@ -34,7 +34,7 @@ You start from one of these:
 
 You also need these:
 
-- **A project that is set up.** Its workflow folder has `settings.toml`, `rules/tracker.md` and `rules/next.md`. Read `tracker.md` now.
+- **A project that is set up.** Its workflow folder has `settings.toml`, `rules/tracker.md` and `rules/next.md`. Read `tracker.md` now. Require `Rules version: 2`. On mismatch, stop and request matching skills and project rules.
 - **The `handoff` and `multiplex` skills.** Load the `multiplex` skill to find out whether this session runs in a pane of a terminal multiplexer. If it does not, continue without helpers. Tell the user when a decision depends on something that nobody tried.
 
 **In every other case, change nothing and stop.** Examples are a spec in another state, an issue such as `#123`, or a project that is not set up. Say in one line what you found. Then tell the user to type `/swe`, followed by the same text. Write it in the form in which this command was typed. That command finds out how to continue.
@@ -196,6 +196,8 @@ Done when: all of these are true:
 
 ## Step 5: Launch
 
+Check `## Access` against the spec template for the whole change, including ticket permissions. A requested result gives no permission by itself.
+
 Show the user one page, the launch page. For a spec with tickets, it holds:
 
 - the outcome
@@ -207,6 +209,8 @@ Show the user one page, the launch page. For a spec with tickets, it holds:
 - where to read the spec.
 
 For a spec without tickets, show the spec itself, and name those choices. Only now is it clear what it will change. So decide now whether it needs a review, as `tracker.md` says under "When a spec needs a review". If it needs none, say that on the page, with the reason.
+
+Show any extra permissions and their limits on this page. Say that “launch” approves those permissions for this spec and starts its build in a replacement session. Do not add a separate access question. After an edit, show the revised page before launch.
 
 Then wait for the user. When the user says "launch":
 

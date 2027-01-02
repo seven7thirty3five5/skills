@@ -6,7 +6,7 @@ Read this page for step 1 of `SKILL.md` in these cases:
 - The request names a spec that is in the workflow folder.
 - The user asks to resume, recover, pause or abort work, or asks for its status.
 
-A build, a talk and a retro can always continue, because everything that they know is in the workflow folder.
+Continue from saved work. A routine reflection may have no file. Apply step 6 of `SKILL.md` before every handoff, including recovery.
 
 ## 1. The status of each spec
 
@@ -17,7 +17,7 @@ Take the specs that step 1 found, or only the one that the request names. Read e
 
 **`rules/next.md` in the workflow folder says how each spec continues,** in its section 1. Look no further here: `swe-apply` finds the status of each ticket when it starts. Four cases need more:
 
-- **A `draft` that holds only the user's words.** You continue it. Its words are the request, so go on at step 2 of `SKILL.md`. First ask whether to start on it now. Do not ask if the user named it to `swe`: that was the yes. If a branch `small/*` that is not merged names the draft in its description, section 6 applies.
+- **A `draft` that holds only the user's words.** You continue it. Its words are the request, so go on at step 2 of `SKILL.md`. Ask about starting it with the proposed handoff in step 5. A number alone identifies the work. If a branch `small/*` that is not merged names the draft in its description, section 6 applies.
 - **A `draft` without tickets that is fully written,** and whose Approval does not say that it changes or was brought back. You continue it from step 5 of `SKILL.md`: show it and ask. After a wipe, first ask what should be different this time. If the answer opens a decision, start `/swe-align NUMBER`.
 - **`needs-a-human`.** First check whether the work is merged already. If the finished branch or its pull request is gone from the host without a merge, ask whether the user rejected it, and why. Otherwise tell the user what the build asks of them. For a merge, give every command from the hand-over, to read the change and to merge it. Ask the user to tell you here when they have merged it. After either answer, section 2 says who continues.
 - **Nothing is left to do.** Say so, and do what its row under "Input" of `SKILL.md` says.
@@ -61,17 +61,17 @@ The build stopped. This is also true if its builder still works, because nobody 
 A talk and a retro also have a session, in a pane with the same form of name.
 
 - **The session is still open in another pane.** The work continues there. Start no new session for it.
-- **No pane has the name, and the user named this spec.** Continue it.
+- **No pane has the name, and the user named this spec.** Offer to continue it as section 5 says.
 - **No pane has the name, and the user did not name this spec.** Ask in the same message whether they still have the session open. Say what the session was about, and give no ID. Say how the work continues if they do not have it open.
 
 ### Your own session
 
 The user typed `/swe` in a session that is at a step of the workflow. This conversation may have decided something that the workflow folder does not say yet. First write that into the files of that step.
 
-- **Without a new request:** say in a few lines what the status is, and what the step waits for. Then continue the step here, as its own skill or instructions say. Start no new session. If the user does not know what to do, name their other choices: leave it for later, pause it, or drop it. A run of `/swe` that waits for an answer asks its question again.
+- **Without a new request:** say in a few lines what the status is, and what the step waits for. Then continue the step here, as its own skill or instructions say. Start no new session. If the user does not know what to do, name their other choices: leave it for later, pause it, or drop it. Never repeat an unanswered retro invitation.
 - **With a new request, in a talk:** the talk is saved as a draft, and waits. Tell the user so, with its number. Continue with the request from step 1 of `SKILL.md`. The start of the next session closes this pane.
 - **With a new request, in a build:** section 5 says what happens to it. A pause or a wipe is no new request: do it.
-- **With a new request, in a retro, a setup or a small change:** propose in one question which goes first, unless the user said it. Keep the other. A request stays as a draft. The rest stays in its files or on its branch.
+- **With a new request, in a retro, a setup or a small change:** ask which goes first unless the user said it. Preserve unfinished work. Save a new request from a retro only when asked. Otherwise keep the request as a draft.
 - **With something other than an answer, while a run of `/swe` waits for an answer:** the new text replaces that question. If nobody wrote down the first request and the user did not withdraw it, keep it as a draft. Tell the user its number.
 
 ## 3. What belongs to no spec
@@ -100,7 +100,7 @@ Start `/swe-setup` again, as step 6 of `SKILL.md` says. Give it the user's reque
 
 ## 5. Ask the user, then continue
 
-Give one line for each spec: its number and title, its status, who has the next step, and how it would continue. Put the unfinished work first, then the work that waits. Among the work that waits, put the talks without a session first.
+Give one line for each spec: its number and title, its status, who has the next step, and how it would continue. Use the recommendation order in `rules/next.md` section 3.
 
 **A build with an agent at work:** leave it alone, and do not ask about it, unless the user asked to pause or to wipe it. Say which build it is, and where it runs. New work waits for it:
 
@@ -110,14 +110,9 @@ Give one line for each spec: its number and title, its status, who has the next 
 
 **A build that waits only for the user,** for their answer or their merge, does not block a new request. If its main agent is still in a pane, propose to pause the build and to continue with the request, both on one yes. The pause loses nothing. If no pane of it is left, or the user paused it, only name it in one line.
 
-**The user said what to do with a spec,** as in "carry on with 12", "pause 12" or "I merged 11". That was the yes: do it, and tell them in one line what else is unfinished. A number alone does not say what to do. A wipe always shows its list first.
+**The user said what to do with a spec.** “Carry on with 12” authorizes that continuation. “Pause 12” authorizes only the pause. “I merged 11” reports a fact. Verify it and ask before any handoff. Name other unfinished work briefly. A number alone does not say what to do. A wipe always shows its list first.
 
-**Several things are unfinished,** for example after a crash. The user still gets one message with one question. A plain yes continues only one of them, and leaves the others as they are. It is the first one in this order:
-
-1. work that is merged and not cleaned up
-2. a build that stopped
-3. a retro or a setup that stopped
-4. a small change.
+**Several things are unfinished,** for example after a crash. The user still gets one message with one question. A plain yes continues only one of them, and leaves the others as they are. Select it as `rules/next.md` section 3 says.
 
 If the user named a spec, or said what goes first, ask about that one instead. Say that you offer the others again when that one is finished.
 
@@ -125,7 +120,7 @@ If the user named a spec, or said what goes first, ask about that one instead. S
 
 Propose the choice that you would make, in a question that a plain yes answers. Name the other choices beside it.
 
-**Continue it.** Use step 6 of `SKILL.md` with the command that `rules/next.md` names, and only the number after it. The new session knows only what is in the workflow folder. So do this:
+**Continue it.** Use step 6 of `SKILL.md` with the command from `rules/next.md`. Give a spec number for a build. For an interrupted retro, give its focus and the reference to its existing record. The new session knows only what is in the workflow folder. So do this:
 
 1. Show the prompt together with this question. One yes then covers the note in item 3 and the start of the session. The `handoff` skill does not ask again.
 2. If the user also brought a new request, first write it down as a draft. `tracker.md` says how, for something to keep for later. Tell them its number.
@@ -135,7 +130,7 @@ Propose the choice that you would make, in a question that a plain yes answers. 
 
 **Pause it,** as `tracker.md` says. If this request is not the user's own word for the pause, ask first. Then continue with the user's request, from step 2 of `SKILL.md`.
 
-**Wipe it.** Do section 7. It ends in a new session for the user's request.
+**Wipe it.** Do section 7.
 
 **Leave it as it is.** Say that `/swe` finds it again. Continue with the user's request, from step 2 of `SKILL.md`. If the user paused a build, ask nothing about it. Leave it, and say which build it is and since when it is paused.
 
@@ -143,13 +138,9 @@ Propose the choice that you would make, in a question that a plain yes answers. 
 
 ### Nothing is unfinished, or there are only builds that run or are paused
 
-The lines for the specs are the answer to a question about the status. While a build runs, end there. Otherwise ask the user what they want done, and start nothing before they answer. Name the one thing that a plain yes would continue. It is the first one that section 3 of `rules/next.md` names. If that list gives nothing, it is the first of these that exists:
+For a status question or a running build, end with the status. Otherwise follow section 3 of `rules/next.md`, including after a restart. If nothing qualifies, stop. Ask once for the named handoff. For a draft that still needs routing, combine the offer with step 5 of `SKILL.md`.
 
-1. the talk that was saved last and has no session any more
-2. a draft. Take one that is fully written before one that is only kept for later. Never take one whose build was wiped
-3. a general retro, `/swe-retro` alone, if ten or more changes were merged since the last retro.
-
-On that yes, or when the user named a spec that waits, continue it as section 1 says. The yes also covers the start of the next session. If the user says to drop a spec that waits, drop it as `tracker.md` says. Then ask the same question about what is left.
+On acceptance of the named handoff, continue as section 1 says. If the user drops a spec, follow `tracker.md` and then `rules/next.md`.
 
 ## 6. Pull requests and small changes that wait for the user
 
@@ -175,7 +166,7 @@ Who continues it:
 
 - **You made it yourself in this session:** continue it here.
 - **Its agent is in another pane,** `REPOSITORY-small`: the user answers in that pane. Start nothing on the branch.
-- **The default branch has its change already,** also as a squashed commit: it blocks nothing, and you ask nothing. If its description has a number, close that spec. Say in one line that only the branch is left, and that you delete it when the user says so.
+- **The default branch has its change already**, also as a squash: verify the merge. Close any associated spec. Leave the branch until the user permits deletion. After cleanup, follow `rules/next.md` section 1 once. A leftover branch does not block other work.
 - **Otherwise** the user chooses one of the four answers below. If a new request came with the answer, first keep that request as a draft. Tell the user its number.
 
 **Finish it.** Start one agent alone again, as step 6 of `SKILL.md` says. Give it the words from the description, and the same branch.
@@ -184,7 +175,7 @@ Who continues it:
 
 **Drop it.** Your question names the changes on the branch that are not committed, because they are deleted too. Switch the main folder back to the default branch, and delete the branch.
 
-**Review it.** The user's word for the review was the yes, so do not ask again:
+**Review it.** First get consent for the review handoff, unless the user explicitly requested it now or accepted that offer. Then:
 
 1. Write it as a spec, as step 4 of `SKILL.md` says. Under `## Problem`, name the branch as work that exists already and needs a check. Also name the vendor whose model wrote it. The reviewer comes from another vendor, if there is one.
 2. Commit to the branch what is not committed.
@@ -194,7 +185,7 @@ Who continues it:
 
 ## 7. Wiping
 
-Abort, cancel, throw away and start over all mean a wipe. A wipe takes a build back to a draft. It removes everything that the build made. The spec waits for the user's launch again, and the user continues in a new session. Wipe only on the user's word. The main folder and the default branch stay as they are, because no build works there.
+Abort, cancel, throw away and start over all mean a wipe. A wipe takes a build back to a draft. It removes everything that the build made. The spec waits for the user's launch again. Wipe only on the user's word. The main folder and the default branch stay as they are, because no build works there.
 
 1. **List what will go.** Take it from the progress file and from step 1 of `SKILL.md`:
    - each pane named `REPOSITORY-NUMBER`, or `REPOSITORY-NUMBER-` and more. These are the build's main agent and its agents
@@ -206,7 +197,7 @@ Abort, cancel, throw away and start over all mean a wipe. A wipe takes a build b
    Run `git -C WORKTREE status --short` in each worktree. For each branch, count the commits that are in no branch that stays.
 2. **Show the user the list,** and say what cannot be restored. Changes that are not committed are deleted with their worktree. The commits of a deleted branch stay in git only until git cleans up. Then ask one question. A plain yes to it is enough. The question says:
    - which build it is, and each worktree with changes that are not committed
-   - that a new session then replaces this one
+   - which handoff, if any, the same answer would authorize, including the effect of replacing this session
    - whether the spec becomes a draft again or is dropped. It is dropped after the wipe if the user no longer wants the work itself, as in "throw it away".
 3. **On the user's yes,** do this in order:
    1. Close those panes in the order that `tracker.md` gives under "Panes". Leave the pane that you are in, even if it is the build's own.
@@ -224,11 +215,6 @@ Abort, cancel, throw away and start over all mean a wipe. A wipe takes a build b
    - Replace the approval lines under `## Approval` with `Taken back by a wipe on DATE.` The next approval replaces that line. Keep the comments, which are the sections below it that start with `###`.
    - Set the state to `draft`, and save.
 5. **Check the result.** `git worktree list`, the branches and the terminal multiplexer show nothing of the build except your own pane. The state is `draft`, or `dropped`.
-6. **Continue in a new session:**
-   - **The user asked for new work.** Do it from step 2 of `SKILL.md`, here. Leave out what they said about the abort, because that is done. The session that step 6 of `SKILL.md` starts is the new session.
-   - **The user wants to start the same spec over.** Ask what should be different this time. Then continue it as section 1 says. The session that this starts is the new session.
-   - **Neither.** This is also so when the spec was dropped and the user asked for nothing new. Open the main agent with its start command and no prompt, in a pane on the left of yours, in the main folder. Name the pane `REPOSITORY`. It waits for what the user types. When it is ready, close your own pane.
-
-   Close your own pane last.
+6. **Continue only as requested.** For new work, return to step 2 of `SKILL.md`. For a restart, ask what should change and use section 1. Apply step 6 of `SKILL.md` to any handoff. Otherwise stop here.
 
 Wipe what belongs to no spec in the same way. It has no spec folder to set back, and needs no new session.

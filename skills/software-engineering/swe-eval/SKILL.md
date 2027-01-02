@@ -150,7 +150,7 @@ For each case:
 
 1. Write the clock time in the log. Start the main agent on the workflow's command in a new space or session, in the main folder of the project. Use one space or session for each project, with a shell below the agent. `references/EACH-AGENT.md` says how the agent loads the skills under test and not an installed copy.
 2. Read its pane and the panes that it opens, to follow the work. Each start of a next session puts a new main agent on the left and closes the earlier one. Answer what it asks the user, as rule 6 says. If it waits for your OK or your review, look at the hand-over text and the diff as a user does, and answer.
-3. When the work is handed over, write the time. Merge exactly as the agent told you. Tell the agent that you merged, and let it clean up. If one agent worked alone, look at what it shows and answer "merge". If a retro opens, answer its proposals as the user would. Each proposal that you accept there is a finding for step 5.
+3. When the work is handed over, write the time. Merge exactly as the agent told you. Tell the agent that you merged, and let it clean up. If one agent worked alone, look at what it shows and answer "merge". Check for one retro offer after cleanup. If accepted, give feedback, answer proposals and say when you finish. Each proposal that you accept there is a finding for step 5.
 4. Judge the result, as rule 2 says. Check these:
    - the checks on the default branch
    - the behaviour that the case was about, tried from outside

@@ -2,7 +2,7 @@
 
 This file is for the agent that hands finished work over, or closes its pull request. `/swe-setup` wrote it, and "here" is the folder that it is in.
 
-To hand over is to give the finished branch to the user for review and merge. The work goes to the git host as one pull request, which some hosts call a merge request. Write nothing else on the host. Use the tool that `settings.toml` names. The tool's own help says how to do each thing.
+To hand over is to give the finished branch to the user for review and merge. When the project uses pull requests, send one to the git host. Some hosts call it a merge request. Write nothing else on the host. Use the tool that `settings.toml` names. The tool's own help says how to do each thing.
 
 Do all of this with the user's own login, and push with the line at `push` in `settings.toml`:
 
@@ -11,18 +11,18 @@ Do all of this with the user's own login, and push with the line at `push` in `s
 - After a rebase, which gives the commits new IDs, add `--force-with-lease=refs/heads/BRANCH:OLD` to the push. `OLD` is the commit that you pushed last. Never force a push without it. If the host refuses this push, somebody else pushed. Then stop, and tell the user.
 - The host may refuse a push because the branch changes a CI file. Then tell the user what the branch changes there. Give them the push as a command for their own terminal. Everything after the push continues as this file says.
 
-**The steps:**
+If the project does not use pull requests, keep its local review and merge procedure. Confirm the merge on the default branch. Close any spec during cleanup. The same `next.md` invitation applies.
+
+**The steps for a pull request:**
 
 1. **Write the text** into the progress file, under `## Pull request`, with the title as the first line. Give the host's tool exactly this text.
    - The title is what the user would call the change. If the merge makes one commit of the work, the title is the Conventional Commit of that commit. That is so for a spec without tickets and for a small change.
-   - The body says:
-     - what changes and why
-     - how to see it work
-     - which commands were run, with their results
-     - what nobody checked
-     - each choice that was made where the spec left one open. Leave out the wording of messages, and what nobody who uses the product would notice.
-   - If the work came from issues on the host, end the body with `Closes #123` for each.
-   - On a public repository everybody reads this text. Write no secret, no private data and no detail of this machine. Paste no whole log. Write no number, name or path from the workflow folder.
+   - Make the body sufficient without the private spec or an issue. Keep small changes short.
+     1. Explain why, the agreed outcome and exclusions, what changed, material choices and how to review.
+     2. Under **Acceptance criteria and verification**, list each approved criterion and amendment, or each requested outcome for small work. Start from the agreement, not the implementation. Split parts with different results. Give each **Met**, **Not met** or **Unverified**, with the check and result or the reason for the gap. Passing CI alone does not prove every criterion.
+     3. Beside a UI result, you may add a captioned screenshot, comparison or short clip authorized for the host's actual audience. Keep the text sufficient without it. A private preview does not authorize publication.
+     4. If issues apply, end with **Related issues** and the project's closing reference for each, such as `Closes #123`.
+   - Never copy the raw spec, private notes, workflow identifiers or paths, credentials, machine details or whole logs.
 2. **Keep a security fault private** if it is not public yet. If the work fixes such a fault, or a note or a review names one, push nothing. Tell the user, and ask how they want to publish it. A fault that only this branch ever had, and that is fixed on it, does not stop the push.
 3. **Push the branch and open the pull request as a draft.** Name the default branch as its base.
    - If a `Pull request:` line already names an open pull request, push to that one and update its text.
@@ -35,9 +35,9 @@ Do all of this with the user's own login, and push with the line at `push` in `s
    - If there is no conflict and a run you need has not appeared after 10 minutes, the pull request waits for the user. It also waits for the user if a run did not finish after an hour.
    - If a job fails, run it once more.
    - If it fails again, the next step depends on the spec. If it has tickets, make a fix ticket for what failed. If it has none, make no ticket, and send what failed to its builder. The branch returns to this step after its checks pass. A spec with tickets also needs another final check first, which does not count toward the limit of two.
-5. **Mark the pull request as ready.** Then:
+5. **Refresh the evidence and mark the pull request as ready.** Check the current head, agreement and latest results. Replace stale claims after each revision or later check, through final hand-over. Mark results without current evidence **Unverified**. If the pull request has merged, do not edit it. Update the saved text and the open pull request together. Then:
    - Set the state to `needs-a-human`.
-   - Tell the user in your pane, with the way to merge that `settings.toml` gives. Unless `settings.toml` says something else, a spec with tickets keeps one commit per ticket, and a spec without tickets becomes one commit.
+   - In chat, give the link, important gaps and decisions, and the merge method from `settings.toml`. Do not repeat the report. An optional preview supplements the pull request. Unless `settings.toml` says something else, a spec with tickets keeps one commit per ticket, and a spec without tickets becomes one commit.
    - The host may tell the user that the branch is out of date. Say that they then tell you, and press no button that updates it. Such a button adds a commit that nobody checked.
 
 **After that:**
@@ -58,5 +58,5 @@ Do all of this with the user's own login, and push with the line at `push` in `s
   3. Set the state to `closed`.
   4. Delete the branch on the host, if it is still there and still ends at the commit that you pushed last. A push of `:refs/heads/BRANCH` with the lease does that. The host refuses it when somebody added to the branch. Then leave the branch, and tell the user.
   5. If the default branch in the user's main folder is behind, tell the user.
-  6. Close a spec without tickets now, and a spec with tickets after its retro.
+  6. Close the spec now, with or without tickets. Use its new path for the rest of cleanup.
 - **To close the pull request** of work that was dropped or wiped, close it without a merge. Delete its branch on the host in the same way.

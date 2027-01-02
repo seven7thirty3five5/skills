@@ -17,6 +17,7 @@ The reader is an agent that knows nothing of this conversation. Use only the lin
     - With: the method and the tools that fit, by name: the project's test runner, the command that reproduces the fault.
     - Shown by: what would show that the result is right, other than an agent's word: a command and what it prints, a test that fails today.
     - Worth checking: what an expert in this would look at and the request does not mention, as a question.
+    - Access: approved extra actions, services or data, audience, remaining limits and expiry. Never credential values.
     - Not asked for: what a reader might add and the user did not ask for.
     - Chosen for the user: each choice that you made. Your last message names it, because the user may not have seen it.
     - Spec: NUMBER, if the request was kept as a draft in the workflow folder.

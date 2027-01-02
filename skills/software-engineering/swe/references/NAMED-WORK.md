@@ -38,7 +38,7 @@ For an issue or a pull request that is new here, two things change what you do:
 - **It is closed, or somebody works on it already.** Its assignee or an open pull request that names it shows that. Say so, with the reason that it gives. Ask whether the user still wants it.
 - **It is a pull request,** not an issue. Nobody asked you to build what it describes. If the user did not say what they want with it, ask. Propose that one agent reviews it by reading alone.
 
-**Whose request it is.** When the user names an issue, they ask for what it describes. If the user wrote all of it, those are their own words. If anybody else wrote any of it, the user may not have read it closely. Then say how you understand it, and start no build and no other session before the user's yes. A draft of it, or a retro on it, needs no yes.
+**Whose request it is.** When the user names an issue, they ask for what it describes. If the user wrote all of it, those are their own words. If anybody else wrote any of it, the user may not have read it closely. Then say how you understand it, and start no build and no other session before the user's yes. Saving a requested draft here needs no handoff.
 
 **What you pass on or write into a file** has these parts:
 
@@ -78,11 +78,11 @@ Below, "continue with" names a command. First save the spec folder. Then start t
 - **Approved, and no build started:** the approval was for something else.
   - **A spec without tickets, and the words leave no decision open:**
     1. Apply the review rule in step 3 of `SKILL.md` again.
-    2. Show the user the lines of the spec as they would be now, in one question. Their yes approves them.
+    2. Show the revised lines and access limits. Ask once to approve them and start this build in a replacement session.
     3. On the yes, write their words under its `## Problem`, and the new lines. Change the title and everything else that is no longer true.
     4. Continue with `swe-apply NUMBER`. Step 6 of `SKILL.md` writes the new approval. If the review rule asks for no review, add `Without a review: REASON` to it.
   - **A spec with tickets, or words that open a decision:**
-    1. Say so, and ask whether to take the approval back and talk about the change.
+    1. Say so, and ask whether to withdraw approval and start a replacement session to discuss the change.
     2. On the yes, write the user's words under its `## Problem`.
     3. Replace what is under `## Approval` with `Taken back on DATE, because it changes.`
     4. Set it to `draft`, save, and continue with `swe-align NUMBER`.

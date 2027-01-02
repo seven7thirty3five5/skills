@@ -31,7 +31,7 @@ Out of scope: <what a reader might expect from this change and will not get, and
 <Only with tickets. What nobody can undo. Changes to what the checks require. The three least certain decisions.>
 
 ## Access
-<Credentials and services by name, scope and host, or "none". Never values.>
+<For implementation, tests, review, previews, revisions and cleanup: list extra actions, services or data, audience, cost or usage limits, and expiry. Name credentials, never their values. Write "none" if no extra access is necessary.>
 
 ## Approval
 <Leave this unchanged until the user says yes. Then write one line: "Approved by NAME on YYYY-MM-DD." With tickets, name them in it: "this spec and tickets 01, 02, 03." Add a second line: "Needs the user's OK before it is merged: 02", or "none". Without tickets and without a review, add "Without a review: REASON" after the first line. If the user asked for two reviewers, add "With a second reviewer.">

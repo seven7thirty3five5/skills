@@ -1,6 +1,6 @@
 # How this project tracks its work
 
-Rules version: 1
+Rules version: 2
 
 Specs, tickets and reviews are files in `~/agents/workflow/REPOSITORY/`. REPOSITORY is the name of the project's main folder, here and in the path of a worktree. The folder is outside the project, so that no tool that packs, publishes or deletes the project can reach it. It is a small git repository of its own, so that everything in it has a history. `/swe-setup` wrote this file into its folder `rules/`.
 
@@ -73,7 +73,7 @@ The workflow's skills use words such as spec, ticket and state. They do not say 
 | Pause | To stop a build and keep what it made |
 | Wipe | To stop a build and delete what it made. The spec becomes a draft again, or is dropped |
 | Hand-over | To give the finished branch to the user, as a pull request, for review and merge |
-| Retro | A look at how merged work went, to improve the next work. A general retro covers everything that was merged since the last one |
+| Retro | A conversation about how to improve work. A periodic retro covers a whole interval of merges |
 | Missed bug | A bug that a merged change brought in and nobody saw |
 
 ## Who writes here
@@ -108,7 +108,7 @@ Everything of this workflow that has to last is in this folder, in the place tha
     │       ├── PROGRESS.md
     │       └── review.md             the builder's notes, the reviews and the answers
     ├── closed/                       specs that are done or dropped, with the same folders
-    └── retros/                       retros over more than one spec, each named by its date
+    └── retros/                       retros without a single spec, each named by date
 
 A spec folder also has these, but only when there is something to put in them:
 
@@ -155,7 +155,11 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
   | A `## Decisions` without that line | The talk about it is not finished |
   | The template's `<...>` somewhere else than under `## Approval` | It is kept for later, in the words that it came with |
   | None of these | It is written up and waits for the launch. If it does not wait for the launch, its Approval says why. There are three reasons: a wipe took its build back, it changes, or it was dropped and made a draft again |
-- **What was merged since the last retro** is what `git log --first-parent` shows on the default branch after the commit on the newest `Read up to:` line. If there is no such line, count from the setup.
+- **Periodic coverage.** Start after `Read up to:` in the last completed periodic retro, or after the `Project tip:` in the initial workflow commit. For older setups, verify that start from project history and setup records. Ignore individual and unfinished retros. Use an earlier general retro only if it explicitly covers the full interval and is complete.
+  1. Fetch the default branch. Use its first-parent history through the chosen tip. Match host merges and recorded commit ranges to group each change once, even after a squash or rebase.
+  2. Count merged changes by the user or workflow, including small changes. Exclude contributor and bot changes from the count. Look there for fixes too.
+  3. At ten or more, the next accepted retro covers the whole interval. Include skipped and previously discussed changes. No counter or invitation file is necessary.
+  4. If the start, ancestry, grouping or attribution is uncertain, report the gap. Keep the previous boundary until you verify coverage.
 - **Save** once in each turn in which you wrote here.
   1. Look at `git status --short --untracked-files=all` for the spec folder. A file that is not in a place that "The files" gives may hold a secret, and the history keeps what it gets. So save nothing until you moved it to its place or took it out.
   2. Commit this one spec alone, by the path of its folder. Start the message with its number, such as `7: ticket 01 passed its review`.
@@ -169,7 +173,7 @@ Use plain commands. Follow these rules, because nobody sees at once when one is 
   - Each review, answer and final check has the first line that its instructions ask for.
 
   Check this before a build takes the spec, and before you close it. Fix what is not so.
-- **Close** a spec that is `closed` or `dropped`. If it had tickets and was merged, close it only when it has its retro. To close it, move its folder from `open/` to `closed/`, and save both places in one commit. Never delete a closed spec, because the next retro reads the last ones.
+- **Close** a spec that is `closed` or `dropped`. Close merged work independently of any retro. To close it, move its folder from `open/` to `closed/`, and save both places in one commit. Never delete a closed spec, because the next retro reads the last ones.
 
 ## Rules for every command
 
@@ -224,7 +228,7 @@ A spec is in one state at a time, on its `Status:` line. The state says who acts
 | `draft` | The user has not approved it yet. It is an idea kept for later, or a talk about it is not finished. Or it is written up and waits for the user's yes |
 | `ready-for-agent` | The user approved it, and an agent acts next: it starts the build or continues it. A build starts on this state and on no other |
 | `needs-a-human` | The user acts next on something in it: a question to answer, an OK to give, or the finished branch to review and merge |
-| `closed` | The user merged it. A spec with tickets stays in `open/` until its retro is finished, and then goes to `closed/`. One without tickets goes there at once |
+| `closed` | The user merged it. Move it to `closed/` during cleanup, with or without tickets |
 | `dropped` | It will not be done |
 
 - **Only the user's word makes something `ready-for-agent`.** That is one of these:
@@ -249,7 +253,7 @@ Load the `multiplex` skill before you say anything about panes. It says whether 
 - **Say where a new pane goes** in the command that opens it: beside your own, or in a new tab beside yours. Otherwise it opens where the user is looking, which may be another project. The keyboard stays with the user. If the new pane took it, give it back.
 - **To end a build,** close the pane of its main agent first, so that nothing starts an agent again. Then close the panes of its other agents. Never close your own pane, except as the last thing that you do.
 - **The user may bring something new** while you work, such as an idea, a bug or a small change. When your work is finished, `next.md` applies instead.
-  - Write it down as something to keep for later. Tell the user its number, and that you return to it when this spec is finished. Then continue.
+  - During a retro, discuss ideas without saving them unless the user asks. Otherwise save new work for later. Tell the user its number and continue.
   - If it cannot wait, tell the user to type `/swe` with it. That stops the current work in the right way first.
   - If it is only a question, answer it.
 

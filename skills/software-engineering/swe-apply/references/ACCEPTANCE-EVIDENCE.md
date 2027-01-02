@@ -1,6 +1,8 @@
 # Acceptance evidence
 
-In your message to the user, give the full commit ID of the branch they will review and merge. Use the evidence you already have to report each criterion under `Done when` in the spec. Give each criterion one short line with a result:
+Give the full commit ID of the branch for review. With a pull request, put the results there as `rules/hand-over.md` says. Summarize the relevant risks without copying private notes. In chat, mention only the link, important gaps and decisions, including how to merge.
+
+Without a pull request, give the evidence directly to the user. Give each `Done when` criterion one short line with a result:
 
 - `pass`: The check on that commit showed that the criterion was met.
 - `fail`: The check on that commit showed that the criterion was not met.

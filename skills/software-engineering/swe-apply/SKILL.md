@@ -39,7 +39,7 @@ You also need these:
 
 **What to read:**
 
-- **`tracker.md`.** Follow it in every step. It says where each file of the workflow folder is, what each state means, and how to open panes.
+- **`tracker.md`.** Require `Rules version: 2`. On mismatch, stop and request matching skills and project rules. Follow it in every step. It says where each file of the workflow folder is, what each state means, and how to open panes.
 - **`settings.toml` in the workflow folder,** the project settings. It says which agent does which job.
 - **The page for this kind of work.** Steps 2 to 5 have one page for each kind. When the workflow folder shows you the kind, read its page and not the other: `references/WITH-TICKETS.md` or `references/WITHOUT-TICKETS.md`. A spec has tickets if its folder holds folders such as `01-export-button`.
 - **`references/SECOND-REVIEWER.md`,** if the project settings name a second reviewer or the Approval asks for one. It changes what counts as a verdict.
@@ -75,6 +75,8 @@ Under `## Steps` comes this list. For a spec without tickets, use the list on it
 8. **Prepare every worktree.** `settings.toml` can give a command for this. If it does, run that command in each worktree that you make, before anything else runs there. Run it again each time you move a worktree to another commit or merge into it.
 9. **When something goes wrong,** read `references/TROUBLE.md`. It covers a quiet or dead agent, a failed check, a conflict, an agent out of usage, and a user who wants something else built.
 
+Keep this main session while it can safely lead the build, regardless of ticket count. If replacement is necessary, first finish or pause active work. Save the reason and state. Follow `rules/next.md` for consent before opening a new session.
+
 ## Step 1: Start or continue the build
 
 1. **One main agent per build.**
@@ -90,13 +92,19 @@ Under `## Steps` comes this list. For a spec without tickets, use the list on it
 
 Done when: the progress file names your pane and no other.
 
+## Access during the build
+
+Check the approved `## Access` and later decisions before each extra action, including previews, revisions and cleanup. An outcome alone grants no access. Use only the approved scope without asking again. Keep workers on test data and test services. Handle approved live verification separately as the main agent. Observe all other safety and host rules.
+
+Record each limited use in `PROGRESS.md` before the attempt. Add the result afterwards. On restart, count earlier attempts, including uncertain ones. Never reset a limit or infer new permission from a revision. End temporary access as agreed.
+
 ## When to stop and ask the user
 
 - A ticket is ready to merge, but needs the user's OK first.
 - The builder declines a finding in its answer to the second review, or says that the user told it to decline one.
 - The spec cannot answer a question, and the answer changes what the product does.
-- Something that a ticket has to show could not be run.
-- An agent wants to write to something live: data, a service or an account that is not there for tests.
+- A required check remains impossible after you use the approved access. Do not treat a worker's test-only limit as a reason to ask twice.
+- An action exceeds approved access, including extra usage, a new expense, a wider audience or an unapproved destructive action. Ask only about the difference. Record the wait and answer even for an optional preview. Do not delay an otherwise ready pull request for an optional preview unless the user requires it first.
 - A ticket is blocked by a dropped ticket.
 - Two builders failed on the ticket, or the spec's branch still fails its checks after three fix tickets.
 - The final check fails a second time.
@@ -114,7 +122,7 @@ Done when: the progress file names your pane and no other.
 
 1. Write their answer as a comment into the ticket's file. If it is about no single ticket, write it into the spec's file.
 2. If the answer changes the spec, write it into the spec's Amendments.
-3. When nothing else waits for the user, set the state back to `ready-for-agent`.
+3. For an optional preview alone, keep the existing review state. Otherwise return to `ready-for-agent` when no decision or merge waits.
 
 From then on, the user's answer decides what happens to that ticket. A count of failed builders or fix tickets starts again from zero.
 

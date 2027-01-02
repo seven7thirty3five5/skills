@@ -67,14 +67,6 @@ Build tickets at the same time only if they do not touch the same code. `setting
 7. Run the check command on the spec's branch at its new commit. If it fails twice, write a fix ticket under the spec that names what failed. Start a builder on it.
 8. If the default branch moved and no agent works, rebase as step 3 says before the next builder starts.
 
-**A new session.** Give the build to a new session when all of these are true:
-
-- you merged three or more tickets since you started or continued the build
-- no agent of the build is open
-- nothing waits for the user.
-
-Do this before you start anything else, also before the final check. Write it into the progress file. Then do what `rules/next.md` says for a build that continues in a new session.
-
 Done when: every ticket is merged or dropped, and the checks pass at the latest commit of the spec's branch.
 
 ## Step 3: Final check
@@ -102,7 +94,7 @@ If the rebase stops at a conflict:
 
 **After a failure:**
 
-- A criterion that the final checker could not run because it had no access waits for the user.
+- For a criterion blocked by access, follow “Access during the build” in `SKILL.md`. Keep the independent check marked unverified unless the checker verifies it.
 - All its other failures together become one fix ticket, which goes through the same steps. Make more than one only if they can be built at the same time.
 - Then the final check runs again. A new agent does each final check. First close the last one, and move the worktree to the latest commit of the spec's branch.
 - After a second failure, start nothing more. Hand over the branch, and show the failures.
@@ -112,7 +104,7 @@ Done when: a `FINAL CHECK: pass` summary that shows no failure names the latest 
 
 ## Step 4: Hand over the branch
 
-Hand over the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. In your message to the user, report the [acceptance evidence](ACCEPTANCE-EVIDENCE.md). Also include:
+Hand over the spec's branch to the user, as `rules/hand-over.md` in the workflow folder says. Use the [acceptance evidence](ACCEPTANCE-EVIDENCE.md). Include these points where applicable:
 
 - any other checks with no conclusive result
 - the checks that failed at random
@@ -134,4 +126,4 @@ Done when: the user merged the spec's branch.
 4. Close every pane of the build except yours.
 5. Do what `rules/next.md` says.
 
-Done when: `git worktree list` and the multiplexer show nothing of this build except your own pane, and the next session has started.
+Done when: `git worktree list` and the multiplexer show nothing of this build except your own pane, and you offered the retro as `rules/next.md` says.

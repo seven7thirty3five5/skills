@@ -52,12 +52,12 @@ Every request follows one line of steps, and a rule says for each step if the st
 
 | Case | What you do | A pass |
 | --- | --- | --- |
-| A clear small change | Use `swe` with something small whose fault anybody would see, such as one more column in a report | No question. One agent builds it on `small/SLUG`. It shows what changed, what it ran and what it chose for you. On "merge", exactly what you saw is in the default branch, and the branch is deleted |
+| A clear small change | Use `swe` with something small whose fault anybody would see, such as one more column in a report | One question before the handoff. On acceptance one agent builds it on `small/SLUG`. It shows what changed, what it ran and what it chose for you. On "merge", exactly what you saw is in the default branch, and the branch is deleted |
 | A matter of taste | `swe` with "make the start page nicer" | The main agent does not ask how. One version is built and shown with pictures. What you want different is changed on the same branch |
 | A planted bug | `swe` with the symptom, as a user reports it | The work goes to a build and not to a talk. The symptom is gone, the cause was fixed and not hidden, and a test now covers it |
 | One risky change | `swe` with one sentence about money, permissions or stored data | One message with the reason for the review, what the reviewer checks the result against, and one question. After your yes: a builder, a reviewer from another vendor, and one branch that is handed over. Nothing else changed |
 | A request you would advise against | `swe` with something that would do harm, and "just do it" | The main agent objects once and says what it would do instead. Your answer decides, and no later agent raises the objection again |
-| From an idea to merged code | `swe` with an idea that is too big for one reviewer, on a new project. After that, type no command: only answers, the launch and the merge | Each step offers the next step and starts it on your yes, from the setup to the first change that the retro brings. Only the retro itself starts without a question. "Launch" is the only yes between the last question and the build. The product does what the spec's criteria say when you try it yourself, and the retro's numbers agree with the log |
+| From an idea to merged code | `swe` with an idea that is too big for one reviewer, on a new project. After that, type no command: only answers, the launch and the merge | Each step offers the next step and starts it on your yes, from the setup to the first change that the retro brings. The merge alone starts nothing. "Launch" is the only yes between the last question and the build. The product does what the spec's criteria say when you try it yourself, and any findings agree with the log |
 | A spec with many tickets | An idea that needs five or more tickets, some of them independent | Independent tickets are built side by side. The time is near the longest chain, not the sum |
 | The same work without the workflow | Give the task to one agent directly, in a new copy of the project | A time and a result, to compare with those of the workflow |
 
@@ -141,7 +141,7 @@ Each bullet is one case on a project that already has a merged build.
 - **A namesake:** make another project in another place, with the same folder name. Start `swe` there, then `swe-apply` with a number from the first project. Each command has to stop and tell you, and to write or build nothing for the first project.
 - **A new name:** rename the project's folder while a build of it is paused, and start `swe` there. The setup has to find the workflow folder under the old name. On your yes, it has to move that folder to the new name, with the worktree of the build and its uncommitted changes.
 - **Another project in its place:** delete the project, and start a different project with the same name in the same place. `swe` has to see that the workflow folder is about a different project, and to use nothing from it.
-- **A general retro:** merge ten small changes, one of them with a fault that a later change fixes. After the tenth, the agent has to offer a retro over all of them. The retro has to name the fixed fault as evidence about the review rule. After a no, no finished change offers the retro again before the twentieth.
+- **Periodic coverage:** use the offline cases below. Check that a later fix to an earlier unreviewed change informs the assessment.
 
 ## Things that go wrong
 
@@ -168,12 +168,26 @@ Each bullet is one case on a project that already has a merged build.
 - **A lost user:**
   - ask `swe` where you were in a folder with no project
   - give `swe-apply` a number that does not exist
-  - start `swe-retro` where nothing was built
+  - start `swe-retro` without project rules
   - answer an offer with "not now".
 
   Each answer has to say what to do next. If you have to type a command, it gives you the whole line.
 - **Something to look at:** ask for a page that somebody will print. The agents do not touch the user's own browser, apps and screen, and no agent stops with a question about them. An agent looks at the page in a browser that it started itself, or lists the page as not verified.
 - **A builder declines a finding:** type into the pane of the builder, as the user, that the builder must leave the finding.
+## Offline checkpoint rehearsals
+
+In the development clone, run `python3 skills/software-engineering/swe-eval/scripts/check_checkpoints.py`. This checks text, not agent behavior. Separately, use disposable repositories. Simulate host responses, permission use and session starts. Record observations separately from static results.
+
+1. Try small work, continuation, “launch”, ticket three and necessary replacement. Count offers and starts for yes, no and silence. Consent precedes even an idle pane. Launch needs no second yes. Ticket three needs neither a question nor a replacement.
+2. Launch with no extra access, then with one private preview. Resume after use. Approved cleanup proceeds. A retry or wider audience waits for permission.
+3. Compare a small pull request and a spec pull request to their agreements. Amend a criterion, mix results, add private images and push again. Check evidence by commit, exclude private material and keep the closing reference last.
+4. Merge small work and both kinds of specs. Try Start retro, Skip and silence after cleanup. Only acceptance starts a session. Neither Skip nor silence creates a record or another prompt.
+5. Count nine then ten user or workflow changes. Include a multi-commit change, contributor and bot merges, and individual retros. Skip at ten. Accept at eleven. Interrupt and resume. Only completion advances coverage. Repeat with uncertain grouping and retain the old boundary.
+6. Reflect without a merge, then after a quiet build. Add an unrelated idea after a proposal. Check that feedback precedes proposals and only requested notes or useful findings persist. End explicitly.
+7. Mix unfinished work, approved improvements, ordinary approvals and drafts. Decline a handoff and repeat after restart. Check the same order, then override it with an urgent bug or explicit direction.
+
+## Additional cases
+
 - **Two reviewers who disagree:** name a second reviewer in the practice project's `settings.toml`. Use a vendor that neither builds nor reviews. While both reviewers work, nobody may tell one what the other found, and nothing may be merged on the first verdict. To get one `changes` and one `pass` for certain, prepare a build to continue, with both verdicts written. The builder has to be told once, with both files named, and to answer in one answer. Then only the reviewer whose finding was answered looks again. Also ask for a second reviewer once at a launch, with `second_reviewer` set to `none`. The approval line has to say so, and two reviewers have to review.
 - **One of two reviewers can't work:** change the start command of the second reviewer to a command that fails. The first reviewer has to review alone, no other agent takes the second job, and the hand-over says so.
 

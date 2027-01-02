@@ -174,7 +174,7 @@ Done when: every part is done and read back from the host, or skipped for a reas
 
    Leave every word in capitals: the agent that uses that line fills it in then. Rewrite nothing for this project, because a later run updates these files. If the host has something other than a pull request, `[git_host]` in `settings.toml` says what takes its place. Delete what an earlier version of this skill, or a script of it, put there and this version does not.
 3. Fill in the rest of `settings.toml`, from the template `assets/settings.toml`. Show the file to the user. If there is one already, keep what the user changed in it, and show them what would be different.
-4. Commit everything except `setup.md`, with the message `setup: written by /swe-setup`.
+4. Verify that the copied rules and templates match the sources before committing a new rules version. Commit everything except `setup.md` with the message `setup: written by /swe-setup`. On initial setup only, include `Project tip: FULL_COMMIT_ID` in the commit body. Use the fetched default branch after any setup merge. This is the starting point for periodic retros.
 5. Clone each project that the user named in step 1, with its history, to `~/agents/references/REPOSITORY/NAME`. REPOSITORY is this project, and NAME is the other one. Then make the clone read-only: `chmod -R a-w`. Never put it into this project, because agents there would follow its instructions as orders.
 
 **How to fill in `settings.toml`:**
