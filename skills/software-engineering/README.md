@@ -212,8 +212,6 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 - **The project gets only what helps everybody:** `AGENTS.md`, `GLOSSARY.md`, and lasting decisions in `docs/adr/`. If they are missing, it also gets a check script and a CI workflow. A project that has its own ways keeps them.
 - **Clones of other projects are outside mine and read-only.** Inside, an agent obeyed the instructions that it found in them *(here)*. The workflow takes over a feature only if the licence allows it.
 
-For changes to the checkpoints, run `python3 skills/software-engineering/swe-eval/scripts/check_checkpoints.py` from this repository's root. Then use the [offline rehearsals](swe-eval/references/CASES.md#offline-checkpoint-rehearsals).
-
 ### The retro
 
 - **It proposes, and I pick.** Agents that changed their own setup foresaw only 11% of what they broke (AHE). Untested skills that models wrote did worse than no skills (SkillsBench).

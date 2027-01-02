@@ -176,7 +176,7 @@ Each bullet is one case on a project that already has a merged build.
 - **A builder declines a finding:** type into the pane of the builder, as the user, that the builder must leave the finding.
 ## Offline checkpoint rehearsals
 
-In the development clone, run `python3 skills/software-engineering/swe-eval/scripts/check_checkpoints.py`. This checks text, not agent behavior. Separately, use disposable repositories. Simulate host responses, permission use and session starts. Record observations separately from static results.
+Use disposable repositories. Simulate host responses, permission use and session starts.
 
 1. Try small work, continuation, “launch”, ticket three and necessary replacement. Count offers and starts for yes, no and silence. Consent precedes even an idle pane. Launch needs no second yes. Ticket three needs neither a question nor a replacement.
 2. Launch with no extra access, then with one private preview. Resume after use. Approved cleanup proceeds. A retry or wider audience waits for permission.
