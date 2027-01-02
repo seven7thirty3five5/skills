@@ -16,8 +16,6 @@ I type `/swe` with what I want. If I type it alone, it continues work that stopp
 | [`swe-apply`](swe-apply/SKILL.md) | Builds what I approved, gets it reviewed, and gives me one pull request |
 | [`swe-retro`](swe-retro/SKILL.md) | Reflects with me, with or without a merge, and proposes improvements |
 
-[`swe-eval`](swe-eval/SKILL.md) is not part of the workflow. It tests the workflow on real projects.
-
 ## Words
 
 The skills use one word for one thing. These are the words that a new reader needs:
@@ -193,7 +191,7 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 
 ### Quality
 
-- **On trial: a spec reader for each spec with tickets.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get the open questions once, and never a second time. The idea comes from [superpowers](https://github.com/obra/superpowers), and the evidence is thin. There, it made one clear catch, and an earlier, more general reviewer brought nothing. I will remove it unless `swe-eval` shows that it prevents stopped or wrong builds. I tried it on three finished specs. It found questions at which their builders had guessed. It did not find what stopped the one build that did stop, because only the code showed that *(here)*.
+- **On trial: a spec reader for each spec with tickets.** Before I say "launch", an agent that knows only the text says what a builder would still have to ask. I get the open questions once, and never a second time. The idea comes from [superpowers](https://github.com/obra/superpowers), and the evidence is thin. There, it made one clear catch, and an earlier, more general reviewer brought nothing. I’ll keep it only if I see it prevent stalled builds or wrong results in my own work. I tried it on three finished specs. It found questions at which their builders had guessed. It did not find what stopped the one build that did stop, because only the code showed that *(here)*.
 - **A test has to fail without the change.** The builder writes one test at a time and sees it fail. It never writes all of them first, because that tests what it only imagined. Test-first as a fixed ritual showed no gain in 183 fixes of gstack, so only the proof counts. The reviewer checks that the tests can fail.
 - **A final check of the whole spec.** Each review sees only one ticket. The final checker runs the same check command as the builders and CI, and verifies the spec's acceptance criteria. After a rebase with a conflict, a new final checker reviews the result. After a clean rebase, rerun the check command and the spec's Verify steps without another final review. After two failures I get the branch as it is, so that the loop ends.
 - **The agents say what they did not run.** A reviewer then answers `unverified`, and that waits for me.
@@ -214,6 +212,7 @@ Numbers with *(here)* come from my own small tests between 2026-12-23 and 2026-1
 
 ### The retro
 
+- **I improve the workflow by using it.** An agent can tell me which checks failed. It can’t tell me which questions interrupted me or which decisions I wanted to make. I bring those observations to the retro.
 - **It proposes, and I pick.** Agents that changed their own setup foresaw only 11% of what they broke (AHE). Untested skills that models wrote did worse than no skills (SkillsBench).
 - **It prefers a check to more text,** and it prefers to remove something.
 - **What I accept for one project becomes one spec.** Until 2026-12-27, each accepted change was a build of its own, also a change of one line. The cost is that a revert takes all of them back. A change that I may want to undo alone gets its own spec.
